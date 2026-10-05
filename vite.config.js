@@ -3,9 +3,7 @@ import { componentAutoImports } from "./support/plugins/component-auto-imports.j
 import { defineConfig, lazyPlugins } from "vite-plus";
 import { URL, fileURLToPath } from "node:url";
 import fmt from "./.oxfmtrc.json" with { type: "json" };
-import lintConfigBase from "@lewishowles/lint-config/base.json" with { type: "json" };
-import lintConfigVue from "@lewishowles/lint-config/vue.json" with { type: "json" };
-import oxlintrc from "./.oxlintrc.json" with { type: "json" };
+import { comments, lintConfig, vue as vueLint } from "@lewishowles/lint-config/layers";
 import tailwindcss from "@tailwindcss/vite";
 import vue from "@vitejs/plugin-vue";
 import vueDevTools from "vite-plugin-vue-devtools";
@@ -17,17 +15,61 @@ import {
 	publishStylesheets,
 } from "./support/plugins/index.js";
 
-// vite-plus requires `extends` entries to be resolved objects rather than the string
-// paths `.oxlintrc.json` uses for raw oxlint/editor consumption.
-const lint = {
-	...lintConfigVue,
-	extends: [lintConfigBase],
-	env: oxlintrc.env,
-	globals: oxlintrc.globals,
-	ignorePatterns: oxlintrc.ignorePatterns,
-	overrides: oxlintrc.overrides,
-	options: oxlintrc.options,
-};
+// Every shared comment rule set to off, applied to the folders in the
+// exemption list below.
+const commentRulesOff = Object.fromEntries(
+	Object.keys(comments.rules).map((rule) => [rule, "off"]),
+);
+
+// The lint settings for `vp lint`. It reads only this block, so the shared
+// lint-config layers and the library's own environments and globals all
+// live here.
+const lint = lintConfig([vueLint, comments], {
+	env: {
+		builtin: true,
+		browser: true,
+	},
+	globals: {
+		defineEmits: "readonly",
+		defineExpose: "readonly",
+		defineModel: "readonly",
+		defineOptions: "readonly",
+		defineProps: "readonly",
+		defineSlots: "readonly",
+		withDefaults: "readonly",
+	},
+	ignorePatterns: ["**/dist/*", "**/dist-docs/*", "**/.*"],
+	// Off until the project has been fixed for these rules. Remove each line
+	// once the project passes it.
+	rules: {
+		"@stylistic/padding-line-between-statements": "off",
+		"import/no-relative-parent-imports": "off",
+	},
+	overrides: [
+		{
+			files: [
+				"bin/**/*.js",
+				"src/cli/**/*.js",
+				"test/playwright*.config.js",
+				"src/components/form/form-file/form-file.pw.js",
+			],
+			env: {
+				node: true,
+			},
+		},
+		// The exemption list: folders whose comments don't meet the shared
+		// comment rules yet. Remove a folder once its comments are fixed, so
+		// the list only ever shrinks.
+		{
+			files: ["src/**", "test/**", "support/**", "scripts/**", "bin/**"],
+			rules: commentRulesOff,
+		},
+	],
+	options: {
+		typeAware: false,
+		typeCheck: false,
+	},
+});
 
 export default defineConfig({
 	staged: {
