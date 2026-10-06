@@ -24,7 +24,7 @@ to start alignment and the alignment tests see the panel anchored to its other e
 </template>
 
 <script setup>
-import DataTable from "../data-table/data-table.vue";
+import DataTable from "@/components/content/data-table/data-table.vue";
 import FloatingDetails from "./floating-details.vue";
 
 const props = defineProps({

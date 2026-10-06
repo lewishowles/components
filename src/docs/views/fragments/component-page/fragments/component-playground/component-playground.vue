@@ -76,7 +76,7 @@ import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { useStorage } from "@vueuse/core";
 import useTranslationMode from "@/docs/composables/use-translation-mode/use-translation-mode";
 
-import SectionTitle from "../section-title/section-title.vue";
+import SectionTitle from "@/docs/views/fragments/component-page/fragments/section-title/section-title.vue";
 
 const props = defineProps({
 	/**

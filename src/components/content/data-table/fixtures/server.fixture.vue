@@ -14,7 +14,7 @@
 
 <script setup>
 import { ref, watch } from "vue";
-import DataTable from "../data-table.vue";
+import DataTable from "@/components/content/data-table/data-table.vue";
 
 const columns = {
 	title: { label: "Title", primary: true },

@@ -39,11 +39,9 @@ const lint = lintConfig([vueLint, comments], {
 		withDefaults: "readonly",
 	},
 	ignorePatterns: ["**/dist/*", "**/dist-docs/*", "**/.*"],
-	// Off until the project has been fixed for these rules. Remove each line
-	// once the project passes it.
 	rules: {
+		// Keep the blank-line rule off until the project passes it.
 		"@stylistic/padding-line-between-statements": "off",
-		"import/no-relative-parent-imports": "off",
 	},
 	overrides: [
 		{
@@ -55,6 +53,22 @@ const lint = lintConfig([vueLint, comments], {
 			],
 			env: {
 				node: true,
+			},
+		},
+		// Node loads these files directly, so the @/ alias doesn't work there
+		// and
+		// they keep their relative ../ imports. The registration test imports
+		// support/, which has no alias.
+		{
+			files: [
+				"bin/**",
+				"src/cli/**",
+				"support/**",
+				"test/playwright-ct.config.js",
+				"src/components/component-registration.test.js",
+			],
+			rules: {
+				"import/no-relative-parent-imports": "off",
 			},
 		},
 		// The exemption list: folders whose comments don't meet the shared

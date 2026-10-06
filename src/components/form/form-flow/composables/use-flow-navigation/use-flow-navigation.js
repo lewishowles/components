@@ -1,7 +1,7 @@
 import { nextTick, unref } from "vue";
 import { isNonEmptyArray } from "@lewishowles/helpers/array";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
-import { navigationReasons } from "../navigation-reasons.js";
+import { navigationReasons } from "@/components/form/form-flow/composables/navigation-reasons.js";
 
 /**
  * Move a form flow between screens: validate the current screen on Continue,

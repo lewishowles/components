@@ -34,7 +34,7 @@
 import { computed, useSlots } from "vue";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 
-import SectionTitle from "../section-title/section-title.vue";
+import SectionTitle from "@/docs/views/fragments/component-page/fragments/section-title/section-title.vue";
 
 defineProps({
 	/**

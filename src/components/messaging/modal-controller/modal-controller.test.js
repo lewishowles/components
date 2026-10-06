@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { createDeepMount, createMount } from "@lewishowles/testing/vue";
 import { useModalDialog } from "@/composables/use-modal-dialog/use-modal-dialog.js";
 import { defineComponent, h, nextTick } from "vue";
-import BaseModal from "../base-modal/base-modal.vue";
+import BaseModal from "@/components/messaging/base-modal/base-modal.vue";
 import ModalController from "./modal-controller.vue";
 
 const mount = createMount(ModalController);

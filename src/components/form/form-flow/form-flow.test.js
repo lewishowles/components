@@ -3,9 +3,9 @@ import { describe, expect, test, vi } from "vite-plus/test";
 import { flushPromises } from "@vue/test-utils";
 import { defineComponent, h, inject, nextTick, ref } from "vue";
 
-import FormField from "../form-field/form-field.vue";
-import FormScreen from "../form-screen/form-screen.vue";
-import StepIndicator from "../../messaging/step-indicator/step-indicator.vue";
+import FormField from "@/components/form/form-field/form-field.vue";
+import FormScreen from "@/components/form/form-screen/form-screen.vue";
+import StepIndicator from "@/components/messaging/step-indicator/step-indicator.vue";
 import FormFlow from "./form-flow.vue";
 
 const mount = createMount(FormFlow);

@@ -20,7 +20,7 @@
 import { computed, inject, useSlots } from "vue";
 import { getSlotText } from "@lewishowles/helpers/vue";
 
-import PropTitle from "../prop-title/prop-title.vue";
+import PropTitle from "@/docs/views/fragments/component-page/fragments/prop-title/prop-title.vue";
 
 const props = defineProps({
 	/**

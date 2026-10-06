@@ -18,8 +18,8 @@
 <script setup>
 import { provide, ref } from "vue";
 
-import DataTableToolbar from "../fragments/data-table-toolbar/data-table-toolbar.vue";
-import FormButtonGroup from "../../../form/form-button-group/form-button-group.vue";
+import DataTableToolbar from "@/components/content/data-table/fragments/data-table-toolbar/data-table-toolbar.vue";
+import FormButtonGroup from "@/components/form/form-button-group/form-button-group.vue";
 
 // The post-search control's selected option.
 const resultFilter = ref("Favourites");

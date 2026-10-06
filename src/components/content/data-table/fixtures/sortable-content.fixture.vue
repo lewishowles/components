@@ -3,7 +3,7 @@
 </template>
 
 <script setup>
-import DataTable from "../data-table.vue";
+import DataTable from "@/components/content/data-table/data-table.vue";
 
 // Returns "aaa" as the sort key for Toy Story, ensuring it sorts first regardless
 // of its actual title, so the test can assert a sort override works.

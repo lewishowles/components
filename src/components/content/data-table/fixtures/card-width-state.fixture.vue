@@ -22,7 +22,7 @@
 // This fixture shows the table's selection, state and update counts on the page, so a test can
 // check that changing the table's width between cards and columns keeps state and emits nothing.
 import { ref, watch } from "vue";
-import DataTable from "../data-table.vue";
+import DataTable from "@/components/content/data-table/data-table.vue";
 
 // The two columns shown for each row.
 const columns = {

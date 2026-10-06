@@ -1,7 +1,7 @@
 import { nextTick, toValue, unref, watch } from "vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { breakpointsTailwind, until, useBreakpoints } from "@vueuse/core";
-import { navigationReasons } from "../navigation-reasons.js";
+import { navigationReasons } from "@/components/form/form-flow/composables/navigation-reasons.js";
 
 /**
  * Manage focus and scrolling when a form flow changes screens or shows errors.

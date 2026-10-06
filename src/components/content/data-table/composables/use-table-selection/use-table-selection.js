@@ -2,7 +2,7 @@ import { computed, ref, shallowRef, watch } from "vue";
 import { arrayLength, isNonEmptyArray } from "@lewishowles/helpers/array";
 import { isEqual } from "@lewishowles/helpers/general";
 import { getPathValue } from "@lewishowles/helpers/object";
-import { getRawRow, getRowId } from "../../utilities/row.js";
+import { getRawRow, getRowId } from "@/components/content/data-table/utilities/row.js";
 
 /**
  * Manage row selection for the data table: which rows are selected, the

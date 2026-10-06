@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from "vite-plus/test";
 import { computed, nextTick, ref } from "vue";
-import { navigationReasons } from "../navigation-reasons.js";
+import { navigationReasons } from "@/components/form/form-flow/composables/navigation-reasons.js";
 import useFlowNavigation from "./use-flow-navigation.js";
 
 describe("useFlowNavigation", () => {

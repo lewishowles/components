@@ -90,9 +90,9 @@
 import { computed, inject, ref } from "vue";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 
-import DataTableColumns from "../data-table-columns/data-table-columns.vue";
-import DataTableDensity from "../data-table-density/data-table-density.vue";
-import DataTableSearch from "../data-table-search/data-table-search.vue";
+import DataTableColumns from "@/components/content/data-table/fragments/data-table-columns/data-table-columns.vue";
+import DataTableDensity from "@/components/content/data-table/fragments/data-table-density/data-table-density.vue";
+import DataTableSearch from "@/components/content/data-table/fragments/data-table-search/data-table-search.vue";
 
 const { haveTableName } = inject("data-table", {});
 

@@ -1,6 +1,6 @@
 import { computed, ref, unref } from "vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
-import { navigationReasons } from "../navigation-reasons.js";
+import { navigationReasons } from "@/components/form/form-flow/composables/navigation-reasons.js";
 
 /**
  * Track form-flow's screens: which are on show and in what order, which fields

@@ -3,7 +3,7 @@
 </template>
 
 <script setup>
-import DataTable from "../data-table.vue";
+import DataTable from "@/components/content/data-table/data-table.vue";
 
 // Returns "buzz lightyear" as extra searchable content for the Toy Story row,
 // allowing the test to verify the search matches on the callback value.

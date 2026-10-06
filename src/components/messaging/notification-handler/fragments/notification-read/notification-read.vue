@@ -23,7 +23,7 @@
 </template>
 
 <script setup>
-import NotificationBase from "../notification-base/notification-base.vue";
+import NotificationBase from "@/components/messaging/notification-handler/fragments/notification-base/notification-base.vue";
 
 defineProps({
 	/**
