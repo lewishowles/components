@@ -66,7 +66,7 @@ const props = defineProps({
 	 * something that can be provided to our input group.
 	 */
 	modelValue: {
-		type: [String, Number],
+		type: [String, Number, Boolean],
 		default: null,
 	},
 
