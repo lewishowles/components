@@ -3,6 +3,7 @@ import { flushPromises } from "@vue/test-utils";
 import { nextTick, ref } from "vue";
 import { beforeEach, describe, expect, test, vi } from "vite-plus/test";
 
+// The viewport state controlled by these tests.
 const isNarrow = ref(false);
 
 vi.mock("@vueuse/core", async (importOriginal) => ({
@@ -12,9 +13,13 @@ vi.mock("@vueuse/core", async (importOriginal) => ({
 
 import FloatingDetails from "./floating-details.vue";
 
+// The component mount with shared test defaults.
 const mount = createMount(FloatingDetails);
+// The deep mount used to inspect rendered child components.
 const mountDeep = createDeepMount(FloatingDetails);
 
+// The mount that replaces summary-details with a stub, so tests can read the
+// props passed to it.
 const mountWithRawSummaryDetails = createMount(FloatingDetails, {
 	global: {
 		stubs: {
@@ -404,10 +409,10 @@ describe("floating-details", () => {
 
 		test("removes the start coordinate after the panel flips to end", async () => {
 			vi.stubGlobal("innerWidth", 800);
-			// Defer the callback rather than running it inline. Running it inline
-			// clears the composable's frame guard before requestAnimationFrame returns
-			// the id that sets it, leaving the guard stuck so the resize below never
-			// remeasures and the panel never flips.
+			// Defer the callback. Running it inline clears the composable's
+			// frame guard before requestAnimationFrame returns the ID that sets
+			// it. The guard then stays set, so the resize below never
+			// remeasures or flips the panel.
 			vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
 				queueMicrotask(callback);
 
@@ -441,9 +446,9 @@ describe("floating-details", () => {
 
 				summaryRectangle = { bottom: 132, left: 700, right: 750, top: 100 };
 				window.dispatchEvent(new Event("resize"));
-				// Two ticks: the first lets the queued animation frame run the
-				// measurement, the second lets the resulting alignment change reach
-				// the element's style.
+				// The first tick runs the queued animation frame measurement.
+				// The second applies the resulting alignment to the element's
+				// style.
 				await nextTick();
 				await nextTick();
 

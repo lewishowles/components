@@ -3,6 +3,7 @@ import { describe, expect, test } from "vite-plus/test";
 
 import ContentCardHeader from "./content-card-header.vue";
 
+// The component mount with shared test defaults.
 const mount = createMount(ContentCardHeader);
 
 describe("content-card-header", () => {

@@ -51,11 +51,15 @@
 </template>
 
 <script setup>
+/**
+ * Shows collapsible content within an accordion group.
+ */
 import { computed, inject, onBeforeUnmount, onMounted, ref, useId, useSlots } from "vue";
 import { isFunction } from "@lewishowles/helpers/general";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 import { resolveIconComponent } from "@/utilities/resolve-icon-component/resolve-icon-component.js";
 
+// The group settings and actions shared with this panel.
 const {
 	headingLevel,
 	hidePanelLabel,
@@ -64,6 +68,7 @@ const {
 	showPanelLabel,
 } = inject("accordion-group", {});
 
+// The slots used to decide which optional content is present.
 const slots = useSlots();
 // A ref to the panel content element, used to listen for find-in-page reveals.
 const contentRef = ref(null);
@@ -111,6 +116,7 @@ if (isFunction(registerPanel)) {
 	});
 }
 
+// Warn during development when the panel trigger has no accessible name.
 onMounted(() => {
 	if (import.meta.env.DEV && !haveTitle.value) {
 		console.warn(
@@ -121,6 +127,7 @@ onMounted(() => {
 	contentRef.value?.addEventListener("beforematch", show);
 });
 
+// Remove the find-in-page listener when this panel is unmounted.
 onBeforeUnmount(() => {
 	contentRef.value?.removeEventListener("beforematch", show);
 });

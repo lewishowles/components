@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate content-card-section usage.
+// Describes content card section usage for docs and CLI generation.
 export const contentCardSectionMetadata = {
 	name: "content-card-section",
 	category: "content",

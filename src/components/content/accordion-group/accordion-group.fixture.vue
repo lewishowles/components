@@ -18,5 +18,8 @@
 </template>
 
 <script setup>
+/**
+ * Provides accordion group states for component tests.
+ */
 import AccordionGroup from "./accordion-group.vue";
 </script>

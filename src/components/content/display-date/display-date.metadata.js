@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate display-date usage.
+// Describes display date usage for docs and CLI generation.
 export const displayDateMetadata = {
 	name: "display-date",
 	category: "content",

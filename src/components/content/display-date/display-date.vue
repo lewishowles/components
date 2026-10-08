@@ -3,15 +3,20 @@
 </template>
 
 <script setup>
+/**
+ * Formats dates using the selected locale.
+ */
 import { computed } from "vue";
 import { Temporal } from "temporal-polyfill";
 import { formatDate, parseDate } from "@lewishowles/helpers/date";
 
+// The options supplied to this display date component.
 const props = defineProps({
 	/**
 	 * The date to convert and display. Supports epoch millisecond timestamps,
-	 * Date, Temporal date objects, or a string date in RFC 9557 format.
-	 * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDateTime#rfc_9557_format
+	 * Date, Temporal date objects, or a string date in RFC 9557 format. For the
+	 * format, see
+	 * <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/PlainDateTime#rfc_9557_format>.
 	 */
 	date: {
 		type: [String, Number, Date, Object],
@@ -19,8 +24,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * The locale to use when formatting dates. By default, the user's locale
-	 * is used.
+	 * The locale to use when formatting dates. Uses the user's locale by
+	 * default.
 	 */
 	locale: {
 		type: String,
@@ -32,9 +37,9 @@ const props = defineProps({
 	 * format string (e.g. "date", "dateTime", "shortDate"), a Day.js-style
 	 * token string (e.g. "DD/MM/YYYY"), or an Intl.DateTimeFormat options
 	 * object. By default, the global "date" or "dateTime" format configured
-	 * with configureDateHelpers is used, based on whether the input has time
-	 * information.
-	 * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat#using_options
+	 * with configureDateHelpers() is used, based on whether the input has time
+	 * information. For the available options, see
+	 * <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat#using_options>.
 	 */
 	format: {
 		type: [String, Object],

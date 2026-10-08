@@ -24,22 +24,31 @@ to start alignment and the alignment tests see the panel anchored to its other e
 </template>
 
 <script setup>
+/**
+ * Provides floating details states for component tests.
+ */
 import DataTable from "@/components/content/data-table/data-table.vue";
 import FloatingDetails from "./floating-details.vue";
 
+// The options supplied to this fixture.
 const props = defineProps({
+	/**
+	 * The panel alignment used by the table fixture.
+	 */
 	align: {
 		type: String,
 		default: "end",
 	},
 });
 
+// The table columns used to exercise the floating panel.
 const columns = {
 	actions: { align: "right", label: "Actions" },
 	description: { cellClasses: "min-w-[800px]", label: "Description" },
 	title: { label: "Title", primary: true },
 };
 
+// The table rows used to exercise the floating panel.
 const data = [
 	{
 		actions: "",

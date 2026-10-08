@@ -16,11 +16,15 @@
 </template>
 
 <script setup>
+/**
+ * Arranges related content card sections in columns.
+ */
 import { cn } from "@/utilities/cn.js";
 import { computed, provide, useAttrs } from "vue";
 
 defineOptions({ inheritAttrs: false });
 
+// The attributes forwarded to the component root.
 const attributes = useAttrs();
 
 provide("content-card-columns", true);
@@ -28,6 +32,7 @@ provide("content-card-columns", true);
 // All attributes except class, spread onto the root element separately so that
 // class can be handled via cn() without doubling up.
 const attrsWithoutClass = computed(() => {
+	// The attributes passed through after merging the root class.
 	const { class: _omitted, ...rest } = attributes;
 
 	return rest;

@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from "vite-plus/test";
 import { ref } from "vue";
 import AccordionGroup from "./accordion-group.vue";
 
+// The component mount with shared test defaults.
 const mount = createMount(AccordionGroup);
 
 describe("accordion-group", () => {

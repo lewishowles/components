@@ -1,11 +1,18 @@
 <script setup>
+/**
+ * Provides flash message states for component tests.
+ */
 import { useFlashMessages } from "@/composables";
 
+// The options supplied to this fixture.
 const props = defineProps({
-	/** The namespace passed to flash-messages to filter which messages are shown. */
+	/**
+	 * The namespace used to filter the messages shown by flash-messages.
+	 */
 	namespace: String,
 });
 
+// The action used to populate the fixture with messages.
 const { sendMessage } = useFlashMessages();
 
 // Send both a global and a namespaced message before render so flash-messages

@@ -16,16 +16,21 @@
 </template>
 
 <script setup>
+/**
+ * Shows the footer content of a content card.
+ */
 import { cn } from "@/utilities/cn.js";
 import { computed, useAttrs } from "vue";
 
 defineOptions({ inheritAttrs: false });
 
+// The attributes forwarded to the component root.
 const attributes = useAttrs();
 
 // All attributes except class, spread onto the root element separately so that
 // class can be handled via cn() without doubling up.
 const attrsWithoutClass = computed(() => {
+	// The attributes passed through after merging the root class.
 	const { class: _omitted, ...rest } = attributes;
 
 	return rest;

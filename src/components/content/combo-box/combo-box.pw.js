@@ -3,6 +3,7 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import ComboBoxFixture from "./combo-box.fixture.vue";
 
+// The mount used for combobox browser checks.
 const mountComboBox = createMount(ComboBoxFixture);
 
 test.describe("combo-box", () => {
@@ -16,6 +17,7 @@ test.describe("combo-box", () => {
 	test("the label can be visually hidden", async ({ mount, page }) => {
 		await mountComboBox(mount, { displayLabel: false });
 
+		// The label checked for screen-reader-only styling.
 		const labelElement = page.getByTestId("form-label");
 
 		await expect(labelElement).toHaveClass(/sr-only/);
@@ -25,6 +27,7 @@ test.describe("combo-box", () => {
 	test("the results are hidden until a query is entered", async ({ mount, page }) => {
 		await mountComboBox(mount);
 
+		// The results panel checked for its open state.
 		const dropdown = page.getByTestId("combo-box-dropdown");
 
 		await expect(dropdown).toBeAttached();
@@ -45,7 +48,9 @@ test.describe("combo-box", () => {
 		await page.emulateMedia({ reducedMotion: "reduce" });
 		await mountComboBox(mount);
 
+		// The results panel checked for its open state.
 		const dropdown = page.getByTestId("combo-box-dropdown");
+		// The search input used for the interaction check.
 		const input = getInput(page);
 
 		await expect(dropdown).toBeHidden();
@@ -62,7 +67,9 @@ test.describe("combo-box", () => {
 		await page.emulateMedia({ reducedMotion: "no-preference" });
 		await mountComboBox(mount);
 
+		// The results panel checked for its open state.
 		const dropdown = page.getByTestId("combo-box-dropdown");
+		// The search input used for the interaction check.
 		const input = getInput(page);
 
 		await page.getByTestId("combo-box").evaluate((element) => {
@@ -117,6 +124,7 @@ test.describe("combo-box", () => {
 
 			await getInput(page).fill("a");
 
+			// The listbox ID referenced by the search input.
 			const controls = await getInput(page).getAttribute("aria-controls");
 
 			await expect(page.getByTestId("combo-box-listbox")).toHaveAttribute("id", controls);
@@ -168,6 +176,7 @@ test.describe("combo-box", () => {
 		test("Escape closes the results", async ({ mount, page }) => {
 			await mountComboBox(mount);
 
+			// The results panel checked for its open state.
 			const dropdown = page.getByTestId("combo-box-dropdown");
 
 			await getInput(page).fill("a");
@@ -207,6 +216,7 @@ test.describe("combo-box", () => {
 			await mountComboBox(mount);
 
 			await page.evaluate(() => {
+				// The outside click target added to the page.
 				const element = document.createElement("div");
 
 				element.setAttribute("data-test", "click-target");
@@ -229,6 +239,7 @@ test.describe("combo-box", () => {
 			await mountComboBox(mount);
 
 			await page.evaluate(() => {
+				// The focus target added outside the combobox.
 				const element = document.createElement("button");
 
 				element.setAttribute("data-test", "focus-target");
@@ -285,6 +296,15 @@ test.describe("combo-box", () => {
 	});
 });
 
+/**
+ * Find the search input inside the combobox field.
+ *
+ * @param  {object}  page
+ *     The page containing the combobox.
+ *
+ * @returns  {object}
+ *     The input used by the browser checks.
+ */
 function getInput(page) {
 	return page.getByTestId("combo-box-input").locator("input");
 }

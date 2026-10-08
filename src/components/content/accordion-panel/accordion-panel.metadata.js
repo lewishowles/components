@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate accordion-panel usage.
+// Describes accordion panel usage for docs and CLI generation.
 export const accordionPanelMetadata = {
 	name: "accordion-panel",
 	category: "content",

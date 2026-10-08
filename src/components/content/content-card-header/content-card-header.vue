@@ -35,6 +35,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows the icon, title, and additional content at the top of a content card.
+ */
 import { cn } from "@/utilities/cn.js";
 import { computed, useAttrs, useSlots } from "vue";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
@@ -59,7 +62,9 @@ defineProps({
 	},
 });
 
+// The attributes forwarded to the component root.
 const attributes = useAttrs();
+// The slots used to decide which optional content is present.
 const slots = useSlots();
 // Whether the default slot (title text) has been provided.
 const haveDefault = computed(() => isNonEmptySlot(slots.default));
@@ -73,6 +78,7 @@ const haveTitleArea = computed(() => haveIcon.value || haveDefault.value);
 // All attributes except class, spread onto the root element separately so that
 // class can be handled via cn() without doubling up.
 const attrsWithoutClass = computed(() => {
+	// The attributes passed through after merging the root class.
 	const { class: _omitted, ...rest } = attributes;
 
 	return rest;

@@ -34,11 +34,15 @@
 </template>
 
 <script setup>
+/**
+ * Groups accordion panels and coordinates their shared controls.
+ */
 import { computed, isRef, provide, ref, useSlots } from "vue";
 import { callComponentMethod, getSlotText } from "@lewishowles/helpers/vue";
 import { isFunction } from "@lewishowles/helpers/general";
 import { arrayLength, getNextIndex, isNonEmptyArray } from "@lewishowles/helpers/array";
 
+// The options supplied to this accordion group component.
 const props = defineProps({
 	/**
 	 * The heading level to use for all panels.
@@ -49,8 +53,9 @@ const props = defineProps({
 	},
 });
 
+// The slots that supply the show all and hide all button labels.
 const slots = useSlots();
-// A reference to the root element, used for arrow key navigation between triggers.
+// The root element used for arrow key navigation between triggers.
 const groupRef = ref(null);
 // A reference to each of the panels belonging to this accordion.
 const panels = ref([]);
@@ -63,6 +68,18 @@ const areAllPanelsVisible = computed(() => panels.value.every((panel) => panel.i
 // Whether no panels are currently visible.
 const areNoPanelsVisible = computed(() => panels.value.every((panel) => panel.isVisible === false));
 
+/**
+ * Register a panel so the group controls can show or hide it.
+ *
+ * @param  {object}  panel
+ *     The panel's visibility state and show and hide actions.
+ * @param  {object}  panel.isVisible
+ *     A ref indicating whether the panel is shown.
+ * @param  {Function}  panel.show
+ *     Shows the panel.
+ * @param  {Function}  panel.hide
+ *     Hides the panel.
+ */
 function registerPanel({ isVisible, show, hide }) {
 	if (!isRef(isVisible) || !isFunction(show) || !isFunction(hide)) {
 		return;
@@ -108,18 +125,21 @@ function handleKeydown(event) {
 		return;
 	}
 
+	// The keys that move focus between panel triggers.
 	const navigationKeys = ["ArrowDown", "ArrowUp", "Home", "End"];
 
 	if (!navigationKeys.includes(event.key)) {
 		return;
 	}
 
+	// The panel triggers available for keyboard navigation.
 	const buttons = Array.from(groupRef.value?.querySelectorAll("[data-part='trigger']") ?? []);
 
 	if (buttons.length === 0) {
 		return;
 	}
 
+	// The position of the trigger that received the key press.
 	const currentIndex = buttons.indexOf(event.target);
 
 	if (currentIndex === -1) {
@@ -128,6 +148,7 @@ function handleKeydown(event) {
 
 	event.preventDefault();
 
+	// The trigger position selected by the navigation key.
 	let nextIndex;
 
 	if (event.key === "ArrowDown") {

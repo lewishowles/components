@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate loading-spinner usage.
+// Describes loading spinner usage for docs and CLI generation.
 export const loadingSpinnerMetadata = {
 	name: "loading-spinner",
 	category: "content",

@@ -1,5 +1,11 @@
 <script setup>
+/**
+ * Provides content card states for component tests.
+ */
 defineProps({
+	/**
+	 * The card composition shown by this fixture.
+	 */
 	scenario: {
 		type: String,
 		default: "section-only",

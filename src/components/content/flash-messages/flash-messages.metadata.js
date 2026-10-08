@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate flash-messages usage.
+// Describes flash messages usage for docs and CLI generation.
 export const flashMessagesMetadata = {
 	name: "flash-messages",
 	category: "content",

@@ -4,7 +4,9 @@ import { describe, expect, test, vi } from "vite-plus/test";
 
 import DisplayDate from "./display-date.vue";
 
+// The date and locale shared by these tests.
 const defaultProps = { date: "2025-03-29", locale: "en-GB" };
+// The component mount with shared test defaults.
 const mount = createMount(DisplayDate, { props: defaultProps });
 
 describe("display-date", () => {

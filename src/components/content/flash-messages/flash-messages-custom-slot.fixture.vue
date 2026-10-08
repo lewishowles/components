@@ -1,6 +1,10 @@
 <script setup>
+/**
+ * Provides a flash message shown through a custom slot for component tests.
+ */
 import { useFlashMessages } from "@/composables";
 
+// The action used to populate the fixture with messages.
 const { sendMessage } = useFlashMessages();
 
 // Send a global message before render so the custom slot receives it.

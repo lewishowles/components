@@ -3,7 +3,7 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import ContentCardFixture from "./content-card.fixture.vue";
 
-// Mount the fixture so child components (section, header, footer) can be composed in slots.
+// Mount the fixture to compose the section, header, and footer in slots.
 const mountContentCard = createMount(ContentCardFixture);
 
 test.describe("content-card", () => {
@@ -30,7 +30,9 @@ test.describe("content-card", () => {
 	test("heading level is configurable", async ({ mount, page }) => {
 		await mountContentCard(mount, { scenario: "heading-h3" });
 
+		// The card title used to check heading semantics.
 		const titleElement = page.getByTestId("content-card-title");
+		// The rendered heading tag used by the card title.
 		const tagName = await titleElement.evaluate((el) => el.tagName.toLowerCase());
 
 		expect(tagName).toBe("h3");

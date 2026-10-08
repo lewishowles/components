@@ -24,11 +24,6 @@
 </template>
 
 <script setup>
-import { computed } from "vue";
-import { isNonEmptyArray } from "@lewishowles/helpers/array";
-import { pick } from "@lewishowles/helpers/object";
-import { useFlashMessages } from "@/composables";
-
 /**
  * Display one or more flash messages to the user, optionally filtered to the
  * provided `namespace`. If no `namespace` is provided, messages that are
@@ -38,6 +33,12 @@ import { useFlashMessages } from "@/composables";
  * of a page for general messages, and other namespaced instances nearer the
  * components that would trigger those messages.
  */
+import { computed } from "vue";
+import { isNonEmptyArray } from "@lewishowles/helpers/array";
+import { pick } from "@lewishowles/helpers/object";
+import { useFlashMessages } from "@/composables";
+
+// The options supplied to this flash messages component.
 const props = defineProps({
 	/**
 	 * The namespace from which to retrieve messages. If no namespace is
@@ -49,6 +50,7 @@ const props = defineProps({
 	},
 });
 
+// The reader for messages in the selected namespace.
 const { getMessages } = useFlashMessages();
 // The messages to display.
 const messages = computed(() => getMessages(props.namespace));

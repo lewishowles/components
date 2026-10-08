@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate loading-indicator usage.
+// Describes loading indicator usage for docs and CLI generation.
 export const loadingIndicatorMetadata = {
 	name: "loading-indicator",
 	category: "content",

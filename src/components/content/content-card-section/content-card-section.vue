@@ -11,11 +11,15 @@
 </template>
 
 <script setup>
+/**
+ * Groups content within a bordered card section.
+ */
 import { cn } from "@/utilities/cn.js";
 import { computed, inject, useAttrs } from "vue";
 
 defineOptions({ inheritAttrs: false });
 
+// The attributes forwarded to the component root.
 const attributes = useAttrs();
 // Whether this section is inside a content-card-columns container, which
 // changes how borders and layout are applied.
@@ -24,6 +28,7 @@ const inColumns = inject("content-card-columns", false);
 // All attributes except class, spread onto the root element separately so that
 // class can be handled via cn() without doubling up.
 const attrsWithoutClass = computed(() => {
+	// The attributes passed through after merging the root class.
 	const { class: _omitted, ...rest } = attributes;
 
 	return rest;

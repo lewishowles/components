@@ -35,6 +35,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows disclosure content in a floating panel or narrow sheet.
+ */
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 import { cn } from "@/utilities/cn.js";
 import { computed, ref, toRef, useAttrs, useTemplateRef } from "vue";
@@ -45,6 +48,7 @@ import OverlaySheet from "@/components/messaging/overlay-sheet/overlay-sheet.vue
 
 defineOptions({ inheritAttrs: false });
 
+// The options supplied to this floating details component.
 const props = defineProps({
 	/**
 	 * Whether to align the panel to the start or end of the summary. The panel
@@ -91,7 +95,8 @@ const props = defineProps({
 
 	/**
 	 * Any additional classes to apply to the details panel, merged on top of
-	 * the panel's base styles. Any provided classes that conflict with base classes will override as necessary.
+	 * the panel's base styles. Classes that conflict with the base styles
+	 * override them as necessary.
 	 */
 	detailsClasses: {
 		type: [String, Array, Object],
@@ -99,13 +104,15 @@ const props = defineProps({
 	},
 });
 
+// The attributes forwarded to the component root.
 const attrs = useAttrs();
-// A reference to the summary-details element
+// The summary-details element used to read the trigger and content.
 const summaryDetailsReference = useTemplateRef("summary-details");
 // Whether details are currently open.
 const isOpen = ref(false);
-// Computed refs that lazily resolve the DOM elements exposed by summary-details.
+// The trigger element exposed by summary-details.
 const summaryElementRef = computed(() => summaryDetailsReference.value?.summaryElement);
+// The disclosure content element used for panel positioning.
 const contentElementRef = computed(() => summaryDetailsReference.value?.contentElement);
 // Derive a useful dialog label from the visible summary trigger.
 const sheetLabel = computed(() => summaryElementRef.value?.textContent?.trim() || "Details");
@@ -147,25 +154,32 @@ const resolvedDetailsClasses = computed(() =>
 
 // Dropdowns used fixed positioning to avoid any interaction with overflow.
 const resolvedDetailsStyle = computed(() => {
-	// getBoundingClientRect() isn't reactive; re-read it whenever the composable recalculates
-	// on scroll or resize.
+	// Re-read the trigger bounds when positioning updates after scroll or
+	// resize, since getBoundingClientRect() is not reactive.
 	void positioningTick.value;
 
+	// The disclosure trigger used as the alignment anchor.
 	const summaryElement = summaryElementRef.value;
 
 	if (!summaryElement) {
 		return {};
 	}
 
+	// The trigger bounds used to place the panel.
 	const summaryRectangle = summaryElement.getBoundingClientRect();
+	// Whether the trigger uses right-to-left layout.
 	const isRightToLeft = getComputedStyle(summaryElement).direction === "rtl";
+	// Whether the panel aligns to the logical start edge.
 	const isStart = computedAlign.value === "start";
+	// Whether alignment places the panel at the right edge.
 	const isAlignedToRight = isStart ? isRightToLeft : !isRightToLeft;
 
+	// The horizontal position for the chosen alignment edge.
 	const offset = isAlignedToRight
 		? window.innerWidth - summaryRectangle.right
 		: summaryRectangle.left;
 
+	// The placement styles applied to the floating panel.
 	const horizontalStyle = {
 		"--floating-details-inline-start": isStart ? `${offset}px` : undefined,
 		"--floating-details-inline-end": isStart ? undefined : `${offset}px`,
@@ -196,6 +210,7 @@ const summaryDetailsProps = computed(() => ({
 	style: [attrs.style, !isNarrow.value && resolvedDetailsStyle.value],
 }));
 
+// Dismiss the wide floating panel when clicking outside its content.
 onClickOutside(
 	contentElementRef,
 	() => {

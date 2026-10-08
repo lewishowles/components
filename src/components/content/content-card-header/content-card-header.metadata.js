@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate content-card-header usage.
+// Describes content card header usage for docs and CLI generation.
 export const contentCardHeaderMetadata = {
 	name: "content-card-header",
 	category: "content",

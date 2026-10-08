@@ -3,6 +3,7 @@ import { describe, expect, test } from "vite-plus/test";
 
 import ContentCardColumns from "./content-card-columns.vue";
 
+// The component mount with shared test defaults.
 const mount = createMount(ContentCardColumns, { slots: { default: "Columns content" } });
 
 describe("content-card-columns", () => {

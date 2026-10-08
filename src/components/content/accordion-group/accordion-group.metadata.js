@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate accordion-group usage.
+// Describes accordion group usage for docs and CLI generation.
 export const accordionGroupMetadata = {
 	name: "accordion-group",
 	category: "content",

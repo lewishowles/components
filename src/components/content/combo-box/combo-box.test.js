@@ -3,13 +3,16 @@ import { nextTick } from "vue";
 import { describe, expect, test } from "vite-plus/test";
 import ComboBox from "./combo-box.vue";
 
+// The searchable crew members used by these tests.
 const defaultItems = [
 	{ id: "1", name: "Picard" },
 	{ id: "2", name: "Riker" },
 	{ id: "3", name: "Data" },
 ];
 
+// The component mount with shared test defaults.
 const mount = createMount(ComboBox, { props: { items: defaultItems } });
+// The deep mount used to inspect rendered child components.
 const mountDeep = createDeepMount(ComboBox, { props: { items: defaultItems } });
 
 describe("combo-box", () => {

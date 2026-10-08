@@ -4,8 +4,11 @@ import { createMount } from "@lewishowles/testing/playwright";
 import FloatingDetails from "./floating-details.vue";
 import FloatingDetailsInTable from "./floating-details.fixture.vue";
 
+// The slot content shared by these tests.
 const defaultSlots = { summary: "Summary label", default: "Details content" };
+// The mount with the default summary and panel content.
 const mountFloatingDetails = createMount(FloatingDetails, { slots: defaultSlots });
+// The mount used to check floating details inside a table.
 const mountInTable = createMount(FloatingDetailsInTable);
 
 test.describe("floating-details", () => {
@@ -26,14 +29,18 @@ test.describe("floating-details", () => {
 			await page.setViewportSize({ width: 1200, height: 800 });
 			await mountFloatingDetails(mount);
 
+			// The disclosure element checked for its open state.
 			const details = page.getByTestId("floating-details");
+			// The disclosure trigger used for this interaction check.
 			const summary = page.getByTestId("floating-details-summary");
+			// The floating panel checked for placement and state.
 			const panel = page.getByTestId("floating-details-content");
 
 			await summary.click();
 			await expect(panel).toBeVisible();
 			await expect(panel).toHaveCSS("opacity", "1");
 
+			// The transition properties checked when the panel opens.
 			const transitionProperties = await panel.evaluate((element) => ({
 				panel: getComputedStyle(element).transitionProperty,
 				content: getComputedStyle(element.parentElement, "::details-content").transitionProperty,
@@ -53,6 +60,7 @@ test.describe("floating-details", () => {
 			await expect(details).not.toHaveAttribute("open");
 			await expect(summary).toBeVisible();
 
+			// The panel opacity checked after reopening.
 			const secondOpenOpacity = await panel.evaluate((element) => {
 				element.parentElement.querySelector("summary").click();
 
@@ -127,7 +135,9 @@ test.describe("floating-details", () => {
 
 			await page.getByTestId("floating-details-summary").click();
 
+			// The floating panel checked for placement and state.
 			const panel = page.getByTestId("floating-details-content");
+			// The computed top position checked after placement.
 			const panelTop = await panel.evaluate((element) => getComputedStyle(element).top);
 
 			expect(panelTop).not.toBe("auto");
@@ -139,15 +149,18 @@ test.describe("floating-details", () => {
 		}) => {
 			await mountFloatingDetails(mount);
 
-			// margin-top in normal flow pushes the summary to near the viewport
-			// bottom, so spaceBelow < panelHeight and the composable flips to above.
+			// The top margin moves the summary near the viewport bottom. With
+			// less space below than the panel needs, the panel flips above the
+			// summary.
 			await page.getByTestId("floating-details").evaluate((el) => {
 				el.style.marginTop = "calc(100vh - 80px)";
 			});
 
 			await page.getByTestId("floating-details-summary").click();
 
+			// The floating panel checked for placement and state.
 			const panel = page.getByTestId("floating-details-content");
+			// The computed bottom position checked after placement.
 			const panelBottom = await panel.evaluate((element) => getComputedStyle(element).bottom);
 
 			expect(panelBottom).not.toBe("auto");
@@ -155,15 +168,16 @@ test.describe("floating-details", () => {
 	});
 
 	test.describe("scrolling tables", () => {
-		// Enough to move the trigger through the overflow, while leaving room beside it
-		// for the panel. Scrolling the region fully carries the trigger back towards the
-		// viewport edge it is aligned away from, where the panel no longer fits and
-		// floating-details correctly flips to the opposite alignment.
+		// A scroll distance that moves the trigger through the overflow while
+		// leaving room beside it for the panel. Scrolling fully would carry the
+		// trigger back towards the viewport edge it is aligned away from, where
+		// the panel no longer fits and flips to the opposite alignment.
 		const scrollDistance = 200;
 
 		test("keeps the panel outside the table scroll height", async ({ mount, page }) => {
 			await mountInTable(mount);
 
+			// The table scroll area used for the overflow check.
 			const scrollRegion = page.getByTestId("data-table-scroll-region");
 
 			await page.getByTestId("floating-details-summary").click();
@@ -172,6 +186,7 @@ test.describe("floating-details", () => {
 				element.scrollLeft = element.scrollWidth;
 			});
 
+			// The scroll area's dimensions used for the overflow check.
 			const scrollSize = await scrollRegion.evaluate((element) => ({
 				clientHeight: element.clientHeight,
 				scrollHeight: element.scrollHeight,
@@ -183,6 +198,7 @@ test.describe("floating-details", () => {
 		test("aligns its end edge with the summary trigger", async ({ mount, page }) => {
 			await mountInTable(mount);
 
+			// The table scroll area used for the overflow check.
 			const scrollRegion = page.getByTestId("data-table-scroll-region");
 
 			await page.getByTestId("floating-details-summary").click();
@@ -194,7 +210,9 @@ test.describe("floating-details", () => {
 			await expect
 				.poll(() =>
 					page.evaluate(() => {
+						// The floating panel checked for placement and state.
 						const panel = document.querySelector('[data-test="floating-details-content"]');
+						// The trigger used to compare panel alignment.
 						const summary = document.querySelector('[data-test="floating-details-summary"]');
 
 						return Math.abs(
@@ -211,14 +229,15 @@ test.describe("floating-details", () => {
 			});
 			await mountInTable(mount, { align: "start" });
 
+			// The table scroll area used for the overflow check.
 			const scrollRegion = page.getByTestId("data-table-scroll-region");
 
 			await page.getByTestId("floating-details-summary").click();
 			await expect(page.getByTestId("floating-details-content")).toBeVisible();
-			// Chromium reports an RTL container's scrollLeft as 0 at its rightmost position,
-			// going negative as it scrolls left, so the distance is negated here. The
-			// assertion below catches a positive value silently clamping to 0, which would
-			// leave this test scrolling nothing.
+			// Chromium reports an RTL container's scrollLeft as 0 at its right
+			// edge and negative as it scrolls left, so negate the distance. The
+			// assertion below catches a positive value clamped to 0, which
+			// would leave the table unscrolled.
 			await scrollRegion.evaluate((element, distance) => {
 				element.scrollLeft = distance;
 			}, -scrollDistance);
@@ -227,7 +246,9 @@ test.describe("floating-details", () => {
 			await expect
 				.poll(() =>
 					page.evaluate(() => {
+						// The floating panel checked for placement and state.
 						const panel = document.querySelector('[data-test="floating-details-content"]');
+						// The trigger used to compare panel alignment.
 						const summary = document.querySelector('[data-test="floating-details-summary"]');
 
 						return Math.abs(
@@ -237,8 +258,8 @@ test.describe("floating-details", () => {
 				)
 				.toBeLessThan(1);
 
-			// The right-edge check above still passes if the panel hangs off the left of the
-			// viewport, since only one edge is compared.
+			// Also check the left edge, since the right-edge check can pass
+			// when the panel hangs off the left of the viewport.
 			const panelLeft = await page.evaluate(
 				() =>
 					document.querySelector('[data-test="floating-details-content"]').getBoundingClientRect()
@@ -251,8 +272,11 @@ test.describe("floating-details", () => {
 		test("tracks the summary trigger while the table scrolls", async ({ mount, page }) => {
 			await mountInTable(mount);
 
+			// The floating panel checked for placement and state.
 			const panel = page.getByTestId("floating-details-content");
+			// The table scroll area used for the overflow check.
 			const scrollRegion = page.getByTestId("data-table-scroll-region");
+			// The disclosure trigger used for this interaction check.
 			const summary = page.getByTestId("floating-details-summary");
 
 			await summary.click();
@@ -264,7 +288,9 @@ test.describe("floating-details", () => {
 			await expect
 				.poll(() =>
 					page.evaluate(() => {
+						// The floating panel checked for placement and state.
 						const panel = document.querySelector('[data-test="floating-details-content"]');
+						// The trigger used to compare panel alignment.
 						const summary = document.querySelector('[data-test="floating-details-summary"]');
 
 						return Math.min(
@@ -316,6 +342,7 @@ test.describe("floating-details", () => {
 			await mountFloatingDetails(mount);
 
 			await page.evaluate(() => {
+				// The outside click target added to the page.
 				const element = document.createElement("div");
 
 				element.setAttribute("data-test", "click-target");
@@ -344,13 +371,16 @@ test.describe("narrow viewport", () => {
 
 		await page.getByTestId("floating-details-summary").click();
 
+		// The narrow-screen sheet checked by this assertion.
 		const sheet = page.getByTestId("floating-details-sheet");
 
 		await expect(sheet).toBeVisible();
 		await expect(sheet).toHaveAttribute("aria-modal", "true");
 		await expect(sheet).toHaveAttribute("aria-label", "Summary label");
 
+		// The sheet dimensions checked against the viewport.
 		const layout = await sheet.evaluate((element) => {
+			// The computed sheet styles used for layout assertions.
 			const styles = getComputedStyle(element);
 
 			return {
@@ -382,7 +412,9 @@ test.describe("narrow viewport", () => {
 
 		await page.getByTestId("floating-details-summary").click();
 
+		// The narrow-screen sheet checked by this assertion.
 		const sheet = page.getByTestId("floating-details-sheet");
+		// The sheet body checked for scroll behaviour.
 		const body = sheet.locator(".modal-dialog-body");
 
 		await body.hover();
@@ -394,7 +426,9 @@ test.describe("narrow viewport", () => {
 	test("dismisses with Escape and restores focus to the summary", async ({ mount, page }) => {
 		await mountFloatingDetails(mount);
 
+		// The disclosure trigger used for this interaction check.
 		const summary = page.getByTestId("floating-details-summary");
+		// The narrow-screen sheet checked by this assertion.
 		const sheet = page.getByTestId("floating-details-sheet");
 
 		await summary.click();
@@ -408,9 +442,13 @@ test.describe("narrow viewport", () => {
 	test("ignores backdrop clicks and dismisses from its close button", async ({ mount, page }) => {
 		await mountFloatingDetails(mount);
 
+		// The disclosure element checked for its open state.
 		const details = page.getByTestId("floating-details");
+		// The disclosure trigger used for this interaction check.
 		const summary = page.getByTestId("floating-details-summary");
+		// The narrow-screen sheet checked by this assertion.
 		const sheet = page.getByTestId("floating-details-sheet");
+		// The sheet control used to check dismissal.
 		const closeButton = page.getByRole("button", { name: "Close dialog" });
 
 		await summary.click();
@@ -435,7 +473,9 @@ test.describe("narrow viewport", () => {
 			},
 		});
 
+		// The disclosure trigger used for this interaction check.
 		const summary = page.getByTestId("floating-details-summary");
+		// The narrow-screen sheet checked by this assertion.
 		const sheet = page.getByTestId("floating-details-sheet");
 
 		await summary.click();

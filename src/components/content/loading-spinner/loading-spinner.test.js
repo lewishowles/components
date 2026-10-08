@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import LoadingSpinner from "./loading-spinner.vue";
 
+// The component mount with shared test defaults.
 const mount = createMount(LoadingSpinner);
 
 describe("loading-spinner", () => {

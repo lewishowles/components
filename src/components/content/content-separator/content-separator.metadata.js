@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate content-separator usage.
+// Describes content separator usage for docs and CLI generation.
 export const contentSeparatorMetadata = {
 	name: "content-separator",
 	category: "content",

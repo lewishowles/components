@@ -14,6 +14,7 @@ test.describe("flash-messages", () => {
 	test("global messages are shown by default", async ({ mount, page }) => {
 		await mountFlashMessages(mount);
 
+		// The alert checked for its message and status.
 		const alertMessage = page.getByTestId("alert-message");
 
 		await expect(alertMessage).toBeVisible();
@@ -25,6 +26,7 @@ test.describe("flash-messages", () => {
 	test("namespaced messages are shown when the namespace matches", async ({ mount, page }) => {
 		await mountFlashMessages(mount, { namespace: "user-alert" });
 
+		// The alert checked for its message and status.
 		const alertMessage = page.getByTestId("alert-message");
 
 		await expect(alertMessage).toBeVisible();

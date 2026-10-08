@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate combo-box usage.
+// Describes combo box usage for docs and CLI generation.
 export const comboBoxMetadata = {
 	name: "combo-box",
 	category: "content",

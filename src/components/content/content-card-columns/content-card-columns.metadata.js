@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate content-card-columns usage.
+// Describes content card columns usage for docs and CLI generation.
 export const contentCardColumnsMetadata = {
 	name: "content-card-columns",
 	category: "content",

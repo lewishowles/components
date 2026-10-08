@@ -3,6 +3,7 @@ import { describe, expect, test } from "vite-plus/test";
 
 import ContentCardSection from "./content-card-section.vue";
 
+// The component mount with shared test defaults.
 const mount = createMount(ContentCardSection, { slots: { default: "Section content" } });
 
 describe("content-card-section", () => {

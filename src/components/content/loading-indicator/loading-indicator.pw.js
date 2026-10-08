@@ -10,6 +10,7 @@ test.describe("loading-indicator", () => {
 	test("renders a loading-indicator", async ({ mount, page }) => {
 		await mountLoadingIndicator(mount);
 
+		// The loading status checked for its accessible label.
 		const loadingIndicator = page.getByTestId("loading-indicator");
 
 		await expect(loadingIndicator).toBeVisible();

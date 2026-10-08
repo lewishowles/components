@@ -3,6 +3,7 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import AccordionGroupFixture from "./accordion-group.fixture.vue";
 
+// The mount used for accordion keyboard and accessibility checks.
 const mountAccordionGroup = createMount(AccordionGroupFixture);
 
 test.describe("accordion-group", () => {
@@ -29,7 +30,9 @@ test.describe("accordion-group", () => {
 		test("panel content aria-labelledby matches the title span id", async ({ mount, page }) => {
 			await mountAccordionGroup(mount);
 
+			// The accordion panel checked by this assertion.
 			const panel = page.getByTestId("accordion-panel").first();
+			// The generated title ID used to check the panel label.
 			const titleId = await panel.locator("span[id]").getAttribute("id");
 
 			await expect(panel.getByTestId("accordion-panel-content")).toHaveAttribute(
@@ -49,7 +52,9 @@ test.describe("accordion-group", () => {
 		test("trigger button aria-labelledby matches the title span id", async ({ mount, page }) => {
 			await mountAccordionGroup(mount);
 
+			// The accordion panel checked by this assertion.
 			const panel = page.getByTestId("accordion-panel").first();
+			// The generated title ID used to check the panel label.
 			const titleId = await panel.locator("span[id]").getAttribute("id");
 
 			await expect(panel.getByTestId("accordion-panel-button")).toHaveAttribute(
@@ -64,6 +69,7 @@ test.describe("accordion-group", () => {
 		}) => {
 			await mountAccordionGroup(mount);
 
+			// The accordion panel checked by this assertion.
 			const panel = page.getByTestId("accordion-panel").first();
 
 			await expect(panel.getByTestId("accordion-panel-button")).toHaveAttribute(
@@ -100,6 +106,7 @@ test.describe("accordion-group", () => {
 		test("a panel can be opened via keyboard", async ({ mount, page }) => {
 			await mountAccordionGroup(mount);
 
+			// The first panel trigger used for keyboard navigation.
 			const button = page
 				.getByTestId("accordion-panel")
 				.nth(0)
@@ -250,7 +257,16 @@ test.describe("accordion-group", () => {
 	});
 });
 
+/**
+ * Check that the requested accordion panel is open.
+ *
+ * @param  {object}  page
+ *     The page containing the accordion.
+ * @param  {number}  index
+ *     The panel's position in the group.
+ */
 async function confirmSectionOpen(page, index) {
+	// The accordion panel checked by this assertion.
 	const panel = page.getByTestId("accordion-panel").nth(index);
 
 	await expect(panel.getByTestId("accordion-panel-button")).toHaveAttribute(
@@ -260,7 +276,16 @@ async function confirmSectionOpen(page, index) {
 	await expect(panel.getByTestId("accordion-panel-content")).toBeVisible();
 }
 
+/**
+ * Check that the requested accordion panel is closed.
+ *
+ * @param  {object}  page
+ *     The page containing the accordion.
+ * @param  {number}  index
+ *     The panel's position in the group.
+ */
 async function confirmSectionClosed(page, index) {
+	// The accordion panel checked by this assertion.
 	const panel = page.getByTestId("accordion-panel").nth(index);
 
 	await expect(panel.getByTestId("accordion-panel-button")).toHaveAttribute(

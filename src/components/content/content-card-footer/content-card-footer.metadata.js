@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate content-card-footer usage.
+// Describes content card footer usage for docs and CLI generation.
 export const contentCardFooterMetadata = {
 	name: "content-card-footer",
 	category: "content",

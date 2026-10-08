@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import ContentSeparator from "./content-separator.vue";
 
+// The component mount with shared test defaults.
 const mount = createMount(ContentSeparator);
 
 describe("content-separator", () => {

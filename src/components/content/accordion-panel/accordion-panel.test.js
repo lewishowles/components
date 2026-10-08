@@ -3,8 +3,10 @@ import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { ref } from "vue";
 import AccordionItem from "./accordion-panel.vue";
 
+// The registration spy used to check group integration.
 const registerPanelMock = vi.fn();
 
+// The group context supplied to panel tests.
 const defaultProvide = {
 	"accordion-group": {
 		headingLevel: "h2",
@@ -15,13 +17,16 @@ const defaultProvide = {
 	},
 };
 
+// The slot content shared by these tests.
 const defaultSlots = { title: "Accordion panel title" };
 
+// The component mount with shared test defaults.
 const mount = createMount(AccordionItem, {
 	global: { provide: defaultProvide },
 	slots: defaultSlots,
 });
 
+// The warning expected when a panel has no accessible name.
 const missingTitleWarning =
 	"[accordion-panel] No accessible name found for the trigger. Provide a `title` slot.";
 

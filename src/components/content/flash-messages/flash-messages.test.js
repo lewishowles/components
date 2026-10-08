@@ -4,6 +4,7 @@ import { afterEach, describe, expect, test } from "vite-plus/test";
 
 import FlashMessages from "./flash-messages.vue";
 
+// The component mount with shared test defaults.
 const mount = createMount(FlashMessages);
 
 // A global flash message shown by unscoped flash-messages instances.

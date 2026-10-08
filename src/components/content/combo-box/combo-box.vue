@@ -98,16 +98,15 @@
  * keyboard, ARIA, and open/close behaviour of the combobox interaction pattern
  * on top of the `useCombobox` composable.
  *
- * It deliberately does not filter. You pass the already-matched `items`
- * (which may come from a single source or several combined into a command
- * menu) and render each one through the default slot. Choosing a result emits it via the
+ * It deliberately does not filter. You pass the already-matched `items` (which
+ * may come from a single source or several combined into a command menu) and
+ * render each one through the default slot. Choosing a result emits it via the
  * `select` event.
  *
- * The `default` slot renders each result's content.
- * The `label` slot provides the input's label.
- * The `introduction` slot provides supporting text beneath the label.
- * The `no-results` slot replaces the empty-results message.
- * The `loading` slot replaces the loading message.
+ * The `default` slot renders each result's content. The `label` slot provides
+ * the input's label. The `introduction` slot provides supporting text beneath
+ * the label. The `no-results` slot replaces the empty-results message. The
+ * `loading` slot replaces the loading message.
  */
 import { arrayLength } from "@lewishowles/helpers/array";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
@@ -118,6 +117,7 @@ import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { nanoid } from "nanoid";
 import { useComboboxInteraction } from "@/composables/use-combobox/use-combobox-interaction.js";
 
+// The options supplied to this combo box component.
 const props = defineProps({
 	/**
 	 * The results to display, already matched and ordered by the caller. Each
@@ -183,9 +183,9 @@ const props = defineProps({
 	},
 
 	/**
-	 * Additional classes to apply to the results list, merged on top of its base
-	 * styles. Any provided classes that conflict with base classes will override
-	 * as necessary.
+	 * Additional classes to apply to the results list, merged on top of its
+	 * base styles. Classes that conflict with the base styles override them as
+	 * necessary.
 	 */
 	dropdownClasses: {
 		type: [String, Array, Object],
@@ -193,7 +193,9 @@ const props = defineProps({
 	},
 });
 
+// The selection event sent to the parent component.
 const emit = defineEmits(["select"]);
+// The slots used to decide which optional content is present.
 const slots = useSlots();
 
 // The current search query, exposed for two-way binding. Nothing is chosen
@@ -225,6 +227,7 @@ const havePrefix = computed(() => isNonEmptySlot(slots.prefix));
 // Whether suffix adornment content has been supplied.
 const haveSuffix = computed(() => isNonEmptySlot(slots.suffix));
 
+// The state and actions shared by the combobox interaction.
 const {
 	activeId,
 	closeResults,
@@ -244,10 +247,28 @@ const {
 	listboxId,
 	optionIds,
 	onSelect: selectItem,
+	/**
+	 * Use the combobox container as the dropdown anchor.
+	 *
+	 * @param  {HTMLElement}  container
+	 *     The element containing the search input.
+	 *
+	 * @returns  {HTMLElement}
+	 *     The element used to position the dropdown.
+	 */
 	positionAgainst: (container) => container,
 	placement: toRef(props, "placement"),
 	align: toRef(props, "align"),
-	// Wrapped in a function because closeResults comes from this same call.
+	/**
+	 * Close the results when the dropdown is dismissed.
+	 *
+	 * This is wrapped in a function because `closeResults` is returned by this
+	 * same `useComboboxInteraction` call, so it does not exist yet when the
+	 * options are passed.
+	 *
+	 * @returns  {void}
+	 *     Nothing. Dismissing only closes the results.
+	 */
 	onDismiss: () => closeResults(),
 });
 
@@ -279,6 +300,7 @@ const resolvedDropdownClasses = computed(() =>
  *     The chosen result's internal ID.
  */
 function selectItem(id) {
+	// The item matching the selected result ID.
 	const entry = internalItems.value.find((entry) => entry.id === id);
 
 	if (!entry) {
@@ -291,8 +313,10 @@ function selectItem(id) {
 }
 
 /**
- * When the value of the search box changes by user input, determine whether to
- * open or close the results.
+ * Open or close the results when the user changes the search input.
+ *
+ * @param  {string}  value
+ *     The current search input value.
  */
 function handleInput(value) {
 	if (isNonEmptyString(value)) {

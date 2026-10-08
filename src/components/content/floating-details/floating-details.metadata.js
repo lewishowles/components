@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate floating-details usage.
+// Describes floating details usage for docs and CLI generation.
 export const floatingDetailsMetadata = {
 	name: "floating-details",
 	category: "content",
