@@ -108,6 +108,5 @@ const emailFieldTemplate = useTemplateGenerator("form-field", {
 });
 
 const additionalContent = [nameFieldTemplate, emailFieldTemplate];
-
 const template = useTemplateGenerator("form-fieldset", { slots: textSlots, additionalContent });
 </script>

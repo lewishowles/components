@@ -50,7 +50,6 @@ export default function useTemplateGenerator(
 
 		const internalSetupContent = getStandardisedContentString(setup);
 		const internalAdditionalContent = getStandardisedContentString(additionalContent);
-
 		const haveSlots = isNonEmptyObject(slots);
 		const haveDefaultContent = isNonEmptyString(internalDefaultContent);
 		const haveAdditionalContent = isNonEmptyString(internalAdditionalContent);

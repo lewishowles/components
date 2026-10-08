@@ -246,6 +246,7 @@ export function useForm({
 			}
 
 			event.preventDefault();
+
 			event.returnValue = "";
 		}
 
@@ -327,6 +328,7 @@ export function useForm({
 			}
 
 			seed(value);
+
 			awaitingReseed.value = false;
 		},
 		{ immediate: true },
@@ -796,8 +798,10 @@ export function useForm({
 			}
 
 			status.value = { type: "success" };
+
 			await unref(onSuccess)?.(result, submittedData);
 			await unref(onSettled)?.(result, undefined, submittedData);
+
 			clearPageTitle();
 		} finally {
 			resetSubmitButton();

@@ -30,15 +30,12 @@ export const sortDirections = { ASCENDING: "ascending", DESCENDING: "descending"
  */
 export default function useTableSort(filteredRows, columnDefinitions, options = {}) {
 	const { enabled = ref(true), isServerMode = ref(false), state = ref(null) } = options;
-
 	// The column the user or state last chose to sort by. It is kept while sorting
 	// is turned off, so the same sort comes back when sorting is turned on again.
 	const selectedColumn = ref(state.value?.sort?.column ?? null);
-
 	// The column currently sorted. When null, rows are shown in their provided
 	// order, which is always the case while sorting is turned off.
 	const sortedColumn = computed(() => (enabled.value ? selectedColumn.value : null));
-
 	// The direction the sorted column is sorted in.
 	const sortDirection = ref(state.value?.sort?.direction ?? sortDirections.ASCENDING);
 
@@ -103,6 +100,7 @@ export default function useTableSort(filteredRows, columnDefinitions, options = 
 			sortDirection.value = isAscending.value
 				? sortDirections.DESCENDING
 				: sortDirections.ASCENDING;
+
 			updateServerState();
 
 			return;
@@ -110,6 +108,7 @@ export default function useTableSort(filteredRows, columnDefinitions, options = 
 
 		selectedColumn.value = columnKey;
 		sortDirection.value = sortDirections.ASCENDING;
+
 		updateServerState();
 	}
 

@@ -24,7 +24,6 @@ import { computed, useSlots } from "vue";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 
 const slots = useSlots();
-
 // Determine if we have a label. If not, show a warning to the user about
 // accessibility.
 const haveLabel = computed(() => isNonEmptySlot(slots.label));

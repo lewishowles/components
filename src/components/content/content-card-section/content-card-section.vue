@@ -17,7 +17,6 @@ import { computed, inject, useAttrs } from "vue";
 defineOptions({ inheritAttrs: false });
 
 const attributes = useAttrs();
-
 // Whether this section is inside a content-card-columns container, which
 // changes how borders and layout are applied.
 const inColumns = inject("content-card-columns", false);

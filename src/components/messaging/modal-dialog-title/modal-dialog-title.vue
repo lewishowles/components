@@ -30,7 +30,6 @@ defineProps({
 });
 
 const slots = useSlots();
-
 // The id injected from the parent modal-dialog, used to link aria-labelledby on
 // the dialog element.
 const titleId = inject("modal-dialog-title-id", useId());

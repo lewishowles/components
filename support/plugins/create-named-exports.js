@@ -3,16 +3,13 @@ import { getComponentManifest } from "../component-manifest.js";
 // `virtual:components-named`: static default re-exports, one per component,
 // re-exported from `src/index.js` so consumers can tree-shake named imports.
 const NAMED_ID = "virtual:components-named";
-
 // `virtual:components-manifest`: the `[{ tag, name }]` table baked into the
 // `unplugin-vue-components` resolver so it can map tags to library exports
 // without reading our source at the consumer's build time.
 const MANIFEST_ID = "virtual:components-manifest";
-
 // `virtual:component-icons`: the runtime icon registry used by components
 // that accept icon names as strings.
 const ICONS_ID = "virtual:component-icons";
-
 const resolved = (id) => `\0${id}`;
 
 /**

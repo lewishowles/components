@@ -46,11 +46,9 @@ export function testSupplementaryInfo(mountFn, { ariaTarget, id = "id-abc" }) {
 		await expect(helpElement).toBeVisible();
 		await expect(helpElement).toHaveText("Help text");
 		await expect(helpElement).toHaveAttribute("id", `${id}-help`);
-
 		await expect(errorElement).toBeVisible();
 		await expect(errorElement).toHaveText("Error text");
 		await expect(errorElement).toHaveAttribute("id", `${id}-error`);
-
 		await expect(ariaTarget(page)).toHaveAttribute("aria-describedby", `${id}-help ${id}-error`);
 	});
 }

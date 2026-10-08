@@ -78,7 +78,6 @@ const props = defineProps({
 });
 
 const attributes = useAttrs();
-
 // Classes for the root meter element.
 const rootClasses = computed(() => cn("flex items-center gap-4", attributes.class));
 
@@ -109,7 +108,6 @@ const barMergedClasses = computed(() =>
 
 // Classes for the visible value.
 const valueMergedClasses = computed(() => cn("text-sm", props.valueClasses));
-
 // The internal current value, clamped between min and max.
 const internalValue = computed(() => clamp(props.current, props.min, props.max));
 

@@ -68,7 +68,6 @@ const props = defineProps({
 defineOptions({ inheritAttrs: false });
 
 const slots = useSlots();
-
 // Stable IDs for linking aria attributes to their labelling elements.
 const labelId = useId();
 const descId = useId();
@@ -90,7 +89,6 @@ const borderSize = 20;
 const innerRadius = radius - borderSize;
 // Turn our segments into an appropriate series.
 const { series } = useChartConfig(props.segments);
-
 // Whether any slices exist to render.
 const haveSlices = computed(() => isNonEmptyArray(slices.value));
 
@@ -147,13 +145,14 @@ onMounted(() => {
 function getDrawCommandsForValue(value) {
 	const angle = (value / total.value) * 360;
 	const longPathFlag = angle > 180 ? 1 : 0;
-
 	const commands = [];
 
 	commands.push(`M ${radius} 0`);
+
 	commands.push(
 		`A ${radius} ${radius} 0 ${longPathFlag} 1 ${getCircleCoordinateForAngle(angle, radius)}`,
 	);
+
 	commands.push(`L ${getCircleCoordinateForAngle(angle, innerRadius)}`);
 	commands.push(`A ${innerRadius} ${innerRadius} 0 ${longPathFlag} 0 ${svgCentre} ${borderSize}`);
 

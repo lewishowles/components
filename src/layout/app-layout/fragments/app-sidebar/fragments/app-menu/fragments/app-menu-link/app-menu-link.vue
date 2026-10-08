@@ -36,7 +36,6 @@ const props = defineProps({
 
 const { sectionTitle } = inject("app-menu-section", {});
 const { registerMenuItem } = useMenu();
-
 const route = useRoute();
 const slots = useSlots();
 // Whether the route that this menu link represents is the current page.

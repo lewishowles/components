@@ -230,6 +230,7 @@ function handleClose() {
  */
 function handleDismiss() {
 	isOpen.value = false;
+
 	closeDetails();
 
 	summaryElementRef.value?.focus?.();
@@ -240,6 +241,7 @@ function handleDismiss() {
  */
 function closeFloatingPanel() {
 	isOpen.value = false;
+
 	closeDetails();
 }
 

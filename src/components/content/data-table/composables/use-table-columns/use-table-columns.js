@@ -84,7 +84,6 @@ export default function useTableColumns({
 
 		for (const columnKey of keys(columns.value)) {
 			const userConfiguration = columns.value[columnKey] || {};
-
 			// If this column is hidden by configuration, we don't add it at all.
 			const hiddenByConfiguration = getPathValue(userConfiguration, "hidden") === true;
 

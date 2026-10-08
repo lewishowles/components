@@ -84,7 +84,6 @@ export function useFormHost(props, emit, options = {}) {
 	// The starting data passed to useForm, with defaults filled in, or the empty source while
 	// initial data is still loading.
 	const formInitialData = computed(() => formSeed.value.data);
-
 	// The host may handle a submit without a direct listener, and form-flow may
 	// decide which fields count as present for mapped rules.
 	const { handleEmptySubmit, isFieldPresent, ...formOptions } = options;

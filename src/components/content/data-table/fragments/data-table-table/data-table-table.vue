@@ -334,6 +334,7 @@ const scrollIndicatorClasses = computed(() => ({
 useResizeObserver(tableScrollWrapper, () => {
 	isOverflowing.value =
 		tableScrollWrapper.value?.scrollWidth > tableScrollWrapper.value?.clientWidth;
+
 	measure();
 });
 

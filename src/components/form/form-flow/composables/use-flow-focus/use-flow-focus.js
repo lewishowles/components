@@ -33,7 +33,6 @@ export default function useFlowFocus({
 	const { errorSummaryElement, formFlow, reviewHeading } = elements;
 	const { screens } = screenState;
 	const { focusField, formFields } = formHost;
-
 	// Whether the viewport is below the Tailwind `lg` breakpoint, where a virtual
 	// keyboard can cover a focused field, so the field path always scrolls it into view.
 	const isNarrow = useBreakpoints(breakpointsTailwind).smaller("lg");

@@ -22,10 +22,8 @@ import { computed, useId, useSlots } from "vue";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 
 const slots = useSlots();
-
 // An internal ID linking the group to its label when one is provided.
 const internalId = useId();
-
 // Whether a label slot has been provided for this group.
 const haveLabelSlot = computed(() => isNonEmptySlot(slots.label));
 // Whether we have any tertiary actions to display in the form.

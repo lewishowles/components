@@ -169,7 +169,6 @@ const haveIconEnd = computed(() => isNonEmptyString(props.iconEnd));
 const iconStartComponent = computed(() => resolveIconComponent(props.iconStart));
 // The resolved component for the end icon.
 const iconEndComponent = computed(() => resolveIconComponent(props.iconEnd));
-
 // All fallthrough attributes, used to read `class` separately so it can be
 // merged via `cn` rather than doubled up by Vue's automatic inheritance.
 const attrs = useAttrs();

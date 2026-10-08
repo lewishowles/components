@@ -77,7 +77,6 @@ export function mapFormData(value, mapper = (data) => cloneFormData(toRaw(data))
 	}
 
 	const { fields, fieldTypes = {} } = mapper;
-
 	const selectedFields = cloneFormData(resolveFields(toRaw(value), fields));
 
 	return normaliseForInitialisation(selectedFields, fieldTypes);

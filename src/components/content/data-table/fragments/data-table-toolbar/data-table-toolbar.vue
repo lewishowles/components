@@ -120,7 +120,6 @@ const searchQuery = defineModel("searchQuery", { type: String });
 const density = defineModel("density", { type: String });
 // The user-selected column visibility map.
 const columnVisibility = defineModel("columnVisibility", { type: Object });
-
 // A reference to the search sub-component, allowing the table to focus it.
 const searchComponent = ref(null);
 // Whether to show the display options, which require a table name.

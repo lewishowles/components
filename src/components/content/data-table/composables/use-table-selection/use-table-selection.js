@@ -33,12 +33,10 @@ export default function useTableSelection(
 	options = {},
 ) {
 	const { isServerMode = ref(false), rowKey = ref("id") } = options;
-
 	// The internal row IDs bound to selection checkboxes.
 	const selectedRowIds = ref([]);
 	// The selected server rows, keyed by stable identity.
 	const selectedRowsByKey = shallowRef(new Map());
-
 	// Our checkbox that visually determines whether all rows are selected, and
 	// allows the user to toggle state globally.
 	const selectAllRows = ref(false);
@@ -121,6 +119,7 @@ export default function useTableSelection(
 
 			if (nextSelectedRows.has(key) && nextSelectedRows.get(key) !== rawRow) {
 				nextSelectedRows.set(key, rawRow);
+
 				selectedRowsChanged = true;
 			}
 		}

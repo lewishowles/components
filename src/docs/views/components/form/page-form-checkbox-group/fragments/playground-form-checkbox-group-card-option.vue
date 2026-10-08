@@ -35,7 +35,6 @@ import useTemplateGenerator from "@/docs/views/components/composables/use-templa
 
 // The currently selected plan features.
 const componentModel = ref(["analytics"]);
-
 // The custom option slot shown in the copied template.
 const textSlots = ref({});
 

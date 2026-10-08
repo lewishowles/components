@@ -40,7 +40,6 @@ import useTemplateGenerator from "@/docs/views/components/composables/use-templa
 
 // The currently selected plan.
 const componentModel = ref("startup");
-
 // The custom option slot shown in the copied template.
 const textSlots = ref({});
 

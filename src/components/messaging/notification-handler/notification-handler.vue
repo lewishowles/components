@@ -301,13 +301,10 @@ const partitionedNotifications = computed(() =>
 
 // Notifications that have been pinned, allowing us to display them separately.
 const pinnedNotifications = computed(() => partitionedNotifications.value[0]);
-
 // Whether any pinned notifications exist.
 const havePinnedNotifications = computed(() => isNonEmptyArray(pinnedNotifications.value));
-
 // Notifications that have not been pinned.
 const unpinnedNotifications = computed(() => partitionedNotifications.value[1]);
-
 // Whether any unpinned notifications exist.
 const haveUnpinnedNotifications = computed(() => isNonEmptyArray(unpinnedNotifications.value));
 

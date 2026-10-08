@@ -33,7 +33,6 @@ const pageSize = 10;
 export default function useTablePagination(source, enablePagination, options = {}) {
 	const { filteredRows, sortedRows, sortedColumn, sortDirection } = source;
 	const { isServerMode = ref(false), state = ref(null), totalRows = ref(0) } = options;
-
 	// The current page of results being viewed.
 	const currentPage = ref(state.value?.page ?? 1);
 

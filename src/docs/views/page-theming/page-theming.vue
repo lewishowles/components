@@ -484,10 +484,8 @@ const overrideExample = `:root {
 
 // The example code to add Components styles and source scanning.
 const sourceExample = `@import "@lewishowles/components/styles";`;
-
 // The CLI command to copy a stylesheet for fork-one editing (coming soon).
 const copyCliExample = `npx @lewishowles/components copy buttons`;
-
 // An example of how to trigger dark mode.
 const darkModeExample = `<html class="dark">`;
 </script>

@@ -4,7 +4,6 @@ import { readFileSync } from "node:fs";
 
 // Absolute path to this utility directory.
 const __dirname = dirname(fileURLToPath(import.meta.url));
-
 // Package details used for CLI labels and copied-file notes.
 const PKG = JSON.parse(readFileSync(join(__dirname, "../../../package.json"), "utf8"));
 

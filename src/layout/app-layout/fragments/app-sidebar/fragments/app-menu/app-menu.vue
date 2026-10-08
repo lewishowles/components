@@ -177,7 +177,6 @@ import AppMenuLink from "./fragments/app-menu-link/app-menu-link.vue";
 import AppMenuSection from "./fragments/app-menu-section/app-menu-section.vue";
 
 const [DefineTemplate, ReuseTemplate] = createReusableTemplate();
-
 // Access the route information.
 const route = useRoute();
 // Our floating details element, so we can close it as required.

@@ -148,7 +148,6 @@ const props = defineProps({
 });
 
 const model = defineModel();
-
 // Read fallthrough attributes so a supplied ID can be preserved.
 const attrs = useAttrs();
 // Generate an appropriate input ID.

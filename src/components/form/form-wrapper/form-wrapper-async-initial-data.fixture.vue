@@ -25,7 +25,6 @@ import { ref } from "vue";
 const formData = defineModel({ default: () => ({}) });
 const source = ref(null);
 const recordId = ref(1);
-
 // The form waits for this getter's async source instead of seeding from v-model.
 const initialData = () => source.value;
 

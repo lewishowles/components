@@ -4,7 +4,6 @@ import { ref } from "vue";
 
 // The stored notifications.
 const notifications = ref([]);
-
 // Per-notification callbacks, keyed by ID. Kept outside the reactive array so
 // function references are never proxied.
 const callbacks = new Map();
@@ -59,6 +58,7 @@ export function useNotifications() {
 
 		callbacks.get(id)?.onRemove?.();
 		callbacks.delete(id);
+
 		notifications.value = notifications.value.filter((notification) => notification.id !== id);
 	}
 
@@ -101,6 +101,7 @@ export function useNotifications() {
 	 */
 	function clear() {
 		callbacks.clear();
+
 		notifications.value = [];
 	}
 

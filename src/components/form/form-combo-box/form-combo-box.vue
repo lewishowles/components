@@ -298,7 +298,6 @@ const haveError = computed(() => isNonEmptySlot(slots.error));
 const havePrefix = computed(() => isNonEmptySlot(slots.prefix));
 // Whether suffix adornment content has been supplied.
 const haveSuffix = computed(() => isNonEmptySlot(slots.suffix));
-
 // The current input value.
 const query = ref("");
 // The label for the selected value, used to tell whether the query has since

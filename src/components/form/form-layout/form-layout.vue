@@ -11,7 +11,6 @@ import { cn } from "@/utilities/cn.js";
 defineOptions({ inheritAttrs: false });
 
 const attrs = useAttrs();
-
 const { isCompact } = inject("form", {});
 
 const rootClass = computed(() =>

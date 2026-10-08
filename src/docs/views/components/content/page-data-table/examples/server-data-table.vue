@@ -81,6 +81,7 @@ watch(
 		const controller = new AbortController();
 
 		onCleanup(() => controller.abort());
+
 		await fetchUsers(currentState, controller.signal);
 	},
 	{ immediate: true, deep: true },

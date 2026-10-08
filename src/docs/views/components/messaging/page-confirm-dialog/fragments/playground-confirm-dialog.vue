@@ -32,7 +32,6 @@ import DeleteAccountConfirm from "./delete-account-confirm.vue";
 
 const { openModal } = useModalDialog();
 const template = useTemplateGenerator("confirm-dialog");
-
 // The outcome of the most recent confirmation, for demonstration purposes.
 const result = ref("");
 

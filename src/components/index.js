@@ -1,5 +1,4 @@
 const modules = import.meta.glob("./**/*.vue", { eager: true });
-
 // Find our components in our file structure.
 const components = {};
 

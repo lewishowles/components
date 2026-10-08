@@ -85,24 +85,28 @@ export function printInfo(component, ui) {
 		ui,
 		propColumns,
 	);
+
 	pushSection(
 		lines,
 		"Slots",
 		(component.slots ?? []).map((slot) => formatSlot(slot, ui)),
 		ui,
 	);
+
 	pushSection(
 		lines,
 		"Events",
 		(component.events ?? []).map((event) => ({ description: event.summary, name: event.name })),
 		ui,
 	);
+
 	pushSection(
 		lines,
 		"Methods",
 		(component.methods ?? []).map((method) => ({ description: method.summary, name: method.name })),
 		ui,
 	);
+
 	pushSection(
 		lines,
 		"Parts",

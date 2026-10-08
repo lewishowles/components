@@ -341,7 +341,6 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["screen-change", "submit", "update:modelValue"]);
-
 // References used to scroll the flow and manage focus or submit-button state.
 const formFlow = useTemplateRef("form-flow");
 const errorSummaryElement = useTemplateRef("error-summary");
@@ -521,7 +520,6 @@ function getAnswerSummaries() {
 		for (const fieldName of screen.fields ?? []) {
 			const field = screen.answerFields?.[fieldName];
 			const displayValue = unref(field?.displayValue);
-
 			const hasDisplayableAnswer = displayValue !== undefined || Boolean(field?.answerSummary);
 			const label = toValue(field?.label);
 			const hasFieldLabel = isNonEmptyString(label);

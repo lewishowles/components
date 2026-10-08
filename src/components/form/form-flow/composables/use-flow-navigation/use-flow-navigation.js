@@ -94,6 +94,7 @@ export default function useFlowNavigation({
 	 */
 	function invalidatePendingNavigation() {
 		autoAdvanceGeneration += 1;
+
 		focusHooks.invalidatePendingFocus();
 	}
 
@@ -354,6 +355,7 @@ export default function useFlowNavigation({
 		}
 
 		focusHooks.queueFieldFocus(fieldName);
+
 		isShowingReview.value = false;
 
 		// The active screen won't change, so the activeScreenId watcher never
@@ -491,6 +493,7 @@ export default function useFlowNavigation({
 		}
 
 		markScreenComplete(activeScreenId.value);
+
 		navigateToScreen(screenIds.value[activeScreenIndex.value + 1], {
 			direction: "forward",
 			reason,

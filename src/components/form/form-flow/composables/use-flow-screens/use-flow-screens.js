@@ -30,14 +30,12 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 	const { activeScreenId, isShowingReview } = state;
 	const { fieldErrorsFor, registerField, unregisterField } = formHost;
 	const { invalidatePendingNavigation, navigateToScreen } = navigation;
-
 	// The IDs of the screens on show, in slot order. A conditional screen that
 	// returns goes back to its original place.
 	const screenIds = ref([]);
 	// The details of every screen that has registered, keyed by ID. A removed
 	// screen keeps its slot order, completion, and answers so they return with it.
 	const screens = ref({});
-
 	// The position of the active screen among the screens on show, or -1 when none is active.
 	const activeScreenIndex = computed(() => screenIds.value.indexOf(activeScreenId.value));
 	// Whether the flow has no screen left to display.
@@ -237,6 +235,7 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 			// The removed screen must not regain focus or navigate when its async work
 			// finishes. Clear the active ID so a later screen becomes the first screen.
 			invalidatePendingNavigation();
+
 			activeScreenId.value = null;
 		}
 	}

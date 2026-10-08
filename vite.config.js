@@ -39,11 +39,15 @@ const lint = lintConfig([vueLint, comments], {
 		withDefaults: "readonly",
 	},
 	ignorePatterns: ["**/dist/*", "**/dist-docs/*", "**/.*"],
-	rules: {
-		// Keep the blank-line rule off until the project passes it.
-		"@stylistic/padding-line-between-statements": "off",
-	},
 	overrides: [
+		// Keep the blank-line rule off in tests until lint-config stops
+		// removing the blank line between a test's actions and assertions.
+		{
+			files: ["**/*.test.js", "**/*.pw.js"],
+			rules: {
+				"@stylistic/padding-line-between-statements": "off",
+			},
+		},
 		{
 			files: [
 				"bin/**/*.js",

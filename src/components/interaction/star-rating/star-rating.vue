@@ -211,11 +211,9 @@ const { inputId, errorId, describedBy, haveError, haveIntroduction } = useFormFi
 
 // Whether the user has provided any "current rating" text.
 const haveCurrentRating = computed(() => isNonEmptySlot(slots["current-rating"]));
-
 // Determine whether our chosen shape is a heart or the default star.
 const isHeart = computed(() => props.shape === "heart");
 const isStar = computed(() => !isHeart.value);
-
 // The unit name for a single icon, used to build accessible labels.
 const unitSingular = computed(() => (isHeart.value ? "heart" : "star"));
 const unitPlural = computed(() => `${unitSingular.value}s`);

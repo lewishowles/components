@@ -150,10 +150,8 @@ const inputElementAttributes = computed(() => {
 
 // The selected files, normalised for both model shapes.
 const selectedFiles = computed(() => (model.value ? ensureArray(model.value) : []));
-
 // The first selected filename, used for single-file labels.
 const firstFileName = computed(() => selectedFiles.value[0]?.name);
-
 // Whether one or more files are currently selected.
 const haveFile = computed(() => selectedFiles.value.length > 0);
 

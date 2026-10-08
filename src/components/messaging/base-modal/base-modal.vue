@@ -113,7 +113,6 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["dialog:close"]);
-
 const attrs = useAttrs();
 // A reference to the dialog element.
 const dialog = useTemplateRef("dialog");
@@ -124,7 +123,6 @@ const isOpen = ref(false);
 // that event after closeDialog has already handled the close, so it is
 // skipped instead of being handled twice.
 let isProgrammaticClose = false;
-
 // Whether the dialog has closed but dialog:close is still waiting for the exit
 // animation to finish.
 let isClosePending = false;
@@ -252,6 +250,7 @@ function emitPendingClose() {
 	}
 
 	isClosePending = false;
+
 	emit("dialog:close");
 }
 

@@ -34,6 +34,7 @@ const template = useTemplateGenerator("flash-messages", { props });
 
 onMounted(() => {
 	clearMessages("docs-flash-messages");
+
 	sendMessage({
 		namespace: "docs-flash-messages",
 		type: "success",

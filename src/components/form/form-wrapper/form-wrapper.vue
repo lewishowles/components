@@ -287,7 +287,6 @@ const props = defineProps({
 // "submit" is emitted by the consumer's `useForm` onSubmit callback, not
 // directly within this component.
 const emit = defineEmits(["update:modelValue", "submit"]);
-
 const submitButtonRef = ref(null);
 const errorSummaryElement = ref(null);
 const generalErrorsElement = ref(null);

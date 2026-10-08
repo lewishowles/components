@@ -11,6 +11,7 @@ const { sendMessage } = useFlashMessages();
 // Send both a global and a namespaced message before render so flash-messages
 // picks up the correct set based on its namespace prop.
 sendMessage({ type: "success", title: "Alert approved", message: "The alert has been approved." });
+
 sendMessage({
 	namespace: "user-alert",
 	type: "success",

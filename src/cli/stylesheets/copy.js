@@ -52,6 +52,7 @@ export async function runCopy(rawArgs, ui) {
 				console.error(
 					`${flags.dest}/${filename} already exists. Re-run with --force to overwrite.`,
 				);
+
 				process.exit(1);
 			}
 
@@ -66,6 +67,7 @@ export async function runCopy(rawArgs, ui) {
 		const source = readFileSync(srcPath, "utf8");
 
 		writeFileSync(destPath, buildCopiedFileHeader(filename) + source);
+
 		ui.print(
 			`  ${status(resultTypes.SUCCESS, `${filename} → ${flags.dest}/${filename}`, {
 				...ui.options,

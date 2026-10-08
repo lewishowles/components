@@ -301,7 +301,6 @@ const { inputId, errorId, describedBy, haveIntroduction, haveHelp, haveError } =
 
 // The id used to associate the fieldset with its legend via aria-labelledby.
 const labelId = computed(() => `${inputId.value}-label`);
-
 // The computed name of this field, either the one provided, or one generated
 // for the user.
 const fieldName = computed(() => props.name || inputId.value);

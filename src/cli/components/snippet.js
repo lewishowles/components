@@ -141,7 +141,6 @@ function readSourceSnippet(component, source) {
 function normaliseSourceSnippet(source) {
 	const trimmedSource = source.trim();
 	const templateMatch = trimmedSource.match(/^<template>\s*([\s\S]*?)\s*<\/template>$/);
-
 	const result = templateMatch ? templateMatch[1].trim() : trimmedSource;
 
 	return result.replace(/\t/g, "  ");

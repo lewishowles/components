@@ -69,7 +69,6 @@ import useTranslationMode from "@/docs/composables/use-translation-mode/use-tran
 const repositoryUrl = `https://github.com/${packageName.slice(1)}`;
 // The changelog for the current repository.
 const changelogUrl = `${repositoryUrl}/blob/main/CHANGELOG.md`;
-
 const { useTranslation, translationPathPrefix } = useTranslationMode();
 const isDark = useDark({ storageKey: "lh:dark" });
 const toggleDark = useToggle(isDark);

@@ -10,13 +10,11 @@ import useInputId from "@/components/form/composables/use-input-id/use-input-id"
  */
 export default function useFormField({ id } = {}) {
 	const slots = useSlots();
-
 	// Generated IDs for our form fragments.
 	const { inputId } = useInputId(id);
 	const introductionId = computed(() => `${inputId.value}-introduction`);
 	const errorId = computed(() => `${inputId.value}-error`);
 	const helpId = computed(() => `${inputId.value}-help`);
-
 	// Whether each type of supplementary content has been provided via slots.
 	const haveIntroduction = computed(() => isNonEmptySlot(slots.introduction));
 	const haveHelp = computed(() => isNonEmptySlot(slots.help));

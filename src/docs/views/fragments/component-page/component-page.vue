@@ -19,7 +19,6 @@ import useTitle from "@/docs/composables/use-title/use-title";
 
 const slots = useSlots();
 const { setTitle } = useTitle();
-
 // The title of our page. We read this from the slot so that the pages
 // themselves don't have to do anything clever, and the page title will update
 // automatically.

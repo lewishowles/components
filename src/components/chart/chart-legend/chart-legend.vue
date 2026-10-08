@@ -75,7 +75,6 @@ const props = defineProps({
 });
 
 const attributes = useAttrs();
-
 // Whether any series entries exist to render.
 const haveSeries = computed(() => isNonEmptyArray(props.series));
 

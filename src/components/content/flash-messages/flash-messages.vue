@@ -50,7 +50,6 @@ const props = defineProps({
 });
 
 const { getMessages } = useFlashMessages();
-
 // The messages to display.
 const messages = computed(() => getMessages(props.namespace));
 // Whether there are any messages to display.

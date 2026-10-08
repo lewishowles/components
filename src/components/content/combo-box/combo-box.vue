@@ -220,7 +220,6 @@ const internalItems = computed(() =>
 
 // The ordered option IDs handed to the combobox for keyboard navigation.
 const optionIds = computed(() => internalItems.value.map((entry) => entry.id));
-
 // Whether prefix adornment content has been supplied.
 const havePrefix = computed(() => isNonEmptySlot(slots.prefix));
 // Whether suffix adornment content has been supplied.

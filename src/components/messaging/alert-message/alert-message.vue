@@ -94,7 +94,6 @@ const alertTypes = {
 // The valid message types and the default to fall back to.
 const messageTypes = Object.values(alertTypes);
 const defaultMessageType = alertTypes.MUTED;
-
 const slots = useSlots();
 
 // The internal message type, accounting for an invalid choice by the user.

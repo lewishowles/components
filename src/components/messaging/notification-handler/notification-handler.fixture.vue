@@ -47,7 +47,6 @@ const props = defineProps({
 });
 
 const reloadCount = ref(0);
-
 const registry = useNotifications();
 
 registry.clear();

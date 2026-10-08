@@ -109,7 +109,6 @@ app.use(components);
 app.mount("#app");`;
 
 const sourceExample = `@import "@lewishowles/components/styles";`;
-
 const scriptTag = "script";
 
 const namedImportExample = `<${scriptTag} setup>

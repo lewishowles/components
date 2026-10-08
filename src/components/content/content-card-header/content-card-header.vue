@@ -61,7 +61,6 @@ defineProps({
 
 const attributes = useAttrs();
 const slots = useSlots();
-
 // Whether the default slot (title text) has been provided.
 const haveDefault = computed(() => isNonEmptySlot(slots.default));
 // Whether an icon has been provided.

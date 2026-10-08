@@ -79,12 +79,10 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["dialog:close"]);
-
 const attrs = useAttrs();
 // A reference to the base-modal component.
 const dialog = useTemplateRef("dialog");
 const slots = useSlots();
-
 // A stable id for the title element, provided to modal-dialog-title via
 // injection so it can apply it as its own id.
 const titleId = useId();

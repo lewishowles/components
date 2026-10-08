@@ -19,9 +19,7 @@ import { computed, inject, useSlots } from "vue";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 
 const { headingLevel } = inject("data-table", { headingLevel: "h2" });
-
 const slots = useSlots();
-
 // Whether a title has been provided.
 const haveTitle = computed(() => isNonEmptySlot(slots["table-title"]));
 // Whether an introduction has been provided.

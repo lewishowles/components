@@ -44,7 +44,6 @@ const props = defineProps({
 });
 
 const { registerTab, activeTabId } = inject("tab-group", {});
-
 const slots = useSlots();
 // Whether this tab is active.
 const active = computed(() => activeTabId?.value === tabId.value);

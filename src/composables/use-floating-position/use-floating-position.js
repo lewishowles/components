@@ -86,12 +86,10 @@ export function useFloatingPosition({
 		const triggerRect = triggerEl.getBoundingClientRect();
 		const panelHeight = panelEl.offsetHeight;
 		const panelWidth = panelEl.offsetWidth;
-
 		const spaceBelow = window.innerHeight - triggerRect.bottom;
 		const spaceAbove = triggerRect.top;
 		const spaceFromStart = window.innerWidth - triggerRect.left;
 		const spaceFromEnd = triggerRect.right;
-
 		const fitsBelow = panelHeight <= spaceBelow;
 		const fitsAbove = panelHeight <= spaceAbove;
 		const fitsStart = panelWidth <= spaceFromStart;
@@ -151,6 +149,7 @@ export function useFloatingPosition({
 		// Measure again before the frame paints, in case the trigger is still
 		// settling as the panel opens.
 		schedulePositioningUpdate();
+
 		isPositioning.value = false;
 
 		// Wait for the DOM update that removes the `invisible` class before
@@ -169,6 +168,7 @@ export function useFloatingPosition({
 
 		if (animationFrame !== null) {
 			cancelAnimationFrame(animationFrame);
+
 			animationFrame = null;
 		}
 	}

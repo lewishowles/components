@@ -38,6 +38,7 @@ export function runDiff(rawArguments, ui) {
 		console.error(
 			`Usage: npx ${PACKAGE_NAME} stylesheet diff <name...> [--all] [--dest ${DEFAULT_DEST}]\n`,
 		);
+
 		process.exit(1);
 	}
 
@@ -60,6 +61,7 @@ export function runDiff(rawArguments, ui) {
 					label: "Not found",
 				})}`,
 			);
+
 			continue;
 		}
 
@@ -70,6 +72,7 @@ export function runDiff(rawArguments, ui) {
 			ui.print(
 				`  ${status(resultTypes.SUCCESS, filename, { ...ui.options, label: "Up to date" })}`,
 			);
+
 			continue;
 		}
 

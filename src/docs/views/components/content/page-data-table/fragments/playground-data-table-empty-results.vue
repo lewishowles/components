@@ -32,7 +32,6 @@ import useTemplateGenerator from "@/docs/views/components/composables/use-templa
 const componentModel = ref(null);
 // A custom filter that remains available when there are no matching rows.
 const resultFilter = ref("Favourites");
-
 // An empty result set keeps the toolbar and column controls available.
 const data = [];
 

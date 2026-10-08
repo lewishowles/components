@@ -20,7 +20,6 @@ import useTemplateGenerator from "@/docs/views/components/composables/use-templa
 
 // The current model value.
 const componentModel = ref(null);
-
 // Props both for the template and for the component example itself.
 const props = ref({});
 

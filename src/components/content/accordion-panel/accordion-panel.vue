@@ -85,7 +85,6 @@ const statusIcon = computed(() => {
 
 // The resolved component for the panel status icon.
 const statusIconComponent = computed(() => resolveIconComponent(statusIcon.value));
-
 // Whether this panel should use role="region". Skipped above 6 panels to avoid
 // cluttering the landmark list.
 const useRegion = computed(() => panelCount.value <= 6);

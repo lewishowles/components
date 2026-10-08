@@ -55,7 +55,6 @@ export default function useTableSearch(internalData, columns, options = {}) {
 				// Only columns with an explicit definition are searched. Within
 				// those, `searchable: false` opts a column out.
 				const columnDefined = columnKey in (columns.value ?? {});
-
 				const searchableColumn = columnDefined && columns.value[columnKey]?.searchable !== false;
 
 				// If this column isn't searchable, we don't need to check it.
@@ -64,7 +63,6 @@ export default function useTableSearch(internalData, columns, options = {}) {
 				}
 
 				const searchableContent = getPathValue(cell, "configuration.searchable");
-
 				// If the column has a custom search callback, use that over our
 				// default match rule.
 				const searchCallback = columns.value[columnKey]?.searchCallback;

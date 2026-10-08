@@ -910,11 +910,8 @@ provide("form", {
 });`;
 
 const fieldErrorsExample = `const fieldErrors = { date: "The date must be in the future", email: ["The email address provided already exists"], };`;
-
 const readonlyExample = `<form-wrapper v-bind="{ readonly: true }">…</form-wrapper>`;
-
 const compactExample = `<form-wrapper v-bind="{ compact: true }">…</form-wrapper>`;
-
 const fieldTypesExample = `<form-wrapper v-bind="{ fieldTypes: { age: 'nullable-number' } }">…</form-wrapper>`;
 
 const initialDataExample = `import { computed } from "vue";

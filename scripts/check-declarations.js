@@ -21,7 +21,6 @@ import process from "node:process";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const composablesDir = join(root, "src/composables");
 const utilitiesDir = join(root, "src/utilities");
-
 const missing = [];
 
 let checked = 0;

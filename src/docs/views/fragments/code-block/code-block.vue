@@ -54,10 +54,8 @@ const props = defineProps({
 });
 
 const slots = useSlots();
-
 // The container MicroLighter scans after Vue has rendered the escaped code.
 const codeContainer = ref(null);
-
 // The text from the default slot.
 const defaultText = computed(() => getSlotText(slots.default));
 // Whether default text has been provided.

@@ -78,7 +78,6 @@ const screenElement = useTemplateRef("screen-element");
 const haveTitle = computed(() => isNonEmptySlot(slots.title));
 // Whether this screen provides introductory content below its title.
 const haveIntroduction = computed(() => isNonEmptySlot(slots.introduction));
-
 // The concise label used by progress displays and answer summaries.
 const label = computed(() => getSlotText(isNonEmptySlot(slots.label) ? slots.label : slots.title));
 // The field name that triggers automatic progression on a direct user change.

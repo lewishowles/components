@@ -101,11 +101,9 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["open", "close"]);
-
 // The menu items that can take keyboard focus, shared by every lookup so
 // that clearing their focus order on close reaches the same items.
 const menuItemSelector = ":is(button, a, summary):not([disabled])";
-
 // A unique ID for the menu panel, referenced by aria-controls on the trigger.
 const menuId = useId();
 // Whether the menu panel is currently open.
@@ -349,6 +347,7 @@ function onMenuKeydown(event) {
 			closeMenu();
 
 			break;
+
 		default:
 			if (event.key.length === 1) {
 				handleTypeahead(event.key, items);

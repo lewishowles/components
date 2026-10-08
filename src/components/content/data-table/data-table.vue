@@ -447,7 +447,6 @@ const {
 // the table, but if the user is performing a search, there are results for that
 // search term.
 const haveDataToDisplay = computed(() => isNonEmptyArray(filteredRows.value));
-
 // Whether rows or a server response state should keep the table visible.
 const haveTableContent = computed(() => haveDataToDisplay.value || hasServerState.value);
 

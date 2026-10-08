@@ -123,7 +123,6 @@ const tabBarReference = ref(null);
 // Whether one of our tabs has focus. If so, we allow keyboard navigation of the
 // tabs.
 const { focused: tabHasFocus } = useFocusWithin(tabBarReference);
-
 const { arrivedState, measure } = useScroll(tabListReference, { observe: true });
 
 useResizeObserver(tabListReference, () => measure());
@@ -207,6 +206,7 @@ onKeyStroke(["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"], (event) => {
 		});
 
 		focusedTabIndex.value = nextIndex;
+
 		focusTabByIndex(nextIndex);
 	} else if (isReverse) {
 		selectPreviousTab();
