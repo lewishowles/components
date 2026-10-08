@@ -58,7 +58,7 @@ npx @lewishowles/components pattern         # browse and copy a multi-component 
 npx @lewishowles/components form fields.txt # generate a Vue form from a field list
 ```
 
-Put one field on each line in `fields.txt`, for example `Email@email/e!r!email`. A line without `@name` starts a section. Pipe the list into `form` instead of passing a file, or add `--fields` to generate only the fields and their settings. Run `form --help` for the full marker, type, and rule cheat sheet. Other commands support `--help` for usage details and `--list` to see what's available.
+Put one field on each line in `fields.txt`, for example `Email@email/e!r!email`. A line without `@name` starts a section. Pipe the list into `form` instead of passing a file, or add `--fields` to generate the card layout and fields without the form-wrapper or submit handling. Run `form --help` for the full marker, type, and rule cheat sheet. Other commands support `--help` for usage details and `--list` to see what's available.
 
 ## Available components
 

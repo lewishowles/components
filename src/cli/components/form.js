@@ -73,7 +73,7 @@ export function printFormHelp(ui) {
 			"",
 			style(`Usage: npx ${PACKAGE_NAME} form [file] [--fields]`, "bold", ui.options),
 			"  Read one field per line from a file or piped input. Full Vue form by default.",
-			"  --fields prints the fields script and markup without form-wrapper.",
+			"  --fields prints the card layout and fields without the form-wrapper or submit handling.",
 			"",
 			divider({ label: "Field list", ...ui.options }),
 			"  Label@name/type!rule?help|placeholder~introduction<prefix>suffix#id",

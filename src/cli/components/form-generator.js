@@ -11,8 +11,9 @@ const identifierPattern = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/;
  *     Ordered fields and sections returned by parseForm.
  * @param  {object}  options
  *     Generation settings. outputMode is full (the default) for a complete
- *     component with a form-wrapper, or fields for the script containing the
- *     fields object and form-field markup without a form-wrapper.
+ *     component with a form-wrapper, or fields for a template with the card
+ *     layout and form-field markup followed by a script with only the fields object.
+ *     Fields mode has no form-wrapper or submit handling.
  * @returns {string}
  *     Pasteable Vue source.
  */
@@ -27,8 +28,10 @@ function generateForm(records, options = {}) {
 		throw new Error(`Unknown output mode: ${outputMode}`);
 	}
 
+	const isFull = outputMode === "full";
 	const fields = {};
-	const topLevelItems = [];
+	const sections = [];
+	const leadingFields = [];
 
 	let currentSection = null;
 
@@ -36,7 +39,7 @@ function generateForm(records, options = {}) {
 		if (record.kind === "section") {
 			currentSection = { ...record, fields: [] };
 
-			topLevelItems.push(currentSection);
+			sections.push(currentSection);
 			continue;
 		}
 
@@ -61,23 +64,23 @@ function generateForm(records, options = {}) {
 		if (currentSection) {
 			currentSection.fields.push(record);
 		} else {
-			topLevelItems.push(record);
+			leadingFields.push(record);
 		}
 	}
 
 	const fieldLiteral = formatLiteral(fields);
 	const scriptLines = ["<script setup>"];
 
-	if (outputMode === "full") {
+	if (isFull) {
 		scriptLines.push('import { ref } from "vue";', "", "const formData = ref({});");
 	}
 
 	scriptLines.push(`const fields = ${fieldLiteral};`);
 
-	if (outputMode === "full") {
+	if (isFull) {
 		scriptLines.push(
 			"",
-			"function onSubmit(submittedData) {",
+			"function handleSubmit(submittedData) {",
 			"\t// Save the submitted form data here.",
 			"}",
 		);
@@ -86,31 +89,46 @@ function generateForm(records, options = {}) {
 	scriptLines.push("</script>");
 
 	const script = scriptLines.join("\n");
+	const cardDepth = isFull ? 2 : 1;
+	const bodyParts = [];
 
-	const body = topLevelItems
-		.map((item) => renderItem(item, outputMode === "full" ? 2 : 0))
-		.join("\n\n");
-
-	if (outputMode === "fields") {
-		return [script, body].join("\n\n");
+	if (leadingFields.length) {
+		bodyParts.push(renderLeadingFields(leadingFields, cardDepth + 1));
 	}
 
-	return [
-		script,
-		"",
-		"<template>",
-		'\t<form-wrapper v-model="formData" :fields="fields" @submit="onSubmit">',
+	bodyParts.push(...sections.map((section) => renderSection(section, cardDepth + 1)));
+
+	const body = bodyParts.join("\n\n");
+	const templateLines = ["<template>"];
+
+	if (isFull) {
+		templateLines.push(
+			'\t<form-wrapper v-model="formData" v-bind="{ fields }" class="max-w-2xl" @submit="handleSubmit">',
+		);
+	}
+
+	templateLines.push(
+		`${"\t".repeat(cardDepth)}<content-card>`,
 		body,
-		"",
-		"\t\t<template #submit-button-label>Submit</template>",
-		"\t</form-wrapper>",
-		"</template>",
-	].join("\n");
+		`${"\t".repeat(cardDepth)}</content-card>`,
+	);
+
+	if (isFull) {
+		templateLines.push(
+			"",
+			"\t\t<template #submit-button-label>Submit</template>",
+			"\t</form-wrapper>",
+		);
+	}
+
+	templateLines.push("</template>");
+
+	return [templateLines.join("\n"), script].join("\n\n");
 }
 
 /**
- * Writes field settings as JavaScript source in the project's style: tab
- * indentation, unquoted keys where possible and trailing commas.
+ * Writes field settings as JavaScript source, indenting objects with tabs and
+ * keeping each array on one line for the user's formatter to wrap.
  *
  * @param  {unknown}  value
  *     A field setting, array or nested object.
@@ -120,23 +138,11 @@ function generateForm(records, options = {}) {
  *     The JavaScript source for the value.
  */
 function formatLiteral(value, depth = 0) {
-	if (value instanceof RegExp) {
-		return value.toString();
-	}
-
 	if (Array.isArray(value)) {
-		if (value.length === 0) {
-			return "[]";
-		}
-
-		const items = value.map(
-			(item) => `${"\t".repeat(depth + 1)}${formatLiteral(item, depth + 1)},`,
-		);
-
-		return `[\n${items.join("\n")}\n${"\t".repeat(depth)}]`;
+		return `[${value.map(formatInlineLiteral).join(", ")}]`;
 	}
 
-	if (value !== null && typeof value === "object") {
+	if (value !== null && typeof value === "object" && !(value instanceof RegExp)) {
 		const entries = Object.entries(value);
 
 		if (entries.length === 0) {
@@ -144,12 +150,38 @@ function formatLiteral(value, depth = 0) {
 		}
 
 		const properties = entries.map(([key, entry]) => {
-			const name = identifierPattern.test(key) ? key : JSON.stringify(key);
-
-			return `${"\t".repeat(depth + 1)}${name}: ${formatLiteral(entry, depth + 1)},`;
+			return `${"\t".repeat(depth + 1)}${formatKey(key)}: ${formatLiteral(entry, depth + 1)},`;
 		});
 
 		return `{\n${properties.join("\n")}\n${"\t".repeat(depth)}}`;
+	}
+
+	return formatInlineLiteral(value);
+}
+
+/**
+ * Writes array values and their nested objects on one line.
+ *
+ * @param  {unknown}  value
+ *     A value inside a generated array.
+ * @returns {string}
+ *     The JavaScript source for the value.
+ */
+function formatInlineLiteral(value) {
+	if (value instanceof RegExp) {
+		return value.toString();
+	}
+
+	if (Array.isArray(value)) {
+		return `[${value.map(formatInlineLiteral).join(", ")}]`;
+	}
+
+	if (value !== null && typeof value === "object") {
+		const properties = Object.entries(value).map(
+			([key, entry]) => `${formatKey(key)}: ${formatInlineLiteral(entry)}`,
+		);
+
+		return properties.length ? `{ ${properties.join(", ")} }` : "{}";
 	}
 
 	// Escaping < stops a value containing </script> from ending the script block early.
@@ -157,36 +189,70 @@ function formatLiteral(value, depth = 0) {
 }
 
 /**
- * Renders a field, or a section with its fields.
+ * Quotes field setting keys that cannot be written as JavaScript identifiers.
  *
- * @param  {object}  item
- *     A field or section record.
+ * @param  {string}  key
+ *     A key in the generated fields object.
+ * @returns {string}
+ *     The key as JavaScript source.
+ */
+function formatKey(key) {
+	return identifierPattern.test(key) ? key : JSON.stringify(key);
+}
+
+/**
+ * Renders a card section for fields before the first heading.
+ *
+ * @param  {object[]}  fields
+ *     The fields before the first section.
  * @param  {number}  depth
  *     The number of tabs before the element.
  * @returns {string}
  *     The Vue template fragment.
  */
-function renderItem(item, depth) {
-	if (item.kind === "field") {
-		return renderField(item, depth);
-	}
+function renderLeadingFields(fields, depth) {
+	const indent = "\t".repeat(depth);
 
+	return [
+		`${indent}<content-card-section class="p-8">`,
+		fields.map((field) => renderField(field, depth + 1)).join("\n\n"),
+		`${indent}</content-card-section>`,
+	].join("\n");
+}
+
+/**
+ * Renders a headed section and its fields inside a card section.
+ *
+ * @param  {object}  section
+ *     A parsed section with its fields.
+ * @param  {number}  depth
+ *     The number of tabs before the element.
+ * @returns {string}
+ *     The Vue template fragment.
+ */
+function renderSection(section, depth) {
 	const indent = "\t".repeat(depth);
 
 	const lines = [
-		`${indent}<form-fieldset>`,
-		`${indent}\t<template #title>${escapeHtml(item.title)}</template>`,
+		`${indent}<content-card-section class="p-8">`,
+		`${indent}\t<form-fieldset>`,
+		`${indent}\t\t<template #title>${escapeHtml(section.title)}</template>`,
 	];
 
-	if (item.description) {
-		lines.push(`${indent}\t<template #introduction>${escapeHtml(item.description)}</template>`);
+	if (section.description) {
+		lines.push(
+			"",
+			`${indent}\t\t<template #introduction>`,
+			`${indent}\t\t\t${escapeHtml(section.description)}`,
+			`${indent}\t\t</template>`,
+		);
 	}
 
-	for (const field of item.fields) {
-		lines.push("", renderField(field, depth + 1));
+	for (const field of section.fields) {
+		lines.push("", renderField(field, depth + 2));
 	}
 
-	lines.push(`${indent}</form-fieldset>`);
+	lines.push(`${indent}\t</form-fieldset>`, `${indent}</content-card-section>`);
 
 	return lines.join("\n");
 }
@@ -203,7 +269,7 @@ function renderItem(item, depth) {
  */
 function renderField(field, depth) {
 	const indent = "\t".repeat(depth);
-	const attributes = [`name="${escapeHtml(field.name)}"`, `type="${escapeHtml(field.type)}"`];
+	const attributes = [`type="${escapeHtml(field.type)}"`, `name="${escapeHtml(field.name)}"`];
 
 	if (field.placeholder) {
 		attributes.push(`placeholder="${escapeHtml(field.placeholder)}"`);
@@ -230,7 +296,12 @@ function renderField(field, depth) {
 				? `<${content} />`
 				: escapeHtml(content);
 
-		lines.push(`${indent}\t<template #${slot}>${slotContent}</template>`);
+		lines.push(
+			"",
+			`${indent}\t<template #${slot}>`,
+			`${indent}\t\t${slotContent}`,
+			`${indent}\t</template>`,
+		);
 	}
 
 	lines.push(`${indent}</form-field>`);
