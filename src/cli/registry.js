@@ -1,3 +1,4 @@
+import { getHelpSection as getFormHelpSection } from "./components/form.js";
 import { getHelpSection as getInfoHelpSection } from "./components/info.js";
 import { getHelpSection as getListHelpSection } from "./components/list.js";
 import { getHelpSection as getPatternHelpSection } from "./components/pattern.js";
@@ -19,6 +20,7 @@ export function getHelpSections() {
 			...getListHelpSection().commands,
 			...getSnippetHelpSection().commands,
 			...getPatternHelpSection().commands,
+			...getFormHelpSection().commands,
 		],
 		group: "Components",
 	};

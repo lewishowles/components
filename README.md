@@ -50,14 +50,15 @@ Once the library is set up, you can use any component by tag anywhere in your ap
 
 ## CLI
 
-The package ships a CLI for discovering and copying component examples without leaving the terminal.
+The package ships a CLI for discovering component examples and generating forms from a field list.
 
 ```bash
-npx @lewishowles/components snippet        # browse and copy a component example
-npx @lewishowles/components pattern        # browse and copy a multi-component UI pattern
+npx @lewishowles/components snippet         # browse and copy a component example
+npx @lewishowles/components pattern         # browse and copy a multi-component UI pattern
+npx @lewishowles/components form fields.txt # generate a Vue form from a field list
 ```
 
-Run any command with `--help` for usage details, or `--list` to see what's available.
+Put one field on each line in `fields.txt`, for example `Email@email/e!r!email`. A line without `@name` starts a section. Pipe the list into `form` instead of passing a file, or add `--fields` to generate only the fields and their settings. Run `form --help` for the full marker, type, and rule cheat sheet. Other commands support `--help` for usage details and `--list` to see what's available.
 
 ## Available components
 

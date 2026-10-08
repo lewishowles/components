@@ -8,6 +8,7 @@ import { printHelp } from "../src/cli/help.js";
 import { printUnknownItemError } from "../src/cli/utils/unknown-item-error.js";
 import { runCopy } from "../src/cli/stylesheets/copy.js";
 import { runDiff } from "../src/cli/stylesheets/diff.js";
+import { runForm } from "../src/cli/components/form.js";
 import { runInfo } from "../src/cli/components/info.js";
 import { runList } from "../src/cli/components/list.js";
 import { runPattern } from "../src/cli/components/pattern.js";
@@ -40,6 +41,8 @@ if (command === "stylesheet") {
 	runList(rest, ui);
 } else if (command === "pattern") {
 	await runPattern(rest, ui);
+} else if (command === "form") {
+	process.exitCode = runForm(rest, ui);
 } else if (command === "snippet") {
 	await runSnippet(rest, ui);
 } else if (command === undefined) {

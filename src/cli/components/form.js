@@ -1,0 +1,176 @@
+import { divider, errorBlock, style } from "@lewishowles/cli-style";
+import { readFileSync } from "node:fs";
+import { PACKAGE_NAME } from "../utils/constants.js";
+import { generateForm } from "./form-generator.js";
+import { parseForm, ruleNames, types } from "./form-parser.js";
+
+/**
+ * Describes the form command for the root help list.
+ *
+ * @returns {object}
+ *     The command name and one-line description, in the Components group.
+ */
+export function getHelpSection() {
+	return {
+		commands: [{ description: "Generate a Vue form from a field list", name: "form" }],
+		group: "Components",
+	};
+}
+
+/**
+ * Picks out the --fields and --help flags and the input file. Only the first
+ * file is used, and unknown flags are ignored, as in the pattern command.
+ *
+ * @param  {string[]}  argv
+ *     Arguments following the form command.
+ * @returns {{ fields: boolean, help: boolean, file: string | null }}
+ */
+export function parseFormArguments(argv) {
+	let fields = false;
+	let help = false;
+	let file = null;
+
+	for (const argument of argv) {
+		if (argument === "--fields") {
+			fields = true;
+			continue;
+		}
+
+		if (argument === "--help" || argument === "-h") {
+			help = true;
+			continue;
+		}
+
+		if (argument.startsWith("-")) {
+			continue;
+		}
+
+		if (file === null) {
+			file = argument;
+		}
+	}
+
+	return { fields, file, help };
+}
+
+/**
+ * Prints the field-list grammar and the values accepted by the parser.
+ *
+ * @param  {object}  ui
+ *     A cli-style instance from createCliStyle().
+ */
+export function printFormHelp(ui) {
+	// Each type symbol shown beside the form-field type it produces.
+	const typeSymbols = Object.entries(types).map(([symbol, name]) => `/${symbol} ${name}`);
+	// The parser knows custom only to reject it, so the cheat sheet leaves it out.
+	const ruleMarkers = [...ruleNames].filter((name) => name !== "custom").map((name) => `!${name}`);
+	// Where each list breaks, so it fills two lines of about the same length.
+	const typeMidpoint = Math.ceil(typeSymbols.length / 2);
+	const ruleMidpoint = Math.ceil(ruleMarkers.length / 2);
+
+	ui.print(
+		[
+			"",
+			style(`Usage: npx ${PACKAGE_NAME} form [file] [--fields]`, "bold", ui.options),
+			"  Read one field per line from a file or piped input. Full Vue form by default.",
+			"  --fields prints the fields script and markup without form-wrapper.",
+			"",
+			divider({ label: "Field list", ...ui.options }),
+			"  Label@name/type!rule?help|placeholder~introduction<prefix>suffix#id",
+			"  @name field name; omit it for a section heading (? adds its description)",
+			"  /type field type; use a symbol or full type name; omitted means text",
+			"  !rule validation rule; repeat for more rules; :value adds a rule value",
+			'  !rule:value "message" adds a custom validation message',
+			"  ? help text; | placeholder; ~ introduction; < prefix; > suffix; # id",
+			"  [A, B] options list; =value default; \\ escapes a marker",
+			"",
+			divider({ label: "Types and rules", ...ui.options }),
+			`  ${typeSymbols.slice(0, typeMidpoint).join(", ")}`,
+			`  ${typeSymbols.slice(typeMidpoint).join(", ")}`,
+			`  ${ruleMarkers.slice(0, ruleMidpoint).join(", ")}`,
+			`  ${ruleMarkers.slice(ruleMidpoint).join(", ")}`,
+			"  Values: !min:8, !between:1,10, !in:a,b, !same:password, !different:email.",
+			"  !regexp:^\\d{4}$ matches a pattern; put \\ before a marker to escape it. Custom rules need code.",
+			"",
+			divider({ label: "Example", ...ui.options }),
+			"  Account?Who will use this form",
+			"  Role@role/s[Admin, Editor]=Editor!r",
+			"  Email@email/e!r!email?We will send updates here",
+			"",
+		].join("\n"),
+	);
+}
+
+/**
+ * Prints Vue source generated from a field list in a file or piped input, or
+ * the cheat sheet when --help is given. Errors print as a styled block to stderr.
+ *
+ * @param  {string[]}  rawArguments
+ *     Arguments following the form command.
+ * @param  {object}  ui
+ *     A cli-style instance from createCliStyle().
+ * @param  {object}  input
+ *     The file reader, input stream, and stderr writer, replaceable in tests.
+ * @returns {number}
+ *     The exit code: 0 on success, or 1 when there is no input, the input
+ *     cannot be read, or a line is invalid.
+ */
+export function runForm(rawArguments, ui, input = {}) {
+	const { readFile = readFileSync, stdin = process.stdin, writeError = console.error } = input;
+	const { fields, file, help } = parseFormArguments(rawArguments);
+
+	if (help) {
+		printFormHelp(ui);
+
+		return 0;
+	}
+
+	if (file === null && stdin.isTTY) {
+		printFormError("Provide a file or pipe a field list.", ui, writeError, [
+			`Usage: npx ${PACKAGE_NAME} form [file]`,
+		]);
+
+		return 1;
+	}
+
+	let source;
+
+	try {
+		source = readFile(file ?? 0, "utf8");
+	} catch (error) {
+		const label = file === null ? "piped input" : `file ${JSON.stringify(file)}`;
+
+		printFormError(`Could not read ${label}: ${error.message}`, ui, writeError);
+
+		return 1;
+	}
+
+	try {
+		const outputMode = fields ? "fields" : "full";
+		const output = generateForm(parseForm(source), { outputMode });
+
+		ui.print(output);
+
+		return 0;
+	} catch (error) {
+		printFormError(error.message, ui, writeError);
+
+		return 1;
+	}
+}
+
+/**
+ * Prints a form command error to stderr without changing the parser's message.
+ *
+ * @param  {string}  message
+ *     The error to show.
+ * @param  {object}  ui
+ *     A cli-style instance from createCliStyle().
+ * @param  {Function}  writeError
+ *     Writes the error to stderr; console.error unless a test replaces it.
+ * @param  {string[]}  details
+ *     Optional lines with a way to correct the error.
+ */
+function printFormError(message, ui, writeError, details = []) {
+	writeError(`\n${errorBlock(message, details, { ...ui.options, panelWidth: ui.options.width })}`);
+}

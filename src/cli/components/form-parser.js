@@ -595,4 +595,4 @@ function fail(line, token, reason) {
 	throw new Error(`Line ${line}, token ${JSON.stringify(token)}: ${reason}`);
 }
 
-export { parseForm };
+export { parseForm, ruleNames, types };
