@@ -5,21 +5,22 @@ import { isNonEmptyArray } from "@lewishowles/helpers/array";
 const PALETTE_SIZE = 8;
 
 /**
- * `useChartConfig` extends a list of chart segments with colours from the
- * library's accessible chart palette, making them ready for both visual
- * rendering and legend display.
+ * Extend chart segments with accessible palette colours for charts and legends.
  *
- * Colours are assigned by position and wrap when the segment count exceeds the
- * palette size. Any `--color-chart-N` token can be overridden in `:root` to
- * re-theme charts.
+ * Colours are assigned by position and start again from the first colour after
+ * the eighth segment. Override any `--color-chart-N` token in `:root` to
+ * retheme charts.
  *
  * @param  {Array|object|Function}  segments
- *     The chart segments as a plain array, a ref, or a getter. Each entry
- *     must have `label` and `value` properties.
+ *     Segments as an array, ref, or getter, each with `label` and `value`.
+ *
+ * @returns  {object}
+ *     The coloured series and a helper for looking up chart colours.
  */
 export function useChartConfig(segments) {
 	// The internal segments, derived from the provided segments.
 	const resolvedSegments = computed(() => {
+		// The current segments, whether supplied directly or reactively.
 		const items = toValue(segments);
 
 		if (!isNonEmptyArray(items)) {
@@ -44,7 +45,9 @@ export function useChartConfig(segments) {
 	 *
 	 * @param  {number}  index
 	 *     The zero-based segment index.
+	 *
 	 * @returns  {string}
+	 *     The CSS variable for the colour at the given index.
 	 */
 	function getColor(index) {
 		return `var(--color-chart-${(index % PALETTE_SIZE) + 1})`;

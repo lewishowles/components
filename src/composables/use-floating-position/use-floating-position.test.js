@@ -312,9 +312,23 @@ describe("useFloatingPosition", () => {
 	});
 });
 
-// Create a test instance of the composable that always mounts in a component
-// context. Returns both the composable instance and the wrapper for lifecycle
-// testing.
+/**
+ * Mount the positioning composable inside a component for lifecycle tests.
+ *
+ * @param  {object}  [options]
+ *     The preferred position and mock element dimensions.
+ * @param  {string}  [options.placement="below"]
+ *     The preferred side of the trigger.
+ * @param  {string}  [options.align="start"]
+ *     The preferred alignment against the trigger.
+ * @param  {object}  [options.trigger={}]
+ *     The mock trigger dimensions.
+ * @param  {object}  [options.panel={}]
+ *     The mock panel dimensions.
+ *
+ * @returns  {object}
+ *     The composable instance and its mounted wrapper.
+ */
 function createComposable({ placement = "below", align = "start", trigger = {}, panel = {} } = {}) {
 	const props = {
 		triggerElement: ref(createMockElement(trigger)),
@@ -326,6 +340,12 @@ function createComposable({ placement = "below", align = "start", trigger = {}, 
 	let composableInstance;
 
 	const component = defineComponent({
+		/**
+		 * Create the positioning state within the mounted component.
+		 *
+		 * @returns  {Function}
+		 *     A minimal render function for the test component.
+		 */
 		setup() {
 			composableInstance = useFloatingPosition(props);
 
@@ -341,7 +361,27 @@ function createComposable({ placement = "below", align = "start", trigger = {}, 
 	};
 }
 
-// Create a mock DOM element for testing viewport calculations.
+/**
+ * Provide element dimensions for viewport positioning tests.
+ *
+ * @param  {object}  [dimensions]
+ *     The dimensions and bounds to expose on the mock element.
+ * @param  {number}  [dimensions.height=50]
+ *     The element height.
+ * @param  {number}  [dimensions.width=100]
+ *     The element width.
+ * @param  {number}  [dimensions.top=0]
+ *     The top edge of the element.
+ * @param  {number}  [dimensions.right=200]
+ *     The right edge of the element.
+ * @param  {number}  [dimensions.bottom=50]
+ *     The bottom edge of the element.
+ * @param  {number}  [dimensions.left=0]
+ *     The left edge of the element.
+ *
+ * @returns  {object}
+ *     An element double with bounds and size properties.
+ */
 function createMockElement({
 	height = 50,
 	width = 100,

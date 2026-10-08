@@ -4,7 +4,7 @@ import { mount } from "@vue/test-utils";
 
 import { useFormHost } from "./use-form-host.js";
 
-// Mounted hosts ensure the composable reads the same component instance data as its callers.
+// The mounted hosts, collected so afterEach can unmount them.
 const mountedWrappers = [];
 
 /**
@@ -12,6 +12,7 @@ const mountedWrappers = [];
  *
  * @param  {object}  [options]
  *     Props, slots, and useForm options for the mounted host.
+ *
  * @returns  {object}
  *     The mounted wrapper and its form-host instance.
  */
@@ -58,6 +59,19 @@ function mountFormHost(options = {}) {
 			},
 		},
 		emits: ["submit", "update:modelValue"],
+		/**
+		 * Create the form host state within the mounted component.
+		 *
+		 * @param  {object}  props
+		 *     The host props passed to the composable.
+		 * @param  {object}  context
+		 *     The component context containing its emit function.
+		 * @param  {function}  context.emit
+		 *     The component's event emitter.
+		 *
+		 * @returns  {Function}
+		 *     A minimal render function for the test component.
+		 */
 		setup(props, { emit }) {
 			instance = useFormHost(props, emit, {
 				errorSummaryElement: ref(null),

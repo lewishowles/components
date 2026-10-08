@@ -2,7 +2,12 @@ import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { installUnsavedChangesGuard } from "./install-unsaved-changes-guard.js";
 import { registerDirtyForm, unregisterDirtyForm } from "./dirty-forms-registry.js";
 
-// A minimal router double, exposing only what installUnsavedChangesGuard uses.
+/**
+ * Provide the router methods needed to test the unsaved-changes guard.
+ *
+ * @returns  {object}
+ *     A router double that can run its registered guard.
+ */
 function createFakeRouter() {
 	let guard;
 

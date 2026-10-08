@@ -1,29 +1,29 @@
 import { computed, nextTick, onUnmounted, ref, unref } from "vue";
 
 /**
- * Manages viewport-aware positioning for a floating panel relative to a trigger
- * element. Resolves placement (`"above"` / `"below"`) and alignment
- * (`"start"` / `"end"`), flipping each axis independently when the panel would
- * clip the viewport edge. If neither side fits, the preferred side is kept.
+ * Positions a floating panel relative to a trigger. Placement (`"above"` /
+ * `"below"`) and alignment (`"start"` / `"end"`) flip independently when the
+ * panel would clip the viewport edge. If neither side fits, the preferred side
+ * is kept.
  *
  * Scroll and resize listeners are added on open and removed on close (or when
  * the component unmounts).
  *
  * @param  {object}  options
- *
+ *     The trigger, panel, and preferred position.
  * @param  {object}  options.triggerElement
  *     A reactive ref resolving to the trigger DOM element, or a Vue component
  *     instance whose `$el` property points to the root DOM element.
- *
  * @param  {object}  options.panelElement
  *     A reactive ref resolving to the floating panel DOM element, or a Vue
  *     component instance whose `$el` property points to the root DOM element.
- *
  * @param  {string|object}  options.initialPlacement
  *     The preferred placement: `"above"` or `"below"`. Defaults to `"below"`.
- *
  * @param  {string|object}  options.initialAlign
  *     The preferred alignment: `"start"` or `"end"`. Defaults to `"start"`.
+ *
+ * @returns  {object}
+ *     The resolved placement, alignment, and open and close handlers.
  */
 export function useFloatingPosition({
 	triggerElement,
@@ -60,9 +60,13 @@ export function useFloatingPosition({
 	 * element or a Vue component instance (accessed via `$el`).
 	 *
 	 * @param  {object}  element
+	 *     A ref to a DOM element or a Vue component instance.
+	 *
 	 * @returns  {HTMLElement | null}
+	 *     The DOM element, or null when no element is available.
 	 */
 	function resolveElement(element) {
+		// The ref's current DOM element or component instance.
 		const value = unref(element);
 
 		return value?.$el ?? value ?? null;
@@ -76,23 +80,38 @@ export function useFloatingPosition({
 	function updatePositioning() {
 		positioningTick.value += 1;
 
+		// The current trigger element used to measure available space.
 		const triggerEl = resolveElement(triggerElement);
+		// The panel element whose size determines whether each side fits.
 		const panelEl = resolveElement(panelElement);
 
 		if (!triggerEl || !panelEl) {
 			return;
 		}
 
+		// The trigger's bounds within the viewport.
 		const triggerRect = triggerEl.getBoundingClientRect();
+		// The panel's measured height.
 		const panelHeight = panelEl.offsetHeight;
+		// The panel's measured width.
 		const panelWidth = panelEl.offsetWidth;
+		// The available space below the trigger.
 		const spaceBelow = window.innerHeight - triggerRect.bottom;
+		// The available space above the trigger.
 		const spaceAbove = triggerRect.top;
+		// The space between the trigger's start edge and the viewport's end
+		// edge.
 		const spaceFromStart = window.innerWidth - triggerRect.left;
+		// The space between the trigger's end edge and the viewport's start
+		// edge.
 		const spaceFromEnd = triggerRect.right;
+		// Whether the panel fits below the trigger.
 		const fitsBelow = panelHeight <= spaceBelow;
+		// Whether the panel fits above the trigger.
 		const fitsAbove = panelHeight <= spaceAbove;
+		// Whether a start-aligned panel fits before the viewport's end edge.
 		const fitsStart = panelWidth <= spaceFromStart;
+		// Whether an end-aligned panel fits before the viewport's start edge.
 		const fitsEnd = panelWidth <= spaceFromEnd;
 
 		if (initialPlacement.value === "below") {
@@ -125,11 +144,12 @@ export function useFloatingPosition({
 	}
 
 	/**
-	 * Reset positioning state, measure available space, then reveal the panel.
-	 * Scroll and resize listeners are attached before that first measurement and
-	 * stay attached until the panel closes, and a further measurement is
-	 * scheduled for the next frame, so a trigger still settling as the panel
-	 * opens is followed rather than missed. Call this when the floating panel
+	 * Reset the panel to its preferred position, measure the available space,
+	 * and reveal the panel. Call this when the panel opens.
+	 *
+	 * Scroll and resize listeners are attached before the first measurement and
+	 * stay attached until the panel closes. A second measurement runs on the
+	 * next frame, so the panel follows a trigger that is still moving as it
 	 * opens.
 	 */
 	async function handleOpen() {
@@ -139,8 +159,8 @@ export function useFloatingPosition({
 
 		await nextTick();
 
-		// Listen before the first measurement, so a scroll that settles while the
-		// panel is opening still moves the panel with its trigger.
+		// Listen before measuring, so a scroll that settles while the panel is
+		// opening still moves the panel with its trigger.
 		window.addEventListener("scroll", schedulePositioningUpdate, { capture: true, passive: true });
 		window.addEventListener("resize", schedulePositioningUpdate, { passive: true });
 

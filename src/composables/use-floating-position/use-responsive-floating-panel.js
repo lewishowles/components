@@ -3,12 +3,11 @@ import { nextTick, watch } from "vue";
 import { useFloatingPosition } from "./use-floating-position.js";
 
 /**
- * Position a floating panel next to its trigger on wide screens, and report
- * whether the screen is narrower than 1024px so the component can show an
- * overlay sheet instead. Positioning stops when the panel closes or the screen
- * becomes narrow, and starts again when an open panel returns to a wide
- * screen. The component still calls handleOpen itself when it first opens on
- * a wide screen.
+ * Position a floating panel beside its trigger on wide screens and report when
+ * the viewport is narrower than 1024px so the component can show an overlay
+ * sheet. Positioning stops when the panel closes or the viewport narrows, then
+ * resumes if the open panel returns to a wide screen. The component still calls
+ * handleOpen when it first opens on a wide screen.
  *
  * @param  {object}  options
  *     The panel state, elements, and preferred position.
@@ -22,6 +21,7 @@ import { useFloatingPosition } from "./use-floating-position.js";
  *     The preferred placement above or below the trigger.
  * @param  {string|object}  options.initialAlign
  *     The preferred alignment to the start or end of the trigger.
+ *
  * @returns  {object}
  *     The narrow state and the floating position values and handlers.
  */

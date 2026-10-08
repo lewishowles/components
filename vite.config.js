@@ -15,7 +15,7 @@ import {
 	publishStylesheets,
 } from "./support/plugins/index.js";
 
-// Every shared comment rule set to off, applied to the folders in the
+// Every shared comment rule set to off, applied to the folders and files in the
 // exemption list below.
 const commentRulesOff = Object.fromEntries(
 	Object.keys(comments.rules).map((rule) => [rule, "off"]),
@@ -75,11 +75,28 @@ const lint = lintConfig([vueLint, comments], {
 				"import/no-relative-parent-imports": "off",
 			},
 		},
-		// The exemption list: folders whose comments don't meet the shared
-		// comment rules yet. Remove a folder once its comments are fixed, so
-		// the list only ever shrinks.
+		// The exemption list: folders and files whose comments don't meet the
+		// shared comment rules yet. Remove an entry once its comments are
+		// fixed, so the list only ever shrinks.
 		{
-			files: ["src/**", "test/**", "support/**", "scripts/**", "bin/**"],
+			files: [
+				"src/assets/**",
+				"src/cli/**",
+				"src/components/**",
+				"src/docs/**",
+				"src/layout/**",
+				"src/router/**",
+				"src/utilities/**",
+				"src/App.vue",
+				"src/index.js",
+				"src/main.js",
+				"src/resolver.d.ts",
+				"src/resolver.js",
+				"test/**",
+				"support/**",
+				"scripts/**",
+				"bin/**",
+			],
 			rules: commentRulesOff,
 		},
 	],

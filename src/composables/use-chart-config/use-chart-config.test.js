@@ -2,6 +2,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { ref } from "vue";
 import { useChartConfig } from "./use-chart-config.js";
 
+// A small chart series with distinct values for colour assignment tests.
 const segments = [
 	{ label: "Revenue", value: 42 },
 	{ label: "Costs", value: 18 },

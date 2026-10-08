@@ -2,6 +2,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { ref } from "vue";
 import { useFilteredItems } from "./use-filtered-items.js";
 
+// Items with overlapping roles and activity for filter combinations.
 const items = [
 	{ name: "Alice", role: "admin", active: true },
 	{ name: "Bob", role: "editor", active: true },

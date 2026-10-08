@@ -9,6 +9,9 @@ import { useCombobox } from "./use-combobox.js";
  *     The key to simulate.
  * @param  {object}  [modifiers]
  *     Additional event properties, such as { altKey: true }.
+ *
+ * @returns  {object}
+ *     An event double with a tracked `preventDefault` method.
  */
 function createKeyEvent(key, modifiers = {}) {
 	return { key, preventDefault: vi.fn(), ...modifiers };

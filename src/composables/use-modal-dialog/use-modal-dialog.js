@@ -1,14 +1,19 @@
 import { lastDefined } from "@lewishowles/helpers/array";
 import { markRaw, readonly, ref } from "vue";
 
+// The shared stack of modal requests, with the latest request on top.
 const modals = ref([]);
 
+// The last modal ID handed out, unique across composable calls.
 let modalId = 0;
 
 /**
  * `useModalDialog` allows for components to request a modal dialog be
  * displayed. The display of these dialogs should be controlled by
  * `modal-controller`, which will display the most recently requested dialog.
+ *
+ * @returns  {object}
+ *     Methods to manage the shared modal stack and a read-only view of it.
  */
 export function useModalDialog() {
 	/**
@@ -33,13 +38,14 @@ export function useModalDialog() {
 	 * array, meaning it will no longer be displayed.
 	 */
 	function closeTopModal() {
+		// The latest modal request, if any.
 		const topModal = lastDefined(modals.value);
 
 		closeModal(topModal?.id);
 	}
 
 	/**
-	 * Close the modal with the supplied ID by removing its entry from the stack.
+	 * Close the modal with the supplied ID by removing it from the stack.
 	 *
 	 * @param  {number}  id
 	 *     The ID of the modal to close.

@@ -11,6 +11,9 @@ const callbacks = new Map();
 /**
  * Store and manage notifications. The composable is module-scoped; all
  * `useNotifications()` calls share the same registry.
+ *
+ * @returns  {object}
+ *     Methods to manage notifications and the shared notification list.
  */
 export function useNotifications() {
 	/**
@@ -35,7 +38,9 @@ export function useNotifications() {
 			return;
 		}
 
+		// The public notification data, separate from its callbacks.
 		const { onRead, onRemove, ...notificationData } = notification;
+		// The notification's supplied or generated identifier.
 		const id = isNonEmptyString(notificationData.id) ? notificationData.id : crypto.randomUUID();
 
 		notifications.value.push({ read: false, ...notificationData, id });
@@ -73,6 +78,7 @@ export function useNotifications() {
 			return;
 		}
 
+		// The matching notification, if it is still stored.
 		const notification = notifications.value.find((notification) => notification.id === id);
 
 		if (!notification) {

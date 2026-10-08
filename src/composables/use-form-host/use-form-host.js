@@ -5,25 +5,26 @@ import { computed, getCurrentInstance, toRefs, toValue, useSlots, watch } from "
 import { useForm } from "@/composables/use-form/use-form.js";
 
 /**
- * Share form setup between hosts and dispatch direct submit listeners.
- * Hosts provide the form context and optional empty-submit fallback.
+ * Share form setup between hosts and dispatch direct submit listeners. Hosts
+ * provide the form context and an optional empty-submit fallback.
  *
  * @param  {object}  props
  *     The host component's form props.
  * @param  {function}  emit
  *     The host component's emit function.
  * @param  {object}  [options]
- *     Extra useForm options, an optional fallback for an unhandled submit, and an
- *     optional `isFieldPresent(name)` check for mapped rules. Without it, mapped
- *     rules are included for every field; form-wrapper's scoped validation skips
- *     fields that are not mounted.
+ *     Extra useForm settings and a submit fallback. `isFieldPresent(name)` can
+ *     limit mapped rules; without it, they apply to every field. Form-wrapper
+ *     skips unmounted fields during scoped validation.
+ *
  * @returns  {object}
  *     Form state, presentation flags, and generic form context for the host.
  */
 export function useFormHost(props, emit, options = {}) {
-	// The host instance exposes direct submit listeners without changing its public API.
+	// The host instance. Reading direct submit listeners from its vnode keeps
+	// the host's public API unchanged.
 	const instance = getCurrentInstance();
-	// Host slots determine which optional submit feedback and labels should render.
+	// Host slots control optional submit feedback and labels.
 	const slots = useSlots();
 
 	// Whether the caller explicitly supplied an initial data source.
@@ -31,17 +32,17 @@ export function useFormHost(props, emit, options = {}) {
 		(key) => toCamelCase(key) === "initialData",
 	);
 
-	// The source the starting data was last built from, and the starting data built from it. A
-	// parent re-render or a changed default reuses this result, so it can't replace a pending
-	// reload of a new record with the old record's data.
+	// The source last used to seed this form, retained so a parent re-render or
+	// changed default cannot replace a pending reload with old data.
 	let lastSeedSource;
+	// The starting data built from the last source.
 	let lastSeed;
 
-	// The starting data for the form: the chosen source with any empty field filled from its
-	// `fields` default once per source, plus whether a default was added, so the host sends
-	// the completed value to the parent.
+	// The starting data with defaults from the fields settings filled once per
+	// source, plus whether the host needs to send the completed value to the
+	// parent. Defaults fill only empty fields.
 	const formSeed = computed(() => {
-		// The initial data when the caller supplied it, otherwise the bound model.
+		// The supplied initial data or, when absent, the bound model.
 		const source = haveInitialData ? toValue(props.initialData) : props.modelValue;
 
 		if (lastSeed && source === lastSeedSource) {
@@ -56,7 +57,7 @@ export function useFormHost(props, emit, options = {}) {
 			return lastSeed;
 		}
 
-		// A copy of the source, so filling defaults never changes the caller's object.
+		// A copy of the source keeps defaults out of the caller's object.
 		const data = { ...source };
 
 		// Whether any field was filled from its default.
@@ -67,7 +68,7 @@ export function useFormHost(props, emit, options = {}) {
 				continue;
 			}
 
-			// The field's default, read from a ref or computed value when one was given.
+			// The field's default, including a reactive value.
 			const value = toValue(settings?.default);
 
 			if (value !== undefined) {
@@ -81,8 +82,8 @@ export function useFormHost(props, emit, options = {}) {
 		return lastSeed;
 	});
 
-	// The starting data passed to useForm, with defaults filled in, or the empty source while
-	// initial data is still loading.
+	// The starting data passed to useForm, with defaults filled in, or the
+	// empty source while initial data is still loading.
 	const formInitialData = computed(() => formSeed.value.data);
 	// The host may handle a submit without a direct listener, and form-flow may
 	// decide which fields count as present for mapped rules.
@@ -91,9 +92,11 @@ export function useFormHost(props, emit, options = {}) {
 	// The value type for each field, taken from the fields settings first and
 	// the deprecated fieldTypes prop second.
 	const fieldTypes = computed(() => {
+		// The deprecated field types, overridden by the field settings below.
 		const types = { ...props.fieldTypes };
 
 		for (const [name, settings] of Object.entries(props.fields ?? {})) {
+			// The field's configured value type, including a reactive setting.
 			const valueType = toValue(settings?.valueType);
 
 			if (valueType !== undefined) {
@@ -104,12 +107,16 @@ export function useFormHost(props, emit, options = {}) {
 		return types;
 	});
 
-	// The rules prop combined with mapped rules. Form-flow filters mapped rules by
-	// screen presence; form-wrapper's scoped validation skips unmounted fields.
+	// The rules prop combined with each field's mapped rules. When the host
+	// passes `isFieldPresent` (form-flow does), mapped rules for fields that
+	// are not on the current screen are left out; form-wrapper's scoped
+	// validation skips unmounted fields instead.
 	const rules = computed(() => {
+		// The caller's rules before mapped field rules are added.
 		const combinedRules = { ...props.rules };
 
 		for (const [name, settings] of Object.entries(props.fields ?? {})) {
+			// The mapped rules for this field, including a reactive setting.
 			const fieldRules = toValue(settings?.rules);
 
 			if (fieldRules === undefined || (isFieldPresent && !isFieldPresent(name))) {
@@ -132,7 +139,7 @@ export function useFormHost(props, emit, options = {}) {
 		rules,
 	});
 
-	// The form-wide status prop overrides submit lifecycle status when provided.
+	// An explicit form-wide status overrides submit lifecycle status.
 	const formStatus = computed(() => props.status ?? form.status.value);
 	// Whether a final submit label is available.
 	const haveSubmitButtonLabel = computed(() => isNonEmptySlot(slots["submit-button-label"]));
@@ -159,6 +166,7 @@ export function useFormHost(props, emit, options = {}) {
 	 *
 	 * @param  {string}  name
 	 *     The field name used as the settings key.
+	 *
 	 * @returns  {object}
 	 *     The field settings, or an empty object when none were supplied.
 	 */
@@ -166,7 +174,8 @@ export function useFormHost(props, emit, options = {}) {
 		return props.fields?.[name] ?? {};
 	}
 
-	// Starting data that is ready before this watcher exists never triggers it, so send the current
+	// Keep the parent model in sync with the form data. A watcher never fires
+	// for starting data that was ready before it existed, so send the current
 	// value straight away when it came from initial data or gained a default.
 	watch(form.formData, (value) => emit("update:modelValue", value), {
 		deep: true,
@@ -188,18 +197,22 @@ export function useFormHost(props, emit, options = {}) {
 	 *
 	 * @param  {object}  data
 	 *     The form data ready to be submitted.
+	 *
 	 * @returns  {unknown}
 	 *     The first listener's resolved value, or the empty-submit fallback's
 	 *     result when no listener is registered.
 	 */
 	async function callSubmitListeners(data) {
+		// Direct submit listeners on the host component, if any.
 		const onSubmit = instance?.vnode.props?.onSubmit;
+		// Every listener that needs the same submitted data.
 		const handlers = Array.isArray(onSubmit) ? onSubmit : [onSubmit].filter(Boolean);
 
 		if (handlers.length === 0) {
 			return handleEmptySubmit?.(data);
 		}
 
+		// Listener results in call order, so the first result can be returned.
 		const results = await Promise.all(handlers.map((handler) => handler(data)));
 
 		return results[0];

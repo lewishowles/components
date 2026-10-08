@@ -35,13 +35,13 @@ describe("useResponsiveFloatingPanel", () => {
 	});
 
 	/**
-	 * Mount the composable with reactive open state so its watcher runs inside
-	 * a component lifecycle.
+	 * Mount the responsive panel in a component so its watcher can run.
 	 *
 	 * @param  {boolean}  open
 	 *     Whether the panel starts open.
+	 *
 	 * @returns  {object}
-	 *     The state and values needed to drive the panel through viewport changes.
+	 *     The state needed to test the panel across viewport changes.
 	 */
 	function mountPanel(open = false) {
 		const isOpen = ref(open);
@@ -50,6 +50,12 @@ describe("useResponsiveFloatingPanel", () => {
 
 		wrapper = mount(
 			defineComponent({
+				/**
+				 * Create responsive panel state within the mounted component.
+				 *
+				 * @returns  {Function}
+				 *     A minimal render function for the test component.
+				 */
 				setup() {
 					panel = useResponsiveFloatingPanel({
 						isOpen,

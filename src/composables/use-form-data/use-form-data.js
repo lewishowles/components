@@ -10,13 +10,16 @@ import { cloneFormData } from "@/utilities/clone-form-data.js";
  * @param  {object}  fieldTypes
  *     Field type transformations keyed by form field name, each value one of
  *     "nullable-number" or "nullable-string".
- * @returns {object}
+ *
+ * @returns  {object}
  *     A new object with normalised values.
  */
 export function normaliseForInitialisation(data, fieldTypes) {
+	// The form values after the declared field-type conversions.
 	const result = {};
 
 	for (const [key, value] of Object.entries(data)) {
+		// The conversion requested for this field, if any.
 		const fieldType = fieldTypes[key];
 
 		if (fieldType === "nullable-number") {
@@ -39,7 +42,8 @@ export function normaliseForInitialisation(data, fieldTypes) {
  * @param  {string[]|object}  fields
  *     Either an array of keys to pick, or an object mapping form field names to
  *     source keys for renaming.
- * @returns {object}
+ *
+ * @returns  {object}
  *     The picked (and optionally renamed) form data object.
  */
 function resolveFields(value, fields) {
@@ -58,17 +62,16 @@ function resolveFields(value, fields) {
 }
 
 /**
- * Shape a resolved source value into a form data object, following the same
- * function-or-options-object convention as `useFormData`'s `mapper` param.
+ * Map source data with the same function or options accepted by `useFormData`.
  *
  * @param  {unknown}  value
  *     The resolved source value to map.
  * @param  {function|object}  mapper
- *     Either a function that maps the resolved source value to the initial
- *     form data object, or an options object `{ fields, fieldTypes }` for
- *     declarative field selection and type normalisation. Defaults to a deep
- *     clone of the source value.
- * @returns {object}
+ *     A function that maps the source value to the initial form data, or a
+ *     `{ fields, fieldTypes }` object that picks fields and converts their
+ *     types. Defaults to a deep copy of the source value.
+ *
+ * @returns  {object}
  *     The mapped form data object.
  */
 export function mapFormData(value, mapper = (data) => cloneFormData(toRaw(data))) {
@@ -76,34 +79,36 @@ export function mapFormData(value, mapper = (data) => cloneFormData(toRaw(data))
 		return mapper(value);
 	}
 
+	// The fields to select and their optional value conversions.
 	const { fields, fieldTypes = {} } = mapper;
+	// A copy of the selected source fields that can be normalised safely.
 	const selectedFields = cloneFormData(resolveFields(toRaw(value), fields));
 
 	return normaliseForInitialisation(selectedFields, fieldTypes);
 }
 
 /**
- * Initialise form data from an async data source. Fires once when the source
- * first becomes available.
+ * Initialise form data once when an async source first becomes available.
  *
- * When using this composable, gate the form on the query's `isReady` to ensure
- * fields mount after the data is available.
+ * Gate the form on the query's `isReady` so fields mount after data arrives.
  *
  * @param  {ref}  source
- *     The async data source to watch, typically the `data` ref from a Pinia
- *     Colada query.
+ *     The async data ref, usually from a Pinia Colada query.
  * @param  {function|object}  mapper
- *     Either a function that maps the resolved source value to the initial
- *     form data object, or an options object `{ fields, fieldTypes }` for
- *     declarative field selection and type normalisation. Defaults to a deep
- *     clone of the source value.
+ *     A function that maps the source value to the initial form data, or a
+ *     `{ fields, fieldTypes }` object that picks fields and converts their
+ *     types. Defaults to a deep copy of the source value.
+ *
+ * @returns  {object}
+ *     The form data ref, populated when the source first becomes available.
  */
 export function useFormData(source, mapper = (data) => cloneFormData(toRaw(data))) {
 	// The form data, populated once the source first resolves.
 	const formData = ref({});
-	// Guards against populating more than once, even if the source changes after the first resolve.
+	// Whether the first available source value has already populated the form.
 	const populated = ref(false);
 
+	// Populate once so later query updates do not overwrite form edits.
 	watch(
 		source,
 		(value) => {

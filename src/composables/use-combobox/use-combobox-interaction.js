@@ -4,16 +4,16 @@ import { useFloatingPosition } from "@/composables/use-floating-position/use-flo
 import { useCombobox } from "./use-combobox.js";
 
 /**
- * Set up the combo box behaviour that combo-box and form-combo-box share:
- * keyboard navigation through useCombobox, positioning the results, and
- * closing them on an outside click or when focus leaves the component. Each
- * component decides what closing does, such as whether its typed query is
- * cleared.
+ * Share keyboard navigation, result positioning, and dismissal between
+ * combo-box and form-combo-box. The results are dismissed on a click outside
+ * the component or when focus leaves it. Each component decides what dismissal
+ * does to its query.
  *
- * The caller's template must use the refs `container` (the root element),
- * `input` (the input component) and `dropdown` (the results list).
+ * The caller's template must use refs `container` (root), `input` (input
+ * component), and `dropdown` (results list).
  *
  * @param  {object}  options
+ *     The listbox IDs, position settings, and dismissal callbacks.
  * @param  {string}  options.listboxId
  *     The listbox's ID. The caller builds its option IDs from it.
  * @param  {object}  options.optionIds
@@ -21,8 +21,8 @@ import { useCombobox } from "./use-combobox.js";
  * @param  {Function}  options.onSelect
  *     Receives the ID of the option the user chooses.
  * @param  {Function}  options.positionAgainst
- *     Receives the root element and returns the element to position the
- *     results against, which can be the root itself.
+ *     Receives the root element and returns the element to position the results
+ *     against, which can be the root itself.
  * @param  {object}  options.placement
  *     A ref holding the preferred side for the results.
  * @param  {object}  options.align
@@ -31,8 +31,8 @@ import { useCombobox } from "./use-combobox.js";
  *     Runs when the user clicks outside the component or moves focus out of it.
  *
  * @returns  {object}
- *     The combobox state, attributes and handlers, the template refs, and the
- *     positioning state for the results, including the element the results
+ *     The combobox state, ARIA attributes, and handlers, the template refs, and
+ *     the result positioning state, including the trigger element the results
  *     are positioned against.
  */
 export function useComboboxInteraction({
@@ -44,8 +44,8 @@ export function useComboboxInteraction({
 	align,
 	onDismiss,
 }) {
-	// The root element, used to tell clicks and focus outside the component from
-	// those inside it.
+	// The root element, used to tell clicks and focus outside the component
+	// from those inside it.
 	const containerElement = useTemplateRef("container");
 	// The input component, so the caller can move focus to it.
 	const inputComponent = useTemplateRef("input");
@@ -54,6 +54,7 @@ export function useComboboxInteraction({
 	// The element the results are positioned against.
 	const triggerElement = computed(() => positionAgainst(containerElement.value));
 
+	// The listbox state and handlers shared by both combobox components.
 	const {
 		activeId,
 		close: closeResults,
@@ -65,6 +66,7 @@ export function useComboboxInteraction({
 		selectOption,
 	} = useCombobox({ listboxId, options: optionIds, onSelect });
 
+	// The floating results position and its open and close handlers.
 	const {
 		computedAlign,
 		computedPlacement,
@@ -99,6 +101,7 @@ export function useComboboxInteraction({
 		handleFloatingClose();
 	});
 
+	// Outside clicks dismiss the results through the caller's handler.
 	onClickOutside(containerElement, onDismiss);
 
 	/**

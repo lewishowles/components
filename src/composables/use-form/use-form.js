@@ -26,76 +26,80 @@ import { validateForm } from "@lewishowles/helpers/form";
 const ROOT_ERROR_KEY = "";
 
 /**
- * Used by form-wrapper; also usable directly.
+ * Manage form data, validation, and submission for form-wrapper or direct use.
  *
- * @param  {object|ref}  [initialData]
+ * @param  {object}  options
+ *     The form data, validation, and submission settings.
+ * @param  {object|ref}  [options.initialData]
  *     Seed for formData. A plain object, seeded immediately, or a ref/getter,
  *     seeded once it first resolves truthy.
- * @param  {function|object}  [mapper]
- *     Shapes initialData into form data. Overrides fieldTypes for
- *     initialisation, either as a mapping function or a `{ fields, fieldTypes
- *     }` options object for declarative field selection and type coercion.
- * @param  {string|number|ref|function|null}  [recordId]
+ * @param  {function|object}  [options.mapper]
+ *     Maps initialData with a function or `{ fields, fieldTypes }` options.
+ *     Overrides fieldTypes during initialisation.
+ * @param  {string|number|ref|function|null}  [options.recordId]
  *     Identifies the record initialData represents. Omit for the default
  *     populate-once-forever behaviour. Provide to reseed formData from the
  *     current initialData/mapper output whenever recordId changes to a new
  *     truthy value and the form isn't dirty; if the form is dirty, the change
- *     is ignored until the caller resolves it, e.g. by waiting for the user
- *     to save or discard their changes.
- * @param  {boolean}  [unsavedChangesGuard]
+ *     is ignored until the caller resolves it, e.g. by waiting for the user to
+ *     save or discard their changes.
+ * @param  {boolean}  [options.unsavedChangesGuard=true]
  *     Whether this form should guard against losing unsaved changes: warn on
  *     tab close/refresh while dirty, and contribute to the shared dirty-form
- *     count that installUnsavedChangesGuard's router guard checks. Defaults
- *     to true. Set to false for trivial forms (e.g. a live search filter)
- *     where the guard would be unwanted noise.
- * @param  {object|ref|function}  [fieldTypes]
+ *     count that installUnsavedChangesGuard's router guard checks. Defaults to
+ *     true. Set to false for trivial forms (e.g. a live search filter) where
+ *     the guard would be unwanted noise.
+ * @param  {object|ref|function}  [options.fieldTypes]
  *     Type coercion for form values on initialisation and submit, keyed by
- *     field name. Each value is one of "nullable-number" or
- *     "nullable-string". A mapper overrides initialisation behaviour.
- * @param  {object|ref|function}  [fieldErrors]
- *     Field-level errors managed by the caller, keyed by field name. Each
- *     value can be a single message or a list of messages.
- * @param  {object|ref|function}  [rules]
+ *     field name. Each value is one of "nullable-number" or "nullable-string".
+ *     A mapper overrides initialisation behaviour.
+ * @param  {object|ref|function}  [options.fieldErrors]
+ *     Field-level errors managed by the caller, keyed by field name. Each value
+ *     can be a single message or a list of messages.
+ * @param  {object|ref|function}  [options.rules]
  *     Form-level validation rules, keyed by field name.
- * @param  {object|ref|function}  [schema]
+ * @param  {object|ref|function}  [options.schema]
  *     A whole-object Standard Schema (e.g. Zod, Valibot) validated against the
  *     full form data alongside rules. Both run together and merge into one
  *     per-field result; each issue's path[0] maps it to its field. Cross-field
  *     rules (same, required_if, different, custom) still need rules, since a
  *     whole-object schema can't express them.
- * @param  {function}  [onSubmit]
- *     Called with the submit-ready data once validation passes. Its
- *     returned Promise (if any) is awaited before resetting the submit
- *     button; a rejection is passed to submitErrorsCallback.
- * @param  {ref|function}  [onSuccess]
+ * @param  {function}  [options.onSubmit]
+ *     Called with the submit-ready data once validation passes. Its returned
+ *     Promise (if any) is awaited before resetting the submit button; a
+ *     rejection is passed to submitErrorsCallback.
+ * @param  {ref|function}  [options.onSuccess]
  *     Called with onSubmit's resolved return value and submitted form data.
- * @param  {ref|function}  [onError]
+ * @param  {ref|function}  [options.onError]
  *     Called with onSubmit's rejection error and submitted form data.
- * @param  {ref|function}  [onSettled]
+ * @param  {ref|function}  [options.onSettled]
  *     Called with the submit result, error, and submitted form data.
- * @param  {ref|function|null}  [submitErrorsCallback]
- *     Maps a rejected submit error to field errors. Return an empty value
- *     for errors the form should not handle, which are re-thrown.
- * @param  {boolean|ref|function}  [updatePageTitleOnError]
+ * @param  {ref|function|null}  [options.submitErrorsCallback]
+ *     Maps a rejected submit error to field errors. Return an empty value for
+ *     errors the form should not handle, which are re-thrown.
+ * @param  {boolean|ref|function}  [options.updatePageTitleOnError]
  *     Whether failed validation prefixes the page title with
  *     pageTitleErrorPrefix.
- * @param  {string|ref|function}  [pageTitleErrorPrefix]
+ * @param  {string|ref|function}  [options.pageTitleErrorPrefix]
  *     Prefix added to document.title after failed validation.
- * @param  {boolean|ref|function}  [readonly]
+ * @param  {boolean|ref|function}  [options.readonly]
  *     Whether all form fields should be treated as readonly.
- * @param  {boolean}  [includeUnregisteredFields]
+ * @param  {boolean}  [options.includeUnregisteredFields=false]
  *     Whether submit data should include retained values whose fields are not
  *     currently mounted. Form-flow uses this for its inactive screens.
- * @param  {ref}  [errorSummaryElement]
- *     Ref to the error summary element, focused after a failed submit.
- *     Only needed when calling handleFormSubmit directly; not required for
- *     the `form-wrapper v-bind="form"` pattern.
- * @param  {ref}  [generalErrorsElement]
+ * @param  {ref}  [options.errorSummaryElement]
+ *     Ref to the error summary element, focused after a failed submit. Only
+ *     needed when calling handleFormSubmit directly; not required for the
+ *     `form-wrapper v-bind="form"` pattern.
+ * @param  {ref}  [options.generalErrorsElement]
  *     Ref to the general errors container, focused when only general errors
  *     exist. Only needed when calling handleFormSubmit directly.
- * @param  {ref}  [submitButtonRef]
- *     Ref to the submit button component, reset when the submit settles.
- *     Only needed when calling handleFormSubmit directly.
+ * @param  {ref}  [options.submitButtonRef]
+ *     Ref to the submit button component, reset when the submit settles. Only
+ *     needed when calling handleFormSubmit directly.
+ *
+ * @returns  {object}
+ *     The form state, validation methods, and submission handlers.
  */
 export function useForm({
 	initialData,
@@ -119,8 +123,8 @@ export function useForm({
 	generalErrorsElement,
 	submitButtonRef,
 }) {
-	// The resolved initialData source, watched to (re)seed formData. Using computed()
-	// rather than toRef() to properly evaluate getter functions in addition to refs.
+	// The initial data source, resolved from a value, ref, or getter before
+	// seeding the form.
 	const source = computed(() => toValue(initialData));
 	// Our form data.
 	const formData = ref({});
@@ -143,6 +147,7 @@ export function useForm({
 	// Parsed submit errors without a matching field, plus root-level rule and
 	// schema errors, surfaced as general errors.
 	const generalSubmitErrors = computed(() => {
+		// Messages from submitted errors that have no matching field.
 		const messages = [];
 
 		for (const key in submitErrors.value) {
@@ -171,6 +176,7 @@ export function useForm({
 	// All field errors shown in the error summary, computed from a single merge
 	// point per field.
 	const errorSummary = computed(() => {
+		// Field errors with the IDs needed by error summary links.
 		const errors = [];
 
 		for (const fieldName in formFields) {
@@ -194,10 +200,13 @@ export function useForm({
 	const isReadonly = computed(() => toValue(readonly));
 
 	// Field names that are required, either via a static `required` rule or a
-	// `required_if` rule whose condition is currently met against live formData.
+	// `required_if` rule whose condition matches the current form data.
 	const requiredFieldNames = computed(() => {
+		// The names of fields whose required rule currently applies.
 		const names = new Set();
+		// The current values used by conditional required rules.
 		const data = formData.value;
+		// The current form-level rules, including reactive rules.
 		const currentRules = toValue(rules);
 
 		for (const fieldName in currentRules) {
@@ -205,6 +214,7 @@ export function useForm({
 				continue;
 			}
 
+			// The rules declared for this field.
 			const fieldRules = currentRules[fieldName];
 
 			if (!Array.isArray(fieldRules)) {
@@ -237,9 +247,13 @@ export function useForm({
 	const isDirty = computed(() => !isEqual(formData.value, baseline.value));
 
 	if (toValue(unsavedChangesGuard)) {
-		// Warn on tab close/refresh while dirty. Browsers ignore the custom
-		// message and show their own generic text regardless of returnValue's
-		// content.
+		/**
+		 * Warn before leaving the page when the form has unsaved changes.
+		 * Browsers show their own text regardless of `returnValue`.
+		 *
+		 * @param  {BeforeUnloadEvent}  event
+		 *     The browser's beforeunload event.
+		 */
 		function handleBeforeUnload(event) {
 			if (!isDirty.value) {
 				return;
@@ -268,6 +282,7 @@ export function useForm({
 			{ flush: "sync" },
 		);
 
+		// Remove this form's listener and dirty count when it unmounts.
 		onUnmounted(() => {
 			window.removeEventListener("beforeunload", handleBeforeUnload);
 
@@ -289,15 +304,34 @@ export function useForm({
 	// would silently only half-apply.
 	const form = computed(() => ({
 		modelValue: formData.value,
+		/**
+		 * Keep the outer form data in sync with the wrapper's model updates.
+		 *
+		 * @param  {object}  value
+		 *     The updated form data from form-wrapper.
+		 */
 		"onUpdate:modelValue": (value) => {
 			formData.value = value;
 		},
 		rules: toValue(rules),
 		schema: toValue(schema),
-		// form-wrapper drives submission through its own inner instance, so
-		// this outer instance's handleFormSubmit never runs and its baseline
-		// would stay stuck at the pre-submit values. Snapshot it here instead.
+		/**
+		 * Update the outer baseline when the wrapper submits through its own
+		 * form instance. That inner instance handles the submit, so this outer
+		 * instance's handleFormSubmit never runs and its baseline would
+		 * otherwise stay at the pre-submit values.
+		 *
+		 * @param  {object}  submittedData
+		 *     The values submitted by form-wrapper.
+		 *
+		 * @throws  {unknown}
+		 *     The submit error after the old baseline is restored.
+		 *
+		 * @returns  {Promise<unknown>}
+		 *     The submit handler's result.
+		 */
 		onSubmit: async (submittedData) => {
+			// Restore the old baseline if the submit handler rejects.
 			const restoreBaseline = snapshotSubmitBaseline();
 
 			try {
@@ -339,6 +373,7 @@ export function useForm({
 	// form, flag that the next source update should reseed; never reseed here
 	// directly, since the source may still hold the previous record's data.
 	if (recordId !== undefined) {
+		// Reseed only after the new record's source data arrives.
 		watch(toRef(recordId), (value, oldValue) => {
 			if (!value || value === oldValue || isDirty.value) {
 				return;
@@ -361,13 +396,14 @@ export function useForm({
 		// The field types currently declared for the form.
 		const declaredFieldTypes = toValue(fieldTypes);
 
-		// Field types apply to every seeded field unless a custom mapper is provided.
+		// Field types apply to seeded fields unless a mapper overrides them.
 		const seededMapper =
 			mapper ??
 			(declaredFieldTypes && Object.keys(declaredFieldTypes).length > 0
 				? { fields: Object.keys(value), fieldTypes: declaredFieldTypes }
 				: undefined);
 
+		// Mapped source values become the form data and clean baseline.
 		const seededData = mapFormData(value, seededMapper);
 
 		formData.value = seededData;
@@ -375,20 +411,19 @@ export function useForm({
 	}
 
 	/**
-	 * Treat the live form values as the form's new clean state, and
-	 * return a callback that puts the previous one back.
+	 * Treat live form values as clean and return a callback that restores the
+	 * old baseline.
 	 *
-	 * Applied before the submit handler is awaited rather than after it
-	 * resolves, because a handler commonly navigates while it is still
-	 * running; by then a later reset is too late to stop the unsaved-changes
-	 * guard firing. A failed submit calls the returned callback so the form
-	 * stays dirty and guarded.
+	 * Snapshot before awaiting submit because the handler may navigate before
+	 * it resolves, and by then a later reset is too late to stop the
+	 * unsaved-changes guard blocking that navigation. A failed submit restores
+	 * the old baseline so the form stays dirty and guarded.
 	 *
 	 * @returns  {Function}
-	 *   Restores the baseline held before this call, unless a later submit has
-	 *   already replaced it.
+	 *     Restores the previous baseline unless a later submit replaced it.
 	 */
 	function snapshotSubmitBaseline() {
+		// The clean state to restore if this submit fails.
 		const previousBaseline = baseline.value;
 
 		baseline.value = cloneFormData(toRaw(formData.value));
@@ -410,6 +445,10 @@ export function useForm({
 	 * Check whether a field name has a required rule in the form-level rules.
 	 *
 	 * @param  {string}  fieldName
+	 *     The name of the field to check.
+	 *
+	 * @returns  {boolean}
+	 *     Whether the field is currently required.
 	 */
 	function isFieldRequired(fieldName) {
 		return requiredFieldNames.value.has(fieldName);
@@ -418,12 +457,15 @@ export function useForm({
 	/**
 	 * Allow a field to register itself with the form.
 	 *
+	 * @param  {object}  field
+	 *     The field's identity and focus method.
 	 * @param  {string}  field.name
 	 *     The name of the field to register.
 	 * @param  {string}  field.id
 	 *     The ID of the field.
 	 * @param  {function}  field.triggerFocus
 	 *     A method to focus the field if required.
+	 *
 	 * @returns  {Promise<object>}
 	 *     `hasPreviousValue`, true if form data already has a value for this
 	 *     field name (e.g. from an earlier registration), and `value`, the
@@ -436,6 +478,7 @@ export function useForm({
 			await nextTick();
 		}
 
+		// Whether this field already has a retained value in form data.
 		const hasPreviousValue = Object.hasOwn(formData.value, field.name);
 
 		if (Object.hasOwn(formFields, field.name)) {
@@ -477,8 +520,10 @@ export function useForm({
 	/**
 	 * Allow a field to update its value in the form.
 	 *
-	 * @param  {string}   name
+	 * @param  {string}  name
+	 *     The field name whose value changed.
 	 * @param  {unknown}  value
+	 *     The new field value.
 	 */
 	async function updateFieldValue(name, value) {
 		formData.value[name] = value;
@@ -489,8 +534,13 @@ export function useForm({
 	 * callback, and form-level rule errors with deduplication.
 	 *
 	 * @param  {string}  fieldName
+	 *     The field whose errors should be returned.
+	 *
+	 * @returns  {string[]}
+	 *     Distinct error messages for the field.
 	 */
 	function fieldErrorsFor(fieldName) {
+		// Error messages already included for this field.
 		const seen = new Set();
 
 		return [
@@ -512,6 +562,10 @@ export function useForm({
 	 * Normalise a field's error value into an array of non-empty messages.
 	 *
 	 * @param  {string|Array}  value
+	 *     A single message or list of messages to normalise.
+	 *
+	 * @returns  {string[]}
+	 *     The non-empty messages in the value.
 	 */
 	function normaliseFieldErrors(value) {
 		if (isNonEmptyString(value)) {
@@ -564,6 +618,7 @@ export function useForm({
 			return;
 		}
 
+		// The configured error prefix followed by a separating space.
 		const prefix = `${toValue(pageTitleErrorPrefix)} `;
 
 		if (document.title.startsWith(prefix)) {
@@ -592,15 +647,21 @@ export function useForm({
 	 * Standard Schema issue's path locates the field it belongs to: path[0] is
 	 * that field's name, or the segment's key when the path entry is an object.
 	 * Issues without a field path use the empty string as their field name.
+	 *
+	 * @returns  {Promise<object>}
+	 *     Schema errors grouped by field name.
 	 */
 	async function validateFormLevelSchema() {
+		// The current schema, including one supplied through a ref or getter.
 		const currentSchema = toValue(schema);
 
 		if (!isObject(currentSchema) || !isFunction(currentSchema["~standard"]?.validate)) {
 			return {};
 		}
 
+		// The schema's validation result for the current form values.
 		const result = await currentSchema["~standard"].validate(formData.value);
+		// Error messages grouped by their field path.
 		const errors = {};
 
 		if (!isNonEmptyArray(result?.issues)) {
@@ -614,10 +675,12 @@ export function useForm({
 				continue;
 			}
 
+			// The first path entry, which identifies the field when present.
 			const segment = issue.path?.[0];
+			// The field name represented by the first path entry.
 			const fieldName = isObject(segment) ? segment.key : segment;
-			// A schema issue with no field path is a root issue; group it under the
-			// root error key so it surfaces as a form-level error instead of being dropped.
+			// Group an issue without a field path under the root key so it
+			// appears as a form-level error.
 			const normalisedFieldName = isNonEmptyString(fieldName) ? fieldName : ROOT_ERROR_KEY;
 
 			if (!errors[normalisedFieldName]) {
@@ -631,30 +694,33 @@ export function useForm({
 	}
 
 	/**
-	 * Validate the form-level `rules` and whole-object `schema` against the
-	 * current form data, merging both into a single per-field result: schema
-	 * errors first, then keyed-rule errors, with duplicate messages removed.
+	 * Combine keyed rules and the whole-object schema into deduplicated
+	 * per-field errors, with schema errors first, and store them in
+	 * `formLevelErrors`. Returns nothing.
 	 *
-	 * When scoped is true, errors for fields that are not registered are
-	 * excluded. Root-level errors always remain. Set scoped to false to keep
-	 * every known field, rule, and schema result unconditionally. Use this
-	 * for a final multi-screen submission, once every screen has been visited.
+	 * Scoped validation keeps registered fields and root errors. Unscoped
+	 * validation keeps every result for final multi-screen submission.
 	 *
 	 * @param  {Set<string>}  registeredFieldNames
 	 *     Field names registered when validation started.
 	 * @param  {boolean}  scoped
-	 *     Whether to keep only errors for registered fields. Set false for final
+	 *     Whether to keep only errors for registered fields. Set false for a
 	 *     multi-screen submission, when every screen has been visited.
 	 */
 	async function validateFormLevelRules(registeredFieldNames, scoped = true) {
+		// The current rules, including reactive rule settings.
 		const currentRules = toValue(rules);
+		// Errors from the whole-form schema.
 		const schemaErrors = await validateFormLevelSchema();
 
+		// Errors from keyed form-level rules.
 		const ruleResults = isNonEmptyObject(currentRules)
 			? (await validateForm(currentRules, formData.value)).results
 			: {};
 
+		// The combined errors for each field.
 		const errors = {};
+		// All field names reported by either validation source.
 		const fieldNames = new Set([...Object.keys(schemaErrors), ...Object.keys(ruleResults)]);
 
 		for (const fieldName of fieldNames) {
@@ -665,11 +731,13 @@ export function useForm({
 				continue;
 			}
 
+			// Schema messages precede rule messages for this field.
 			const messages = [
 				...(schemaErrors[fieldName] ?? []),
 				...(ruleResults[fieldName]?.errors ?? []),
 			];
 
+			// Each message appears once in the merged field errors.
 			const deduped = [...new Set(messages)];
 
 			if (isNonEmptyArray(deduped)) {
@@ -688,6 +756,7 @@ export function useForm({
 	 *     Validation options. See validate() for `focus` and `scoped`.
 	 */
 	async function handleFormSubmit(options = {}) {
+		// Whether validation permits this submission.
 		const valid = await validate(options);
 
 		if (!valid) {
@@ -705,14 +774,15 @@ export function useForm({
 	 * @param  {boolean}  [options.focus]
 	 *     Whether to move focus to the error summary on failure.
 	 * @param  {boolean}  [options.scoped]
-	 *     Whether to keep only errors for registered fields. Root-level errors
-	 *     always remain. Set false to validate every known field, rule,
-	 *     and schema result unconditionally for final multi-screen submission,
-	 *     when every screen has been visited.
-	 * @returns {Promise<boolean>}
+	 *     Keep only registered field errors, plus root errors, when true. Set
+	 *     false to validate every known field, rule, and schema result after
+	 *     every screen has been visited.
+	 *
+	 * @returns  {Promise<boolean>}
 	 *     Whether validation passed for the given fields.
 	 */
 	async function validate(options = {}) {
+		// Whether to focus errors and limit validation to registered fields.
 		const { focus = true, scoped = true } = options;
 
 		submitErrors.value = {};
@@ -724,9 +794,9 @@ export function useForm({
 
 		await validateFormLevelRules(new Set(Object.keys(formFields)), scoped);
 
-		// haveErrorSummary only reflects currently mounted fields, so this catches
-		// root-level errors (always) and, when unscoped, any error for a field
-		// outside the mounted set.
+		// The error summary only lists mounted fields, so this catches root
+		// errors and, when unscoped, any error for a field outside the mounted
+		// set.
 		const haveUnsummarisedErrors = scoped
 			? Object.hasOwn(formLevelErrors.value, ROOT_ERROR_KEY)
 			: isNonEmptyObject(formLevelErrors.value);
@@ -748,14 +818,15 @@ export function useForm({
 	/**
 	 * Get currently registered form data to submit, coerced per `fieldTypes`.
 	 *
-	 * @returns {object}
+	 * @returns  {object}
 	 *     A plain object of submit-ready values for registered fields.
 	 */
 	function getSubmitData() {
-		// Form-flow can submit retained values from screens that are not mounted.
+		// Form-flow can submit values from screens that are not mounted.
 		const registeredData = {};
 
 		if (isObject(formData.value)) {
+			// The submitted fields include unmounted ones when requested.
 			const fieldNames = includeUnregisteredFields
 				? Object.keys(formData.value)
 				: Object.keys(formFields);
@@ -775,14 +846,17 @@ export function useForm({
 	 * to auto-reset the submit button when the async work settles.
 	 */
 	async function doSubmit() {
+		// The registered field values after submit-time type conversion.
 		const submittedData = getSubmitData();
 
 		status.value = null;
 		isSubmitting.value = true;
 
 		try {
+			// The submit result passed back to the form lifecycle hooks.
 			let result;
 
+			// Restore the dirty baseline if the submit fails.
 			const restoreBaseline = snapshotSubmitBaseline();
 
 			try {
@@ -813,16 +887,22 @@ export function useForm({
 	 * and can map the error to field errors, surface those; otherwise re-throw.
 	 *
 	 * @param  {unknown}  error
+	 *     The error raised by the submit handler.
 	 * @param  {object}  [submittedData]
+	 *     The data passed to the submit handler.
 	 * @param  {Function}  [restoreBaseline]
-	 *   Undoes the clean state taken when the submit began, so a failed submit
-	 *   leaves the form dirty.
+	 *     Undoes the clean state taken at submit time, so a failed submit
+	 *     leaves the form dirty.
+	 *
+	 * @throws  {unknown}
+	 *     The submit error when no callback handles it.
 	 */
 	async function handleSubmitError(error, submittedData = getSubmitData(), restoreBaseline) {
 		restoreBaseline?.();
 
 		await unref(onError)?.(error, submittedData);
 
+		// The optional callback that maps submit failures to field errors.
 		const callback = unref(submitErrorsCallback);
 
 		if (!isFunction(callback)) {
@@ -831,6 +911,7 @@ export function useForm({
 			throw error;
 		}
 
+		// Field errors returned by the submit error callback.
 		const parsedErrors = callback(error);
 
 		if (!isNonEmptyObject(parsedErrors)) {
@@ -866,6 +947,7 @@ export function useForm({
 		callComponentMethod(formFields[fieldName], "triggerFocus");
 	}
 
+	// Focus the summary when parent-managed field errors change.
 	watch(
 		() => toValue(fieldErrors),
 		async () => {
@@ -912,6 +994,10 @@ export function useForm({
  * Get the message to show for an unhandled submit error.
  *
  * @param  {unknown}  error
+ *     The unhandled submit error.
+ *
+ * @returns  {string}
+ *     The error message or a generic fallback.
  */
 function submitErrorMessage(error) {
 	if (isNonEmptyString(error?.message)) {
@@ -929,19 +1015,23 @@ function submitErrorMessage(error) {
  * @param  {object}  fieldTypes
  *     Field type transformations keyed by field name, each value one of
  *     "nullable-number" or "nullable-string".
- * @returns {object}
+ *
+ * @returns  {object}
  *     A new object with normalised values.
  */
 export function normaliseForSubmit(data, fieldTypes) {
+	// The form values after the declared field-type conversions.
 	const result = {};
 
 	for (const [key, value] of Object.entries(data)) {
+		// The conversion requested for this field, if any.
 		const fieldType = fieldTypes[key];
 
 		if (fieldType === "nullable-number") {
 			if (value === "" || value == null) {
 				result[key] = null;
 			} else {
+				// Invalid parsed numbers become null below.
 				const number = Number(value);
 
 				result[key] = Number.isNaN(number) ? null : number;

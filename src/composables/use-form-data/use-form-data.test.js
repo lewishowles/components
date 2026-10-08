@@ -5,7 +5,15 @@ import { mapFormData, normaliseForInitialisation, useFormData } from "./use-form
 // Sample source data representing a resolved API response.
 const sampleSource = { name: "Alice", email: "alice@example.com" };
 
-// A mapper that extracts the relevant fields from the source.
+/**
+ * Select the form fields needed from the sample source data.
+ *
+ * @param  {object}  data
+ *     The sample source data to map.
+ *
+ * @returns  {object}
+ *     The email and name fields for the form.
+ */
 const sampleMapper = (data) => ({
 	email: data.email,
 	name: data.name,

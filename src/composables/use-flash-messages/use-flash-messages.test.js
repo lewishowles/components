@@ -21,6 +21,9 @@ const namespacedMessage = {
  *
  * @param  {object}  message
  *     The sent message to match.
+ *
+ * @returns  {object}
+ *     The expected message with an ID matcher.
  */
 function expectStoredMessage(message) {
 	return {

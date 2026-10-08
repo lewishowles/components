@@ -8,12 +8,16 @@ import { getPathValue } from "@lewishowles/helpers/object";
  * @param  {object[]|Ref<object[]>|(() => object[])}  items
  *     The source items to filter.
  * @param  {object|Ref<object>|(() => object)}  [filters]
- *     The property paths and expected values to match. A property mapped to
- *     an array matches any of those values.
+ *     Property paths and expected values. A path mapped to an array matches any
+ *     of its values.
+ *
+ * @returns  {object}
+ *     The matching items, their count, and whether any match exists.
  */
 export function useFilteredItems(items, filters = {}) {
 	// The filter entries to apply to each item.
 	const filterEntries = computed(() => {
+		// The current filters, whether supplied directly or reactively.
 		const activeFilters = toValue(filters);
 
 		if (!activeFilters) {
@@ -25,6 +29,7 @@ export function useFilteredItems(items, filters = {}) {
 
 	// The items matching the provided filters.
 	const filteredItems = computed(() => {
+		// The current source items, whether supplied directly or reactively.
 		const sourceItems = toValue(items);
 
 		if (!isNonEmptyArray(sourceItems)) {
@@ -37,7 +42,9 @@ export function useFilteredItems(items, filters = {}) {
 
 		return sourceItems.filter((item) => {
 			return filterEntries.value.every(([propertyPath, expectedValue]) => {
+				// The accepted values, with a single value wrapped in a list.
 				const expectedValues = Array.isArray(expectedValue) ? expectedValue : [expectedValue];
+				// The item's value at the possibly nested property path.
 				const actualValue = getPathValue(item, propertyPath);
 
 				return expectedValues.includes(actualValue);

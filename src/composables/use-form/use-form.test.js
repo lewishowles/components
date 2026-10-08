@@ -5,7 +5,15 @@ import { hasDirtyForms } from "./dirty-forms-registry.js";
 import { mount } from "@vue/test-utils";
 import { normaliseForSubmit, useForm } from "./use-form.js";
 
-// Build a useForm instance with sensible defaults for props and DOM refs.
+/**
+ * Create a form instance with the props and refs needed by the tests.
+ *
+ * @param  {object}  [overrides]
+ *     Values to replace the default form settings.
+ *
+ * @returns  {object}
+ *     The form state and methods under test.
+ */
 function createForm(overrides = {}) {
 	const namedParams = {
 		fieldErrors: {},
@@ -41,12 +49,29 @@ function createForm(overrides = {}) {
 // for later tests.
 const mountedWrappers = [];
 
-// Mount useForm inside a real component instance, needed for tests where
-// onUnmounted must actually fire (unsavedChangesGuard cleanup).
+/**
+ * Mount a form in a component so its unmount cleanup can be tested.
+ *
+ * @param  {object}  [options]
+ *     The form's initial data and settings.
+ * @param  {object}  [options.initialData={}]
+ *     The values used to seed the form.
+ * @param  {object}  [options.props={}]
+ *     Additional form settings.
+ *
+ * @returns  {object}
+ *     The mounted wrapper and form instance.
+ */
 function mountForm({ initialData = {}, props = {} } = {}) {
 	let instance;
 
 	const component = defineComponent({
+		/**
+		 * Create form state within the mounted component.
+		 *
+		 * @returns  {Function}
+		 *     A minimal render function for the test component.
+		 */
 		setup() {
 			instance = useForm({
 				initialData,
@@ -67,7 +92,12 @@ function mountForm({ initialData = {}, props = {} } = {}) {
 	return { instance, wrapper };
 }
 
-// Get the beforeunload handler registered via the last addEventListener call.
+/**
+ * Find the registered beforeunload handler for a form test.
+ *
+ * @returns  {Function}
+ *     The handler registered on the window.
+ */
 function getBeforeUnloadHandler() {
 	const call = window.addEventListener.mock.calls.find(([type]) => type === "beforeunload");
 
@@ -1200,7 +1230,7 @@ describe("useForm", () => {
 
 			await handleFormSubmit();
 
-			// handleFormSubmit clears errors at the start of each attempt
+			// The form clears old errors at the start of each submit attempt.
 			expect(formLevelErrors.value).not.toEqual({ email: ["Required"] });
 		});
 
@@ -1218,6 +1248,15 @@ describe("useForm", () => {
 	});
 
 	describe("schema-as-rules", () => {
+		/**
+		 * Create a schema that reports the supplied validation issues.
+		 *
+		 * @param  {object[]}  issues
+		 *     The validation issues to return.
+		 *
+		 * @returns  {object}
+		 *     A Standard Schema test double.
+		 */
 		function makeSchema(issues) {
 			return {
 				"~standard": {

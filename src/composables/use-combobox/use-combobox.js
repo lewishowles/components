@@ -12,22 +12,27 @@ import { nanoid } from "nanoid";
  * keyboard navigation from it directly, so there is no per-option registration
  * to manage.
  *
- * In conjunction with this composable, it is recommended that components close
- * the menu when the user interacts elsewhere, for example:
+ * Components using this composable should also close the menu when the user
+ * interacts elsewhere, for example:
  *
+ * ```js
  * const containerElement = useTemplateRef("container");
  * onClickOutside(containerElement, close);
  * // plus a `focusout` handler on the input that closes when focus leaves.
+ * ```
  *
  * @param  {object}  config
  * @param  {Array|object|Function}  [config.options]
- *     The ordered list of option IDs the user can navigate, as a plain array,
- *     a ref, or a getter. Navigation follows this order, and the active option
- *     is cleared automatically when it leaves the list.
+ *     The ordered list of option IDs the user can navigate, as a plain array, a
+ *     ref, or a getter. Navigation follows this order, and the active option is
+ *     cleared automatically when it leaves the list.
  * @param  {string}  [config.listboxId]
  *     ID for the listbox element. Auto-generated if omitted.
  * @param  {Function}  [config.onSelect]
  *     Called with the selected option's ID when an option is chosen.
+ *
+ * @returns  {object}
+ *     The listbox state, ARIA attributes, and keyboard and selection handlers.
  */
 export function useCombobox({ options, listboxId: providedListboxId, onSelect } = {}) {
 	// The stable ID shared between the input's aria-controls and the listbox.
@@ -40,6 +45,7 @@ export function useCombobox({ options, listboxId: providedListboxId, onSelect } 
 	// The ordered option IDs used for keyboard navigation, normalised from the
 	// provided options to a flat list of non-empty IDs.
 	const optionIds = computed(() => {
+		// The current options, whether supplied directly or reactively.
 		const value = toValue(options);
 
 		if (!isNonEmptyArray(value)) {
@@ -64,8 +70,7 @@ export function useCombobox({ options, listboxId: providedListboxId, onSelect } 
 		role: "listbox",
 	}));
 
-	// Clear the active option when it is no longer in the list, such as after the
-	// caller filters the results.
+	// Clear the active option when filtering removes it from the list.
 	watch(optionIds, (ids) => {
 		if (activeId.value !== null && !ids.includes(activeId.value)) {
 			activeId.value = null;
@@ -77,6 +82,9 @@ export function useCombobox({ options, listboxId: providedListboxId, onSelect } 
 	 *
 	 * @param  {string}  id
 	 *     The option's unique ID.
+	 *
+	 * @returns  {object}
+	 *     Reactive ARIA attributes for the option.
 	 */
 	function getOptionAttributes(id) {
 		return computed(() => ({
@@ -110,6 +118,7 @@ export function useCombobox({ options, listboxId: providedListboxId, onSelect } 
 	 *     Whether to move backwards through the list.
 	 */
 	function moveActive(reverse = false) {
+		// The current ordered option IDs.
 		const ids = optionIds.value;
 
 		if (!isNonEmptyArray(ids)) {
@@ -123,6 +132,7 @@ export function useCombobox({ options, listboxId: providedListboxId, onSelect } 
 			return;
 		}
 
+		// The highlighted option's position in the current list.
 		const currentIndex = ids.indexOf(activeId.value);
 
 		activeId.value = ids[getNextIndex(currentIndex, ids, { reverse, wrap: true })];
@@ -137,6 +147,7 @@ export function useCombobox({ options, listboxId: providedListboxId, onSelect } 
 	 *     The option ID to select. Defaults to activeId.
 	 */
 	function selectOption(id) {
+		// The requested option, or the currently highlighted one.
 		const targetId = id ?? activeId.value;
 
 		if (!targetId) {
@@ -156,8 +167,10 @@ export function useCombobox({ options, listboxId: providedListboxId, onSelect } 
 	 * selects, and Escape closes.
 	 *
 	 * @param  {KeyboardEvent}  event
+	 *     The keydown event from the combobox input.
 	 */
 	function handleKeydown(event) {
+		// The option IDs available for keyboard navigation.
 		const ids = optionIds.value;
 
 		switch (event.key) {
