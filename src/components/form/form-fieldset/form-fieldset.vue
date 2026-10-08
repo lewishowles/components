@@ -5,7 +5,9 @@
 				<slot name="title" />
 			</component>
 
-			<slot name="introduction" />
+			<div class="flex flex-col gap-4">
+				<slot name="introduction" />
+			</div>
 		</div>
 
 		<form-layout v-bind="{ class: layoutClasses }">
@@ -50,7 +52,7 @@ const props = defineProps({
 const { isCompact } = inject("form", {});
 
 const headerClass = computed(() =>
-	cn("border-border flex flex-col border-b", isCompact?.value ? "mb-4 pb-4" : "mb-6 pb-6 gap-4"),
+	cn("border-border border-b", isCompact?.value ? "mb-4 pb-4" : "mb-6 pb-6"),
 );
 
 const resolvedTitleClasses = computed(() =>
