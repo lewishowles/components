@@ -162,12 +162,13 @@ describe("useFlowScreens", () => {
 });
 
 /**
- * Set up the screen list with stand-ins for form-flow's navigation and the
+ * Sets up the screen list with stand-ins for form-flow's navigation and the
  * form, so tests can set the active screen and check what was called.
  * Navigating to a screen makes it active, as it does in form-flow.
  *
  * @returns  {object}
- *     The composable's return values, plus the refs and mock functions passed into it.
+ *     The composable's return values, plus the refs and mock functions passed
+ *     into it.
  */
 function createComposable() {
 	const activeScreenId = ref(null);

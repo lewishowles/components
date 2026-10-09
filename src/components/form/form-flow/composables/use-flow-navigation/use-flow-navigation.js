@@ -4,7 +4,7 @@ import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { navigationReasons } from "@/components/form/form-flow/composables/navigation-reasons.js";
 
 /**
- * Move a form flow between screens: validate the current screen on Continue,
+ * Moves a form flow between screens: validates the current screen on Continue,
  * submit or open review from the last screen, go back, jump to a field from
  * review, and advance automatically when a screen's auto-advance field changes.
  * Focus stays with form-flow, which passes in the focus actions as
@@ -13,27 +13,27 @@ import { navigationReasons } from "@/components/form/form-flow/composables/navig
  * @param  {object}  options
  *     The root state, sibling composables, component props, and event emitter.
  * @param  {function}  options.emit
- *     form-flow's emit, used for `screen-change`.
+ *     The form flow's emit, used for `screen-change`.
  * @param  {object}  options.focusHooks
  *     The focus actions from useFlowFocus: `focusPendingField`, `focusScreen`,
  *     `invalidatePendingFocus`, `prepareScreenChange`, `queueFieldFocus`, and
- *     `showFlowErrors`. Navigation calls `prepareScreenChange` before the active
- *     screen changes, and `invalidatePendingFocus` when it cancels pending
- *     navigation.
+ *     `showFlowErrors`. Navigation calls `prepareScreenChange` before moving to
+ *     a screen, and `invalidatePendingFocus` when it cancels navigation.
  * @param  {object}  options.formHost
  *     The form's values, errors, validation, and submission operations.
  * @param  {object}  options.props
- *     form-flow's props. `enableReview` and `fieldErrors` are read each time
- *     they're needed, so later prop changes are picked up.
+ *     The form flow's props. `enableReview` and `fieldErrors` are read when
+ *     needed, so later prop changes are picked up.
  * @param  {object}  options.screens
  *     The registered screens and their derived navigation state.
  * @param  {object}  options.state
- *     form-flow's `activeScreenId`, `isShowingReview`, and `flowErrorSummary`
- *     refs. Navigation writes the destination screen to `activeScreenId`, opens
- *     and closes review, and clears the flow-level errors.
+ *     The form flow's `activeScreenId`, `isShowingReview`, and
+ *     `flowErrorSummary` refs. Navigation sets the destination screen, opens
+ *     and closes review, and clears flow-level errors.
+ *
  * @returns  {object}
  *     The navigation actions form-flow binds to its template and screen
- *     registration, plus `enableAutoAdvance` for form-flow to call once mounted.
+ *     registration, plus `enableAutoAdvance` for form-flow after mounting.
  */
 export default function useFlowNavigation({
 	emit,
@@ -43,8 +43,10 @@ export default function useFlowNavigation({
 	screens: screenState,
 	state,
 }) {
+	// Shared state identifies the active screen, review, and flow-level errors.
 	const { activeScreenId, flowErrorSummary, isShowingReview } = state;
 
+	// Screen state determines which destinations and fields are available.
 	const {
 		activeScreenIndex,
 		canGoBack,
@@ -59,6 +61,7 @@ export default function useFlowNavigation({
 		screens,
 	} = screenState;
 
+	// The form host supplies values, validation, and submission actions.
 	const {
 		fieldErrorsFor,
 		formData,
@@ -72,25 +75,27 @@ export default function useFlowNavigation({
 		validate,
 	} = formHost;
 
-	// Do not auto-advance while initial data is being applied.
+	// Whether a user's change can auto-advance the flow. It stays false until
+	// form-flow mounts, so initial data never advances it.
 	let isAutoAdvanceReady = false;
-	// Native input/change events are the only signal that a model update came
-	// from the user. Keep that signal until the next field update consumes it.
+	// Whether the next model update came from a native input or change event,
+	// the only sign that the user made it. The next field update consumes it.
 	let hasUserInputEvent = false;
-	// Automatic validation can finish after a newer change or navigation. Advance
-	// this generation so an older result cannot move the flow.
+	// A newer change or navigation advances the generation so an older
+	// validation result cannot move the flow.
 	let autoAdvanceGeneration = 0;
 
 	/**
-	 * Let a user's change to an auto-advance field move the flow. form-flow calls
-	 * this once mounted, so initial values and v-model seeding never advance it.
+	 * Lets a user's change to an auto-advance field move the flow. form-flow
+	 * calls this once mounted, so initial values never advance the flow.
 	 */
 	function enableAutoAdvance() {
 		isAutoAdvanceReady = true;
 	}
 
 	/**
-	 * Cancel pending auto-advance and focus after the active screen disappears.
+	 * Cancels pending auto-advance and focus after the active screen
+	 * disappears.
 	 */
 	function invalidatePendingNavigation() {
 		autoAdvanceGeneration += 1;
@@ -99,15 +104,16 @@ export default function useFlowNavigation({
 	}
 
 	/**
-	 * Record that the next field update came from a native input or change event.
+	 * Records that the next field update came from a native input or change
+	 * event.
 	 */
 	function handleUserFieldInput() {
 		hasUserInputEvent = true;
 	}
 
 	/**
-	 * Update a field value and start automatic progression when the change came
-	 * directly from the user.
+	 * Updates a field value and starts automatic progression when the change
+	 * came directly from the user.
 	 *
 	 * @param  {string}  name
 	 *     The field name.
@@ -115,7 +121,9 @@ export default function useFlowNavigation({
 	 *     The new field value.
 	 */
 	async function updateFieldValueAndAutoAdvance(name, value) {
+		// The previous value, so an update to the same value is ignored.
 		const previousValue = formData.value?.[name];
+		// The input signal belongs to this update only.
 		const wasUserInput = hasUserInputEvent;
 
 		hasUserInputEvent = false;
@@ -132,12 +140,14 @@ export default function useFlowNavigation({
 	}
 
 	/**
-	 * Start validation for a screen's configured field after a direct user change.
+	 * Starts validation for a screen's configured field after a direct user
+	 * change.
 	 *
 	 * @param  {string}  fieldName
 	 *     The field name that changed.
 	 */
 	function startAutoAdvance(fieldName) {
+		// Automatic navigation begins from the currently visible screen.
 		const sourceScreenId = activeScreenId.value;
 
 		if (
@@ -148,24 +158,34 @@ export default function useFlowNavigation({
 			return;
 		}
 
+		// The generation cancels an older automatic navigation attempt.
 		const requestGeneration = ++autoAdvanceGeneration;
 
 		void navigateForward({
 			reason: navigationReasons.AUTOMATIC,
+			/**
+			 * Checks whether this automatic navigation is still current.
+			 *
+			 * @returns  {boolean}
+			 *     Whether no newer change or navigation has started since.
+			 */
 			isRequestStillCurrent: () => autoAdvanceGeneration === requestGeneration,
 		});
 	}
 
 	/**
-	 * Find errors whose field name is not registered to a screen, so they can be
-	 * shown as flow-level errors instead of being routed to a screen.
+	 * Finds errors with no registered screen, so they appear in the flow-level
+	 * summary instead of being routed to a screen.
 	 *
-	 * @returns {object[]}
+	 * @returns  {object[]}
 	 *     Flow-level error summary entries.
 	 */
 	function getFlowLevelErrors() {
+		// Registered fields have screen-specific error summaries.
 		const registeredFieldNames = new Set(screenFieldNames.value);
+		// Unregistered field errors appear in the flow-level summary.
 		const flowErrors = [];
+		// Duplicate error messages appear only once in that summary.
 		const seenErrorKeys = new Set();
 		// Form-level rules, submit errors, and errors passed in through the
 		// fieldErrors prop.
@@ -178,6 +198,7 @@ export default function useFlowNavigation({
 				}
 
 				for (const message of normaliseFieldErrors(value)) {
+					// The field and message identify a duplicate error.
 					const errorKey = `${fieldName}:${message}`;
 
 					if (seenErrorKeys.has(errorKey)) {
@@ -194,15 +215,16 @@ export default function useFlowNavigation({
 	}
 
 	/**
-	 * Find the first visible screen with a field error, checking screens in their
-	 * current order.
+	 * Finds the first visible screen with a field error, checking screens in
+	 * their current order.
 	 *
-	 * @returns {object|null}
+	 * @returns  {object|null}
 	 *     The screen ID and field name for the first error, or null when no
 	 *     visible screen has a field error.
 	 */
 	function getFirstErrorScreen() {
 		for (const screenId of screenIds.value) {
+			// The fields registered on this screen.
 			const fieldNames = screenFieldNamesById.value[screenId] ?? [];
 
 			for (const fieldName of fieldNames) {
@@ -216,16 +238,16 @@ export default function useFlowNavigation({
 	}
 
 	/**
-	 * Set the visible screen and report the change.
+	 * Sets the visible screen and reports the change.
 	 *
 	 * @param  {string}  destinationScreenId
 	 *     The screen to display.
 	 * @param  {object}  options
 	 *     Navigation direction and reason.
 	 * @param  {string}  options.direction
-	 *     Whether the destination screen is ahead of or behind the source screen.
+	 *     Whether the destination is ahead of or behind the source screen.
 	 * @param  {boolean}  options.shouldEmitChange
-	 *     Whether to emit `screen-change`; false for registration-time navigation
+	 *     Whether to emit `screen-change`; false during initial registration
 	 *     that has no prior screen to report leaving.
 	 * @param  {string}  options.reason
 	 *     The screen-change reason to report.
@@ -234,13 +256,15 @@ export default function useFlowNavigation({
 		destinationScreenId,
 		{ direction = "forward", shouldEmitChange = true, reason } = {},
 	) {
-		// Manual or conditional navigation invalidates automatic validation still in flight.
+		// Manual or conditional navigation cancels automatic validation that
+		// remains in flight.
 		autoAdvanceGeneration += 1;
 
 		if (!isNonEmptyString(destinationScreenId) || !screenIds.value.includes(destinationScreenId)) {
 			return;
 		}
 
+		// The source screen is included when a change event is emitted.
 		const sourceScreenId = activeScreenId.value;
 
 		if (sourceScreenId === destinationScreenId) {
@@ -253,8 +277,8 @@ export default function useFlowNavigation({
 
 		activeScreenId.value = destinationScreenId;
 
-		// The screen being left may still have a focus attempt in flight while its
-		// field registers. Invalidate it before the destination renders.
+		// The screen being left may still have a focus attempt in flight while
+		// its field registers. Invalidate it before the destination renders.
 		focusHooks.invalidatePendingFocus();
 
 		if (shouldEmitChange && isNonEmptyString(sourceScreenId)) {
@@ -268,8 +292,8 @@ export default function useFlowNavigation({
 	}
 
 	/**
-	 * Open the review screen over the active screen's content, or do nothing when
-	 * review is disabled or the flow has no screens.
+	 * Opens review over the active screen when review is enabled and the flow
+	 * has screens.
 	 */
 	function navigateToReview() {
 		if (!props.enableReview || haveEmptyFlow.value) {
@@ -281,17 +305,19 @@ export default function useFlowNavigation({
 	}
 
 	/**
-	 * After final validation, navigate to the first visible screen with an
-	 * error, or show any unowned error as a flow-level error.
+	 * After final validation, navigates to the first visible screen with an
+	 * error, or shows any unowned error as a flow-level error.
 	 */
 	async function showFinalErrors() {
+		// Screen errors take priority over flow-level errors.
 		const firstErrorScreen = getFirstErrorScreen();
 
 		if (firstErrorScreen) {
-			// Close review so the screen owning the error is visible when navigated to.
+			// Close review so the screen with the error can become visible.
 			isShowingReview.value = false;
 			flowErrorSummary.value = [];
 
+			// The destination's position determines the reported direction.
 			const destinationIndex = screenIds.value.indexOf(firstErrorScreen.screenId);
 
 			navigateToScreen(firstErrorScreen.screenId, {
@@ -302,6 +328,7 @@ export default function useFlowNavigation({
 			return;
 		}
 
+		// Errors with no visible screen are shown in the shared summary.
 		const flowErrors = getFlowLevelErrors();
 
 		if (flowErrors.length > 0) {
@@ -310,7 +337,7 @@ export default function useFlowNavigation({
 	}
 
 	/**
-	 * Move to the previous screen, skipping validation on the current screen.
+	 * Moves to the previous screen, skipping validation on the current screen.
 	 */
 	function navigateBack() {
 		// Back from review closes it and returns to the screen behind it.
@@ -335,8 +362,8 @@ export default function useFlowNavigation({
 	}
 
 	/**
-	 * Leave the review screen for a field's owning screen and focus that field,
-	 * called when a review Change button is activated.
+	 * Leaves review for a field's owning screen and focuses that field, called
+	 * when a review Change button is activated.
 	 *
 	 * @param  {object}  selection
 	 *     The field selected from the review screen.
@@ -366,6 +393,7 @@ export default function useFlowNavigation({
 			return;
 		}
 
+		// The destination's position determines the reported direction.
 		const destinationIndex = screenIds.value.indexOf(screenId);
 
 		// Changing activeScreenId is what triggers the activeScreenId watcher,
@@ -377,10 +405,10 @@ export default function useFlowNavigation({
 	}
 
 	/**
-	 * Validate the visible screen before moving forward or submitting the flow.
+	 * Validates the visible screen before moving forward or submitting.
 	 *
 	 * @param  {object}  options
-	 *     The navigation reason and optional check for the latest automatic validation.
+	 *     The reason and optional check for the latest automatic validation.
 	 * @param  {string}  options.reason
 	 *     The screen-change reason to report; defaults to a manual Continue.
 	 * @param  {function}  options.isRequestStillCurrent
@@ -388,14 +416,16 @@ export default function useFlowNavigation({
 	 *     newer one; defaults to always current for manual navigation.
 	 */
 	async function navigateForward(options = {}) {
+		// Continue is the default reason for a manual forward action.
 		const reason = options?.reason ?? navigationReasons.CONTINUE;
+		// Manual navigation remains current unless the caller supplies a check.
 		const isRequestStillCurrent = options?.isRequestStillCurrent ?? (() => true);
 
 		if (!haveActiveScreen.value || isSubmitting.value) {
 			return;
 		}
 
-		// Wait a tick so the latest field change has settled into formData before validating.
+		// Wait a tick for the latest field change to settle before validation.
 		await nextTick();
 
 		flowErrorSummary.value = [];
@@ -410,7 +440,7 @@ export default function useFlowNavigation({
 	}
 
 	/**
-	 * Handle reaching the final screen: submit it, or open review instead when
+	 * Handles reaching the final screen: submits it, or opens review when
 	 * review is enabled and not yet showing.
 	 *
 	 * @param  {object}  options
@@ -438,6 +468,7 @@ export default function useFlowNavigation({
 			return;
 		}
 
+		// Errors without a visible owner stay in the flow-level summary.
 		const flowErrors = getFlowLevelErrors();
 
 		if (isNonEmptyArray(flowErrors)) {
@@ -458,7 +489,7 @@ export default function useFlowNavigation({
 	}
 
 	/**
-	 * Validate a non-final screen and advance to the next one once it is valid.
+	 * Validates a non-final screen and advances once it is valid.
 	 *
 	 * @param  {object}  options
 	 *     The current automatic-navigation check and screen-change reason.
@@ -469,15 +500,17 @@ export default function useFlowNavigation({
 	 *     The screen-change reason to report after validation succeeds.
 	 */
 	async function continueToNextScreen({ isRequestStillCurrent, reason }) {
-		// Validate the current screen's fields plus any root-level rule. Only the
-		// active screen's fields are mounted, and form-field unregisters them on
-		// unmount, so formFields and validate() see no inactive-screen fields.
+		// Validate the current screen's fields plus any root-level rule. Only
+		// the active screen's fields are mounted, and form-field unregisters
+		// them on unmount, so formFields and validate() see no inactive-screen
+		// fields.
 		await validate({ focus: false });
 
 		if (!isRequestStillCurrent()) {
 			return;
 		}
 
+		// Errors without a visible owner stay in the flow-level summary.
 		const flowErrors = getFlowLevelErrors();
 
 		if (isNonEmptyArray(flowErrors)) {
@@ -503,8 +536,8 @@ export default function useFlowNavigation({
 	}
 
 	/**
-	 * Run final submission and mark the given screen complete once it succeeds
-	 * with no screen-owned or flow-level errors.
+	 * Runs final submission and marks the screen complete once it succeeds with
+	 * no screen-owned or flow-level errors.
 	 *
 	 * @param  {string}  screenIdToComplete
 	 *     The screen to mark complete after a successful submission.
@@ -526,7 +559,7 @@ export default function useFlowNavigation({
 
 		await showFinalErrors();
 
-		// Final completion requires no screen-owned error and no flow-level error.
+		// Final completion requires no screen or flow-level error.
 		if (!getFirstErrorScreen() && getFlowLevelErrors().length === 0) {
 			markScreenComplete(screenIdToComplete);
 		}

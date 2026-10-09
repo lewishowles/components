@@ -51,9 +51,13 @@
 </template>
 
 <script setup>
+/**
+ * Displays the answers from the flow's visible screens for review.
+ */
+// The visible screens and their answered fields populate the review.
 const props = defineProps({
 	/**
-	 * One entry per completed screen, each with its title and answered fields.
+	 * One entry per visible screen, each with its title and answered fields.
 	 */
 	summaries: {
 		type: Array,

@@ -132,6 +132,9 @@
 </template>
 
 <script setup>
+/**
+ * Organises form screens, validation, navigation, and optional answer review.
+ */
 import { computed, onMounted, provide, ref, toValue, unref, useTemplateRef, watch } from "vue";
 
 import { isNonEmptyArray } from "@lewishowles/helpers/array";
@@ -141,6 +144,7 @@ import useFlowFocus from "./composables/use-flow-focus/use-flow-focus.js";
 import useFlowNavigation from "./composables/use-flow-navigation/use-flow-navigation.js";
 import useFlowScreens from "./composables/use-flow-screens/use-flow-screens.js";
 
+// Form options control submission, validation, layout, and screen review.
 const props = defineProps({
 	/**
 	 * Field-level errors managed by the parent, usually from an API response.
@@ -223,8 +227,8 @@ const props = defineProps({
 
 	/**
 	 * Additional classes passed to every screen's own form-layout, merged via
-	 * `cn` to resolve Tailwind conflicts. Useful for overriding the default
-	 * gap on compact forms.
+	 * `cn` to resolve Tailwind conflicts. Useful for overriding the default gap
+	 * on compact forms.
 	 */
 	layoutClasses: {
 		type: String,
@@ -268,10 +272,10 @@ const props = defineProps({
 	},
 
 	/**
-	 * Whether this form should guard against losing unsaved changes: warn on
-	 * tab close/refresh while dirty, and contribute to the shared dirty-form
-	 * count that installUnsavedChangesGuard's router guard checks. Set to
-	 * false for trivial forms where the guard would be unwanted noise.
+	 * Whether this form guards against losing unsaved changes: warns on tab
+	 * close or refresh while dirty, and contributes to the shared dirty-form
+	 * count that installUnsavedChangesGuard's router guard checks. Set to false
+	 * for trivial forms where the guard would be unwanted noise.
 	 */
 	unsavedChangesGuard: {
 		type: Boolean,
@@ -299,11 +303,12 @@ const props = defineProps({
 	},
 
 	/**
-	 * Settings for each field, keyed by field name. An entry can hold `options` for
-	 * option-backed fields, a `valueType` that converts the field's value, or `rules`
-	 * that apply while the field belongs to a screen still in the flow. A setting
-	 * passed directly to `form-field` takes precedence over its entry here. When the
-	 * `rules` prop also names the field, the `rules` prop's rules run first.
+	 * Settings for each field, keyed by field name. An entry can hold `options`
+	 * for option-backed fields, a `valueType` that converts the field's value,
+	 * or `rules` that apply while the field belongs to a screen still in the
+	 * flow. A setting passed directly to `form-field` takes precedence over its
+	 * entry here. When the `rules` prop also names the field, its rules run
+	 * first.
 	 */
 	fields: {
 		type: Object,
@@ -311,8 +316,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * An object or getter used to seed this form once it resolves. When omitted,
-	 * modelValue remains the seed source.
+	 * An object or getter used to seed this form once it resolves. When
+	 * omitted, modelValue remains the seed source.
 	 */
 	initialData: {
 		type: [Object, Function],
@@ -340,11 +345,16 @@ const props = defineProps({
 	},
 });
 
+// Flow events report screen changes, submission, and model updates.
 const emit = defineEmits(["screen-change", "submit", "update:modelValue"]);
 // References used to scroll the flow and manage focus or submit-button state.
 const formFlow = useTemplateRef("form-flow");
+// The shared error summary receives focus after validation failures.
 const errorSummaryElement = useTemplateRef("error-summary");
+// The general submit errors, which receive focus when a submit fails with a
+// general error.
 const generalErrorsElement = useTemplateRef("general-errors");
+// The submit button, reset when a submit settles.
 const submitButtonRef = useTemplateRef("submit-button");
 // Focus target for the review screen's heading when review opens.
 const reviewHeading = useTemplateRef("review-heading");
@@ -357,7 +367,8 @@ const showPrimaryButton = computed(
 		haveSubmitButtonLabel.value,
 );
 
-// Whether the primary action submits the flow instead of continuing to another screen.
+// Whether the primary action submits the flow instead of continuing to another
+// screen.
 const isSubmitStep = computed(
 	() => isShowingReview.value || (isLastScreen.value && !props.enableReview),
 );
@@ -382,15 +393,22 @@ const formHost = useFormHost(props, emit, {
 	generalErrorsElement,
 	submitButtonRef,
 	handleEmptySubmit,
-	// A field keeps its rules from the fields setting while it belongs to any
-	// screen still in the flow.
+	/**
+	 * Checks whether a screen still in the flow owns the field. A field keeps
+	 * its rules from the fields setting while this is true.
+	 *
+	 * @param  {string}  name
+	 *     The field name to look up.
+	 *
+	 * @returns  {boolean}
+	 *     Whether a visible screen contains the field.
+	 */
 	isFieldPresent: (name) =>
 		screenIds.value.some((screenId) => screens.value[screenId]?.fields?.includes(name)),
 });
 
-// The screen list, with the flow's position and progress values derived from it.
-// Navigation is created after the screen list, so these actions look it up when
-// called.
+// The screen list includes the flow's position and progress values. Navigation
+// is created after the screen list, so these actions look it up when called.
 const screenState = useFlowScreens({
 	state,
 	formHost,
@@ -400,6 +418,7 @@ const screenState = useFlowScreens({
 	},
 });
 
+// Screen details and progress values drive the flow template.
 const {
 	activeScreenIndex,
 	activeScreenProgressLabel,
@@ -418,6 +437,7 @@ const {
 	unregisterScreen,
 } = screenState;
 
+// Form state supplies validation, submission, and field actions.
 const {
 	formData,
 	errorSummary,
@@ -441,13 +461,12 @@ const haveFlowErrorSummary = computed(() => isNonEmptyArray(flowErrorSummary.val
 // messages to show.
 const haveAnyErrorSummary = computed(() => haveErrorSummary.value || haveFlowErrorSummary.value);
 
-// The error summary to render: flow-level errors take priority over the
-// current screen's own summary.
+// Flow-level errors take priority over the current screen's own summary.
 const errorSummaryToDisplay = computed(() => {
 	return haveFlowErrorSummary.value ? flowErrorSummary.value : errorSummary.value;
 });
 
-// Moves focus and scrolls the page after each screen change or flow error.
+// Focus actions move focus and scroll after a screen change or flow error.
 // Navigation calls these actions.
 const focusHooks = useFlowFocus({
 	state,
@@ -467,7 +486,7 @@ const navigation = useFlowNavigation({
 	emit,
 });
 
-// The navigation actions the template and the fields' form context call.
+// Navigation actions serve the template and the fields' form context.
 const {
 	changeAnswer,
 	handleUserFieldInput,
@@ -476,7 +495,7 @@ const {
 	updateFieldValueAndAutoAdvance,
 } = navigation;
 
-// Every completed screen's answers, in screen order, for the review screen.
+// The answers from each visible screen, in screen order, for the review screen.
 const answerSummaries = computed(() => getAnswerSummaries());
 
 // Warn when screen registration changes leave no visible screen.
@@ -506,22 +525,31 @@ function handleEmptySubmit(data) {
  *     One summary per registered screen, in registration order.
  */
 function getAnswerSummaries() {
+	// One answer group for each visible screen with a labelled answer, for the
+	// review.
 	const summaries = [];
 
 	for (const screenId of screenIds.value) {
+		// The registered screen provides its title and answer fields.
 		const screen = screens.value[screenId];
 
 		if (!screen) {
 			continue;
 		}
 
+		// Only fields with displayable answers appear in the review.
 		const fields = [];
 
 		for (const fieldName of screen.fields ?? []) {
+			// The field's saved answer details, if any.
 			const field = screen.answerFields?.[fieldName];
+			// The display value can be a ref supplied by the field.
 			const displayValue = unref(field?.displayValue);
+			// A custom renderer can display an answer with no plain value.
 			const hasDisplayableAnswer = displayValue !== undefined || Boolean(field?.answerSummary);
+			// Labels may be getters supplied by form fields.
 			const label = toValue(field?.label);
+			// Answers without a readable label stay out of the review.
 			const hasFieldLabel = isNonEmptyString(label);
 
 			if (!hasDisplayableAnswer || !hasFieldLabel) {
@@ -548,7 +576,9 @@ function getAnswerSummaries() {
 	return summaries;
 }
 
-// Warn in development when no screen is available to display.
+/**
+ * Warns in development when no screen is available to display.
+ */
 function warnIfEmptyFlow() {
 	if (!haveEmptyFlow.value || !import.meta.env.DEV) {
 		return;
@@ -573,8 +603,8 @@ provide("form", {
 });
 
 /**
- * Set a named field value from outside the form flow without changing completion
- * or triggering automatic progression.
+ * Sets a named field value from outside the form flow without changing
+ * completion or triggering automatic progression.
  *
  * @param  {string}  name
  *     The field name.

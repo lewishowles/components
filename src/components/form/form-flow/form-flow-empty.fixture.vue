@@ -13,9 +13,13 @@
 </template>
 
 <script setup>
+/**
+ * Provides a removable screen for the form-flow empty-state browser test.
+ */
 import { ref } from "vue";
 
-// Keep one screen available until the test removes it.
+// The prefilled email answer for the screen.
 const modelValue = ref({ email: "person@example.com" });
+// The screen remains visible until the test removes it.
 const showScreens = ref(true);
 </script>

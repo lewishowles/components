@@ -4,7 +4,17 @@ import { h } from "vue";
 
 import FormFlowReview from "./form-flow-review.vue";
 
-// Render the custom answer summary supplied for the account plan field.
+/**
+ * Renders the account plan answer for review tests.
+ *
+ * @param  {object}  options
+ *     The answer summary props.
+ * @param  {string}  options.answer
+ *     The account plan answer.
+ *
+ * @returns  {VNode}
+ *     The custom answer summary.
+ */
 const customAnswerSummary = ({ answer }) => h("strong", { "data-test": "custom-answer" }, answer);
 
 // Review data with a default answer and a custom answer renderer.
@@ -24,6 +34,7 @@ const reviewSummaries = [
 	},
 ];
 
+// Mount the review with real answer-summary children.
 const mount = createDeepMount(FormFlowReview, { props: { summaries: reviewSummaries } });
 
 describe("form-flow-review", () => {

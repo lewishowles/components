@@ -3,14 +3,16 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import FormFlowReviewFixture from "./form-flow-review.fixture.vue";
 
-// Mount the fixture so custom summary components stay inside the browser bundle.
+// Mount the fixture so custom summary components stay in the browser bundle.
 const mountFormFlowReview = createMount(FormFlowReviewFixture);
 
 test.describe("form-flow-review", () => {
 	test("renders screen titles, answers, and custom answer summaries", async ({ mount, page }) => {
 		await mountFormFlowReview(mount);
 
+		// The rendered screen contains the answer rows under review.
 		const screen = page.getByTestId("form-flow-review-screen");
+		// Each description-list row represents one answer.
 		const rows = screen.locator("dl > div");
 
 		await expect(screen).toBeVisible();

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { computed, effectScope, nextTick, ref } from "vue";
 import useFlowFocus from "./use-flow-focus.js";
 
-// The effect scopes each test creates, stopped afterwards so watchers don't leak.
+// Effect scopes are stopped after each test so their watchers do not leak.
 const scopes = [];
 
 afterEach(() => {
@@ -124,9 +124,9 @@ describe("useFlowFocus", () => {
 });
 
 /**
- * Create the focus state and template targets without mounting form-flow.
+ * Creates the focus state and template targets without mounting form-flow.
  *
- * @returns {object}
+ * @returns  {object}
  *     The focus actions and targets used by each test.
  */
 function createComposable() {

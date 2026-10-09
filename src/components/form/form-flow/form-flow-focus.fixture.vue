@@ -1,4 +1,4 @@
-<!-- This fixture exercises focus behaviour when navigating between form-flow screens. -->
+<!-- This fixture tests focus while navigating between flow screens. -->
 <template>
 	<div>
 		<form-flow v-model="modelValue" v-bind="{ rules }">
@@ -9,7 +9,7 @@
 
 			<form-screen id="second" auto-focus="second">
 				<template #title>Second details</template>
-				<!-- Pushes the field off-screen so a scroll-to-field test has something to assert. -->
+				<!-- Pushes the field off-screen to test focus scrolling. -->
 				<div data-test="form-flow-focus-spacer" style="block-size: 150vh" />
 				<form-field name="second">Second answer</form-field>
 			</form-screen>
@@ -18,6 +18,9 @@
 </template>
 
 <script setup>
+/**
+ * Provides two screens for form-flow focus and scrolling browser tests.
+ */
 import { ref } from "vue";
 
 // The shared form model used by both screens.

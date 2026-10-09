@@ -8,9 +8,26 @@ import FormScreen from "@/components/form/form-screen/form-screen.vue";
 import StepIndicator from "@/components/messaging/step-indicator/step-indicator.vue";
 import FormFlow from "./form-flow.vue";
 
+// Mount the flow with shallow child components for isolated assertions.
 const mount = createMount(FormFlow);
+// Mount the flow with real children for screen and field assertions.
 const mountDeep = createDeepMount(FormFlow);
 
+/**
+ * Creates a screen with one named field for flow tests.
+ *
+ * @param  {string}  id
+ *     The screen ID.
+ * @param  {string}  fieldName
+ *     The field name registered on the screen.
+ * @param  {string}  [label]
+ *     The field label. Defaults to the field name.
+ * @param  {object}  [screenProps]
+ *     Additional form-screen props.
+ *
+ * @returns  {VNode}
+ *     The screen vnode.
+ */
 function screen(id, fieldName, label = fieldName, screenProps = {}) {
 	return h(
 		FormScreen,
@@ -21,8 +38,12 @@ function screen(id, fieldName, label = fieldName, screenProps = {}) {
 	);
 }
 
-// Create a promise whose resolution the test controls, allowing async behaviour
-// to be tested.
+/**
+ * Creates a promise that the test can resolve after checking pending work.
+ *
+ * @returns  {object}
+ *     The promise and its resolve action.
+ */
 function createDeferred() {
 	let resolve;
 
@@ -33,10 +54,27 @@ function createDeferred() {
 	return { promise, resolve };
 }
 
+/**
+ * Creates two screens for baseline navigation tests.
+ *
+ * @returns  {VNode[]}
+ *     The screens in flow order.
+ */
 function flowSlots() {
 	return [screen("first", "first", "First answer"), screen("second", "second", "Second answer")];
 }
 
+/**
+ * Creates a screen whose title is supplied through its title slot.
+ *
+ * @param  {string}  id
+ *     The screen ID.
+ * @param  {string}  title
+ *     The visible screen title.
+ *
+ * @returns  {VNode}
+ *     The titled screen vnode.
+ */
 function titledScreen(id, title) {
 	return h(
 		FormScreen,
@@ -48,10 +86,25 @@ function titledScreen(id, title) {
 	);
 }
 
-// Render screen completion state for test assertions.
+/**
+ * Renders screen completion state for test assertions.
+ *
+ * @param  {string[]}  screenIds
+ *     The screen IDs to inspect.
+ *
+ * @returns  {object}
+ *     A component exposing each screen's completion state.
+ */
 function createCompletionStateOutput(screenIds) {
 	return defineComponent({
+		/**
+		 * Reads completion state from the flow context for the output element.
+		 *
+		 * @returns  {function}
+		 *     The output render function.
+		 */
 		setup() {
+			// The flow context reports completion for each registered screen.
 			const formFlow = inject("form-flow", {});
 
 			return () =>
@@ -77,11 +130,18 @@ function createCompletionStateOutput(screenIds) {
  *     Screen IDs to render in order.
  * @param  {object}  props
  *     Props and listeners to pass to form-flow.
- * @returns {object}
+ *
+ * @returns  {object}
  *     The conditional flow harness component.
  */
 function createConditionalFlow(state, screenIds, props = {}) {
 	return defineComponent({
+		/**
+		 * Renders the screens controlled by the visibility flags.
+		 *
+		 * @returns  {function}
+		 *     The flow render function.
+		 */
 		setup() {
 			return () =>
 				h(FormFlow, props, {
@@ -109,7 +169,8 @@ function createConditionalFlow(state, screenIds, props = {}) {
  *     Screen IDs to render in order.
  * @param  {object}  props
  *     Props and listeners to pass to form-flow.
- * @returns {object}
+ *
+ * @returns  {object}
  *     The mounted flow wrapper.
  */
 function mountConditionalFlow(state, screenIds, props) {
@@ -878,6 +939,12 @@ describe("form-flow", () => {
 			const fieldValue = ref("seeded");
 
 			const controlledScreen = defineComponent({
+				/**
+				 * Renders a screen whose field value changes outside the flow.
+				 *
+				 * @returns  {function}
+				 *     The controlled screen render function.
+				 */
 				setup() {
 					return () =>
 						h(

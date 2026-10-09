@@ -1,4 +1,4 @@
-<!-- Baseline two-screen flow used by Playwright navigation and action tests. -->
+<!-- A two-screen flow for Playwright navigation and action tests. -->
 <template>
 	<form-flow v-model="modelValue" v-bind="{ rules }">
 		<form-screen id="account">
@@ -29,6 +29,9 @@
 </template>
 
 <script setup>
+/**
+ * Provides the baseline two-screen form-flow journey for browser tests.
+ */
 import { ref } from "vue";
 
 // The model is shared by both screens throughout the browser journey.

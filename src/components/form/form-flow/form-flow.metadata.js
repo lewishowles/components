@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-flow usage.
+// Metadata used by the docs and CLI to describe and generate form-flow usage.
 export const formFlowMetadata = {
 	name: "form-flow",
 	category: "form",

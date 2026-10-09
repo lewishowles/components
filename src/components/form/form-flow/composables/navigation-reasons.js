@@ -10,7 +10,8 @@ export const navigationReasons = {
 	// Final validation found an error on another visible screen, so the flow
 	// moved to that screen.
 	FINAL_ERROR_RECOVERY: "final-error-recovery",
-	// The first registered screen renders without a screen-change event or focus move.
+	// The first registered screen renders without a screen-change event or
+	// focus move.
 	INITIAL_RENDER: "initial-render",
 	REVIEW: "review",
 };

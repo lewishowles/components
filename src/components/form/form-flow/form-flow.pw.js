@@ -7,18 +7,18 @@ import FormFlowErrorRoutingFixture from "./form-flow-error-routing.fixture.vue";
 import FormFlowFocusFixture from "./form-flow-focus.fixture.vue";
 import FormFlowReviewFixture from "./form-flow-review.fixture.vue";
 
-// Baseline two-screen flow for navigation and progress assertions.
+// Mount the baseline two-screen flow for navigation and progress checks.
 const mountFormFlow = createMount(FormFlowFixture);
-// Flow with a removable screen for empty-state assertions.
+// Mount a flow with removable screens for empty-state checks.
 const mountEmptyFormFlow = createMount(FormFlowEmptyFixture);
 
-// Flow with controls for root and cross-screen final-error focus tests.
+// Mount a flow with controls for final-error focus checks.
 const mountErrorRoutingFormFlow = createMount(FormFlowErrorRoutingFixture);
 
-// Flow with a screen configured with autoFocus for focus-target tests.
+// Mount a flow with an autoFocus field for focus-target checks.
 const mountFocusFormFlow = createMount(FormFlowFocusFixture);
 
-// Flow with an optional review destination and submit journey.
+// Mount a flow with answer review and final submission.
 const mountReviewFormFlow = createMount(FormFlowReviewFixture);
 
 test.describe("form-flow", () => {
@@ -54,6 +54,7 @@ test.describe("form-flow", () => {
 			await expect(page.getByTestId("form-flow-continue-button")).toHaveText("Continue");
 			await page.getByTestId("form-flow-continue-button").click();
 
+			// The review destination displays answers before final submission.
 			const review = page.getByTestId("form-flow-review");
 
 			await expect(review).toBeVisible();
@@ -98,6 +99,7 @@ test.describe("form-flow", () => {
 		}) => {
 			await mountFormFlow(mount);
 
+			// The step indicator reports progress without navigation controls.
 			const progress = page.getByTestId("step-indicator");
 
 			await expect(progress).toHaveRole("progressbar");
@@ -149,6 +151,7 @@ test.describe("form-flow", () => {
 				}) => {
 					await mountFocusFormFlow(mount);
 
+					// The flow is moved off-screen to test focus scrolling.
 					const formFlow = page.getByTestId("form-flow");
 
 					await formFlow.evaluate((element) => {
@@ -164,12 +167,15 @@ test.describe("form-flow", () => {
 
 					await page.getByTestId("form-flow-continue-button").evaluate((button) => button.click());
 
+					// The second answer receives focus after the screen change.
 					const secondAnswer = page.getByLabel("Second answer", { exact: true });
 
+					// The field wrapper must scroll together with its label.
 					const secondAnswerField = page
 						.locator('[data-part="field"]')
 						.filter({ has: secondAnswer });
 
+					// The label remains visible above the focused control.
 					const secondAnswerLabel = page.getByText("Second answer", { exact: true });
 
 					await expect(secondAnswer).toBeFocused();
@@ -198,12 +204,15 @@ test.describe("form-flow", () => {
 						content: "[data-test='form-flow-focus-spacer'] { display: none; }",
 					});
 
+					// A visible field should preserve the scroll position.
 					const initialScrollPosition = await page.evaluate(() => window.scrollY);
 
 					await page.getByTestId("form-flow-continue-button").evaluate((button) => button.click());
 
+					// The second answer receives focus after the screen change.
 					const secondAnswer = page.getByLabel("Second answer", { exact: true });
 
+					// The wrapper remains visible without forced scrolling.
 					const secondAnswerField = page
 						.locator('[data-part="field"]')
 						.filter({ has: secondAnswer });
@@ -221,11 +230,14 @@ test.describe("form-flow", () => {
 		}) => {
 			await mountFormFlow(mount);
 
+			// The flow's top edge stays visible after the screen changes.
 			const formFlow = page.getByTestId("form-flow");
+			// The Continue action triggers the focus and scrolling path.
 			const continueButton = page.getByTestId("form-flow-continue-button");
 
 			await formFlow.evaluate((element) => {
 				element.style.marginBlock = "200vh";
+				// The initial scroll leaves the flow top inside the viewport.
 				const flowTop = element.getBoundingClientRect().top + window.scrollY;
 
 				window.scrollTo(0, flowTop - 100);
@@ -235,6 +247,7 @@ test.describe("form-flow", () => {
 				.poll(() => formFlow.evaluate((element) => element.getBoundingClientRect().top))
 				.toBe(100);
 
+			// The scroll position is compared after navigation.
 			const scrollPosition = await page.evaluate(() => window.scrollY);
 
 			await continueButton.evaluate((button) => button.click());
@@ -248,7 +261,9 @@ test.describe("form-flow", () => {
 		}) => {
 			await mountFormFlow(mount);
 
+			// The flow starts above the viewport before focus moves.
 			const formFlow = page.getByTestId("form-flow");
+			// The Continue action triggers the focus and scrolling path.
 			const continueButton = page.getByTestId("form-flow-continue-button");
 
 			await formFlow.evaluate((element) => {
@@ -275,12 +290,14 @@ test.describe("form-flow", () => {
 		}) => {
 			await mountFormFlow(mount);
 
+			// The first field is cleared to produce a validation error.
 			const email = page.getByLabel("Email address", { exact: true });
 
 			await email.fill("");
 			await expect(email).toHaveValue("");
 			await page.getByTestId("form-flow-continue-button").click();
 
+			// Validation moves focus to the shared error summary.
 			const errorSummary = page.getByTestId("form-flow-error-summary");
 
 			await expect(errorSummary).toBeVisible();
@@ -308,6 +325,7 @@ test.describe("form-flow", () => {
 			await page.getByTestId("show-root-error").click();
 			await page.getByTestId("form-flow-continue-button").click();
 
+			// Root errors also appear in the shared error summary.
 			const errorSummary = page.getByTestId("form-flow-error-summary");
 
 			await expect(errorSummary).toBeVisible();
@@ -323,10 +341,12 @@ test.describe("form-flow", () => {
 		}) => {
 			await mountEmptyFormFlow(mount);
 
+			// The fixture removes every visible screen on demand.
 			const removeScreensButton = page.getByTestId("remove-form-flow-screens");
 
 			await removeScreensButton.click();
 
+			// The flow announces its empty state after removal.
 			const emptyState = page.getByTestId("form-flow-empty");
 
 			await expect(emptyState).toBeVisible();

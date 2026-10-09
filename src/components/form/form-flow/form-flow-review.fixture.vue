@@ -18,9 +18,12 @@
 </template>
 
 <script setup>
+/**
+ * Provides a review journey with a prefilled answer for browser tests.
+ */
 import { ref } from "vue";
 
-// The fixture keeps one answer prefilled so the review journey can focus on navigation.
+// One prefilled answer keeps the review journey focused on navigation.
 const modelValue = ref({ email: "person@example.com", displayName: "" });
 // Whether the flow's final submit handler has run.
 const submitted = ref(false);

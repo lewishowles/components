@@ -85,7 +85,6 @@ const lint = lintConfig([vueLint, comments], {
 				"src/components/chart/**",
 				"src/components/display/**",
 				"src/components/form/composables/**",
-				"src/components/form/form-flow/**",
 				"src/components/form/form-fragments.pw.js",
 				"src/components/form/form-radio-group/**",
 				"src/components/form/form-screen/**",

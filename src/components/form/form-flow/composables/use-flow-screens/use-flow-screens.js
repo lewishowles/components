@@ -3,10 +3,10 @@ import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { navigationReasons } from "@/components/form/form-flow/composables/navigation-reasons.js";
 
 /**
- * Track form-flow's screens: which are on show and in what order, which fields
- * belong to each, which are complete, and where the user is in the flow.
- * form-flow keeps ownership of moving between screens and of the form itself,
- * and passes in the functions this needs from both.
+ * Tracks form-flow's screens: which are on show and in what order, which fields
+ * belong to each, which are complete, and where the user is in the flow. The
+ * form flow owns navigation and the form itself, and passes in the functions
+ * this composable needs from both.
  *
  * @param  {object}  options
  *     The current flow state and operations.
@@ -17,26 +17,30 @@ import { navigationReasons } from "@/components/form/form-flow/composables/navig
  *     looks up navigation when called, because navigation is created after the
  *     screen list.
  * @param  {object}  options.state
- *     form-flow's `activeScreenId` and `isShowingReview` refs. When the active
- *     screen disappears, the screen list moves to a neighbouring screen or, if
+ *     The form flow's `activeScreenId` and `isShowingReview` refs. When the
+ *     active screen disappears, the list moves to a neighbouring screen or, if
  *     none remain, clears the active screen and closes review.
+ *
  * @returns  {object}
  *     The screen list, the screen details, the derived position and progress
- *     values form-flow renders from, and the functions that register and
- *     remove screens and fields, check which screen is active or complete,
- *     and mark a screen complete.
+ *     values form-flow renders from, and the functions that register and remove
+ *     screens and fields, check which screen is active or complete, and mark a
+ *     screen complete.
  */
 export default function useFlowScreens({ formHost, navigation, state }) {
+	// Shared flow state identifies the active screen and review view.
 	const { activeScreenId, isShowingReview } = state;
+	// The form host owns field registration and error lookup.
 	const { fieldErrorsFor, registerField, unregisterField } = formHost;
+	// Navigation changes screens and cancels pending focus or validation.
 	const { invalidatePendingNavigation, navigateToScreen } = navigation;
-	// The IDs of the screens on show, in slot order. A conditional screen that
+	// The IDs of the visible screens, in slot order. A conditional screen that
 	// returns goes back to its original place.
 	const screenIds = ref([]);
-	// The details of every screen that has registered, keyed by ID. A removed
-	// screen keeps its slot order, completion, and answers so they return with it.
+	// The details of every registered screen, keyed by ID. A removed screen
+	// keeps its slot order, completion, and answers so they return with it.
 	const screens = ref({});
-	// The position of the active screen among the screens on show, or -1 when none is active.
+	// The active screen's position, or -1 when no screen is active.
 	const activeScreenIndex = computed(() => screenIds.value.indexOf(activeScreenId.value));
 	// Whether the flow has no screen left to display.
 	const haveEmptyFlow = computed(() => screenIds.value.length === 0);
@@ -66,9 +70,11 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 
 	// The names of the fields on each screen on show, keyed by screen ID.
 	const screenFieldNamesById = computed(() => {
+		// The field names for each visible screen, keyed by screen ID.
 		const namesByScreen = {};
 
 		for (const screenId of screenIds.value) {
+			// A screen can have no registered fields yet.
 			const fieldNames = screens.value[screenId]?.fields;
 
 			if (fieldNames) {
@@ -82,7 +88,8 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 		return namesByScreen;
 	});
 
-	// The names of the fields on every screen on show, in screen order, without duplicates.
+	// The names of the fields on every visible screen, in screen order, without
+	// duplicates.
 	const screenFieldNames = computed(() => [
 		...new Set(Object.values(screenFieldNamesById.value).flat()),
 	]);
@@ -95,15 +102,17 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 	);
 
 	/**
-	 * Return a screen's ID and label for progress displays. A screen without a
+	 * Returns a screen's ID and label for progress displays. A screen without a
 	 * label uses its ID instead.
 	 *
 	 * @param  {string}  screenId
 	 *     The screen ID.
+	 *
 	 * @returns  {object}
 	 *     The screen ID and its plain-text label.
 	 */
 	function getScreenProgress(screenId) {
+		// A screen without a label falls back to its ID.
 		const screenLabel = unref(screens.value[screenId]?.label);
 
 		return {
@@ -113,7 +122,7 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 	}
 
 	/**
-	 * Register a screen wherever it appears in the default slot.
+	 * Registers a screen wherever it appears in the default slot.
 	 *
 	 * @param  {object}  screen
 	 *     The screen's registration details from form-screen.
@@ -122,7 +131,8 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 	 * @param  {ComputedRef<string | undefined>}  screen.label
 	 *     The concise label used by progress displays and answer summaries.
 	 * @param  {ComputedRef<string | undefined>}  screen.autoAdvance
-	 *     The field name that triggers automatic progression on a direct user change.
+	 *     The field name that triggers automatic progression on a direct user
+	 *     change.
 	 * @param  {ComputedRef<string | undefined>}  screen.autoFocus
 	 *     The field name to focus on entry.
 	 * @param  {object}  screen.element
@@ -140,6 +150,7 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 			};
 		}
 
+		// The screen's record, new or kept from an earlier registration.
 		const screen = screens.value[screenId];
 
 		screen.answerFields ??= {};
@@ -150,8 +161,7 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 		screen.autoFocus = autoFocus;
 		screen.element = element;
 
-		// Insert the screen before the first screen that comes after it in the slot,
-		// so a returning conditional screen takes back its original place.
+		// A returning conditional screen takes back its original slot position.
 		const insertionIndex = screenIds.value.findIndex(
 			(registeredScreenId) => screens.value[registeredScreenId]?.slotOrder > screen.slotOrder,
 		);
@@ -172,27 +182,30 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 	}
 
 	/**
-	 * Remove a screen, preserve its original slot order for later reappearance,
-	 * and choose the nearest remaining screen if the removed screen was active.
+	 * Removes a screen, preserves its slot order for later reappearance, and
+	 * chooses the nearest remaining screen if the removed screen was active.
 	 *
 	 * @param  {string}  screenId
 	 *     The screen ID.
 	 */
 	function unregisterScreen(screenId) {
+		// The index determines the nearest remaining screen after removal.
 		const screenIndex = screenIds.value.indexOf(screenId);
 
 		if (screenIndex === -1) {
 			return;
 		}
 
+		// Only an active screen needs a replacement destination.
 		const wasActive = isCurrentScreen(screenId);
 
 		screenIds.value.splice(screenIndex, 1);
 
+		// The saved screen retains answers if the conditional screen returns.
 		const screen = screens.value[screenId];
 
 		if (screen) {
-			// Keep completion, answer summaries, and slotOrder when a conditional screen reappears.
+			// Keep completion, answers, and slot order for a returning screen.
 			screens.value[screenId] = {
 				answerFields: screen.answerFields,
 				completed: screen.completed,
@@ -206,8 +219,9 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 		}
 
 		// A screen can disappear while its answers are showing in the review
-		// screen; fall back to a neighbouring screen, or close review if none remain.
+		// screen; use a neighbouring screen or close review if none remain.
 		if (isShowingReview.value) {
+			// The next screen takes precedence over the previous screen.
 			const destinationScreenId =
 				screenIds.value[screenIndex] ?? screenIds.value[screenIndex - 1] ?? null;
 
@@ -232,8 +246,9 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 				reason: navigationReasons.CONDITIONAL_RECOVERY,
 			});
 		} else {
-			// The removed screen must not regain focus or navigate when its async work
-			// finishes. Clear the active ID so a later screen becomes the first screen.
+			// Stop the removed screen's async work from moving focus or
+			// navigating when it finishes. Clear the active ID so a later
+			// screen becomes the first screen.
 			invalidatePendingNavigation();
 
 			activeScreenId.value = null;
@@ -241,11 +256,12 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 	}
 
 	/**
-	 * Check whether a screen is currently active.
+	 * Checks whether a screen is currently active.
 	 *
 	 * @param  {string}  screenId
 	 *     The screen ID registered with the flow.
-	 * @returns {boolean}
+	 *
+	 * @returns  {boolean}
 	 *     Whether the screen should render its content.
 	 */
 	function isCurrentScreen(screenId) {
@@ -253,11 +269,12 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 	}
 
 	/**
-	 * Check whether a screen passed validation when moving forward.
+	 * Checks whether a screen passed validation when moving forward.
 	 *
 	 * @param  {string}  screenId
 	 *     The screen ID registered with the flow.
-	 * @returns {boolean}
+	 *
+	 * @returns  {boolean}
 	 *     Whether the screen is complete.
 	 */
 	function isScreenComplete(screenId) {
@@ -265,7 +282,7 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 	}
 
 	/**
-	 * Mark a screen complete after it passes validation when moving forward.
+	 * Marks a screen complete after it passes validation when moving forward.
 	 *
 	 * @param  {string}  screenId
 	 *     The screen ID registered with the flow.
@@ -279,7 +296,7 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 	}
 
 	/**
-	 * Register a field with the form and record which screen owns it, so
+	 * Registers a field with the form and records which screen owns it, so
 	 * final validation can route an error back to its screen even after the
 	 * field's own component unmounts.
 	 *
@@ -291,19 +308,23 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 	 *     The field's label text, or a function that returns it. Read it while
 	 *     rendering, since form-field builds it from its default slot.
 	 * @param  {ComputedRef<unknown>}  field.displayValue
-	 *     The display value available for answer summaries, or undefined when omitted.
+	 *     The display value available for answer summaries, or undefined when
+	 *     omitted.
 	 * @param  {function}  field.answerSummary
 	 *     The field's custom renderer for its answer in a summary, if provided.
+	 *
 	 * @returns  {unknown}
 	 *     Whatever the form returns for the registration, unchanged.
 	 */
 	function registerFlowField(field) {
+		// The form host owns the underlying field registration.
 		const registration = registerField(field);
 
 		if (!isNonEmptyString(activeScreenId.value) || !isNonEmptyString(field.name)) {
 			return registration;
 		}
 
+		// The fields already registered on the active screen.
 		const fieldNames = screens.value[activeScreenId.value]?.fields ?? [];
 
 		if (!fieldNames.includes(field.name)) {
@@ -322,7 +343,7 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 	}
 
 	/**
-	 * Unregister a field from the form and update its screen. A field that
+	 * Unregisters a field from the form and updates its screen. A field that
 	 * disappears from the active screen was renamed or conditionally hidden, so
 	 * it is removed from that screen. A field on a screen the user has left
 	 * keeps its last value, so the review can still show the answer after the
@@ -332,21 +353,24 @@ export default function useFlowScreens({ formHost, navigation, state }) {
 	 *     The name of the field being unregistered.
 	 */
 	function unregisterFlowField(fieldName) {
+		// The visible screen that registered this field.
 		const ownerScreenId = screenIds.value.find((candidate) =>
 			screens.value[candidate]?.fields?.includes(fieldName),
 		);
 
 		if (isNonEmptyString(ownerScreenId)) {
+			// The owning screen's details, which hold the field's answer.
 			const screen = screens.value[ownerScreenId];
 
-			// If this field belongs to the active screen, it's been conditionally
-			// hidden, so we remove it entirely.
+			// A field leaving the active screen was conditionally hidden, so we
+			// remove it entirely.
 			if (ownerScreenId === activeScreenId.value) {
 				screen.fields = screen.fields.filter((name) => name !== fieldName);
 
 				delete screen.answerFields[fieldName];
 			} else {
-				// Otherwise, we keep its last answer.
+				// A field leaving an inactive screen keeps its last answer for
+				// review.
 				const answerField = screen.answerFields?.[fieldName];
 
 				if (answerField) {
