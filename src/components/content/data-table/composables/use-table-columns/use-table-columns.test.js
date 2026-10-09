@@ -294,6 +294,9 @@ describe("useTableColumns", () => {
  *     The table-level cell classes.
  * @param  {boolean}  options.haveActionsSlot
  *     Whether the table has an actions slot.
+ *
+ * @returns  {object}
+ *     Reactive test inputs and the table's column state and actions.
  */
 function createComposable({
 	columns = {},

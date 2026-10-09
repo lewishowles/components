@@ -29,9 +29,14 @@ const pageSize = 10;
  *     A ref containing the controlled table state.
  * @param  {object}  options.totalRows
  *     A ref containing the server result count.
+ *
+ * @returns  {object}
+ *     The current page, page size, visible rows, and total row count.
  */
 export default function useTablePagination(source, enablePagination, options = {}) {
+	// The rows and sort state used to reset and fill each page.
 	const { filteredRows, sortedRows, sortedColumn, sortDirection } = source;
+	// The settings for a table whose pages are controlled by a server.
 	const { isServerMode = ref(false), state = ref(null), totalRows = ref(0) } = options;
 	// The current page of results being viewed.
 	const currentPage = ref(state.value?.page ?? 1);
@@ -59,7 +64,7 @@ export default function useTablePagination(source, enablePagination, options = {
 		currentPage.value = 1;
 	});
 
-	// Reflect externally controlled server page changes in the pagination model.
+	// Keep the current page aligned with externally controlled server state.
 	watch(
 		() => state.value?.page,
 		(page) => {
@@ -69,12 +74,13 @@ export default function useTablePagination(source, enablePagination, options = {
 		},
 	);
 
-	// Report pagination changes through the single controlled server state model.
+	// Report page changes through the controlled server state.
 	watch(currentPage, (page) => {
 		if (!isServerMode.value) {
 			return;
 		}
 
+		// Preserve the other fields when sending a new page to the server.
 		const currentState = state.value ?? {};
 
 		if (currentState.page === page) {
@@ -99,13 +105,16 @@ export default function useTablePagination(source, enablePagination, options = {
 		void sortedColumn.value;
 		void sortDirection.value;
 
+		// The rows to display or slice for this page.
 		const rows = sortedRows.value;
 
 		if (!enablePagination.value) {
 			return rows;
 		}
 
+		// The first row index on the current page.
 		const start = (currentPage.value - 1) * itemsPerPage.value;
+		// The exclusive end index for the current page.
 		const end = start + itemsPerPage.value;
 
 		return rows.slice(start, end);

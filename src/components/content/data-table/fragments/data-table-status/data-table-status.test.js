@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import DataTableStatus from "./data-table-status.vue";
 
+// Mount the live status region with default table state.
 const mount = createMount(DataTableStatus);
 
 describe("data-table-status", () => {

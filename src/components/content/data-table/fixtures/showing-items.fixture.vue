@@ -7,14 +7,19 @@
 </template>
 
 <script setup>
+/**
+ * Test the table's range and total item displays.
+ */
 import DataTable from "@/components/content/data-table/data-table.vue";
 
+// The movie columns displayed beside the item count.
 const columns = {
 	title: { label: "Title", primary: true },
 	release_year: { label: "Release year" },
 	box_office: { label: "Box office ($m)" },
 };
 
+// The movie rows used to check the displayed item range.
 const data = [
 	{
 		id: "2e644b4b-51e8-4519-ab31-d9a37e2d0434",

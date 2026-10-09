@@ -3,6 +3,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { ref } from "vue";
 import DataTableColumns from "./data-table-columns.vue";
 
+// The configurable columns shown by the visibility control.
 const columnDefinitions = ref({
 	title: {
 		label: "Title",
@@ -18,6 +19,7 @@ const columnDefinitions = ref({
 	},
 });
 
+// The same columns with an automatically added, fixed actions column.
 const columnDefinitionsWithAutoActions = ref({
 	...columnDefinitions.value,
 	actions: {
@@ -27,8 +29,11 @@ const columnDefinitionsWithAutoActions = ref({
 	},
 });
 
+// The initially visible columns in the test table.
 const modelValue = { title: true, release_year: true };
+// The parent table state supplied to the column control.
 const global = { provide: { "data-table": { columnDefinitions } } };
+// Mount the column control with the default visibility state.
 const mount = createMount(DataTableColumns, { global, props: { modelValue } });
 
 describe("data-table-columns", () => {

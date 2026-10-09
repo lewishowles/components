@@ -96,6 +96,9 @@ describe("useTablePagination", () => {
  *
  * @param  {number}  count
  *     How many rows to create.
+ *
+ * @returns  {object[]}
+ *     Rows identified by their zero-based index.
  */
 function createRows(count) {
 	return Array.from({ length: count }, (_, id) => ({ id }));
@@ -116,6 +119,9 @@ function createRows(count) {
  *     Whether the table is externally controlled.
  * @param  {object|null}  options.state
  *     The controlled table state.
+ *
+ * @returns  {object}
+ *     Reactive test inputs and the table's pagination state.
  */
 function createComposable({ rows = [], enabled = true, serverMode = false, state = null } = {}) {
 	const filteredRows = ref(rows);

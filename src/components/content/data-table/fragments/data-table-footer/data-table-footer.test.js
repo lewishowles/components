@@ -2,7 +2,9 @@ import { createDeepMount, createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import DataTableFooter from "./data-table-footer.vue";
 
+// Mount the footer without rendering its child components.
 const mount = createMount(DataTableFooter);
+// Mount the footer with real children for visible content assertions.
 const deepMount = createDeepMount(DataTableFooter);
 
 describe("data-table-footer", () => {

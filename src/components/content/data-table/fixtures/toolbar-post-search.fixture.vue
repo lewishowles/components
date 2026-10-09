@@ -16,6 +16,9 @@
 </template>
 
 <script setup>
+/**
+ * Test toolbar controls beside a filter shown after search.
+ */
 import { provide, ref } from "vue";
 
 import DataTableToolbar from "@/components/content/data-table/fragments/data-table-toolbar/data-table-toolbar.vue";
@@ -23,7 +26,7 @@ import FormButtonGroup from "@/components/form/form-button-group/form-button-gro
 
 // The post-search control's selected option.
 const resultFilter = ref("Favourites");
-// Keeps the configuration control present, so the toolbar renders both clusters.
+// Keep the settings control present beside the search and filter controls.
 const haveTableName = ref(true);
 
 provide("data-table", {
@@ -34,6 +37,9 @@ provide("data-table", {
 		title: { label: "Title", first: true, last: false, sortable: true },
 		release_year: { label: "Release year", first: false, last: true, sortable: true },
 	}),
+	/**
+	 * Keep the fixture independent of the table's density state.
+	 */
 	updateTableDensityOptions: () => {},
 });
 

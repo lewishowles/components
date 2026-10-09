@@ -3,10 +3,12 @@ import { describe, expect, test } from "vite-plus/test";
 import { ref } from "vue";
 import DataTableToolbar from "./data-table-toolbar.vue";
 
+// Mount a toolbar whose table can store settings under a stable name.
 const mountWithName = createMount(DataTableToolbar, {
 	global: { provide: { "data-table": { haveTableName: ref(true) } } },
 });
 
+// Mount a toolbar whose table cannot store named settings.
 const mountWithoutName = createMount(DataTableToolbar, {
 	global: { provide: { "data-table": { haveTableName: ref(false) } } },
 });

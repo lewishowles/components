@@ -3,6 +3,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { nextTick, ref } from "vue";
 import DataTableDensity from "./data-table-density.vue";
 
+// The parent table state supplied to the density control in tests.
 const global = {
 	provide: {
 		"data-table": {
@@ -13,6 +14,7 @@ const global = {
 	},
 };
 
+// Mount the density control with the shared table state.
 const mount = createMount(DataTableDensity, { global });
 
 describe("data-table-density", () => {

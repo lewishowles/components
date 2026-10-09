@@ -22,6 +22,9 @@ import { useStorage } from "@vueuse/core";
  *     A ref of the table-level cell classes.
  * @param  {object}  options.haveActionsSlot
  *     A ref of whether the consumer declared an #actions slot.
+ *
+ * @returns  {object}
+ *     The column definitions, visibility, density, and class helpers.
  */
 export default function useTableColumns({
 	columns,
@@ -32,16 +35,14 @@ export default function useTableColumns({
 }) {
 	// Our user-selected table density from the fragment component.
 	const tableDensity = ref(null);
-	// Our available table density options, as provided by the `data-table-density`
-	// sub-component. This means we can provide slots for their labels, without
-	// having to know what those available densities are from this component.
+	// Density choices received from the control, so this composable doesn't
+	// need to know which densities exist. Custom label slots use them.
 	const tableDensityOptions = ref([]);
 	// Our user-selected column visibility.
 	const columnVisibility = ref({});
 
-	// The user's stored column-visibility preference for the current table. Each
-	// useStorage ref is tied to one key, so a name change creates a new one and
-	// this variable must hold whichever one is in use.
+	// The stored visibility preference for the current table name. A new name
+	// uses a different storage key, so this ref changes with the name.
 	let userColumnVisibility = ref({});
 
 	// Switch to the matching stored column-visibility preference whenever the
@@ -75,26 +76,24 @@ export default function useTableColumns({
 	// Keep cells readable in narrow containers by default.
 	const baseCellClasses = computed(() => cn("min-w-32", cellClasses.value));
 
-	// A list of columns to display in the table, taking into account validation,
-	// and containing the relevant data. We base these columns on those provided by
-	// the user, which means that any column not configured will not be displayed by
-	// default.
+	// The configured columns the table can show. A column hidden by
+	// configuration is left out, while one hidden by the user's preference
+	// stays, marked as hidden, so its visibility checkbox can turn it back on.
 	const columnDefinitions = computed(() => {
+		// Definitions used to render headings, cells, and column controls.
 		const definitions = {};
 
 		for (const columnKey of keys(columns.value)) {
+			// The user's settings for this column, if any.
 			const userConfiguration = columns.value[columnKey] || {};
-			// If this column is hidden by configuration, we don't add it at all.
+			// A configured hidden column is absent from the table and controls.
 			const hiddenByConfiguration = getPathValue(userConfiguration, "hidden") === true;
 
 			if (hiddenByConfiguration) {
 				continue;
 			}
 
-			// However, if this column is hidden by the user's preferences, we want
-			// to add it (as that preference may change, and we want to show the
-			// checkbox), but we want to mark it as hidden.
-
+			// Whether the saved preference hides this configurable column.
 			const hiddenByPreference = columnVisibility.value[columnKey] === false;
 
 			definitions[columnKey] = {
@@ -108,14 +107,14 @@ export default function useTableColumns({
 			};
 		}
 
-		// An explicit `actions` entry in the raw prop opts out of the automatic
-		// column, even when that entry is hidden and so never reaches `definitions`.
+		// An explicit `actions` entry prevents an automatic column, even when
+		// that entry is hidden from the table.
 		const haveConfiguredActionsColumn =
 			isNonEmptyObject(columns.value) &&
 			Object.prototype.hasOwnProperty.call(columns.value, "actions");
 
-		// With an `#actions` slot but no column configured for it, append the column
-		// here so consumers don't repeat its fixed settings on every table.
+		// Add an actions column for a slot without a configured column, so
+		// users don't have to repeat its fixed settings on every table.
 		if (haveActionsSlot.value && !haveConfiguredActionsColumn) {
 			definitions.actions = {
 				label: "Actions",
@@ -130,9 +129,7 @@ export default function useTableColumns({
 			};
 		}
 
-		// After we determine which columns are present, we need to determine which
-		// column is first and which is last, as columns may have been removed or
-		// re-ordered by configuration.
+		// Mark the first and last remaining columns after hiding or reordering.
 		const columnKeys = keys(definitions);
 
 		if (columnKeys.length > 0) {
@@ -146,6 +143,7 @@ export default function useTableColumns({
 	// Our column definitions, limited to those that are visible.
 	const visibleColumnDefinitions = computed(() => {
 		return keys(columnDefinitions.value).reduce((definitions, columnKey) => {
+			// The column to keep when it is visible.
 			const column = columnDefinitions.value[columnKey];
 
 			if (column.visible) {
@@ -173,10 +171,13 @@ export default function useTableColumns({
 			return;
 		}
 
+		// The initial visibility state for configured columns.
 		const visibility = {};
 
 		for (const columnKey of keys(columns.value)) {
+			// The user's settings for this column, if any.
 			const userConfiguration = columns.value[columnKey] || {};
+			// A configured hidden column has no visibility choice.
 			const hiddenByConfiguration = getPathValue(userConfiguration, "hidden") === true;
 
 			if (hiddenByConfiguration) {
@@ -200,17 +201,23 @@ export default function useTableColumns({
 	 *
 	 * @param  {object}  column
 	 *     The column definition.
+	 *
+	 * @returns  {string}
+	 *     The merged classes for the column heading.
 	 */
 	function getHeadingClasses(column) {
 		return cn(baseHeadingClasses.value, column.columnClasses, column.headingClasses);
 	}
 
 	/**
-	 * Merge table-level and column-level cell classes, with column-level classes
-	 * taking precedence.
+	 * Merge the table and column cell classes, with column classes taking
+	 * precedence.
 	 *
 	 * @param  {object}  column
 	 *     The column definition.
+	 *
+	 * @returns  {string}
+	 *     The merged classes for the column cells.
 	 */
 	function getCellClasses(column) {
 		return cn(
@@ -226,14 +233,16 @@ export default function useTableColumns({
 	 *
 	 * @param  {string}  columnKey
 	 *     The column key to retrieve the label for.
+	 *
+	 * @returns  {string|undefined}
+	 *     The column label when a definition exists.
 	 */
 	function getColumnLabel(columnKey) {
 		return columnDefinitions.value[columnKey]?.label;
 	}
 
 	/**
-	 * Update our local table density options, which allows us to provide slots to
-	 * overwrite the labels, particularly useful for translation.
+	 * Keep density options for label slots that can be translated.
 	 *
 	 * @param  {Array}  options
 	 *     The available density options.

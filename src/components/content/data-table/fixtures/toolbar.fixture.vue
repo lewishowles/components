@@ -7,9 +7,13 @@
 </template>
 
 <script setup>
+/**
+ * Test toolbar controls with reactive parent settings.
+ */
 import DataTableToolbar from "@/components/content/data-table/fragments/data-table-toolbar/data-table-toolbar.vue";
 import { computed, provide, ref } from "vue";
 
+// Parent settings that the fixture can change during a test.
 const props = defineProps({
 	/**
 	 * Whether the table has a name, controlling display options visibility.
@@ -27,12 +31,13 @@ const props = defineProps({
 	},
 });
 
+// The columns available to the toolbar's visibility control.
 const columnDefinitions = ref({
 	title: { label: "Title", first: true, last: false, sortable: true },
 	release_year: { label: "Release year", first: false, last: true, sortable: true },
 });
 
-// Reactive wrapper so the toolbar and its children re-render when the prop changes.
+// Keep the toolbar and its children current when the prop changes.
 const haveTableName = computed(() => props.haveTableName);
 
 provide("data-table", {
@@ -40,9 +45,13 @@ provide("data-table", {
 	tableName: ref("movies"),
 	searchPlaceholder: ref("Search movies"),
 	columnDefinitions,
+	/**
+	 * Keep the test fixture independent of the table's density state.
+	 */
 	updateTableDensityOptions: () => {},
 });
 
+// The toolbar inputs forwarded from the fixture's own props.
 const toolbarProps = computed(() => ({
 	tableDensityOptions: ["compact", "standard", "relaxed"],
 	columnVisibility: { title: true, release_year: true },

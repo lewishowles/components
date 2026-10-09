@@ -271,6 +271,9 @@
 </template>
 
 <script setup>
+/**
+ * Render table rows with sorting, selection, and overflow controls.
+ */
 import { computed, inject, ref, useId, useSlots, watchEffect } from "vue";
 import { useResizeObserver, useScroll } from "@vueuse/core";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
@@ -354,6 +357,9 @@ watchEffect(() => {
  * Whether the user has provided a caption. The table checks this on every
  * render, because a caption added or removed after the table first appears
  * changes how the caption and the scroll region are labelled.
+ *
+ * @returns  {boolean}
+ *     Whether the caption slot has content.
  */
 function hasCaption() {
 	return isNonEmptySlot(slots.caption);
@@ -364,6 +370,9 @@ function hasCaption() {
  * table can be focused so keyboard users can scroll it, and becomes a named
  * region when a caption or overflow label is available. Called during each
  * render, because the caption slot can change after the table first appears.
+ *
+ * @returns  {object}
+ *     The current focus and naming attributes.
  */
 function getScrollRegionAttributes() {
 	if (!isOverflowing.value) {
@@ -389,19 +398,26 @@ function getScrollRegionAttributes() {
  *
  * @param  {object}  column
  *     The column definition to check.
+ *
+ * @returns  {boolean}
+ *     Whether the heading should offer sorting.
  */
 function isColumnSortable(column) {
 	return enableSort.value && column.sortable;
 }
 
 /**
- * Describe the current sort and the next action for a column's sort button.
- * The sort-instruction slot can replace this text for translation.
+ * Describe a column's current sort and next action. The sort-instruction slot
+ * can replace this text for translation.
  *
  * @param  {string}  columnKey
  *     The key of the column to describe.
+ *
+ * @returns  {string}
+ *     The current sort state and next action for the column.
  */
 function getSortInstruction(columnKey) {
+	// The direction of this column's current sort, if any.
 	const direction = getColumnSortDirection(columnKey);
 
 	if (direction === null) {

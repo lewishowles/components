@@ -11,7 +11,7 @@ import DataTableCardControls from "./data-table-card-controls.vue";
  *     Changes to the table state for a test.
  *
  * @returns  {object}
- *     The shared table state, including spies for its actions, and the mounted controls.
+ *     The shared state, action spies, and mounted controls.
  */
 function mountControls(overrides = {}) {
 	const state = {
@@ -39,6 +39,12 @@ function mountControls(overrides = {}) {
 	state.toggleAllRows = vi.fn();
 
 	const host = defineComponent({
+		/**
+		 * Provide table state to the controls inside a test host.
+		 *
+		 * @returns  {Function}
+		 *     The render function for the controls.
+		 */
 		setup() {
 			provide("data-table", state);
 

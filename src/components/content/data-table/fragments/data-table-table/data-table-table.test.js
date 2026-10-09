@@ -14,6 +14,9 @@ const sampleRow = { id: "123", title: "Toy Story", release_year: "1995" };
  *     The original row passed by a consumer.
  * @param  {object}  cells
  *     The column keys and display values to render.
+ *
+ * @returns  {object}
+ *     A row with the fields the table fragment expects.
  */
 function makeRow(raw, cells = raw) {
 	return {
@@ -30,6 +33,9 @@ function makeRow(raw, cells = raw) {
  *     The text used when no heading slot is provided.
  * @param  {object}  options
  *     Column settings that differ from the default.
+ *
+ * @returns  {object}
+ *     The heading settings used by the table fragment.
  */
 function makeColumn(label, options = {}) {
 	return { label, first: true, last: true, sortable: true, ...options };
@@ -40,6 +46,9 @@ function makeColumn(label, options = {}) {
  *
  * @param  {object}  options
  *     State overrides and user slots for the test.
+ *
+ * @returns  {object}
+ *     The table state and mounted fragment.
  */
 function mountTable(options = {}) {
 	const context = {
@@ -93,6 +102,12 @@ function mountTable(options = {}) {
 	);
 
 	const host = defineComponent({
+		/**
+		 * Provide table state to the fragment inside a test host.
+		 *
+		 * @returns  {Function}
+		 *     The render function for the table fragment.
+		 */
 		setup() {
 			provide("data-table", context);
 

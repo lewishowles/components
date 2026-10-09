@@ -34,6 +34,9 @@
 </template>
 
 <script setup>
+/**
+ * Show the current page, selected count, and table feedback.
+ */
 // The current page, kept in sync with the table's pagination.
 const currentPage = defineModel({
 	type: Number,

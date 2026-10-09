@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate data-table usage.
+// Data-table reference details for documentation and CLI examples.
 export const dataTableMetadata = {
 	name: "data-table",
 	category: "content",

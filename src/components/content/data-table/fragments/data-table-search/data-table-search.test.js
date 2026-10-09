@@ -3,12 +3,14 @@ import { describe, expect, test } from "vite-plus/test";
 import { nextTick, ref } from "vue";
 import DataTableSearch from "./data-table-search.vue";
 
+// The search placeholder supplied by the parent table.
 const global = {
 	provide: {
 		"data-table": { searchPlaceholder: "Search movies by title or year of release" },
 	},
 };
 
+// Mount the search control with the parent table's placeholder.
 const mount = createMount(DataTableSearch, { global });
 
 describe("data-table-search", () => {

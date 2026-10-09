@@ -19,8 +19,11 @@
 </template>
 
 <script setup>
-// This fixture shows the table's selection, state and update counts on the page, so a test can
-// check that changing the table's width between cards and columns keeps state and emits nothing.
+/**
+ * Show selection, state, and update counts while the table changes width.
+ * The test checks that the card and column layouts preserve state without
+ * emitting any update.
+ */
 import { ref, watch } from "vue";
 import DataTable from "@/components/content/data-table/data-table.vue";
 
@@ -46,7 +49,7 @@ const pageTwo = [
 const data = ref(pageOne);
 // The pretend server never fails, so the table shows no error.
 const error = ref(null);
-// The pretend server answers straight away, so the table never shows its loading state.
+// The pretend server answers at once, so loading never appears.
 const loading = ref(false);
 // The keys of the selected rows.
 const selection = ref([]);
@@ -56,10 +59,10 @@ const state = ref({ page: 1, itemsPerPage: 2, sort: null, filters: { search: "" 
 const stateUpdateCount = ref(0);
 // How many times the table has sent a selection update.
 const selectionUpdateCount = ref(0);
-// The total row count a real server would report, so pagination offers more than one page.
+// The reported total gives the table more than one page.
 const totalRows = 20;
 
-// Swaps in the matching rows when the table asks for another page, as a server would.
+// Swap in the requested page's rows when the table changes page.
 watch(
 	() => state.value.page,
 	(page) => {

@@ -83,7 +83,6 @@ const lint = lintConfig([vueLint, comments], {
 				"src/assets/**",
 				"src/cli/**",
 				"src/components/chart/**",
-				"src/components/content/data-table/**",
 				"src/components/content/none-found/**",
 				"src/components/content/relative-date/**",
 				"src/components/content/searchable-list/**",

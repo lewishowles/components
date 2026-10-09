@@ -8,6 +8,9 @@ import useTableSort, { sortDirections } from "./use-table-sort.js";
  *
  * @param  {object}  values
  *     A map of column key to that column's sortable content.
+ *
+ * @returns  {object}
+ *     An internal row with sortable content for each supplied column.
  */
 function createRow(values) {
 	const content = {};
@@ -34,6 +37,9 @@ function createRow(values) {
  *     Whether server mode is active.
  * @param  {object|null}  options.stateValue
  *     The initial controlled server state.
+ *
+ * @returns  {object}
+ *     Reactive test inputs and the table's sorting state and actions.
  */
 function createComposable({
 	rows = [],

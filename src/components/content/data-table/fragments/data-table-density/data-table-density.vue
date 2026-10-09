@@ -20,6 +20,9 @@
 </template>
 
 <script setup>
+/**
+ * Let users choose and store the table's display density.
+ */
 import { inject, ref, toValue, watch } from "vue";
 import { isFunction } from "@lewishowles/helpers/general";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
@@ -30,6 +33,7 @@ const tableDensity = defineModel({
 	type: String,
 });
 
+// The table identity and callback used to share its density options.
 const { tableName: providedTableName, updateTableDensityOptions } = inject("data-table", {});
 
 // The user's stored density preference for the current table. Each useStorage
@@ -78,6 +82,7 @@ function setTableDensity(density) {
 		return;
 	}
 
+	// Only the density choices shown by this control can be stored.
 	const isValidDensity = tableDensityOptions.value.map((option) => option.value).includes(density);
 
 	if (!isValidDensity) {

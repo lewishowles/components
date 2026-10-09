@@ -393,6 +393,9 @@ describe("useTableSelection", () => {
  *     The internal id for the row.
  * @param  {object}  raw
  *     The raw row data.
+ *
+ * @returns  {object}
+ *     An internal row with its ID and original data.
  */
 function createRow(id, raw = { id }) {
 	return { configuration: { id }, raw };
@@ -416,6 +419,9 @@ function createRow(id, raw = { id }) {
  *     The initial model value.
  * @param  {boolean}  options.serverMode
  *     Whether server selection behaviour is active.
+ *
+ * @returns  {object}
+ *     Reactive test inputs and the table's selection state and actions.
  */
 function createComposable(options = {}) {
 	const { rows = [], data = rows, enabled = true, rowKey = "id", serverMode = false } = options;

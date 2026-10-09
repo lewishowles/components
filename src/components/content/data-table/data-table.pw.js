@@ -11,16 +11,19 @@ import SortableContentFixture from "./fixtures/sortable-content.fixture.vue";
 import ToolbarFixture from "./fixtures/toolbar.fixture.vue";
 import ToolbarPostSearchFixture from "./fixtures/toolbar-post-search.fixture.vue";
 
+// The columns used by the table examples.
 const columns = {
 	title: { label: "Title", primary: true },
 	release_year: { label: "Release year" },
 	box_office: { label: "Box office ($m)" },
 };
 
-// A device name long enough to overflow the table even at the wide 40rem width, so the overflow tests check scrolling rather than the card layout.
+// This device name overflows the table at 40rem, so tests exercise scrolling
+// rather than the card layout.
 const longDeviceName =
 	"LaptopWithAnUnbrokenNameThatExtendsPastTheWidthOfTheTableAndKeepsGoingForAnotherLongSection";
 
+// The films shown in the table examples.
 const data = [
 	{
 		id: "2e644b4b-51e8-4519-ab31-d9a37e2d0434",
@@ -54,6 +57,7 @@ const data = [
 	},
 ];
 
+// Additional films for paging and overflow tests.
 const extendedData = [
 	...data,
 	{
@@ -121,10 +125,12 @@ const extendedData = [
 // Mount data-table with sensible defaults for testing.
 const mountDataTable = createMount(DataTable, { props: { data, columns } });
 
-// Mount data-table without merged defaults, for tests that need a clean column order.
+// Mount without merged defaults to check the configured column order.
 const mountDataTableRaw = createMount(DataTable);
 
+// A toolbar mount with its default controls.
 const mountDataTableToolbar = createMount(ToolbarFixture);
+// A toolbar mount with search controls after its content.
 const mountDataTableToolbarWithPostSearch = createMount(ToolbarPostSearchFixture);
 
 test.describe("data-table", () => {
@@ -149,8 +155,11 @@ test.describe("data-table", () => {
 
 		await setTableWidth(page, "30rem");
 
+		// The table whose narrow layout is checked.
 		const table = page.getByTestId("data-table-table");
+		// The row whose narrow layout is checked.
 		const row = page.getByTestId("data-table-row");
+		// The first heading in the narrow table.
 		const titleHeading = heading(page, 0);
 
 		await expect(table).toHaveCSS("display", "block");
@@ -197,8 +206,11 @@ test.describe("data-table", () => {
 		});
 		await setTableWidth(page, "30rem");
 
+		// The card sorting control.
 		const cardSort = page.getByRole("combobox", { name: "Order films by" });
+		// The card sort direction control.
 		const direction = page.getByTestId("data-table-card-sort-direction");
+		// The card select-all checkbox.
 		const cardSelectAll = page.getByTestId("data-table-card-select-all-rows").locator("input");
 
 		await expect(direction).toHaveCount(0);
@@ -262,7 +274,9 @@ test.describe("data-table", () => {
 
 		await setTableWidth(page, "30rem");
 
+		// The table inside the horizontal scroll region.
 		const table = page.getByTestId("data-table-table");
+		// The named region that contains the table.
 		const scrollRegion = page.getByRole("region", { name: "Device comparison table" });
 
 		await expect(table).toHaveCSS("display", "table");
@@ -272,6 +286,7 @@ test.describe("data-table", () => {
 		await expect(page.getByTestId("data-table-field-label").first()).toBeHidden();
 		await expect(page.getByTestId("data-table-card-controls")).toBeHidden();
 
+		// The measured widths of the region and table.
 		const widths = await scrollRegion.evaluate((element) => ({
 			client: element.clientWidth,
 			scroll: element.scrollWidth,
@@ -291,9 +306,13 @@ test.describe("data-table", () => {
 		await searchInput(page).fill("film");
 		await selectPage(page, 2);
 
+		// The displayed card width state.
 		const state = page.getByTestId("data-table-card-width-state");
+		// The displayed card selection state.
 		const selection = page.getByTestId("data-table-card-width-selection");
+		// The count of card width state updates.
 		const stateUpdates = page.getByTestId("data-table-card-width-state-updates");
+		// The count of card selection updates.
 		const selectionUpdates = page.getByTestId("data-table-card-width-selection-updates");
 
 		await expect(state).toContainText('"page":2');
@@ -301,9 +320,13 @@ test.describe("data-table", () => {
 		await expect(state).toContainText('"column":"title"');
 		await expect(selection).toContainText('"uuid":"server-a"');
 
+		// The card width state before resizing.
 		const stateBeforeResize = await state.textContent();
+		// The card selection before resizing.
 		const selectionBeforeResize = await selection.textContent();
+		// The width update count before resizing.
 		const stateUpdatesBeforeResize = await stateUpdates.textContent();
+		// The selection update count before resizing.
 		const selectionUpdatesBeforeResize = await selectionUpdates.textContent();
 
 		await setTableWidth(page, "30rem");
@@ -334,8 +357,10 @@ test.describe("data-table", () => {
 
 		await setTableWidth(page, "30rem");
 
+		// The column headers in the table.
 		const headerCells = page.locator('thead [role="columnheader"]');
 
+		// The visible body cells in the table.
 		const bodyCells = page
 			.getByTestId("data-table-row")
 			.locator('[role="cell"], [role="rowheader"]');
@@ -371,6 +396,7 @@ test.describe("data-table", () => {
 
 			await setTableWidth(page, "30rem");
 
+			// The row that shows loading progress.
 			const loadingRow = page.getByTestId("data-table-loading-row");
 
 			await expect(loadingRow).toHaveCSS("display", "block");
@@ -400,6 +426,7 @@ test.describe("data-table", () => {
 
 			await setTableWidth(page, "30rem");
 
+			// The row that shows the table error.
 			const errorRow = page.getByTestId("data-table-error-row");
 
 			await expect(errorRow).toHaveCSS("display", "block");
@@ -460,7 +487,9 @@ test.describe("data-table", () => {
 				},
 			});
 
+			// The indicators for horizontal overflow.
 			const scrollIndicators = page.getByTestId("data-table-scroll-indicators");
+			// The region that scrolls horizontally.
 			const scrollRegion = page.getByTestId("data-table-scroll-region");
 
 			await expect(scrollIndicators).not.toHaveClass(/show-left/);
@@ -506,6 +535,7 @@ test.describe("data-table", () => {
 
 			await setTableWidth(page, "40rem");
 
+			// The named region that contains the device table.
 			const scrollRegion = page.getByRole("region", { name: "Device table" });
 
 			await expect(scrollRegion).toBeVisible();
@@ -515,6 +545,7 @@ test.describe("data-table", () => {
 				await getTextLineCount(rowCell(page, 0, 1).getByTestId("data-table-field-value")),
 			).toBe(1);
 
+			// The measured size and scroll position of the table region.
 			const metrics = await scrollRegion.evaluate((element) => ({
 				clientWidth: element.clientWidth,
 				documentWidth: document.documentElement.scrollWidth,
@@ -532,6 +563,7 @@ test.describe("data-table", () => {
 			mount,
 			page,
 		}) => {
+			// The accessible name for the overflow region.
 			const overflowLabel = "Scrollable device table";
 
 			await mountDataTableRaw(mount, {
@@ -548,6 +580,7 @@ test.describe("data-table", () => {
 
 			await setTableWidth(page, "40rem");
 
+			// The region that carries the overflow label.
 			const scrollRegion = page.getByRole("region", { name: overflowLabel });
 
 			await expect(scrollRegion).toBeVisible();
@@ -572,6 +605,7 @@ test.describe("data-table", () => {
 
 			await setTableWidth(page, "40rem");
 
+			// The wrapper that scrolls the wide table.
 			const scrollWrapper = page.getByTestId("data-table").locator(".overflow-x-auto");
 
 			await expect(scrollWrapper).toHaveAttribute("tabindex", "0");
@@ -602,7 +636,9 @@ test.describe("data-table", () => {
 
 			await setTableWidth(page, "12rem");
 
+			// The sortable description heading.
 			const descriptionHeading = heading(page, 1).getByTestId("data-table-sort");
+			// A description cell whose order is checked.
 			const descriptionCell = rowCell(page, 0, 1);
 
 			await expect(descriptionHeading).toHaveClass(/min-w-0/);
@@ -640,16 +676,23 @@ test.describe("data-table", () => {
 				slots: { actions: '<button type="button">View</button>' },
 			});
 
+			// The index of the appended actions column.
 			const actionsColumnIndex = Object.keys(columns).length;
+			// The actions column heading.
 			const actionHeading = heading(page, actionsColumnIndex);
+			// The heading next to the actions column.
 			const adjacentHeading = heading(page, actionsColumnIndex - 1);
+			// A cell in the actions column.
 			const actionCell = rowCell(page, 0, actionsColumnIndex);
+			// The cell next to the actions cell.
 			const adjacentCell = rowCell(page, 0, actionsColumnIndex - 1);
 
+			// The measured width of the actions heading.
 			const actionHeadingWidth = await actionHeading.evaluate(
 				(element) => element.getBoundingClientRect().width,
 			);
 
+			// The measured width of the adjacent heading.
 			const adjacentHeadingWidth = await adjacentHeading.evaluate(
 				(element) => element.getBoundingClientRect().width,
 			);
@@ -676,6 +719,7 @@ test.describe("data-table", () => {
 				},
 			});
 
+			// The heading for the appended actions column.
 			const actionHeading = heading(page, Object.keys(columns).length);
 
 			await expect(actionHeading).toContainText("Row actions");
@@ -703,7 +747,9 @@ test.describe("data-table", () => {
 		test("column headings have scope='col'", async ({ mount, page }) => {
 			await mountDataTable(mount);
 
+			// The headings displayed in the table.
 			const headings = page.getByTestId("data-table-heading");
+			// The number of displayed headings.
 			const count = await headings.count();
 
 			for (let i = 0; i < count; i++) {
@@ -720,6 +766,7 @@ test.describe("data-table", () => {
 		});
 
 		test("a label can be provided to the search input", async ({ mount, page }) => {
+			// The custom label for the search input.
 			const label = "Find a character";
 
 			await mountDataTable(mount, { slots: { "search-label": label } });
@@ -730,6 +777,7 @@ test.describe("data-table", () => {
 		});
 
 		test("a placeholder can be provided to the search input", async ({ mount, page }) => {
+			// The custom placeholder for the search input.
 			const placeholder = "Enter a character name or movie to begin";
 
 			await mountDataTable(mount, { props: { searchPlaceholder: placeholder } });
@@ -968,6 +1016,7 @@ test.describe("data-table", () => {
 				},
 			});
 
+			// The first table heading after sorting.
 			const titleHeading = heading(page, 0);
 
 			await expect(page.getByTestId("data-table-sort")).toHaveCount(0);
@@ -1208,6 +1257,7 @@ test.describe("data-table", () => {
 			await expect(page.getByTestId("data-table-select-all-rows")).toBeVisible();
 			await expect(page.getByTestId("data-table-select-row")).toHaveCount(5);
 
+			// The number of row selection controls.
 			const count = await page.getByTestId("data-table-select-row").count();
 
 			for (let i = 0; i < count; i++) {
@@ -1220,6 +1270,7 @@ test.describe("data-table", () => {
 
 			await selectAll(page).click();
 
+			// The number of row selection controls.
 			const count = await page.getByTestId("data-table-select-row").count();
 
 			for (let i = 0; i < count; i++) {
@@ -1233,6 +1284,7 @@ test.describe("data-table", () => {
 			await selectAll(page).click();
 			await selectAll(page).click();
 
+			// The number of row selection controls.
 			const count = await page.getByTestId("data-table-select-row").count();
 
 			for (let i = 0; i < count; i++) {
@@ -1263,6 +1315,7 @@ test.describe("data-table", () => {
 
 			await expect(selectAll(page)).not.toBeChecked();
 
+			// The number of row selection controls.
 			const count = await page.getByTestId("data-table-select-row").count();
 
 			for (let i = 0; i < count; i++) {
@@ -1280,6 +1333,7 @@ test.describe("data-table", () => {
 
 			await rowCheckbox(page, 0).click();
 
+			// Whether the select-all control is partly selected.
 			const isIndeterminate = await selectAll(page).evaluate((el) => el.indeterminate);
 
 			expect(isIndeterminate).toBe(true);
@@ -1291,6 +1345,7 @@ test.describe("data-table", () => {
 		}) => {
 			await mountDataTable(mount, { props: { enableSelection: true } });
 
+			// Whether the select-all control is partly selected.
 			const isIndeterminate = await selectAll(page).evaluate((el) => el.indeterminate);
 
 			expect(isIndeterminate).toBe(false);
@@ -1304,6 +1359,7 @@ test.describe("data-table", () => {
 
 			await selectAll(page).click();
 
+			// Whether the select-all control is partly selected.
 			const isIndeterminate = await selectAll(page).evaluate((el) => el.indeterminate);
 
 			expect(isIndeterminate).toBe(false);
@@ -1363,17 +1419,24 @@ test.describe("data-table fragments", () => {
 			await page.setViewportSize({ width: 1200, height: 800 });
 			await mountDataTableToolbarWithPostSearch(mount);
 
+			// The search control used for alignment.
 			const searchControl = page.getByTestId("data-table-search");
+			// The button group used for alignment.
 			const buttonGroup = page.getByTestId("form-button-group");
+			// The bounds of the search control.
 			const searchBounds = await searchControl.boundingBox();
+			// The bounds of the button group.
 			const buttonGroupBounds = await buttonGroup.boundingBox();
 
 			expect(searchBounds).not.toBeNull();
 			expect(buttonGroupBounds).not.toBeNull();
 			expect(buttonGroupBounds.width).toBeGreaterThan(0);
 
+			// The bottom edge of the search control.
 			const searchBottom = searchBounds.y + searchBounds.height;
+			// The bottom edge of the button group.
 			const buttonGroupBottom = buttonGroupBounds.y + buttonGroupBounds.height;
+			// The difference between the controls' bottom edges.
 			const bottomEdgeDifference = Math.abs(searchBottom - buttonGroupBottom);
 
 			expect(bottomEdgeDifference).toBeLessThanOrEqual(2);
@@ -1381,72 +1444,91 @@ test.describe("data-table fragments", () => {
 	});
 });
 
-// --- Locator helpers ---
-
 /**
- * The nth column heading element.
+ * Locate the nth column heading.
  *
  * @param  {object}  page
  * @param  {number}  n
+ *
+ * @returns  {object}
+ *     The requested heading locator.
  */
 function heading(page, n) {
 	return page.getByTestId("data-table-heading").nth(n);
 }
 
 /**
- * The nth cell in the flat cell list (across all rows).
+ * Locate the nth cell across all rows.
  *
  * @param  {object}  page
  * @param  {number}  n
+ *
+ * @returns  {object}
+ *     The requested cell locator.
  */
 function cell(page, n) {
 	return page.getByTestId("data-table-cell").nth(n);
 }
 
 /**
- * A specific cell by row and column index.
+ * Locate a cell by row and column index.
  *
  * @param  {object}  page
  * @param  {number}  row
  * @param  {number}  col
+ *
+ * @returns  {object}
+ *     The cell locator at the requested row and column.
  */
 function rowCell(page, row, col) {
 	return page.getByTestId("data-table-row").nth(row).getByTestId("data-table-cell").nth(col);
 }
 
 /**
- * The search input element.
+ * Locate the search input.
  *
  * @param  {object}  page
+ *
+ * @returns  {object}
+ *     The search input locator.
  */
 function searchInput(page) {
 	return page.getByTestId("data-table-search-input").locator("input");
 }
 
 /**
- * The select-all checkbox input.
+ * Locate the select-all checkbox input.
  *
  * @param  {object}  page
+ *
+ * @returns  {object}
+ *     The select-all input locator.
  */
 function selectAll(page) {
 	return page.getByTestId("data-table-select-all-rows").locator("input");
 }
 
 /**
- * The checkbox input for the nth data row.
+ * Locate the checkbox input for the nth data row.
  *
  * @param  {object}  page
  * @param  {number}  n
+ *
+ * @returns  {object}
+ *     The requested row checkbox locator.
  */
 function rowCheckbox(page, n) {
 	return page.getByTestId("data-table-select-row").nth(n).locator("input");
 }
 
 /**
- * The checkbox input for the nth column visibility toggle.
+ * Locate the checkbox input for the nth column visibility toggle.
  *
  * @param  {object}  page
  * @param  {number}  n
+ *
+ * @returns  {object}
+ *     The requested column checkbox locator.
  */
 function columnCheckbox(page, n) {
 	return page.getByTestId("data-table-columns-checkbox").nth(n).locator("input");
@@ -1468,9 +1550,13 @@ async function setTableWidth(page, width) {
  * Count the layout lines occupied by the visible text in a locator.
  *
  * @param  {object}  locator
+ *
+ * @returns  {Promise<number>}
+ *     The number of rendered text lines.
  */
 async function getTextLineCount(locator) {
 	return locator.evaluate((element) => {
+		// The first text node in the locator.
 		const textNode = [...element.childNodes].find(
 			(node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim(),
 		);
@@ -1479,6 +1565,7 @@ async function getTextLineCount(locator) {
 			return 0;
 		}
 
+		// The range used to measure rendered text lines.
 		const range = document.createRange();
 
 		range.selectNodeContents(textNode);
@@ -1486,8 +1573,6 @@ async function getTextLineCount(locator) {
 		return range.getClientRects().length;
 	});
 }
-
-// --- Interaction helpers ---
 
 /**
  * Sort the table by the column with the given title.

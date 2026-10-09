@@ -15,10 +15,15 @@
 </template>
 
 <script setup>
+/**
+ * Show the table title and introduction when their slots have content.
+ */
 import { computed, inject, useSlots } from "vue";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 
+// The heading level chosen by the parent table.
 const { headingLevel } = inject("data-table", { headingLevel: "h2" });
+// The user's slots determine whether either header section appears.
 const slots = useSlots();
 // Whether a title has been provided.
 const haveTitle = computed(() => isNonEmptySlot(slots["table-title"]));

@@ -7,9 +7,13 @@ import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { getPathValue } from "@lewishowles/helpers/object";
 import { defineComponent, h, nextTick, ref } from "vue";
 
+// A film row used by the table tests.
 const sampleRow = { id: "123", title: "Toy Story", release_year: "1995" };
+// The data provided to table mounts by default.
 const defaultProps = { data: [sampleRow] };
+// A shallow mount with the sample row.
 const mount = createMount(DataTable, { props: defaultProps });
+// A deep mount for tests that inspect child content.
 const deepMount = createDeepMount(DataTable, { props: defaultProps });
 
 describe("data-table", () => {
@@ -70,7 +74,7 @@ describe("data-table", () => {
 		test.each(["client", "server"])(
 			"Keeps toolbar controls when %s data becomes empty",
 			async (mode) => {
-				// Start with rows to verify that filtering preserves the existing controls.
+				// Start with rows to check that filtering keeps the controls.
 				const wrapper = deepMount({
 					props: {
 						mode,
@@ -86,7 +90,7 @@ describe("data-table", () => {
 					},
 				});
 
-				// The toolbar must stay mounted as results disappear and return.
+				// Keep the toolbar mounted as results disappear and return.
 				const toolbar = wrapper.get('[data-test="data-table-toolbar"]').element;
 
 				await wrapper.setProps({ data: [], totalRows: 0 });
@@ -122,7 +126,7 @@ describe("data-table", () => {
 		);
 
 		test("Shows a custom empty message and hides the toolbar when it has nothing to show", () => {
-			// Empty tables retain the same toolbar visibility condition as populated tables.
+			// Empty and populated tables use the same toolbar visibility rule.
 			const wrapper = deepMount({
 				props: { data: [], enableSearch: false },
 				slots: { "no-data-message": "No matching records." },
@@ -190,11 +194,23 @@ describe("data-table", () => {
 
 		test("forwards a caption slot added after mount and removes it again", async () => {
 			const host = defineComponent({
+				/**
+				 * Keep the caption state available to the rendered table.
+				 *
+				 * @returns  {object}
+				 *     The caption state used by the render function.
+				 */
 				setup() {
 					const showCaption = ref(false);
 
 					return { showCaption };
 				},
+				/**
+				 * Render the table with the current caption slot.
+				 *
+				 * @returns  {object}
+				 *     The table node with its current slot content.
+				 */
 				render() {
 					return h(
 						DataTable,
@@ -754,6 +770,15 @@ describe("data-table", () => {
 			});
 
 			test("should defer to a column searchableContentCallback if defined", () => {
+				/**
+				 * Supply searchable text for the title column.
+				 *
+				 * @param  {string}  columnKey
+				 *     The column whose search value is requested.
+				 *
+				 * @returns  {string|undefined}
+				 *     The title search value when this is the title column.
+				 */
 				const searchableContentCallback = (columnKey) => {
 					if (columnKey === "title") {
 						return "abcdef";
@@ -1025,6 +1050,16 @@ describe("data-table", () => {
 /**
  * Ensure that the given instance has a row containing the specified key and
  * value.
+ *
+ * @param  {object}  vm
+ *     The mounted table instance to inspect.
+ * @param  {string}  key
+ *     The column key to find.
+ * @param  {unknown}  value
+ *     The expected cell value.
+ *
+ * @returns  {object}
+ *     The assertion for the matching row.
  */
 function expectToHaveRowWith(vm, key, value) {
 	const row = vm.internalData.find((row) => getPathValue(row, `content.${key}.content`) === value);

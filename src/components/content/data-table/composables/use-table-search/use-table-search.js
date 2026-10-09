@@ -5,16 +5,21 @@ import { getPathValue, isNonEmptyObject } from "@lewishowles/helpers/object";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 
 /**
- * Manage searching for the data table: the current query, whether a search is
- * active, and the rows that match it. A column opts out of search with
- * `searchable: false`, or provides its own matcher with `searchCallback`.
+ * Manage the table query and matching rows. A column can opt out with
+ * `searchable: false` or use a custom `searchCallback` matcher.
  *
  * @param  {object}  internalData
  *     A ref of the table's internalised rows.
  * @param  {object}  columns
- *     A ref of the column configuration, used to honour per-column search rules.
+ *     A ref of the columns and their search rules.
+ * @param  {object}  options
+ *     Settings for a table whose search is controlled by a server.
+ *
+ * @returns  {object}
+ *     The matching rows, current query, and whether a query is active.
  */
 export default function useTableSearch(internalData, columns, options = {}) {
+	// The server settings used to read and report the current query.
 	const { isServerMode = ref(false), state = ref(null) } = options;
 
 	// The current search query, as provided by the search sub-component.
@@ -28,7 +33,7 @@ export default function useTableSearch(internalData, columns, options = {}) {
 	// searching.
 	const haveSearchQuery = computed(() => isNonEmptyString(searchQuery.value));
 
-	// Our internal data, filtered to those rows matching any current search term.
+	// The rows matching the current query across searchable columns.
 	const filteredRows = computed(() => {
 		if (isServerMode.value) {
 			return internalData.value;
@@ -42,19 +47,23 @@ export default function useTableSearch(internalData, columns, options = {}) {
 			return internalData.value;
 		}
 
+		// The case-insensitive query used by the default matcher.
 		const searchTerm = searchQuery.value.toLowerCase();
 
 		return internalData.value.reduce((rows, row) => {
+			// The cells available to match in this row.
 			const rowContent = getPathValue(row, "content");
 
 			if (!isNonEmptyObject(rowContent)) {
 				return rows;
 			}
 
+			// Whether any searchable cell in the row matches the query.
 			const includesTerm = Object.entries(rowContent).some(([columnKey, cell]) => {
 				// Only columns with an explicit definition are searched. Within
 				// those, `searchable: false` opts a column out.
 				const columnDefined = columnKey in (columns.value ?? {});
+				// A configured column can opt out of search matching.
 				const searchableColumn = columnDefined && columns.value[columnKey]?.searchable !== false;
 
 				// If this column isn't searchable, we don't need to check it.
@@ -62,6 +71,7 @@ export default function useTableSearch(internalData, columns, options = {}) {
 					return false;
 				}
 
+				// The normalised text prepared for this cell's search.
 				const searchableContent = getPathValue(cell, "configuration.searchable");
 				// If the column has a custom search callback, use that over our
 				// default match rule.
@@ -79,8 +89,7 @@ export default function useTableSearch(internalData, columns, options = {}) {
 				return isNonEmptyString(searchableContent) && searchableContent.includes(searchTerm);
 			});
 
-			// If we find the term in the searchable columns of this row, we add it
-			// to our list of rows to display.
+			// Add a row when one of its searchable columns matches the query.
 			if (includesTerm) {
 				rows.push(row);
 			}
@@ -95,7 +104,9 @@ export default function useTableSearch(internalData, columns, options = {}) {
 			return;
 		}
 
+		// The controlled state whose search filter will be updated.
 		const currentState = state.value ?? {};
+		// Preserve any filters unrelated to the current search query.
 		const currentFilters = currentState.filters ?? {};
 
 		if (currentState.page === 1 && currentFilters.search === value) {
@@ -117,6 +128,7 @@ export default function useTableSearch(internalData, columns, options = {}) {
 				return;
 			}
 
+			// The query reflected in the search input after an external update.
 			const nextQuery = isNonEmptyString(value) ? value : "";
 
 			if (nextQuery !== searchQuery.value) {

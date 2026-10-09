@@ -3,22 +3,36 @@
 </template>
 
 <script setup>
+/**
+ * Test extra searchable content supplied by a column callback.
+ */
 import DataTable from "@/components/content/data-table/data-table.vue";
 
-// Returns "buzz lightyear" as extra searchable content for the Toy Story row,
-// allowing the test to verify the search matches on the callback value.
+/**
+ * Add "buzz lightyear" to the Toy Story row's searchable content.
+ *
+ * @param  {string}  columnKey
+ *     The column being searched.
+ * @param  {object}  rowData
+ *     The row supplied to the table.
+ *
+ * @returns  {string|undefined}
+ *     The extra search text for Toy Story's title column.
+ */
 function searchableContentCallback(columnKey, rowData) {
 	if (columnKey === "title" && rowData.title === "Toy Story") {
 		return "buzz lightyear";
 	}
 }
 
+// The title column supplies extra text for search matching.
 const columns = {
 	title: { label: "Title", primary: true, searchableContentCallback },
 	release_year: { label: "Release year" },
 	box_office: { label: "Box office ($m)" },
 };
 
+// The movie rows used to check callback-based searching.
 const data = [
 	{
 		id: "2e644b4b-51e8-4519-ab31-d9a37e2d0434",

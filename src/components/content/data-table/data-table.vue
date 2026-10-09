@@ -119,6 +119,9 @@
 </template>
 
 <script setup>
+/**
+ * Display data as a configurable table with search, sorting, and pagination.
+ */
 import { isNonEmptyArray } from "@lewishowles/helpers/array";
 import { computed, provide, ref, toRef, useSlots, watchEffect } from "vue";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
@@ -138,6 +141,7 @@ import useTableSearch from "./composables/use-table-search/use-table-search.js";
 import useTableSelection from "./composables/use-table-selection/use-table-selection.js";
 import useTableSort from "./composables/use-table-sort/use-table-sort.js";
 
+// The table's data, controls, and display options.
 const props = defineProps({
 	/**
 	 * The data to display in the table, modified by the `columns`
@@ -202,10 +206,9 @@ const props = defineProps({
 	},
 
 	/**
-	 * Whether to enable the table sort. When enabled, columns marked as
-	 * sortable (the default) can be ordered ascending or descending. While
-	 * sorting is off, the table ignores any sort in its state and never
-	 * changes it.
+	 * Whether to enable sorting. Columns are sortable unless marked otherwise,
+	 * and can be ordered ascending or descending. While sorting is off, the
+	 * table ignores any sort in its state and never changes it.
 	 */
 	enableSort: {
 		type: Boolean,
@@ -273,9 +276,9 @@ const props = defineProps({
 	},
 
 	/**
-	 * A short phrase describing what the table shows, for example "Recent orders"
-	 * or "Team members", so screen reader users can identify the scrollable
-	 * region when the table has no visible caption.
+	 * A short phrase describing the table, such as "Recent orders" or "Team
+	 * members". When no caption is visible, it gives screen reader users a name
+	 * for the scrollable region.
 	 */
 	overflowLabel: {
 		type: String,
@@ -319,6 +322,7 @@ const selection = defineModel({
 	type: Array,
 });
 
+// The slots that supply table content and labels.
 const slots = useSlots();
 // Whether the table delegates data management to the consumer.
 const isServerMode = computed(() => props.mode === "server");
@@ -352,7 +356,7 @@ const errorMessage = computed(() => {
 	return "Unable to load data.";
 });
 
-// A reference to the toolbar, allowing us to focus its search input when needed.
+// The toolbar, used to focus its search input.
 const dataTableToolbar = ref(null);
 // Whether a name has been provided for this table.
 const haveTableName = computed(() => isNonEmptyString(props.name));
@@ -360,6 +364,7 @@ const haveTableName = computed(() => isNonEmptyString(props.name));
 // of the slot's output for individual rows.
 const haveActionsSlot = computed(() => typeof slots.actions === "function");
 
+// Warn during development when server mode lacks data required by the table.
 watchEffect(() => {
 	if (!import.meta.env.DEV || !isServerMode.value) {
 		return;
@@ -428,7 +433,7 @@ const { filteredRows, searchQuery } = useTableSearch(internalData, toRef(props, 
 	state,
 });
 
-// Column sorting: the sort state, the sorted rows, and the sort-control helpers.
+// The sort state, sorted rows, and controls for changing their order.
 const {
 	getColumnSortDirection,
 	getSortIcon,
@@ -478,6 +483,9 @@ const { currentPage, itemsPerPage, paginatedRows, rowCount } = useTablePaginatio
  * status and footer slots stay with this component. The template calls this on
  * every render, so slots added or removed after the table first appears are
  * passed through.
+ *
+ * @returns  {string[]}
+ *     The slot names forwarded to the table fragment.
  */
 function getTableSlotNames() {
 	// The table slots that do not depend on the configured columns.

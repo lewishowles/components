@@ -86,6 +86,15 @@ describe("useTableData", () => {
 
 			let receivedRow;
 
+			/**
+			 * Read the raw row's city for searchable content.
+			 *
+			 * @param  {object}  row
+			 *     The unchanged row supplied to the table.
+			 *
+			 * @returns  {string}
+			 *     The city used for search matching.
+			 */
 			const searchSource = (row) => {
 				receivedRow = row;
 
@@ -161,6 +170,15 @@ describe("useTableData", () => {
 
 			let receivedRow;
 
+			/**
+			 * Read the raw row's population for sorting.
+			 *
+			 * @param  {object}  row
+			 *     The unchanged row supplied to the table.
+			 *
+			 * @returns  {number}
+			 *     The population used as the sort value.
+			 */
 			const sortSource = (row) => {
 				receivedRow = row;
 
@@ -236,6 +254,15 @@ describe("useTableData", () => {
 
 			let receivedRow;
 
+			/**
+			 * Read the raw row's city for display.
+			 *
+			 * @param  {object}  row
+			 *     The unchanged row supplied to the table.
+			 *
+			 * @returns  {string}
+			 *     The city displayed in the table cell.
+			 */
 			const source = (row) => {
 				receivedRow = row;
 
@@ -265,6 +292,9 @@ describe("useTableData", () => {
  *     Whether the table delegates search to the consumer.
  * @param  {object}  options.columns
  *     The column configuration.
+ *
+ * @returns  {object}
+ *     Reactive test inputs and the table's normalised rows.
  */
 function createComposable({ data = [], columns = {}, isServerMode = false } = {}) {
 	const dataRef = ref(data);

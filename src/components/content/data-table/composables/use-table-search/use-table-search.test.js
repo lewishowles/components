@@ -125,6 +125,9 @@ describe("useTableSearch", () => {
  *
  * @param  {object}  values
  *     A map of column key to that column's searchable content.
+ *
+ * @returns  {object}
+ *     An internal row with searchable content for each supplied column.
  */
 function createRow(values) {
 	const content = {};
@@ -145,6 +148,9 @@ function createRow(values) {
  *     The internalised rows to search.
  * @param  {object}  options.columns
  *     The column configuration.
+ *
+ * @returns  {object}
+ *     Reactive test inputs and the table's search state.
  */
 function createComposable({ rows = [], columns = {} } = {}) {
 	const internalData = ref(rows);

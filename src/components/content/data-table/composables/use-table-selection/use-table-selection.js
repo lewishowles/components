@@ -24,6 +24,9 @@ import { getRawRow, getRowId } from "@/components/content/data-table/utilities/r
  *     A ref reflecting whether rows are externally controlled.
  * @param  {object}  options.rowKey
  *     A ref containing the raw row property path used as stable identity.
+ *
+ * @returns  {object}
+ *     The selected rows, counts, checkbox state, and selection action.
  */
 export default function useTableSelection(
 	internalData,
@@ -32,6 +35,7 @@ export default function useTableSelection(
 	enableSelection,
 	options = {},
 ) {
+	// Whether selection uses stable server keys and which raw field holds them.
 	const { isServerMode = ref(false), rowKey = ref("id") } = options;
 	// The internal row IDs bound to selection checkboxes.
 	const selectedRowIds = ref([]);
@@ -46,22 +50,30 @@ export default function useTableSelection(
 	 *
 	 * @param  {object}  rawRow
 	 *     The row data provided to the table.
+	 *
+	 * @returns  {string|number|null}
+	 *     The configured raw key, or null when it is missing.
 	 */
 	function getRawSelectionKey(rawRow) {
+		// The raw field whose value identifies this selected row.
 		const key = getPathValue(rawRow, rowKey.value, null);
 
 		return key === null || key === undefined ? null : key;
 	}
 
 	/**
-	 * Get the selection key for an internal row. Server rows use the configured
-	 * raw value because internal row IDs are regenerated when a page is normalised.
+	 * Identify an internal row for selection. Server rows use the raw key
+	 * because normalising a page regenerates internal row IDs.
 	 *
 	 * @param  {object}  row
 	 *     The standardised row data.
+	 *
+	 * @returns  {string|number|null}
+	 *     The stable raw key or the row's internal ID.
 	 */
 	function getSelectionKey(row) {
 		if (isServerMode.value) {
+			// The stable key carried by the original server row.
 			const rowKeyValue = getRawSelectionKey(getRawRow(row));
 
 			if (rowKeyValue !== null) {
@@ -94,12 +106,14 @@ export default function useTableSelection(
 	 */
 	function restoreCurrentPageCheckboxes(rows) {
 		if (!isServerMode.value) {
+			// The raw keys already selected through the table's model.
 			const selectedKeys = new Set(
 				(isNonEmptyArray(selection.value) ? selection.value : [])
 					.map((row) => getRawSelectionKey(row))
 					.filter((key) => key !== null),
 			);
 
+			// The current page's internal IDs that match the selected raw rows.
 			const rowIds = rows
 				.filter((row) => selectedKeys.has(getRawSelectionKey(getRawRow(row))))
 				.map((row) => getRowId(row));
@@ -109,12 +123,16 @@ export default function useTableSelection(
 			return;
 		}
 
+		// The selected server rows, updated with current page instances.
 		const nextSelectedRows = new Map(selectedRowsByKey.value);
 
+		// Whether a selected row's raw data changed on this page.
 		let selectedRowsChanged = false;
 
 		for (const row of rows) {
+			// The stable identity used across server pages.
 			const key = getSelectionKey(row);
+			// The current raw data for this server row.
 			const rawRow = getRawRow(row);
 
 			if (nextSelectedRows.has(key) && nextSelectedRows.get(key) !== rawRow) {
@@ -143,6 +161,7 @@ export default function useTableSelection(
 			return [...selectedRowsByKey.value.values()];
 		}
 
+		// The internal rows whose checkboxes are currently selected.
 		const internalRows = internalData.value.filter((row) =>
 			selectedRowIds.value.includes(getRowId(row)),
 		);
@@ -185,8 +204,8 @@ export default function useTableSelection(
 		return selectedRowCount.value === arrayLength(filteredRows.value);
 	});
 
-	// Whether the select-all checkbox should be indeterminate (some, but not all,
-	// rows selected).
+	// Whether some rows are selected, but not every row matching the current
+	// search.
 	const selectAllIndeterminate = computed(
 		() =>
 			(isServerMode.value ? visibleSelectedRowCount.value : selectedRowCount.value) > 0 &&
@@ -205,10 +224,13 @@ export default function useTableSelection(
 			return;
 		}
 
+		// The checked internal IDs on the current server page.
 		const selectedIds = new Set(rowIds);
+		// Keep selections from other server pages while changing this page.
 		const nextSelectedRows = new Map(selectedRowsByKey.value);
 
 		for (const row of internalData.value) {
+			// The stable key used to retain selection across pages.
 			const key = getSelectionKey(row);
 
 			if (selectedIds.has(getRowId(row))) {
@@ -221,6 +243,7 @@ export default function useTableSelection(
 		selectedRowsByKey.value = nextSelectedRows;
 	}
 
+	// Carry checkbox changes into the selected server rows.
 	watch(selectedRowIds, updateSelectedRowsFromCurrentPage);
 
 	/**
@@ -230,9 +253,11 @@ export default function useTableSelection(
 	 *     The externally provided selected rows.
 	 */
 	function updateSelectedServerRows(modelSelection) {
+		// Only rows with valid stable keys can remain selected in server mode.
 		const nextSelectedRows = new Map();
 
 		for (const row of isNonEmptyArray(modelSelection) ? modelSelection : []) {
+			// The stable identity of this externally selected row.
 			const key = getRawSelectionKey(row);
 
 			if (key !== null) {
@@ -240,8 +265,9 @@ export default function useTableSelection(
 			}
 		}
 
-		// An empty or missing model with nothing selected is already in step, and
-		// replacing the map would send the parent an empty selection it didn't ask for.
+		// With nothing selected and an empty or missing model, the two already
+		// agree. Replacing the map here would send the parent an empty
+		// selection it didn't ask for.
 		if (nextSelectedRows.size === 0 && selectedRowsByKey.value.size === 0) {
 			return;
 		}
@@ -284,6 +310,7 @@ export default function useTableSelection(
 		{ immediate: true },
 	);
 
+	// Restore checkbox state when the current page's rows change.
 	watch(internalData, restoreCurrentPageCheckboxes, { immediate: true });
 
 	// If all rows are now selected, and `selectAllRows` is not, we check it. If
@@ -297,13 +324,15 @@ export default function useTableSelection(
 	});
 
 	/**
-	 * Select, or deselect, all individual rows depending on the current state of
-	 * the `selectAllRows` checkbox. We perform this action as part of a function
-	 * to separate the display of whether all rows are selected from the intention
-	 * to select or deselect all rows.
+	 * Select or deselect rows when the select-all control changes. Selecting
+	 * picks every row that matches the current search, across all pages, and
+	 * deselecting clears the whole selection. In server mode, both only affect
+	 * the current page. The checkbox's own state only shows whether every row
+	 * is selected, so the request to change them all is handled here.
 	 */
 	function toggleAllRows() {
 		if (isServerMode.value) {
+			// The current page's rows affected by the select-all control.
 			const visibleRowIds = filteredRows.value.map((row) => getRowId(row));
 
 			if (selectAllRows.value) {

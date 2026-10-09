@@ -87,6 +87,9 @@
 </template>
 
 <script setup>
+/**
+ * Group the table's search, column, and density controls.
+ */
 import { computed, inject, ref } from "vue";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 
@@ -94,6 +97,7 @@ import DataTableColumns from "@/components/content/data-table/fragments/data-tab
 import DataTableDensity from "@/components/content/data-table/fragments/data-table-density/data-table-density.vue";
 import DataTableSearch from "@/components/content/data-table/fragments/data-table-search/data-table-search.vue";
 
+// Whether settings can be stored under a stable table name.
 const { haveTableName } = inject("data-table", {});
 
 defineProps({

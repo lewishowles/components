@@ -2,14 +2,13 @@ import { computed, ref, watch } from "vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { sortByProperty } from "@lewishowles/helpers/array";
 
-// The directions a column can be sorted in. The values double as the `aria-sort`
-// token for the sorted column.
+// The directions a column can be sorted in. Each value is also the sorted
+// column's `aria-sort` value.
 export const sortDirections = { ASCENDING: "ascending", DESCENDING: "descending" };
 
 /**
- * Manage column sorting for the data table: which column is sorted and in which
- * direction, the resulting sorted rows, and the helpers that describe the sort
- * state to the table.
+ * Manage the table's sorted column and direction, sorted rows, and helpers that
+ * describe the sort state.
  *
  * @param  {object}  filteredRows
  *     A ref of the rows to sort, already filtered by any search.
@@ -18,20 +17,25 @@ export const sortDirections = { ASCENDING: "ascending", DESCENDING: "descending"
  * @param  {object}  options
  *     Optional settings for the sort.
  * @param  {object}  options.enabled
- *     A ref of whether sorting is turned on. While it is off, no column counts as
- *     sorted, rows keep their given order, and the table never writes a sort to
- *     the state. Defaults to on.
+ *     A ref indicating whether sorting is on. While off, no column is sorted,
+ *     rows keep their given order, and the table never writes a sort to state.
+ *     Defaults to on.
  * @param  {object}  options.isServerMode
- *     A ref of whether the server sorts the rows. When it does, rows are returned
- *     unsorted and sort changes are written to the state instead.
+ *     A ref indicating whether the server sorts rows. If so, rows stay in their
+ *     given order and sort changes are written to state instead.
  * @param  {object}  options.state
- *     A ref of the table state. Its sort sets the starting sort, and in server
- *     mode it receives every sort change.
+ *     A ref of table state. Its sort sets the starting sort; in server mode, it
+ *     receives every sort change.
+ *
+ * @returns  {object}
+ *     The sorted rows, sort state, and actions used by the table.
  */
 export default function useTableSort(filteredRows, columnDefinitions, options = {}) {
+	// The sort settings supplied by the parent table.
 	const { enabled = ref(true), isServerMode = ref(false), state = ref(null) } = options;
-	// The column the user or state last chose to sort by. It is kept while sorting
-	// is turned off, so the same sort comes back when sorting is turned on again.
+	// The column the user or state last chose to sort by. It's kept while
+	// sorting is off, so the same sort comes back when sorting is turned on
+	// again.
 	const selectedColumn = ref(state.value?.sort?.column ?? null);
 	// The column currently sorted. When null, rows are shown in their provided
 	// order, which is always the case while sorting is turned off.
@@ -39,7 +43,7 @@ export default function useTableSort(filteredRows, columnDefinitions, options = 
 	// The direction the sorted column is sorted in.
 	const sortDirection = ref(state.value?.sort?.direction ?? sortDirections.ASCENDING);
 
-	// The sort held in the server state. It is ignored while sorting is turned off.
+	// The server's sort, ignored whenever table sorting is off.
 	const serverSort = computed(() => {
 		return enabled.value && isServerMode.value ? state.value?.sort : null;
 	});
@@ -120,8 +124,10 @@ export default function useTableSort(filteredRows, columnDefinitions, options = 
 			return;
 		}
 
+		// The controlled state whose sort and page will be updated together.
 		const currentState = state.value ?? {};
 
+		// The sort to request from the server, or none when sorting is off.
 		const nextSort =
 			sortedColumn.value === null
 				? null
@@ -130,7 +136,7 @@ export default function useTableSort(filteredRows, columnDefinitions, options = 
 		state.value = { ...currentState, page: 1, sort: nextSort };
 	}
 
-	// Keep local sort refs aligned with externally controlled server state changes.
+	// Match local sort refs to externally controlled server changes.
 	watch(
 		() => state.value?.sort,
 		(sort) => {
@@ -150,6 +156,9 @@ export default function useTableSort(filteredRows, columnDefinitions, options = 
 	 *
 	 * @param  {string}  columnKey
 	 *     The key of the column to check.
+	 *
+	 * @returns  {string|null}
+	 *     The active sort direction, or null for another column.
 	 */
 	function getColumnSortDirection(columnKey) {
 		return columnKey === activeSortedColumn.value ? activeSortDirection.value : null;
@@ -160,6 +169,9 @@ export default function useTableSort(filteredRows, columnDefinitions, options = 
 	 *
 	 * @param  {string}  columnKey
 	 *     The key of the column to check.
+	 *
+	 * @returns  {string|null}
+	 *     The matching sort icon name, or null for another column.
 	 */
 	function getSortIcon(columnKey) {
 		if (activeSortedColumn.value !== columnKey) {

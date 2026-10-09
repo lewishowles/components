@@ -26,9 +26,13 @@
 </template>
 
 <script setup>
+/**
+ * Announce changes to sorting, search results, and selection.
+ */
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { computed, ref, watch } from "vue";
 
+// The table state used to choose the current announcement.
 const props = defineProps({
 	/**
 	 * Whether the table can be sorted. A sort announcement is cleared when
@@ -107,7 +111,7 @@ const props = defineProps({
 
 // The kinds of change the status region can announce.
 const statusTypes = { SORT: "sort", SEARCH: "search", SELECTION: "selection" };
-// The most recent kind of change, which decides what the status region reads out.
+// The latest change that the status region announces.
 const statusType = ref(null);
 
 // The announcement to show, with a sort announcement dropped once sorting is

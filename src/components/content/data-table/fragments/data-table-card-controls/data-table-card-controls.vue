@@ -41,6 +41,9 @@
 </template>
 
 <script setup>
+/**
+ * Show selection and sorting controls for the card layout.
+ */
 import { computed, inject } from "vue";
 
 // The card controls use the same state and actions as the table headings.
@@ -56,18 +59,29 @@ const {
 	visibleColumnDefinitions,
 } = inject("data-table");
 
-// The visible columns that can be sorted, offered as options in the sort select.
+// The sortable columns offered in the card layout's sort select.
 const sortableColumns = computed(() =>
 	Object.entries(visibleColumnDefinitions.value)
 		.filter(([, column]) => column.sortable)
 		.map(([value, column]) => ({ label: column.label, value })),
 );
 
-// The column chosen in the sort select, which is empty until the table has been sorted.
-// Choosing the column that is already sorted does nothing, because `sortColumn` would
-// reverse its direction instead.
+// The selected sort column stays empty until sorting begins. Re-selecting the
+// current column does nothing, since `sortColumn` would reverse its direction.
 const selectedSortColumn = computed({
+	/**
+	 * Read the currently sorted column for the select.
+	 *
+	 * @returns  {string}
+	 *     The selected column key, or an empty string before sorting.
+	 */
 	get: () => sortedColumn.value ?? "",
+	/**
+	 * Sort by a different column without reversing the current direction.
+	 *
+	 * @param  {string}  columnKey
+	 *     The selected column key.
+	 */
 	set: (columnKey) => {
 		if (columnKey && columnKey !== sortedColumn.value) {
 			sortColumn(columnKey);

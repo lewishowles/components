@@ -30,10 +30,14 @@
 </template>
 
 <script setup>
+/**
+ * Let users search the table and clear the current query.
+ */
 import { computed, inject, ref } from "vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 
+// The placeholder supplied by the parent table.
 const { searchPlaceholder } = inject("data-table", {});
 
 // The current search query.

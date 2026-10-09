@@ -3,6 +3,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { nextTick, ref } from "vue";
 import DataTableHeader from "./data-table-header.vue";
 
+// Mount the header with default table settings.
 const mount = createMount(DataTableHeader);
 
 describe("data-table-header", () => {

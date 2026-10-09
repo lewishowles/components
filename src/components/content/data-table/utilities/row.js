@@ -14,6 +14,9 @@ import { isNumber } from "@lewishowles/helpers/number";
  *
  * @param  {object}  row
  *     The standardised row data.
+ *
+ * @returns  {string|number|null}
+ *     The row's assigned ID, or null when it is missing.
  */
 export function getRowId(row) {
 	return getPathValue(row, "configuration.id", null);
@@ -25,21 +28,27 @@ export function getRowId(row) {
  *
  * @param  {object}  row
  *     The standardised row data.
+ *
+ * @returns  {object|null}
+ *     The original row, or null when it is missing.
  */
 export function getRawRow(row) {
 	return getPathValue(row, "raw", null);
 }
 
 /**
- * The display content for a column within a row, as a string. Non-string,
- * non-numeric content becomes an empty string.
+ * Return a row's display value, or an empty string for unsupported content.
  *
  * @param  {object}  row
  *     The standardised row data.
  * @param  {string}  columnKey
  *     The key for the column.
+ *
+ * @returns  {string|number|boolean}
+ *     The cell's display value, or an empty string for other content.
  */
 export function getRowContent(row, columnKey) {
+	// The value held by the requested display cell.
 	const cell = row?.content?.[columnKey]?.content;
 
 	if (!isNonEmptyString(cell) && !isNumber(cell) && typeof cell !== "boolean") {
