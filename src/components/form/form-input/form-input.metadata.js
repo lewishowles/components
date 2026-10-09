@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-input usage.
+// Metadata for documentation and CLI examples of form-input.
 export const formInputMetadata = {
 	name: "form-input",
 	category: "form",

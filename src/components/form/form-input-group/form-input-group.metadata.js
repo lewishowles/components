@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-input-group usage.
+// Metadata for documentation and CLI examples of form-input-group.
 export const formInputGroupMetadata = {
 	name: "form-input-group",
 	category: "form",

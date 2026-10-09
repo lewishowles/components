@@ -101,6 +101,7 @@ import FormPrefix from "@/components/form/fragments/form-prefix/form-prefix.vue"
 import FormSuffix from "@/components/form/fragments/form-suffix/form-suffix.vue";
 import FormSupplementary from "@/components/form/fragments/form-supplementary/form-supplementary.vue";
 
+// The public settings used to render this component.
 const props = defineProps({
 	/**
 	 * Any ID to apply to this field. If an ID is not provided, one will be
@@ -156,9 +157,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * A list of suggestions to display to the user as they type, rendered
-	 * as a datalist linked to this input. Users can select from the list or
-	 * ignore it and enter their own value.
+	 * Suggestions shown as a datalist while the user types. Users can select a
+	 * suggestion or enter their own value.
 	 */
 	suggestions: {
 		type: Array,
@@ -166,8 +166,10 @@ const props = defineProps({
 	},
 });
 
+// The slots used to decide which optional content is present.
 const slots = useSlots();
 
+// The value bound with `v-model`.
 const model = defineModel({
 	type: String,
 });
@@ -177,6 +179,7 @@ const inputElement = useTemplateRef("inputElement");
 // An ID linking the input to its datalist when suggestions are provided.
 const datalistId = useId();
 
+// The shared IDs and description state for this input.
 const { inputId, introductionId, errorId, describedBy, haveIntroduction, haveHelp, haveError } =
 	useFormField({ id: props.id });
 

@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-field usage.
+// Metadata for documentation and CLI examples of form-field.
 export const formFieldMetadata = {
 	name: "form-field",
 	category: "form",

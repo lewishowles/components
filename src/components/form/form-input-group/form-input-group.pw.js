@@ -21,7 +21,9 @@ test.describe("form-input-group", () => {
 			slots: { default: "Access level" },
 		});
 
+		// The mounted input group.
 		const formInputGroup = page.getByTestId("form-input-group");
+		// The group legend, which is the first label.
 		const legend = formInputGroup.getByTestId("form-label").first();
 
 		await expect(formInputGroup).toHaveAccessibleName("Access level");

@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-combo-box usage.
+// Metadata for documentation and CLI examples of form-combo-box.
 export const formComboBoxMetadata = {
 	name: "form-combo-box",
 	category: "form",

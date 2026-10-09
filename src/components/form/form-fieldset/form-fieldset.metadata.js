@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-fieldset usage.
+// Metadata for documentation and CLI examples of form-fieldset.
 export const formFieldsetMetadata = {
 	name: "form-fieldset",
 	category: "form",

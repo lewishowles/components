@@ -2,6 +2,7 @@ import { createDeepMount, createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import FormFieldset from "./form-fieldset.vue";
 
+// Mount the fieldset with child components stubbed.
 const mount = createMount(FormFieldset);
 // Deep mount renders child components fully, needed for layoutClasses tests
 // that assert against the inner form-layout's real DOM.

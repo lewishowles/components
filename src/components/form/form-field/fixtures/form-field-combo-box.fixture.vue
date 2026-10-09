@@ -18,12 +18,16 @@
 </template>
 
 <script setup>
+/**
+ * Exercise combo box validation inside a form field.
+ */
 // The wrapper validates the selected option value, not the visible query text.
 const options = [
 	{ id: "person-42", name: "Avery Lane" },
 	{ id: "person-7", name: "Basil Morgan" },
 ];
 
+// The validation rules used by this fixture.
 const rules = {
 	person: [{ rule: "required", message: "Choose a person" }],
 };

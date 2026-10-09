@@ -14,10 +14,12 @@ test.describe("form-button-group", () => {
 	test("a button group is rendered", async ({ mount, page }) => {
 		await mountButtonGroup(mount);
 
+		// The mounted button group.
 		const buttonGroup = page.getByTestId("form-button-group");
 
 		await expect(buttonGroup).toBeVisible();
 
+		// The legend followed by each option label.
 		const labels = buttonGroup.getByTestId("form-label");
 
 		await expect(labels).toHaveCount(4);
@@ -25,15 +27,17 @@ test.describe("form-button-group", () => {
 		await expect(labels.nth(1)).toHaveText("Pineapple");
 		await expect(labels.nth(2)).toHaveText("Banana");
 		await expect(labels.nth(3)).toHaveText("Coconut");
-		// No form-wrapper ancestor is providing context here, so the optional
-		// indicator is suppressed (see form-label.test.js for the form-wrapper case).
+		// The optional indicator appears only inside a form wrapper; this group
+		// has no wrapper. See form-label.test.js for the wrapped case.
 		await expect(buttonGroup.getByTestId("form-label-optional-indicator")).toHaveCount(0);
 	});
 
 	test("keeps a visually hidden legend available to screen readers", async ({ mount, page }) => {
 		await mountButtonGroup(mount, { displayLabel: false });
 
+		// The mounted button group.
 		const buttonGroup = page.getByTestId("form-button-group");
+		// The group legend, which is the first label.
 		const legend = buttonGroup.getByTestId("form-label").first();
 
 		await expect(buttonGroup).toHaveAccessibleName("Best smoothie");
@@ -46,8 +50,11 @@ test.describe("form-button-group", () => {
 	test("stacks options below the container breakpoint", async ({ mount, page }) => {
 		await mountButtonGroup(mount);
 
+		// The mounted button group.
 		const buttonGroup = page.getByTestId("form-button-group");
+		// The wrapper around the option rows.
 		const options = buttonGroup.getByTestId("form-input-group-options");
+		// The label of each option.
 		const optionLabels = options.getByTestId("form-label");
 
 		await expect(options).toHaveAttribute("data-layout", "inline");
@@ -69,13 +76,18 @@ test.describe("form-button-group", () => {
 	test("rounds all corners for a single option in the row layout", async ({ mount, page }) => {
 		await mountButtonGroup(mount, { props: { options: ["Pineapple"] } });
 
+		// The mounted button group.
 		const buttonGroup = page.getByTestId("form-button-group");
+		// The wrapper around the option rows.
 		const options = buttonGroup.getByTestId("form-input-group-options");
+		// The label of the only option.
 		const optionLabel = options.getByTestId("form-label");
 
 		await expect(options).toHaveCSS("flex-direction", "row");
 
+		// The rounded corners of the option label.
 		const cornerRadii = await optionLabel.evaluate((element) => {
+			// The computed styles of the option label.
 			const styles = getComputedStyle(element);
 
 			return [
@@ -94,6 +106,7 @@ test.describe("form-button-group", () => {
 		test("an introduction can be supplied", async ({ mount, page }) => {
 			await mountButtonGroup(mount, { slots: { introduction: "Introductory text" } });
 
+			// The introduction shown beneath the label.
 			const introElement = page.getByTestId("form-input-group-introduction");
 
 			await expect(introElement).toBeVisible();
@@ -101,6 +114,15 @@ test.describe("form-button-group", () => {
 		});
 
 		testSupplementaryInfo(mountButtonGroup, {
+			/**
+			 * Find the input or group used for ARIA checks.
+			 *
+			 * @param  {import("@playwright/test").Page}  page
+			 *     The page containing the mounted component.
+			 *
+			 * @returns  {import("@playwright/test").Locator}
+			 *     The button group used for ARIA checks.
+			 */
 			ariaTarget: (page) => page.getByTestId("form-button-group"),
 		});
 	});

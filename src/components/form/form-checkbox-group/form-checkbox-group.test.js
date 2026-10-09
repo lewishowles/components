@@ -3,8 +3,13 @@ import { describe, expect, test } from "vite-plus/test";
 import { h, nextTick } from "vue";
 import FormCheckboxGroup from "./form-checkbox-group.vue";
 
+// The default options give the group three choices.
 const defaultProps = { options: ["pineapple", "banana", "coconut"] };
+// Mount the checkbox group with the default options and child components
+// stubbed.
 const mount = createMount(FormCheckboxGroup, { props: defaultProps });
+// Mount the checkbox group with the default options and child components
+// rendered.
 const deepMount = createDeepMount(FormCheckboxGroup, { props: defaultProps });
 
 describe("form-checkbox-group", () => {

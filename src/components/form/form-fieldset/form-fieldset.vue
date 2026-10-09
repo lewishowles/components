@@ -17,9 +17,13 @@
 </template>
 
 <script setup>
+/**
+ * Group related form fields under a heading.
+ */
 import { computed, inject } from "vue";
 import { cn } from "@/utilities/cn.js";
 
+// The public settings used to render this component.
 const props = defineProps({
 	/**
 	 * The heading level to use for this fieldset.
@@ -49,12 +53,15 @@ const props = defineProps({
 	},
 });
 
+// Whether the parent form requests compact spacing.
 const { isCompact } = inject("form", {});
 
+// Classes used for the fieldset header.
 const headerClass = computed(() =>
 	cn("border-border border-b", isCompact?.value ? "mb-4 pb-4" : "mb-6 pb-6"),
 );
 
+// Classes used for the fieldset title.
 const resolvedTitleClasses = computed(() =>
 	cn(
 		"text-content-strong font-bold",

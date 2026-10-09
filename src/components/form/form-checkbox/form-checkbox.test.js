@@ -4,6 +4,7 @@ import { nextTick } from "vue";
 
 import FormCheckbox from "./form-checkbox.vue";
 
+// Mount the checkbox with child components stubbed.
 const mount = createMount(FormCheckbox);
 
 describe("form-checkbox", () => {

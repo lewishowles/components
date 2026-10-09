@@ -3,8 +3,11 @@ import { describe, expect, test } from "vite-plus/test";
 import { h } from "vue";
 import ButtonGroup from "./form-button-group.vue";
 
+// The default options give the group three choices.
 const defaultProps = { options: ["pineapple", "banana", "coconut"] };
+// Mount the button group with child components stubbed.
 const mount = createMount(ButtonGroup, { props: defaultProps });
+// Mount the button group with child components rendered.
 const deepMount = createDeepMount(ButtonGroup, { props: defaultProps });
 
 describe("form-button-group", () => {

@@ -2,13 +2,16 @@ import { createDeepMount, createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import FormLabel from "./form-label.vue";
 
+// A fixed ID keeps the rendered IDs predictable in assertions.
 const defaultProps = { id: "id-abc" };
 
+// Mount the label with child components stubbed.
 const mount = createMount(FormLabel, {
 	props: defaultProps,
 	slots: { default: "Label text" },
 });
 
+// Mount the label with child components rendered.
 const deepMount = createDeepMount(FormLabel, {
 	props: defaultProps,
 	slots: { default: "Label text" },
@@ -18,6 +21,7 @@ const deepMount = createDeepMount(FormLabel, {
 // inside a form. Use an empty object; form-label only checks for presence.
 const formWrapperContext = {};
 
+// Mount the label inside a simulated parent form.
 const mountInForm = createMount(FormLabel, {
 	props: defaultProps,
 	slots: { default: "Label text" },

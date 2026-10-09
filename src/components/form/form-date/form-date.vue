@@ -101,6 +101,9 @@
 </template>
 
 <script setup>
+/**
+ * Edit a date through separate day, month, and year fields.
+ */
 import { Temporal } from "temporal-polyfill";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 import { computed, ref, useTemplateRef, watch } from "vue";
@@ -112,6 +115,7 @@ import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { isNumber, isNumeric } from "@lewishowles/helpers/number";
 import useFormField from "@/components/form/composables/use-form-field/use-form-field";
 
+// The public settings used to render this component.
 const props = defineProps({
 	/**
 	 * Any ID to apply to this field. If an ID is not provided, one will be
@@ -132,11 +136,10 @@ const props = defineProps({
 	},
 
 	/**
-	 * Optional quick-select date helpers, rendered as buttons beneath the
-	 * date inputs. Each helper is `{ label, unit, value }`, where `unit` is
-	 * one of "day", "week", "month", or "year", and `value` is an integer
-	 * amount of that unit to add relative to today (negative for the past,
-	 * `0` for today).
+	 * Optional date shortcuts rendered beneath the date inputs. Each helper is
+	 * `{ label, unit, value }`. The `unit` is "day", "week", "month", or
+	 * "year". The `value` is the number of those units to add to today:
+	 * negative for the past and `0` for today.
 	 */
 	dateHelpers: {
 		type: Array,
@@ -144,6 +147,7 @@ const props = defineProps({
 	},
 });
 
+// The shared field IDs and supplementary content state.
 const { inputId, haveIntroduction, haveError } = useFormField({ id: props.id });
 
 // The external model, used for initialisation and updated when our internal
@@ -195,9 +199,13 @@ const haveValidDate = computed(() => {
 	}
 
 	return ["day", "month", "year"].every((part) => {
+		// The value entered for this part.
 		const partValue = date.value[part];
+		// Whether the part was entered as text.
 		const isStringPart = isNonEmptyString(partValue);
+		// Whether the part is already a number.
 		const isNumberPart = isNumber(partValue);
+		// Day, month, and year must all be above zero.
 		const isPositivePart = partValue > 0;
 
 		return isStringPart || (isNumberPart && isPositivePart);
@@ -231,7 +239,7 @@ watch(model, () => {
 	// The parsed internal date, so model formatting does not affect comparison.
 	const currentDate = toDateFromParts(date.value);
 
-	// Whether the incoming ISO string represents the date already held internally.
+	// Whether the incoming ISO date matches the current date.
 	const modelMatchesDate =
 		modelDate !== null &&
 		currentDate !== null &&
@@ -243,6 +251,7 @@ watch(model, () => {
 		return;
 	}
 
+	// A copy of the date before the new model value is applied.
 	const previousDate = { ...date.value };
 
 	initialise();
@@ -279,15 +288,20 @@ function initialise() {
 }
 
 /**
- * Initialise a single date part from our date, checking if there is an initial
- * value provided by the user.
+ * Initialise a date part from the date supplied by the user.
  *
  * @param  {string}  part
- *	 The name of the part being initialised, e.g. "day".
+ *     The name of the date part, such as "day".
+ *
+ * @returns  {string}
+ *     The date part as a string, or an empty string if it is invalid.
  */
 function initialiseDatePart(part) {
+	// The value supplied for this part.
 	const partValue = getPathValue(date.value, part);
+	// Whether the part is a string of digits.
 	const isNumericString = isNonEmptyString(partValue) && isNumeric(partValue);
+	// Whether the part is a number above zero.
 	const isPositiveNumber = isNumber(partValue) && partValue > 0;
 
 	if (!isNumericString && !isPositiveNumber) {
@@ -298,13 +312,17 @@ function initialiseDatePart(part) {
 }
 
 /**
- * Get a string representation of the current date.
+ * Return the selected date as an ISO string, or an empty string if invalid.
+ *
+ * @returns  {string}
+ *     The selected ISO date or an empty string.
  */
 function toString() {
 	if (!haveValidDate.value) {
 		return "";
 	}
 
+	// The calendar date built from the parts, or null if it doesn't exist.
 	const plainDate = toDateFromParts(date.value);
 
 	if (plainDate === null) {
@@ -326,6 +344,7 @@ function setDateFromIsoString(dateString) {
 		return;
 	}
 
+	// The day, month, and year read from the ISO string.
 	const parts = getDateParts(dateString);
 
 	if (parts === null) {
@@ -349,24 +368,29 @@ function triggerFocus() {
 }
 
 /**
- * Resolve a single configured date helper into a displayable item, or `null`
- * if the entry is invalid.
+ * Resolve a date shortcut for display, or return `null` if it is invalid.
  *
  * @param  {object}  helper
  *     The configured date helper, `{ label, unit, value }`.
+ *
+ * @returns  {object|null}
+ *     The displayable shortcut, or `null` for an invalid helper.
  */
 function resolveDateHelperItem(helper) {
 	if (!isNonEmptyObject(helper) || !isNonEmptyString(helper.label)) {
 		return null;
 	}
 
+	// The duration field for the helper's unit, such as days.
 	const durationKey = dateHelperUnitDurationKeys[helper.unit];
 
 	if (durationKey === undefined || !Number.isInteger(helper.value)) {
 		return null;
 	}
 
+	// Today's date moved by the helper's amount.
 	const resolvedDate = Temporal.Now.plainDateISO().add({ [durationKey]: helper.value });
+	// The date as shown beside the shortcut label.
 	const displayDate = formatDate(resolvedDate, "date");
 
 	return {
@@ -388,6 +412,7 @@ function resolveDateHelperItem(helper) {
  *     The resolved date helper item to apply.
  */
 function applyDateHelper(dateHelperItem) {
+	// The date resolved by this helper.
 	const { resolvedDate } = dateHelperItem;
 
 	date.value = {

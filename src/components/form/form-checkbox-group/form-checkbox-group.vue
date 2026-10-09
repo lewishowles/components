@@ -39,12 +39,16 @@
 </template>
 
 <script setup>
+/**
+ * Present multiple checkbox choices with a shared label and array model.
+ */
 import { arrayLength } from "@lewishowles/helpers/array";
 import { isNonEmptyObject, keys } from "@lewishowles/helpers/object";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { computed, ref, useTemplateRef, watch } from "vue";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 
+// The group's options, labels, and display settings.
 const props = defineProps({
 	// Any additional props will pass directly to form-input-group.
 
@@ -75,9 +79,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * The root data-component and data-test hook value, forwarded to
-	 * form-input-group. Not part of the public API; consumers never set
-	 * this.
+	 * The root data-component and data-test hook value forwarded to
+	 * form-input-group. This is set internally, not by users.
 	 */
 	componentName: {
 		type: String,
@@ -119,8 +122,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * Additional classes to merge onto the options wrapper around every option row.
-	 * Accepts strings, arrays, or conditional objects, matching Vue class bindings.
+	 * Additional classes for the wrapper around the option rows. Accepts
+	 * strings, arrays, or conditional objects, matching Vue class bindings.
 	 */
 	optionsClasses: {
 		type: [String, Array, Object],
@@ -128,7 +131,9 @@ const props = defineProps({
 	},
 });
 
+// The events this component sends to its parent.
 const emit = defineEmits(["update:modelValue"]);
+// The inner input group, used to move focus into it.
 const inputGroupRef = useTemplateRef("input-group");
 // The model provided by the input group, which we intend to transform.
 const internalModel = ref({});
@@ -151,8 +156,7 @@ watch(
 			return;
 		}
 
-		// We attempt to make sure that the model has changed before emitting a new
-		// one, to avoid any infinite loops.
+		// Emit only when the selection changes to avoid a watcher loop.
 		const selectedKeys = keys(internalModel.value).filter((key) => internalModel.value[key]);
 
 		if (
@@ -169,10 +173,11 @@ watch(
 watch(
 	() => props.modelValue,
 	() => {
-		// Since we avoid infinite loops when watching internalModel, we don't need
-		// to worry too much about over-checking here.
+		// Updating the selection here cannot loop, because the watcher above
+		// emits only when the selection differs from the model.
 		const values = selectedValues.value.filter((item) => isNonEmptyString(item));
 
+		// The selected values as a lookup that marks each one as checked.
 		const objectValues = values.reduce((objectValues, value) => {
 			objectValues[value] = true;
 
@@ -184,6 +189,9 @@ watch(
 	{ immediate: true },
 );
 
+/**
+ * Move focus to the first available option in the input group.
+ */
 function triggerFocus() {
 	callComponentMethod(inputGroupRef.value, "triggerFocus");
 }

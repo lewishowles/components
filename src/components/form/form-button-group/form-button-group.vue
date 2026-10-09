@@ -32,10 +32,9 @@
 
 <script setup>
 /**
- * Create a group of radio buttons styled as buttons, based on provided options.
+ * Present radio choices as joined buttons.
  *
- * `form-button-group` allows options to be provided in a few different formats for
- * simplicity.
+ * Options may use any format supported by `form-radio-group`.
  */
 import { useTemplateRef } from "vue";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
@@ -43,7 +42,7 @@ import { callComponentMethod } from "@lewishowles/helpers/vue";
 import { resolveIconComponent } from "@/utilities/resolve-icon-component/resolve-icon-component.js";
 
 defineProps({
-	// Any other props will pass directly to `form-radio-group`
+	// Other props pass through to `form-radio-group`.
 
 	/**
 	 * Whether this field is required.
@@ -54,6 +53,7 @@ defineProps({
 	},
 });
 
+// The value bound with `v-model`.
 const model = defineModel({
 	type: [String, Number],
 });

@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-actions usage.
+// Metadata for documentation and CLI examples of form-actions.
 export const formActionsMetadata = {
 	name: "form-actions",
 	category: "form",

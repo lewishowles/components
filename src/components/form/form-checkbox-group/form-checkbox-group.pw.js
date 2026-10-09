@@ -14,10 +14,12 @@ test.describe("form-checkbox-group", () => {
 	test("a checkbox group is rendered", async ({ mount, page }) => {
 		await mountFormCheckboxGroup(mount);
 
+		// The mounted checkbox group.
 		const formCheckboxGroup = page.getByTestId("form-checkbox-group");
 
 		await expect(formCheckboxGroup).toBeVisible();
 
+		// The legend followed by each option label.
 		const labels = formCheckboxGroup.getByTestId("form-label");
 
 		await expect(labels).toHaveCount(4);
@@ -25,15 +27,17 @@ test.describe("form-checkbox-group", () => {
 		await expect(labels.nth(1)).toHaveText("Pineapple");
 		await expect(labels.nth(2)).toHaveText("Banana");
 		await expect(labels.nth(3)).toHaveText("Coconut");
-		// No form-wrapper ancestor is providing context here, so the optional
-		// indicator is suppressed (see form-label.test.js for the form-wrapper case).
+		// The optional indicator appears only inside a form wrapper; this group
+		// has no wrapper. See form-label.test.js for the wrapped case.
 		await expect(formCheckboxGroup.getByTestId("form-label-optional-indicator")).toHaveCount(0);
 	});
 
 	test("keeps a visually hidden legend available to screen readers", async ({ mount, page }) => {
 		await mountFormCheckboxGroup(mount, { displayLabel: false });
 
+		// The mounted checkbox group.
 		const formCheckboxGroup = page.getByTestId("form-checkbox-group");
+		// The group legend, which is the first label.
 		const legend = formCheckboxGroup.getByTestId("form-label").first();
 
 		await expect(formCheckboxGroup).toHaveAccessibleName("Best smoothie");
@@ -45,6 +49,15 @@ test.describe("form-checkbox-group", () => {
 
 	test.describe("supplementary information", () => {
 		testSupplementaryInfo(mountFormCheckboxGroup, {
+			/**
+			 * Find the input or group used for ARIA checks.
+			 *
+			 * @param  {import("@playwright/test").Page}  page
+			 *     The page containing the mounted component.
+			 *
+			 * @returns  {import("@playwright/test").Locator}
+			 *     The checkbox group used for ARIA checks.
+			 */
 			ariaTarget: (page) => page.getByTestId("form-checkbox-group"),
 		});
 	});
@@ -64,11 +77,13 @@ test.describe("form-checkbox-group", () => {
 				],
 			});
 
+			// The checkbox for the Public access option.
 			const checkbox = page.getByRole("checkbox", {
 				name: "Public access Anyone with the link can access this project.",
 				exact: true,
 			});
 
+			// The description shown beneath the option.
 			const description = page.getByTestId("form-input-group-option-description");
 
 			await expect(description).toHaveText("Anyone with the link can access this project.");
@@ -80,7 +95,9 @@ test.describe("form-checkbox-group", () => {
 		test("focuses a card option before keyboard selection", async ({ mount, page }) => {
 			await mountFormCheckboxGroup(mount, { modelValue: [], variant: "card" });
 
+			// The checkbox for the Banana option.
 			const checkbox = page.getByRole("checkbox", { name: "Banana", exact: true });
+			// The card around the Banana option.
 			const card = page.getByTestId("form-input-group-option").nth(1);
 
 			await checkbox.focus();

@@ -90,6 +90,7 @@ import useFormField from "@/components/form/composables/use-form-field/use-form-
 import FormLabel from "@/components/form/form-label/form-label.vue";
 import FormSupplementary from "@/components/form/fragments/form-supplementary/form-supplementary.vue";
 
+// The public settings used to render this component.
 const props = defineProps({
 	/**
 	 * Any ID to apply to this field. If an ID is not provided, one will be
@@ -128,9 +129,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * Whether to show optional text when the field is not required. Defaults
-	 * to false; unchecked is always a valid state, making the indicator
-	 * misleading for checkboxes.
+	 * Whether to show optional text when the field is not required. Defaults to
+	 * false because an unchecked checkbox is already valid.
 	 */
 	showOptionalIndicator: {
 		type: Boolean,
@@ -157,10 +157,12 @@ const props = defineProps({
 	},
 });
 
+// The value bound with `v-model`.
 const model = defineModel({
 	type: [Boolean, Array],
 });
 
+// The slots used to decide which optional content is present.
 const slots = useSlots();
 // A reference to the input, which allows us to trigger focus on it.
 const inputElement = useTemplateRef("inputElement");

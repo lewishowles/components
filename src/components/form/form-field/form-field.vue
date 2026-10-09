@@ -44,6 +44,9 @@
 </template>
 
 <script setup>
+/**
+ * Choose a form control by type and connect it to the parent form.
+ */
 import {
 	computed,
 	inject,
@@ -77,20 +80,21 @@ import FormRadioGroup from "@/components/form/form-radio-group/form-radio-group.
 import FormSelect from "@/components/form/form-select/form-select.vue";
 import FormTextarea from "@/components/form/form-textarea/form-textarea.vue";
 
+// The public settings used to render this component.
 const props = defineProps({
 	/**
-	 * The type of field to display. Known types include:
+	 * The control to render for this field. Supported types include:
 	 *
-	 * text
-	 * email
-	 * password
-	 * textarea
-	 * checkbox
-	 * radio-group
-	 * checkbox-group
-	 * button-group
-	 * combo-box
-	 * file
+	 * - text
+	 * - email
+	 * - password
+	 * - textarea
+	 * - checkbox
+	 * - radio-group
+	 * - checkbox-group
+	 * - button-group
+	 * - combo-box
+	 * - file
 	 */
 	type: {
 		type: String,
@@ -138,8 +142,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * Whether a file field allows selecting more than one file. Only applies when
-	 * `type` is `file`.
+	 * Whether a file field allows more than one file. Applies only when the
+	 * field type is `file`.
 	 */
 	multiple: {
 		type: Boolean,
@@ -147,6 +151,7 @@ const props = defineProps({
 	},
 });
 
+// The value bound with `v-model`.
 const model = defineModel();
 // Read fallthrough attributes so a supplied ID can be preserved.
 const attrs = useAttrs();
@@ -155,14 +160,21 @@ const { inputId } = useInputId(attrs.id);
 // Form fields may be used without a form host, so we provide a default
 // value for our injection in case it isn't provided.
 const formContext = inject("form", {});
-// The injection may not be defined, so we get its properties in a safe way.
+// The parent callback that returns a field's errors.
 const fieldErrorsFor = formContext?.fieldErrorsFor;
+// The current values supplied by the parent form.
 const formData = formContext?.formData;
+// The parent callback used to register this field.
 const registerField = formContext?.registerField;
+// The parent callback used to remove this field.
 const unregisterField = formContext?.unregisterField;
+// The parent callback used to report value changes.
 const updateFieldValue = formContext?.updateFieldValue;
+// Whether the parent form is read-only.
 const isReadonly = formContext?.isReadonly;
+// The parent callback that says whether a field is required.
 const isFieldRequired = formContext?.isFieldRequired;
+// Look up the parent form's settings for a field by name, such as its options.
 const fieldSettingsFor = formContext?.fieldSettingsFor;
 
 // All error messages for this field, sourced from the wrapper's single merge
@@ -262,8 +274,8 @@ const showUnknownTypeDiagnostic = computed(() => import.meta.env.DEV && haveUnkn
 // The config for the resolved field type.
 const fieldConfiguration = computed(() => fieldTypes[fieldType.value]);
 
-// The options for an option-backed field. An options attribute on the field wins;
-// otherwise the options come from the field's entry in the form's fields map.
+// Use the field's options attribute when set, otherwise the options in the
+// parent form's settings for this field.
 const resolvedOptions = computed(() => {
 	if (attrs.options !== undefined) {
 		return attrs.options;
@@ -288,17 +300,29 @@ const fieldDisplayValue = computed(() => {
 		return undefined;
 	}
 
+	// The current value passed to the selected control.
 	const value = model.value;
 
-	// Whether the given value is something we can display.
+	/**
+	 * Check whether a value can be shown as text.
+	 *
+	 * @param  {unknown}  value
+	 *     The field value to check.
+	 *
+	 * @returns  {boolean}
+	 *     Whether the field value can be displayed.
+	 */
 	const isDisplayableValue = (value) =>
 		isNonEmptyString(value) || isNumber(value) || typeof value === "boolean";
 
 	if (fieldConfiguration.value.usesOptions) {
+		// The current value as a list, so single and multiple choices share one
+		// path.
 		const selectedValues = ensureArray(value);
 
 		// Get the label for each selected value.
 		const selectedLabels = selectedValues.map((selectedValue) => {
+			// The option that matches this value.
 			const selectedOption = internalOptions.value.find((option) => option.value === selectedValue);
 
 			return selectedOption?.label;
@@ -339,6 +363,7 @@ const isRequired = computed(() => {
 // Any additional props to pass to the field, including default props, required
 // state, and any provided directly.
 const fieldProps = computed(() => {
+	// The prop sets merged into the control's props, where later sets win.
 	const attributeGroups = [
 		{ id: inputId.value },
 		fieldConfiguration.value.props,
@@ -392,8 +417,7 @@ watch(model, () => {
 	}
 });
 
-// Mirrors an external formData change (e.g. a programmatic value update) back into
-// the local model, the reverse of the watcher above.
+// Mirror a parent form value change into this field's local model.
 watch(
 	() => formData?.value?.[props.name],
 	(value) => {
@@ -453,12 +477,17 @@ async function registerCurrentField(fieldName) {
 		return;
 	}
 
+	// The active registration with the parent form.
 	const registration = await registerField({
 		answerSummary: slots["answer-summary"],
 		displayValue: fieldDisplayValue,
-		// Read the label text on demand, so the form reads it while rendering.
-		// Calling the slot here, outside a render, makes Vue warn and stops the
-		// label from tracking reactive data.
+		/**
+		 * Read the label while the form renders so reactive content stays
+		 * current. Calling the slot outside a render makes Vue warn.
+		 *
+		 * @returns  {string}
+		 *     The field label as text.
+		 */
 		label: () => getSlotText(slots.default),
 		name: fieldName,
 		id: fieldRef.value?.focusId ?? inputId.value,
@@ -487,9 +516,10 @@ function unregisterFieldByName(fieldName) {
 }
 
 /**
- * Get the names of every slot the consumer has provided, to forward to the
- * selected field. `error` and `answer-summary` are handled by form-field
- * itself.
+ * List the slots forwarded to the selected control.
+ *
+ * @returns  {string[]}
+ *     The slot names except the field's own summary and error slots.
  */
 function getForwardedSlotNames() {
 	return Object.keys(slots).filter((slotName) => !["answer-summary", "error"].includes(slotName));

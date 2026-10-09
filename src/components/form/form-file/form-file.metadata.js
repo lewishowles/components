@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-file usage.
+// Metadata for documentation and CLI examples of form-file.
 export const formFileMetadata = {
 	name: "form-file",
 	category: "form",

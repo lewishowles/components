@@ -65,14 +65,15 @@
 /**
  * A file upload field supporting single or multiple file selection.
  *
- * The default slot contains the input label. Other slots customise the
- * optional indicator, introduction, error, help text, and remove button label.
+ * The default slot contains the input label. Other slots customise the optional
+ * indicator, introduction, error, help text, and remove button label.
  */
 import { computed, nextTick, useTemplateRef, watch } from "vue";
 import { ensureArray } from "@lewishowles/helpers/array";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 import useFormField from "@/components/form/composables/use-form-field/use-form-field";
 
+// The public settings used to render this component.
 const props = defineProps({
 	/**
 	 * The input ID. A unique ID is generated when omitted.
@@ -117,6 +118,7 @@ const props = defineProps({
 	},
 });
 
+// The value bound with `v-model`.
 const model = defineModel({
 	type: [File, Array],
 	default: null,
@@ -125,15 +127,20 @@ const model = defineModel({
 // The native input used for direct clearing and focus.
 const inputElement = useTemplateRef("inputElement");
 
+// The shared IDs and description state for this input.
 const { inputId, introductionId, errorId, describedBy, haveIntroduction, haveError } = useFormField(
 	{
 		id: props.id,
 	},
 );
 
-// Attributes generated for the native input, with component contracts taking precedence.
+// Give the native input the caller's attributes, with the field's own type, ID
+// and ARIA attributes taking precedence. Caller description IDs are added to
+// the field's own.
 const inputElementAttributes = computed(() => {
+	// Description IDs supplied by the caller.
 	const customDescribedBy = props.inputAttributes?.["aria-describedby"];
+	// Combined IDs for the control description.
 	const describedByValue = [describedBy.value, customDescribedBy].filter(Boolean).join(" ");
 
 	return {
@@ -170,6 +177,7 @@ watch(model, (value) => {
  *     The native `change` event from the file input.
  */
 function handleChange(event) {
+	// The files the user has just selected.
 	const files = Array.from(event.target.files ?? []);
 
 	if (props.multiple) {

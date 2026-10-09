@@ -20,6 +20,7 @@ test.describe("form-fieldset", () => {
 				slots: { title: "Section title" },
 			});
 
+			// The fieldset heading.
 			const heading = page.getByTestId("form-fieldset").locator("h2");
 
 			await expect(heading).toHaveClass(/text-4xl/);
@@ -35,6 +36,7 @@ test.describe("form-fieldset", () => {
 				slots: { default: "Content" },
 			});
 
+			// The layout around the fieldset's fields.
 			const layout = page.getByTestId("form-layout");
 
 			await expect(layout).toHaveClass(/gap-y-4/);

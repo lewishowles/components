@@ -3,11 +3,13 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import FormComboBox from "./form-combo-box.vue";
 
+// The people offered as options in the combo box tests.
 const options = [
 	{ id: "person-42", name: "Avery Lane" },
 	{ id: "person-7", name: "Basil Morgan" },
 ];
 
+// Mount the combo box with the shared people as options.
 const mountFormComboBox = createMount(FormComboBox, {
 	props: {
 		id: "person",
@@ -22,6 +24,7 @@ test.describe("form-combo-box", () => {
 	test("renders a labelled text control", async ({ mount, page }) => {
 		await mountFormComboBox(mount);
 
+		// The combo box text input.
 		const input = getInput(page);
 
 		await expect(page.getByTestId("form-combo-box")).toBeVisible();
@@ -32,7 +35,9 @@ test.describe("form-combo-box", () => {
 	test("keeps the results panel mounted and inert while closed", async ({ mount, page }) => {
 		await mountFormComboBox(mount);
 
+		// The dropdown that holds the results.
 		const dropdown = page.getByTestId("form-combo-box-dropdown");
+		// The combo box text input.
 		const input = getInput(page);
 
 		await expect(dropdown).toBeAttached();
@@ -52,7 +57,9 @@ test.describe("form-combo-box", () => {
 		await page.emulateMedia({ reducedMotion: "reduce" });
 		await mountFormComboBox(mount);
 
+		// The dropdown that holds the results.
 		const dropdown = page.getByTestId("form-combo-box-dropdown");
+		// The combo box text input.
 		const input = getInput(page);
 
 		await expect(dropdown).toBeHidden();
@@ -69,7 +76,9 @@ test.describe("form-combo-box", () => {
 		await page.emulateMedia({ reducedMotion: "no-preference" });
 		await mountFormComboBox(mount);
 
+		// The dropdown that holds the results.
 		const dropdown = page.getByTestId("form-combo-box-dropdown");
+		// The combo box text input.
 		const input = getInput(page);
 
 		await page.getByTestId("form-combo-box").evaluate((element) => {
@@ -98,11 +107,14 @@ test.describe("form-combo-box", () => {
 		}) => {
 			await mountFormComboBox(mount);
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await input.focus();
 
+			// The list of results.
 			const listbox = page.getByTestId("form-combo-box-listbox");
+			// The ID of the list the input says it controls.
 			const controls = await input.getAttribute("aria-controls");
 
 			await expect(input).toHaveAttribute("role", "combobox");
@@ -118,7 +130,9 @@ test.describe("form-combo-box", () => {
 		}) => {
 			await mountFormComboBox(mount, { modelValue: "person-42" });
 
+			// The combo box text input.
 			const input = getInput(page);
+			// The rendered result options.
 			const options = page.getByTestId("form-combo-box-option");
 
 			await input.focus();
@@ -128,6 +142,7 @@ test.describe("form-combo-box", () => {
 			await expect(options.nth(1)).toHaveAttribute("data-state", "unselected");
 
 			await input.press("ArrowDown");
+			// The ID of the first result.
 			const firstOptionId = await options.nth(0).getAttribute("id");
 
 			await expect(input).toHaveAttribute("aria-activedescendant", firstOptionId);
@@ -137,6 +152,7 @@ test.describe("form-combo-box", () => {
 			await expect(options.nth(1)).not.toHaveAttribute("data-active");
 
 			await input.press("ArrowDown");
+			// The ID of the second result.
 			const secondOptionId = await options.nth(1).getAttribute("id");
 
 			await expect(input).toHaveAttribute("aria-activedescendant", secondOptionId);
@@ -154,11 +170,14 @@ test.describe("form-combo-box", () => {
 		}) => {
 			await mountFormComboBox(mount);
 
+			// The combo box text input.
 			const input = getInput(page);
+			// The rendered result options.
 			const options = page.getByTestId("form-combo-box-option");
 
 			await input.focus();
 			await input.press("ArrowUp");
+			// The ID of the last result.
 			const lastOptionId = await options.nth(1).getAttribute("id");
 
 			await expect(input).toBeFocused();
@@ -173,6 +192,7 @@ test.describe("form-combo-box", () => {
 		}) => {
 			await mountFormComboBox(mount);
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await input.focus();
@@ -185,6 +205,7 @@ test.describe("form-combo-box", () => {
 			await expect(input).toBeFocused();
 
 			await input.press("ArrowDown");
+			// The rendered result options.
 			const options = page.getByTestId("form-combo-box-option");
 
 			await expect(options.nth(1)).toHaveAttribute("aria-selected", "true");
@@ -193,6 +214,7 @@ test.describe("form-combo-box", () => {
 		test("Escape closes the list without moving focus", async ({ mount, page }) => {
 			await mountFormComboBox(mount);
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await input.focus();
@@ -209,11 +231,13 @@ test.describe("form-combo-box", () => {
 		}) => {
 			await mountFormComboBox(mount);
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await input.focus();
 			await input.press("ArrowDown");
 
+			// The ID of the first result.
 			const firstOptionId = await page
 				.getByTestId("form-combo-box-option")
 				.nth(0)
@@ -235,6 +259,7 @@ test.describe("form-combo-box", () => {
 		}) => {
 			await mountFormComboBox(mount);
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await input.focus();
@@ -253,6 +278,7 @@ test.describe("form-combo-box", () => {
 		}) => {
 			await mountFormComboBox(mount);
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await input.focus();
@@ -269,6 +295,7 @@ test.describe("form-combo-box", () => {
 		}) => {
 			await mountFormComboBox(mount, { modelValue: "person-42" });
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await input.fill("Avery");
@@ -286,6 +313,7 @@ test.describe("form-combo-box", () => {
 		test("does not auto-select an exact label typed by the user", async ({ mount, page }) => {
 			await mountFormComboBox(mount);
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await input.fill("Avery Lane");
@@ -305,7 +333,9 @@ test.describe("form-combo-box", () => {
 		test("announces result counts and selection changes", async ({ mount, page }) => {
 			await mountFormComboBox(mount);
 
+			// The combo box text input.
 			const input = getInput(page);
+			// The screen reader announcement of the results.
 			const announcement = page.getByTestId("form-combo-box-announcement");
 
 			await input.focus();
@@ -322,6 +352,7 @@ test.describe("form-combo-box", () => {
 				slots: { loading: "Loading people" },
 			});
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await input.focus();
@@ -333,6 +364,7 @@ test.describe("form-combo-box", () => {
 		test("announces no results for the current query", async ({ mount, page }) => {
 			await mountFormComboBox(mount);
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await input.fill("Unknown");
@@ -351,6 +383,7 @@ test.describe("form-combo-box", () => {
 				slots: { empty: "No people" },
 			});
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await input.focus();
@@ -367,6 +400,7 @@ test.describe("form-combo-box", () => {
 				slots: { error: "Choose a person" },
 			});
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await expect(input).toHaveAttribute("required");
@@ -382,6 +416,7 @@ test.describe("form-combo-box", () => {
 		}) => {
 			await mountFormComboBox(mount, { modelValue: "person-42", readonly: true });
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await expect(input).toHaveAttribute("readonly");
@@ -398,6 +433,7 @@ test.describe("form-combo-box", () => {
 				slots: { option: '<span data-test="rich-option">Person details</span>' },
 			});
 
+			// The combo box text input.
 			const input = getInput(page);
 
 			await input.focus();
@@ -414,6 +450,7 @@ test.describe("form-combo-box", () => {
 			slots: { option: '<span data-test="rich-option">Person details</span>' },
 		});
 
+		// The combo box text input.
 		const input = getInput(page);
 
 		await input.focus();
@@ -435,7 +472,8 @@ test.describe("form-combo-box", () => {
  *
  * @param  {import("@playwright/test").Page}  page
  *     The page containing the mounted component.
- * @returns {import("@playwright/test").Locator}
+ *
+ * @returns  {import("@playwright/test").Locator}
  *     The combo-box text input.
  */
 function getInput(page) {

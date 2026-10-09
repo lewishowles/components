@@ -13,6 +13,7 @@ test.describe("form-date", () => {
 	test("renders a form-date", async ({ mount, page }) => {
 		await mountFormDate(mount);
 
+		// The mounted date field.
 		const formDate = page.getByTestId("form-date");
 
 		await expect(formDate).toBeVisible();
@@ -20,8 +21,8 @@ test.describe("form-date", () => {
 		await expect(page.getByTestId("form-date-month")).toBeVisible();
 		await expect(page.getByTestId("form-date-year")).toBeVisible();
 		await expect(page.getByTestId("form-label")).toHaveCount(4);
-		// No form-wrapper ancestor is providing context here, so the optional
-		// indicator is suppressed (see form-label.test.js for the form-wrapper case).
+		// The optional indicator appears only inside a form wrapper; this field
+		// has no wrapper. See form-label.test.js for the wrapped case.
 		await expect(formDate.getByTestId("form-label-optional-indicator")).toHaveCount(0);
 	});
 
@@ -59,6 +60,7 @@ test.describe("form-date", () => {
 		test("help can be supplied", async ({ mount, page }) => {
 			await mountFormDate(mount, { slots: { help: "Help text" } });
 
+			// The help text for the field.
 			const helpElement = page.getByTestId("form-help");
 
 			await expect(helpElement).toBeVisible();
@@ -69,6 +71,7 @@ test.describe("form-date", () => {
 		test("an error can be supplied", async ({ mount, page }) => {
 			await mountFormDate(mount, { slots: { error: "Error text" } });
 
+			// The error message for the field.
 			const errorElement = page.getByTestId("form-error");
 
 			await expect(errorElement).toBeVisible();
@@ -85,6 +88,7 @@ test.describe("form-date", () => {
 	});
 
 	test.describe("Date helpers", () => {
+		// The date shortcuts rendered in these tests.
 		const dateHelpers = [
 			{ label: "Today", unit: "day", value: 0 },
 			{ label: "Tomorrow", unit: "day", value: 1 },
@@ -118,10 +122,12 @@ test.describe("form-date", () => {
 		}) => {
 			await mountFormDate(mount, { props: { dateHelpers } });
 
+			// The shortcut button for today.
 			const todayButton = page.getByRole("button", { name: /^Today,/ });
 
 			await todayButton.click();
 
+			// The current date used as the test expectation.
 			const now = new Date();
 
 			await expect(page.getByTestId("form-date-day").locator("input")).toHaveValue(
@@ -139,6 +145,7 @@ test.describe("form-date", () => {
 		test("announces the resolved date via the status live region", async ({ mount, page }) => {
 			await mountFormDate(mount, { props: { dateHelpers } });
 
+			// The status message for the applied shortcut.
 			const statusElement = page.getByTestId("form-date-helper-status");
 
 			await expect(statusElement).toHaveAttribute("role", "status");

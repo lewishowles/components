@@ -149,17 +149,9 @@
 </template>
 
 <script setup>
-import { arrayLength } from "@lewishowles/helpers/array";
-import { callComponentMethod } from "@lewishowles/helpers/vue";
-import { cn } from "@/utilities/cn.js";
-import { computed, ref, toRef, useAttrs, useSlots, watch } from "vue";
-import { isNonEmptyString } from "@lewishowles/helpers/string";
-import { isNonEmptySlot } from "@lewishowles/helpers/vue";
-import { nanoid } from "nanoid";
-import { useComboboxInteraction } from "@/composables/use-combobox/use-combobox-interaction.js";
-import useOptions from "@/components/form/composables/use-options/use-options";
-
 /**
+ * Filter labelled choices while storing the selected option value.
+ *
  * `form-combo-box` pairs an input with a list of results, handling the
  * keyboard, ARIA, and open/close behaviour of the combobox interaction pattern
  * on top of the `useCombobox` composable.
@@ -174,6 +166,17 @@ import useOptions from "@/components/form/composables/use-options/use-options";
  * The `no-results` slot replaces the no-results message.
  * The `loading` slot replaces the loading message.
  */
+import { arrayLength } from "@lewishowles/helpers/array";
+import { callComponentMethod } from "@lewishowles/helpers/vue";
+import { cn } from "@/utilities/cn.js";
+import { computed, ref, toRef, useAttrs, useSlots, watch } from "vue";
+import { isNonEmptyString } from "@lewishowles/helpers/string";
+import { isNonEmptySlot } from "@lewishowles/helpers/vue";
+import { nanoid } from "nanoid";
+import { useComboboxInteraction } from "@/composables/use-combobox/use-combobox-interaction.js";
+import useOptions from "@/components/form/composables/use-options/use-options";
+
+// The public settings used to render this component.
 const props = defineProps({
 	/**
 	 * The options for this combo-box. Options can be a string, used for both
@@ -266,9 +269,9 @@ const props = defineProps({
 	},
 
 	/**
-	 * Additional classes to apply to the results list, merged on top of its base
-	 * styles. The results list always matches the input's own position and
-	 * width, so a width or position class provided here has no effect.
+	 * Additional classes for the results list, merged with its base styles. The
+	 * list follows the input's position and width, so classes for those values
+	 * have no effect.
 	 */
 	dropdownClasses: {
 		type: [String, Array, Object],
@@ -276,7 +279,9 @@ const props = defineProps({
 	},
 });
 
+// The attributes forwarded to the input.
 const attributes = useAttrs();
+// The slots used to decide which optional content is present.
 const slots = useSlots();
 
 // Keep the model value separate from the text shown in the input.
@@ -317,9 +322,12 @@ const { options: internalOptions } = useOptions(toRef(props, "options"), {
 // Keep the first option for each value and collect later duplicates for a
 // development warning.
 const resolvedOptions = computed(() => {
+	// The values already found while filtering options.
 	const seenValues = new Set();
+	// The values shared by more than one option.
 	const duplicateValues = new Set();
 
+	// The choices left after duplicate values are removed.
 	const uniqueOptions = internalOptions.value.filter((option) => {
 		if (seenValues.has(option.value)) {
 			duplicateValues.add(option.value);
@@ -382,7 +390,7 @@ const filteredItems = computed(() => {
 	);
 });
 
-// The ordered, filtered option IDs handed to the combobox for keyboard navigation.
+// The filtered option IDs used for keyboard navigation.
 const optionIds = computed(() => filteredItems.value.map((entry) => entry.id));
 
 // Set up the keyboard navigation, results positioning and dismissal shared with
@@ -408,8 +416,17 @@ const {
 	listboxId,
 	optionIds,
 	onSelect: selectItem,
-	// Position against the input's wrapper rather than the whole field, which
-	// also contains the label and supplementary text.
+	/**
+	 * Find the field wrapper that anchors the results list. The list sits
+	 * against the input's wrapper rather than the whole field, which also
+	 * contains the label and supplementary text.
+	 *
+	 * @param  {HTMLElement}  container
+	 *     The containing element for the field.
+	 *
+	 * @returns  {HTMLElement|null}
+	 *     The field wrapper, if one exists.
+	 */
 	positionAgainst: (container) => container?.querySelector("[data-part='field-wrapper']"),
 	placement: toRef(props, "placement"),
 	// The dropdown always matches the field wrapper's own width, so there is
@@ -418,7 +435,7 @@ const {
 	onDismiss: closeAndClear,
 });
 
-// Combine the caller's input attributes with combobox state and field requirements.
+// Apply the caller's input attributes alongside selection and field state.
 const resolvedInputAttributes = computed(() => ({
 	...props.inputAttributes,
 	...comboboxInputAttributes.value,
@@ -461,19 +478,27 @@ const resolvedDropdownStyle = computed(() => {
 	// forces a re-evaluation on every recalculation.
 	void positioningTick.value;
 
+	// The element the dropdown is positioned within.
 	const container = containerElement.value;
+	// The field wrapper used to align the dropdown.
 	const fieldWrapper = triggerElement.value;
+	// The side of the field the dropdown opens on.
 	const placement = computedPlacement.value;
 
 	if (!fieldWrapper || !container) {
 		return {};
 	}
 
+	// The field bounds used to place the dropdown.
 	const fieldWrapperRect = fieldWrapper.getBoundingClientRect();
+	// The parent bounds used to place the dropdown.
 	const containerRectangle = container.getBoundingClientRect();
+	// The field top relative to its parent.
 	const fieldWrapperTop = fieldWrapperRect.top - containerRectangle.top;
+	// The field bottom relative to its parent.
 	const fieldWrapperBottom = fieldWrapperTop + fieldWrapperRect.height;
 
+	// The horizontal placement applied to the dropdown.
 	const horizontalStyle = {
 		left: `${fieldWrapperRect.left - containerRectangle.left}px`,
 		width: `${fieldWrapperRect.width}px`,
@@ -501,7 +526,9 @@ const resolvedDropdownStyle = computed(() => {
 watch(
 	selectedValue,
 	(value) => {
+		// The label shown before the selection changed.
 		const previousDisplayedLabel = displayedLabel.value;
+		// The option that matches the current value.
 		const selectedEntry = selectedItem.value;
 
 		if (selectedEntry) {
@@ -539,6 +566,7 @@ watch(
 // option's label changed too. A value not yet present in the new options is
 // left as-is until a loading cycle finishes.
 watch(internalItems, () => {
+	// The option that matches the current value.
 	const selectedEntry = selectedItem.value;
 
 	if (!selectedEntry) {
@@ -603,6 +631,7 @@ function selectItem(id) {
 		return;
 	}
 
+	// The choice matching the requested ID.
 	const entry = internalItems.value.find((entry) => entry.id === id);
 
 	if (!entry) {
@@ -673,6 +702,9 @@ function handleFocusin() {
  * Handle changes to the input text, opening results for a query and closing
  * them when it is empty. Readonly fields restore the selected label, while
  * editing clears the previous selection.
+ *
+ * @param  {string}  value
+ *     The text entered into the search field.
  */
 function handleInput(value) {
 	if (isReadonly.value) {

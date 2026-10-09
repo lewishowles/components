@@ -14,12 +14,15 @@ test.describe("form-checkbox", () => {
 	test("a checkbox is rendered", async ({ mount, page }) => {
 		await mountFormCheckbox(mount);
 
+		// The mounted checkbox.
 		const formCheckbox = page.getByTestId("form-checkbox");
 
 		await expect(formCheckbox).toBeVisible();
 		await expect(page.getByTestId("form-label-no-label")).not.toBeAttached();
 
+		// The native checkbox input.
 		const inputElement = formCheckbox.locator("input");
+		// The visible label for the input.
 		const labelElement = formCheckbox.getByTestId("form-label");
 
 		await expect(inputElement).toHaveAttribute("id", "id-abc");
@@ -58,6 +61,7 @@ test.describe("form-checkbox", () => {
 		test("is set when an error is provided", async ({ mount, page }) => {
 			await mountFormCheckbox(mount, { slots: { error: "Error text" } });
 
+			// The native checkbox input.
 			const checkbox = page.getByTestId("form-checkbox").locator("input");
 
 			await expect(checkbox).toHaveAttribute("aria-invalid", "true");
@@ -75,6 +79,15 @@ test.describe("form-checkbox", () => {
 
 	test.describe("supplementary information", () => {
 		testSupplementaryInfo(mountFormCheckbox, {
+			/**
+			 * Find the input or group used for ARIA checks.
+			 *
+			 * @param  {import("@playwright/test").Page}  page
+			 *     The page containing the mounted component.
+			 *
+			 * @returns  {import("@playwright/test").Locator}
+			 *     The checkbox input used for ARIA checks.
+			 */
 			ariaTarget: (page) => page.getByTestId("form-checkbox").locator("input"),
 		});
 	});
@@ -93,7 +106,9 @@ test.describe("form-checkbox", () => {
 		test("focuses a card before keyboard selection", async ({ mount, page }) => {
 			await mountFormCheckbox(mount, { modelValue: false, variant: "card" });
 
+			// The card under test.
 			const card = page.getByTestId("form-checkbox-card");
+			// The native checkbox input.
 			const checkbox = page.getByRole("checkbox", { name: "Your name", exact: true });
 
 			await checkbox.focus();

@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import FormLayout from "./form-layout.vue";
 
+// Mount the layout with child components stubbed.
 const mount = createMount(FormLayout);
 
 describe("form-layout", () => {

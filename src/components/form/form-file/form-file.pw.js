@@ -11,14 +11,17 @@ const mountFormFile = createMount(FormFile, {
 	slots: { default: "Supporting document" },
 });
 
+// Mount the file field with a scoped label slot.
 const mountFormFileScopedSlot = createMount(FormFileScopedSlotFixture);
 
+// A file the tests select through the file input.
 const testFile = {
 	name: "document.pdf",
 	mimeType: "application/pdf",
 	buffer: Buffer.from("content"),
 };
 
+// A second file for tests that select more than one.
 const secondTestFile = {
 	name: "terms.pdf",
 	mimeType: "application/pdf",
@@ -29,14 +32,17 @@ test.describe("form-file", () => {
 	test("a file input is rendered", async ({ mount, page }) => {
 		await mountFormFile(mount);
 
+		// The mounted file field.
 		const formFile = page.getByTestId("form-file");
 
 		await expect(formFile).toBeVisible();
 
+		// The native file input.
 		const inputElement = formFile.locator('input[type="file"]');
 
 		await expect(inputElement).toHaveAttribute("id", "id-abc");
 
+		// The visible label for the input.
 		const labelElement = formFile.getByTestId("form-label");
 
 		await expect(labelElement).toHaveText("Supporting document");
@@ -70,6 +76,7 @@ test.describe("form-file", () => {
 			slots: { help: "Help text" },
 		});
 
+		// The native file input.
 		const inputElement = page.getByTestId("form-file").locator("input");
 
 		await expect(inputElement).toHaveAttribute("id", "id-abc");
@@ -85,7 +92,9 @@ test.describe("form-file", () => {
 		test("supports selecting multiple files", async ({ mount, page }) => {
 			await mountFormFile(mount, { multiple: true });
 
+			// The mounted file field.
 			const formFile = page.getByTestId("form-file");
+			// The native file input.
 			const inputElement = formFile.locator('input[type="file"]');
 
 			await expect(inputElement).toHaveAttribute("multiple");
@@ -100,6 +109,7 @@ test.describe("form-file", () => {
 
 			await page.getByTestId("form-file").locator('input[type="file"]').setInputFiles(testFile);
 
+			// The button that removes the selected file.
 			const removeButton = page.getByTestId("form-file").locator('[data-part="remove"]');
 
 			await expect(removeButton).toBeVisible();
@@ -109,6 +119,7 @@ test.describe("form-file", () => {
 		test("one file in multiple mode is named in the remove button", async ({ mount, page }) => {
 			await mountFormFile(mount, { multiple: true });
 
+			// The mounted file field.
 			const formFile = page.getByTestId("form-file");
 
 			await formFile.locator('input[type="file"]').setInputFiles(testFile);
@@ -119,6 +130,7 @@ test.describe("form-file", () => {
 		test("the remove button label slot receives the selected files", async ({ mount, page }) => {
 			await mountFormFileScopedSlot(mount);
 
+			// The mounted file field.
 			const formFile = page.getByTestId("form-file");
 
 			await formFile.locator('input[type="file"]').setInputFiles([testFile, secondTestFile]);
@@ -129,13 +141,18 @@ test.describe("form-file", () => {
 		test("places the remove button below the file input", async ({ mount, page }) => {
 			await mountFormFile(mount);
 
+			// The mounted file field.
 			const formFile = page.getByTestId("form-file");
+			// The native file input.
 			const inputElement = formFile.locator('input[type="file"]');
 
 			await inputElement.setInputFiles(testFile);
 
+			// The button that removes the selected file.
 			const removeButton = formFile.locator('[data-part="remove"]');
+			// The position and size of the file input.
 			const inputBox = await inputElement.boundingBox();
+			// The position and size of the remove button.
 			const removeButtonBox = await removeButton.boundingBox();
 
 			if (!inputBox || !removeButtonBox) {
@@ -151,7 +168,9 @@ test.describe("form-file", () => {
 		}) => {
 			await mountFormFile(mount);
 
+			// The mounted file field.
 			const formFile = page.getByTestId("form-file");
+			// The native file input.
 			const inputElement = formFile.locator('input[type="file"]');
 
 			await inputElement.setInputFiles(testFile);
@@ -164,7 +183,9 @@ test.describe("form-file", () => {
 		test("removing a file returns focus to the input", async ({ mount, page }) => {
 			await mountFormFile(mount);
 
+			// The mounted file field.
 			const formFile = page.getByTestId("form-file");
+			// The native file input.
 			const inputElement = formFile.locator('input[type="file"]');
 
 			await inputElement.setInputFiles(testFile);
@@ -176,6 +197,15 @@ test.describe("form-file", () => {
 
 	test.describe("supplementary information", () => {
 		testSupplementaryInfo(mountFormFile, {
+			/**
+			 * Find the input or group used for ARIA checks.
+			 *
+			 * @param  {import("@playwright/test").Page}  page
+			 *     The page containing the mounted component.
+			 *
+			 * @returns  {import("@playwright/test").Locator}
+			 *     The file input used for ARIA checks.
+			 */
 			ariaTarget: (page) => page.getByTestId("form-file").locator('input[type="file"]'),
 		});
 	});

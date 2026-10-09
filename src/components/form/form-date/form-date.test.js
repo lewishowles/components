@@ -4,14 +4,19 @@ import { Temporal } from "temporal-polyfill";
 import { nextTick } from "vue";
 import FormDate from "./form-date.vue";
 
+// Mount the date field with child components stubbed.
 const mount = createMount(FormDate);
+// Mount the date field with child components rendered.
 const deepMount = createDeepMount(FormDate);
 
+// A valid date shared by several tests.
 const standardDate = { day: "01", month: "02", year: "2000" };
 // Fixed date used by date-helper tests.
 const fixedToday = Temporal.PlainDate.from("2025-06-15");
 
-/** Make Temporal return the fixed date for the current test. */
+/**
+ * Make Temporal return the fixed date for the current test.
+ */
 function mockToday() {
 	vi.spyOn(Temporal.Now, "plainDateISO").mockReturnValue(fixedToday);
 }

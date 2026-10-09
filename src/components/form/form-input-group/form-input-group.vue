@@ -144,9 +144,10 @@ import FieldWrapper from "@/components/form/fragments/field-wrapper/field-wrappe
 import FormLabel from "@/components/form/form-label/form-label.vue";
 import FormSupplementary from "@/components/form/fragments/form-supplementary/form-supplementary.vue";
 
+// The public settings used to render this component.
 const props = defineProps({
 	/**
-	 * The type of input to use for this group: "radio" or "checkbox"
+	 * The type of input in this group: "radio" or "checkbox".
 	 */
 	type: {
 		type: String,
@@ -262,10 +263,9 @@ const props = defineProps({
 	},
 
 	/**
-	 * Overrides the root data-component and data-test hooks. Set internally by
-	 * form-radio-group, form-checkbox-group, and form-button-group so each
-	 * exposes its own identity instead of form-input-group's default. Not
-	 * part of the public API; consumers never set this.
+	 * Override the root data-component and data-test hooks. Set internally by
+	 * form-radio-group, form-checkbox-group, and form-button-group so each uses
+	 * its own identity. Users do not set this value.
 	 */
 	componentName: {
 		type: String,
@@ -281,9 +281,9 @@ const model = defineModel({
 	default: {},
 });
 
-// Whether this is a radio group variant
+// Whether the group presents radio choices.
 const isRadio = computed(() => props.type === "radio");
-// Whether this is a checkbox variant
+// Whether the group presents checkbox choices.
 const isCheckbox = computed(() => props.type === "checkbox");
 // Whether this group uses the card option treatment.
 const isCard = computed(() => props.variant === "card");
@@ -295,6 +295,7 @@ const { options: internalOptions } = useOptions(props.options, {
 	valueKey: props.valueKey,
 });
 
+// The shared IDs and description state for this group.
 const { inputId, errorId, describedBy, haveIntroduction, haveHelp, haveError } = useFormField({
 	id: props.id,
 });
@@ -311,9 +312,10 @@ const inputReferences = ref([]);
  * Whether an option is selected in the current model.
  *
  * @param  {object}  option
- *   The option to check.
- * @returns {boolean}
- *   Whether the option is selected.
+ *     The option to check.
+ *
+ * @returns  {boolean}
+ *     Whether the option is selected.
  */
 function isOptionSelected(option) {
 	if (isRadio.value) {
@@ -327,9 +329,10 @@ function isOptionSelected(option) {
  * Describe where an option appears in its group for stable styling hooks.
  *
  * @param  {object}  option
- *   The option with position information.
- * @returns {string}
- *   The option position within its group.
+ *     The option with position information.
+ *
+ * @returns  {string}
+ *     The option position within its group.
  */
 function getOptionPosition(option) {
 	if (option.first && option.last) {
@@ -363,6 +366,7 @@ function triggerFocus() {
 		return;
 	}
 
+	// The option index selected by the model.
 	const selectedIndex = internalOptions.value.findIndex((option) => option.value === model.value);
 
 	if (selectedIndex !== -1) {
@@ -378,6 +382,7 @@ function triggerFocus() {
  * Focus the first input of the group.
  */
 function focusFirstInput() {
+	// The first option's input.
 	const input = head(inputReferences.value);
 
 	callComponentMethod(input, "focus");

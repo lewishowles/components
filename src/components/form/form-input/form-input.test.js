@@ -2,7 +2,9 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import FormInput from "./form-input.vue";
 
+// A fixed ID keeps the rendered IDs predictable in assertions.
 const defaultProps = { id: "id-abc" };
+// Mount the input with child components stubbed.
 const mount = createMount(FormInput, { props: defaultProps });
 
 /**

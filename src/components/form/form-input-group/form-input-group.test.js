@@ -3,8 +3,11 @@ import { describe, expect, test, vi } from "vite-plus/test";
 import { h } from "vue";
 import FormInputGroup from "./form-input-group.vue";
 
+// The default options give the group three choices.
 const defaultProps = { options: ["pineapple", "banana", "coconut"] };
+// Mount the input group with child components stubbed.
 const mount = createMount(FormInputGroup, { props: defaultProps });
+// Mount the input group with child components rendered.
 const deepMount = createDeepMount(FormInputGroup, { props: defaultProps });
 
 describe("form-input-group", () => {

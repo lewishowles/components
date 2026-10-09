@@ -3,6 +3,7 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import FormLabel from "./form-label.vue";
 
+// Mount the label with a fixed ID.
 const mountFormLabel = createMount(FormLabel, {
 	props: { id: "id-abc" },
 });
@@ -23,6 +24,7 @@ test.describe("form-label", () => {
 		test(`links a populated ${tag} to its input`, async ({ mount, page }) => {
 			await mountFormLabel(mount, { props: { tag }, slots: { default: "Your name" } });
 
+			// The label rendered with the current tag.
 			const label = page.locator(tag);
 
 			await expect(label).toBeVisible();

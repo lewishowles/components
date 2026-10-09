@@ -34,6 +34,7 @@ const mountFormFieldRemoval = createMount(FormFieldRemovalFixture);
 // Mount the fixture that renames a required field without replacing it.
 const mountFormFieldRename = createMount(FormFieldRenameFixture);
 
+// Each field type paired with the component it should render.
 const fieldTypes = [
 	[{ type: "text" }, "form-input"],
 	[{ type: "email" }, "form-input"],
@@ -62,7 +63,9 @@ test.describe("form-field", () => {
 		}) => {
 			await mountFormField(mount, { props: { ...comboBoxProps, modelValue: "person-42" } });
 
+			// The combo box text input.
 			const input = page.getByRole("combobox");
+			// The rendered result options.
 			const options = page.getByRole("option");
 
 			await input.focus();
@@ -71,12 +74,14 @@ test.describe("form-field", () => {
 			await expect(options.nth(1)).toHaveAttribute("aria-selected", "false");
 
 			await input.press("ArrowDown");
+			// The ID of the first result.
 			const firstOptionId = await options.nth(0).getAttribute("id");
 
 			await expect(input).toBeFocused();
 			await expect(input).toHaveAttribute("aria-activedescendant", firstOptionId);
 
 			await input.press("ArrowDown");
+			// The ID of the second result.
 			const secondOptionId = await options.nth(1).getAttribute("id");
 
 			await expect(input).toBeFocused();
@@ -99,6 +104,7 @@ test.describe("form-field", () => {
 		}) => {
 			await mountFormField(mount, { props: comboBoxProps });
 
+			// The combo box text input.
 			const input = page.getByRole("combobox");
 
 			await input.focus();
@@ -117,6 +123,7 @@ test.describe("form-field", () => {
 				props: { ...comboBoxProps, modelValue: "person-42", readonly: true },
 			});
 
+			// The combo box text input.
 			const input = page.getByRole("combobox");
 
 			await expect(input).toHaveAttribute("readonly");
@@ -138,6 +145,7 @@ test.describe("form-field", () => {
 		}) => {
 			await mountFormFieldComboBox(mount);
 
+			// The combo box text input.
 			const input = page.getByRole("combobox");
 
 			await page.getByTestId("form-wrapper-submit-button").click();
@@ -149,6 +157,7 @@ test.describe("form-field", () => {
 		test("reports required validation for typed but unselected text", async ({ mount, page }) => {
 			await mountFormFieldComboBox(mount);
 
+			// The combo box text input.
 			const input = page.getByRole("combobox");
 
 			await input.fill("Avery");
@@ -185,7 +194,9 @@ test.describe("form-field", () => {
 		}) => {
 			await mountFormFieldRemoval(mount);
 
+			// The username input.
 			const username = page.getByLabel("Username", { exact: true });
+			// The ID of the username input.
 			const usernameId = await username.getAttribute("id");
 
 			expect(usernameId).toBeTruthy();
@@ -195,8 +206,11 @@ test.describe("form-field", () => {
 
 			await page.getByTestId("form-wrapper-submit-button").click();
 
+			// The email input.
 			const email = page.getByLabel("Email", { exact: true });
+			// The ID of the email input.
 			const emailId = await email.getAttribute("id");
+			// The link in the error summary.
 			const errorSummaryLink = page.getByTestId("form-wrapper-error-summary-message");
 
 			expect(emailId).toBeTruthy();
@@ -220,14 +234,18 @@ test.describe("form-field", () => {
 
 			await page.getByTestId("form-field-rename").click();
 
+			// The input after the field is renamed.
 			const renamedField = page.getByLabel("Display name", { exact: true });
+			// The ID of the renamed input.
 			const renamedFieldId = await renamedField.getAttribute("id");
 
 			expect(renamedFieldId).toBeTruthy();
 
 			await page.getByTestId("form-wrapper-submit-button").click();
 
+			// The error summary for the form.
 			const errorSummary = page.getByTestId("form-wrapper-error-summary");
+			// The link in the error summary.
 			const errorSummaryLink = page.getByTestId("form-wrapper-error-summary-message");
 
 			await expect(errorSummary).toContainText("Enter display name");
@@ -244,6 +262,7 @@ test.describe("form-field", () => {
 	test("additional props are passed through to the underlying field", async ({ mount, page }) => {
 		await mountFormField(mount, { props: { id: "custom-unique-id" } });
 
+		// The native text input.
 		const inputElement = page.getByTestId("form-input").locator("input");
 
 		await expect(inputElement).toBeVisible();

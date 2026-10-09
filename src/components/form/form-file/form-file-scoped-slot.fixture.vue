@@ -9,6 +9,9 @@
 </template>
 
 <script setup>
+/**
+ * Exercise the file field with a scoped label slot.
+ */
 import { ref } from "vue";
 import FormFile from "./form-file.vue";
 

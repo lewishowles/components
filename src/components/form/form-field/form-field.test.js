@@ -12,12 +12,18 @@ import FormInput from "@/components/form/form-input/form-input.vue";
 import FormRadioGroup from "@/components/form/form-radio-group/form-radio-group.vue";
 import FormTextarea from "@/components/form/form-textarea/form-textarea.vue";
 
+// Return the field's errors, which are empty unless a test overrides them.
 const fieldErrorsForMock = vi.fn(() => []);
+// Record each field registration with the parent form.
 const registerFieldMock = vi.fn();
+// Record each field removal from the parent form.
 const unregisterFieldMock = vi.fn();
+// Record each value the field reports to the parent form.
 const updateFieldValueMock = vi.fn();
+// Every field inside a form needs a name to register with it.
 const defaultProps = { name: "username" };
 
+// The simulated parent form that each mounted field registers with.
 const provide = {
 	form: {
 		fieldErrorsFor: fieldErrorsForMock,
@@ -27,17 +33,23 @@ const provide = {
 	},
 };
 
+// Mount the field with child components stubbed.
 const mount = createMount(FormField, { props: defaultProps, global: { provide } });
+// Mount the field with child components rendered.
 const mountDeep = createDeepMount(FormField, { props: defaultProps, global: { provide } });
 
+// The development warning for a field inside a form without a name.
 const missingNameWarning = "[form-field] A non-empty `name` is required inside `form-wrapper`.";
+// The development warning for an unsupported field type.
 const unknownTypeWarning = '[form-field] Unknown type "unknown". Falling back to "text".';
 
 /**
- * Stub the development flag and silence console.warn, so a test can check
+ * Stub the development flag and silence console.warn so a test can check
  * development-only diagnostic behaviour without real warning output.
  *
  * @param  {boolean}  isDevelopment
+ *     Whether the test should run with development diagnostics enabled.
+ *
  * @returns  {object}
  *     The console.warn spy, for call assertions.
  */
@@ -100,11 +112,25 @@ describe("form-field", () => {
 			 *
 			 * @param  {string}  slotName
 			 *     The form-field slot that receives the wrapper's slot.
+			 *
 			 * @returns  {object}
 			 *     The mounted wrapper.
 			 */
 			function mountWithParentSlot(slotName) {
 				const wrapperComponent = defineComponent({
+					/**
+					 * Pass the outer slot to the selected form field slot.
+					 *
+					 * @param  {object}  _
+					 *     The unused component props.
+					 * @param  {object}  options
+					 *     The wrapper setup options.
+					 * @param  {object}  options.slots
+					 *     The wrapper's named slots.
+					 *
+					 * @returns  {function}
+					 *     The render function for the form field.
+					 */
 					setup(_, { slots }) {
 						return () =>
 							h(
@@ -767,6 +793,12 @@ describe("form-field", () => {
 				const showPrefix = ref(false);
 
 				const wrapperComponent = defineComponent({
+					/**
+					 * Render the field with the current prefix slot.
+					 *
+					 * @returns  {function}
+					 *     The render function for the form field.
+					 */
 					setup() {
 						return () =>
 							h(

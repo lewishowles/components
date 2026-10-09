@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-label usage.
+// Metadata for documentation and CLI examples of form-label.
 export const formLabelMetadata = {
 	name: "form-label",
 	category: "form",

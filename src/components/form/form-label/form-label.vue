@@ -53,6 +53,7 @@ import { computed, inject, useSlots } from "vue";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 
+// The public settings used to render this component.
 const props = defineProps({
 	/**
 	 * The tag to use for the label. Useful when using a label as a legend, for
@@ -107,6 +108,7 @@ const props = defineProps({
 	},
 });
 
+// The slots used to decide which optional content is present.
 const slots = useSlots();
 // Determine if we have a label. If not, show a warning to the user about
 // accessibility.
@@ -118,6 +120,7 @@ const missingId = computed(() => props.tag === "label" && !isNonEmptyString(prop
 // required/optional is a form-submission concept. Standalone fields (search,
 // filters) suppress the indicator even when not required.
 const formContext = inject("form", null);
+// Whether the label sits inside a parent form.
 const haveFormContext = computed(() => formContext !== null);
 
 // Whether to show the optional indicator. Shown when the field is not required,

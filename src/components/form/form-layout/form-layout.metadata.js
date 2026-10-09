@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-layout usage.
+// Metadata for documentation and CLI examples of form-layout.
 export const formLayoutMetadata = {
 	name: "form-layout",
 	category: "form",

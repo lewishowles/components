@@ -3,7 +3,9 @@ import { describe, expect, test } from "vite-plus/test";
 
 import FormFile from "./form-file.vue";
 
+// A fixed ID keeps the rendered IDs predictable in assertions.
 const defaultProps = { id: "id-abc" };
+// Mount the file field with child components stubbed.
 const mount = createMount(FormFile, { props: defaultProps });
 
 describe("form-file", () => {

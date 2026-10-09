@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-checkbox usage.
+// Metadata for documentation and CLI examples of form-checkbox.
 export const formCheckboxMetadata = {
 	name: "form-checkbox",
 	category: "form",

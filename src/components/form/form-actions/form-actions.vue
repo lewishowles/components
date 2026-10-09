@@ -18,9 +18,13 @@
 </template>
 
 <script setup>
+/**
+ * Group form action buttons under an accessible label.
+ */
 import { computed, useId, useSlots } from "vue";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 
+// The slots used to decide which optional content is present.
 const slots = useSlots();
 // An internal ID linking the group to its label when one is provided.
 const internalId = useId();

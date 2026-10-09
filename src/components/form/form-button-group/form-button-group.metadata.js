@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-button-group usage.
+// Metadata for documentation and CLI examples of form-button-group.
 export const formButtonGroupMetadata = {
 	name: "form-button-group",
 	category: "form",

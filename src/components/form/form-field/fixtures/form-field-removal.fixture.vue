@@ -15,6 +15,9 @@
 </template>
 
 <script setup>
+/**
+ * Exercise removal of a registered form field.
+ */
 import { ref } from "vue";
 
 // Keep the wrapper model available while the username field is removed.
@@ -22,7 +25,7 @@ const formData = ref({});
 // Control whether the username field is mounted.
 const showUsername = ref(true);
 
-// Require both fields so a stale username registration would create a second error.
+// Require both fields so a stale username registration adds a second error.
 const rules = {
 	username: [{ rule: "required", message: "Enter username" }],
 	email: [{ rule: "required", message: "Enter email" }],

@@ -4,6 +4,7 @@ import { createMount, slotSvg } from "@lewishowles/testing/playwright";
 
 import FormInput from "./form-input.vue";
 
+// Mount the input with a fixed ID and a visible label.
 const mountFormInput = createMount(FormInput, {
 	props: { id: "id-abc" },
 	slots: { default: "Your name" },
@@ -13,19 +14,22 @@ test.describe("form-input", () => {
 	test("a text input is rendered", async ({ mount, page }) => {
 		await mountFormInput(mount);
 
+		// The mounted input.
 		const formInput = page.getByTestId("form-input");
 
 		await expect(formInput).toBeVisible();
 
+		// The native text input.
 		const inputElement = formInput.locator("input");
 
 		await expect(inputElement).toHaveAttribute("id", "id-abc");
 		await expect(inputElement).not.toHaveAttribute("type");
 
+		// The visible label for the input.
 		const labelElement = formInput.getByTestId("form-label");
 
-		// No form-wrapper ancestor is providing context here, so the optional
-		// indicator is suppressed (see form-label.test.js for the form-wrapper case).
+		// The optional indicator appears only inside a form wrapper; this field
+		// has no wrapper. See form-label.test.js for the wrapped case.
 		await expect(labelElement).toHaveText("Your name");
 		await expect(labelElement).toHaveAttribute("for", "id-abc");
 	});
@@ -33,6 +37,7 @@ test.describe("form-input", () => {
 	test("the label can be visually hidden", async ({ mount, page }) => {
 		await mountFormInput(mount, { props: { displayLabel: false } });
 
+		// The visible label for the input.
 		const labelElement = page.getByTestId("form-label");
 
 		await expect(labelElement).toHaveClass(/sr-only/);
@@ -44,6 +49,7 @@ test.describe("form-input", () => {
 			inputAttributes: { autocomplete: "given-name", type: "password" },
 		});
 
+		// The native text input.
 		const inputElement = page.getByTestId("form-input").locator("input");
 
 		await expect(inputElement).toHaveAttribute("autocomplete", "given-name");
@@ -54,6 +60,7 @@ test.describe("form-input", () => {
 		test("an introduction can be supplied", async ({ mount, page }) => {
 			await mountFormInput(mount, { slots: { introduction: "Introductory text" } });
 
+			// The introduction shown beneath the label.
 			const introElement = page.getByTestId("form-input-introduction");
 
 			await expect(introElement).toBeVisible();
@@ -61,6 +68,15 @@ test.describe("form-input", () => {
 		});
 
 		testSupplementaryInfo(mountFormInput, {
+			/**
+			 * Find the input or group used for ARIA checks.
+			 *
+			 * @param  {import("@playwright/test").Page}  page
+			 *     The page containing the mounted component.
+			 *
+			 * @returns  {import("@playwright/test").Locator}
+			 *     The text input used for ARIA checks.
+			 */
 			ariaTarget: (page) => page.getByTestId("form-input").locator("input"),
 		});
 	});
@@ -104,6 +120,7 @@ test.describe("form-input", () => {
 		test("text can be added to the start", async ({ mount, page }) => {
 			await mountFormInput(mount, { slots: { prefix: "https://" } });
 
+			// The prefix shown before the input.
 			const prefixElement = page.getByTestId("form-prefix");
 
 			await expect(prefixElement).toBeVisible();
@@ -113,6 +130,7 @@ test.describe("form-input", () => {
 		test("text can be added to the end", async ({ mount, page }) => {
 			await mountFormInput(mount, { slots: { suffix: "mph" } });
 
+			// The suffix shown after the input.
 			const suffixElement = page.getByTestId("form-suffix");
 
 			await expect(suffixElement).toBeVisible();
@@ -172,15 +190,21 @@ test.describe("form-input", () => {
  *
  * @param  {import("@playwright/test").Page}  page
  *     The page containing the mounted form input.
- * @returns {Promise<void>}
+ *
+ * @returns  {Promise<void>}
  *     Resolves when both decorations match the input height.
  */
 async function expectDecorationsToMatchInputHeight(page) {
+	// The mounted input.
 	const formInput = page.getByTestId("form-input");
+	// The native text input.
 	const inputElement = formInput.locator("input");
+	// The position and size of the input.
 	const inputBounds = await inputElement.boundingBox();
 
+	// The position and size of the prefix.
 	const prefixBounds = await page.getByTestId("form-prefix").boundingBox();
+	// The position and size of the suffix.
 	const suffixBounds = await page.getByTestId("form-suffix").boundingBox();
 
 	expect(inputBounds).not.toBeNull();

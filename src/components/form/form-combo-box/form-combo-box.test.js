@@ -3,9 +3,12 @@ import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { nextTick } from "vue";
 import FormComboBox from "./form-combo-box.vue";
 
+// Mount the combo box with child components stubbed.
 const mount = createMount(FormComboBox);
+// Mount the combo box with child components rendered.
 const mountDeep = createDeepMount(FormComboBox);
 
+// The people offered as options in the combo box tests.
 const options = [
 	{ id: "person-42", name: "Avery Lane" },
 	{ id: "person-7", name: "Basil Morgan" },
