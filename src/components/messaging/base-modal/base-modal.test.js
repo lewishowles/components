@@ -4,6 +4,7 @@ import { describe, expect, test, vi } from "vite-plus/test";
 import { h } from "vue";
 import BaseModal from "./base-modal.vue";
 
+// Mount the base modal with shallow child stubs.
 const mount = createMount(BaseModal);
 
 describe("base-modal", () => {

@@ -3,8 +3,10 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import PillBadge from "./pill-badge.vue";
 
+// Mount a badge with a visible label.
 const mountPillBadge = createMount(PillBadge, { slots: { default: "Pill label" } });
 
+// The badge colours checked in the browser.
 const colours = [
 	{ name: "grey", classes: ["bg-grey-50"] },
 	{ name: "red", classes: ["bg-red-50"] },

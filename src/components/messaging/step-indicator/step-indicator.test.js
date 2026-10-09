@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import StepIndicator from "./step-indicator.vue";
 
+// Mount the step indicator with shallow child stubs.
 const mount = createMount(StepIndicator);
 
 describe("step-indicator", () => {

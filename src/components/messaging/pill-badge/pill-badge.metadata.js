@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate pill-badge usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// pill-badge usage.
 export const pillBadgeMetadata = {
 	name: "pill-badge",
 	category: "messaging",

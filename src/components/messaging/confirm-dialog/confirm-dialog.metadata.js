@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate confirm-dialog usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// confirm-dialog usage.
 export const confirmDialogMetadata = {
 	name: "confirm-dialog",
 	category: "messaging",

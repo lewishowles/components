@@ -19,10 +19,12 @@ test.describe("overlay-sheet", () => {
 	test("fades the sheet in and hides it immediately on close", async ({ mount, page }) => {
 		await page.emulateMedia({ reducedMotion: "no-preference" });
 
+		// The mounted sheet used to change its open state.
 		const component = await mountOverlaySheet(mount, {
 			props: { isOpen: true, isSheet: true, label: "Details" },
 		});
 
+		// The sheet panel whose entrance animation is checked.
 		const sheet = page.locator('[data-part="sheet"]');
 
 		await expect(sheet).toHaveClass(/animate-fade-in-up/);
@@ -62,6 +64,7 @@ test.describe("overlay-sheet", () => {
 				props: { isOpen: true, isSheet: true, label: "Details" },
 			});
 
+			// The open sheet panel exposed as a dialog.
 			const sheet = page.locator('[data-part="sheet"]');
 
 			await expect(sheet).toHaveRole("dialog");
@@ -87,6 +90,7 @@ test.describe("narrow viewport", () => {
 			slots: { default: '<div data-test="overlay-sheet-content">Content</div>' },
 		});
 
+		// The sheet panel containing the supplied content.
 		const sheet = page.locator('[data-part="sheet"]');
 
 		await expect(sheet).toBeVisible();
@@ -103,6 +107,7 @@ test.describe("desktop viewport", () => {
 			slots: { default: '<div data-test="overlay-sheet-content">Content</div>' },
 		});
 
+		// The desktop sheet panel containing the supplied content.
 		const sheet = page.locator('[data-part="sheet"]');
 
 		await expect(sheet).toBeVisible();

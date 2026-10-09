@@ -33,24 +33,34 @@
 </template>
 
 <script setup>
+/**
+ * Provides a notification handler with a reload counter for browser tests.
+ */
 import NotificationHandler from "./notification-handler.vue";
 import { onBeforeUnmount, ref } from "vue";
 import { useNotifications } from "@/composables/use-notifications/use-notifications.js";
 
 defineOptions({ inheritAttrs: false });
 
+// The notifications supplied to this browser fixture.
 const props = defineProps({
+	/**
+	 * The notifications shown by this browser fixture.
+	 */
 	notifications: {
 		type: Array,
 		default: () => [],
 	},
 });
 
+// The number of reload requests made during this test.
 const reloadCount = ref(0);
+// The notification registry populated for this fixture.
 const registry = useNotifications();
 
 registry.clear();
 props.notifications.forEach((notification) => registry.add(notification));
 
+// Clear the shared registry after this fixture is removed.
 onBeforeUnmount(() => registry.clear());
 </script>

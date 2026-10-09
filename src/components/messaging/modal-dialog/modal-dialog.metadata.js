@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate modal-dialog usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// modal-dialog usage.
 export const modalDialogMetadata = {
 	name: "modal-dialog",
 	category: "messaging",

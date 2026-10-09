@@ -2,11 +2,15 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import NotificationBase from "./notification-base.vue";
 
+// The message shared by notification test cases.
 const notificationMessage =
 	"Ullamco eu amet labore elit quis eiusmod ea consectetur fugiat do commodo esse dolore consequat ipsum.";
 
+// A notification with a stable ID for test assertions.
 const notification = { id: "notification-1", message: notificationMessage };
+// The default inputs shared by these component tests.
 const defaultProps = { notification };
+// Mount the sample notification with shallow child stubs.
 const mount = createMount(NotificationBase, { props: defaultProps });
 
 describe("notification-base", () => {

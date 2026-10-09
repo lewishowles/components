@@ -12,14 +12,23 @@
 </template>
 
 <script setup>
+/**
+ * Exposes the notification read event for browser tests.
+ */
 import NotificationBase from "./fragments/notification-base/notification-base.vue";
 import { ref } from "vue";
 
 defineOptions({ inheritAttrs: false });
 
-// The ID emitted by the last notification:read event, exposed for test assertions.
+// The last notification ID emitted for test assertions.
 const emittedId = ref(null);
 
+/**
+ * Record the notification ID emitted by the read action.
+ *
+ * @param  {string}  id
+ *     The notification ID to expose to the test.
+ */
 function onRead(id) {
 	emittedId.value = id;
 }

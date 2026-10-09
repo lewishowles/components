@@ -4,6 +4,7 @@ import { describe, expect, test, vi } from "vite-plus/test";
 
 import OverlaySheet from "./overlay-sheet.vue";
 
+// Mount the labelled sheet with its real child components.
 const mount = createDeepMount(OverlaySheet, {
 	props: { isOpen: false, isSheet: false, label: "Details" },
 	slots: { default: '<div data-test="content">Content</div>' },
@@ -185,11 +186,23 @@ describe("overlay-sheet", () => {
 	});
 });
 
+/**
+ * Wait for the native dialog to reflect a prop change.
+ */
 async function waitForDialogUpdate() {
 	await nextTick();
 	await nextTick();
 }
 
+/**
+ * Mount an open sheet with optional prop overrides.
+ *
+ * @param  {object}  props
+ *     The properties to pass to the sheet.
+ *
+ * @returns  {Promise<object>}
+ *     The mounted sheet wrapper after its dialog has updated.
+ */
 async function mountOpen(props = {}) {
 	const wrapper = mount({ props });
 

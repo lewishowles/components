@@ -46,12 +46,16 @@
 </template>
 
 <script setup>
+/**
+ * Provides modal behaviour and layout for dialog components.
+ */
 import { cn } from "@/utilities/cn.js";
 import { computed, onMounted, ref, useAttrs, useTemplateRef } from "vue";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 
 defineOptions({ inheritAttrs: false });
 
+// The dialog's opening, focus, ARIA, and inert options.
 const props = defineProps({
 	/**
 	 * Whether the dialog should open itself immediately. This is true by
@@ -64,10 +68,10 @@ const props = defineProps({
 	},
 
 	/**
-	 * Whether to always focus the dialog itself on open. Defaults to false so
-	 * that an autofocus element inside the dialog (typically the title) receives
-	 * focus, letting screen readers announce the dialog purpose before reaching
-	 * the close button. A dialog with no autofocus element is focused itself.
+	 * Whether to focus the dialog itself on open. By default, an autofocus
+	 * element inside the dialog (typically the title) receives focus so screen
+	 * readers announce the dialog purpose before the close button. Without an
+	 * autofocus element, the dialog receives focus.
 	 */
 	focusDialogOnOpen: {
 		type: Boolean,
@@ -112,7 +116,9 @@ const props = defineProps({
 	},
 });
 
+// The close event sent when the dialog has closed.
 const emit = defineEmits(["dialog:close"]);
+// The attributes forwarded to the native dialog.
 const attrs = useAttrs();
 // A reference to the dialog element.
 const dialog = useTemplateRef("dialog");
@@ -130,6 +136,7 @@ let isClosePending = false;
 // Fallthrough attributes aside from class, applied explicitly since
 // inheritAttrs is disabled so class can be merged via cn() instead.
 const attributes = computed(() => {
+	// The attributes forwarded without the merged root class.
 	const { class: _omitted, ...rest } = attrs;
 
 	return rest;
@@ -140,6 +147,7 @@ const attributes = computed(() => {
 // as separate same-layer Tailwind utilities.
 const dialogClasses = computed(() => cn("reveal-fade-up", { hidden: props.inert }, attrs.class));
 
+// Open the dialog after its native element has mounted.
 onMounted(() => {
 	initialiseDialog();
 });
@@ -181,8 +189,8 @@ function openDialog() {
 }
 
 /**
- * Close the dialog and tell the owner it has closed. Does nothing if the
- * dialog is already closed.
+ * Close the dialog and tell the owner it has closed. Do nothing if it is
+ * already closed.
  */
 function closeDialog() {
 	if (!dialog.value || !isOpen.value) {
@@ -197,8 +205,7 @@ function closeDialog() {
 }
 
 /**
- * Tell the owner the dialog has closed when the browser closes it, such as
- * when the user presses Escape.
+ * Tell the owner when the browser closes the dialog, such as on Escape.
  */
 function handleClose() {
 	if (isProgrammaticClose) {
@@ -223,8 +230,8 @@ function finishClose() {
 	isOpen.value = false;
 	isClosePending = true;
 
-	// Only animations with an end are awaited, so a looping animation on the
-	// dialog, such as a pulse class added by the user, can't hold back the event.
+	// Wait only for animations with an end. A looping animation on the dialog,
+	// such as a pulse class, must not delay the close event.
 	const animations = (dialog.value?.getAnimations?.() ?? []).filter(
 		(animation) => animation.effect?.getComputedTiming().endTime !== Infinity,
 	);
@@ -239,10 +246,11 @@ function finishClose() {
 }
 
 /**
- * Emit dialog:close if a close is still waiting to be reported. Reopening the
- * dialog reports it early, so the exit animation then has nothing to report.
- * If code closes, reopens and closes the dialog in one go, the second close
- * may be reported before its own exit finishes. It is still reported once.
+ * Emit `dialog:close` if a close is still waiting to be reported. Reopening the
+ * dialog reports it early, so the exit animation then has nothing left to
+ * report. If code closes, reopens and closes the dialog in one go, the second
+ * close may be reported before its own exit finishes. Each close is still
+ * reported once.
  */
 function emitPendingClose() {
 	if (!isClosePending) {

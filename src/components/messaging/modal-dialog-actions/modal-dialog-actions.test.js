@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import ModalDialogActions from "./modal-dialog-actions.vue";
 
+// Mount the dialog actions with shallow child stubs.
 const mount = createMount(ModalDialogActions);
 
 describe("modal-dialog-actions", () => {

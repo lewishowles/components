@@ -2,7 +2,9 @@ import { createDeepMount } from "@lewishowles/testing/vue";
 import { describe, expect, test, vi } from "vite-plus/test";
 import ConfirmDialog from "./confirm-dialog.vue";
 
+// The visible slot content shared by these component tests.
 const defaultSlots = { title: "Delete this vehicle?" };
+// Mount the titled dialog with its real child components.
 const mount = createDeepMount(ConfirmDialog, { slots: defaultSlots });
 
 describe("confirm-dialog", () => {

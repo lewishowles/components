@@ -13,6 +13,7 @@ test.describe("alert-message", () => {
 	test("renders an alert-message", async ({ mount, page }) => {
 		await mountAlertMessage(mount);
 
+		// The alert element containing the message.
 		const alertMessage = page.getByTestId("alert-message");
 
 		await expect(alertMessage).toBeVisible();
@@ -34,6 +35,7 @@ test.describe("alert-message", () => {
 	test("a custom icon can be displayed", async ({ mount, page }) => {
 		await mountAlertMessage(mount, { slots: { icon: slotSvg } });
 
+		// The alert whose icon slot is replaced.
 		const alertMessage = page.getByTestId("alert-message");
 
 		await expect(page.getByTestId("alert-message-icon")).not.toBeAttached();

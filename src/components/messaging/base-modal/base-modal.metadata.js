@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate base-modal usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// base-modal usage.
 export const baseModalMetadata = {
 	name: "base-modal",
 	category: "messaging",

@@ -24,6 +24,9 @@
 </template>
 
 <script setup>
+/**
+ * Displays a danger notification through the shared notification layout.
+ */
 import NotificationBase from "@/components/messaging/notification-handler/fragments/notification-base/notification-base.vue";
 
 defineProps({

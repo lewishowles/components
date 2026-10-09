@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate overlay-sheet usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// overlay-sheet usage.
 export const overlaySheetMetadata = {
 	name: "overlay-sheet",
 	category: "messaging",

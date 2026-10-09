@@ -7,13 +7,17 @@ import NotificationRead from "./fragments/notification-read/notification-read.vu
 import NotificationWarning from "./fragments/notification-warning/notification-warning.vue";
 import NotificationHandler from "./notification-handler.vue";
 
+// The message shared by notification test cases.
 const notificationMessage =
 	"Ullamco eu amet labore elit quis eiusmod ea consectetur fugiat do commodo esse dolore consequat ipsum.";
 
+// A notification with a stable ID for test assertions.
 const notification = { id: "notification-1", message: notificationMessage };
 
+// Mount the notification panel with shallow child stubs.
 const mount = createMount(NotificationHandler, { props: {} });
 
+// The shared notification registry and its test controls.
 const { add, clear, notifications } = useNotifications();
 
 beforeEach(() => {

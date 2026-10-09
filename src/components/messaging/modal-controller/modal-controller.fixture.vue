@@ -1,17 +1,20 @@
 <script setup>
-// A fixture for testing modal-controller's stacking behaviour. Opens two
-// modals in sequence so that the inert attribute and focus restoration can
-// be verified.
+/**
+ * Opens two modals in sequence so browser tests can check the inert attribute
+ * and focus restoration when the top modal closes.
+ */
 import { defineComponent, h, markRaw } from "vue";
 import { useModalDialog } from "@/composables/use-modal-dialog/use-modal-dialog";
 
 import ModalController from "./modal-controller.vue";
 import ModalDialog from "@/components/messaging/modal-dialog/modal-dialog.vue";
 
+// The modal actions used to set up and reset this fixture.
 const { openModal, _clearModals } = useModalDialog();
 
 /* eslint-disable vue/one-component-per-file */
 
+// The second dialog used to check stacked modal behaviour.
 const SecondModal = markRaw(
 	defineComponent({
 		name: "SecondModal",
@@ -25,13 +28,34 @@ const SecondModal = markRaw(
 				default: null,
 			},
 		},
+		/**
+		 * Render the second dialog with the stack's close and inert state.
+		 *
+		 * @param  {object}  props
+		 *     The modal state supplied by the controller.
+		 *
+		 * @returns  {Function}
+		 *     The second dialog's render function.
+		 */
 		setup(props) {
 			return () =>
 				h(
 					ModalDialog,
 					{ inert: props.inert, "onDialog:close": props.onClose },
 					{
+						/**
+						 * Return the title shown by the second dialog.
+						 *
+						 * @returns  {string}
+						 *     The second dialog title.
+						 */
 						title: () => "Second modal",
+						/**
+						 * Return the second dialog's content and close action.
+						 *
+						 * @returns  {object[]}
+						 *     The second dialog's content and close button.
+						 */
 						default: () => [
 							h("p", { "data-test": "stacking-test-second-content" }, "Second modal"),
 							h(
@@ -49,6 +73,7 @@ const SecondModal = markRaw(
 	}),
 );
 
+// The first dialog that opens the stacked second dialog.
 const FirstModal = markRaw(
 	defineComponent({
 		name: "FirstModal",
@@ -62,9 +87,22 @@ const FirstModal = markRaw(
 				default: null,
 			},
 		},
+		/**
+		 * Render the first dialog with a control that opens the second.
+		 *
+		 * @param  {object}  props
+		 *     The modal state supplied by the controller.
+		 *
+		 * @returns  {Function}
+		 *     The first dialog's render function.
+		 */
 		setup(props) {
+			// The action that opens the second modal from the first.
 			const { openModal } = useModalDialog();
 
+			/**
+			 * Open the second dialog above the first.
+			 */
 			function openSecondModal() {
 				openModal(SecondModal);
 			}
@@ -74,7 +112,19 @@ const FirstModal = markRaw(
 					ModalDialog,
 					{ inert: props.inert, "onDialog:close": props.onClose },
 					{
+						/**
+						 * Return the title shown by the first dialog.
+						 *
+						 * @returns  {string}
+						 *     The first dialog title.
+						 */
 						title: () => "First modal",
+						/**
+						 * Return the first dialog's content and open action.
+						 *
+						 * @returns  {object[]}
+						 *     The content and open button for the first dialog.
+						 */
 						default: () => [
 							h("p", { "data-test": "stacking-test-first-content" }, "First modal"),
 							h(
@@ -94,6 +144,9 @@ const FirstModal = markRaw(
 
 _clearModals();
 
+/**
+ * Open the first dialog to begin the stacking test.
+ */
 function openFirstModal() {
 	openModal(FirstModal);
 }

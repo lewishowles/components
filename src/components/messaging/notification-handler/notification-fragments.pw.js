@@ -9,12 +9,15 @@ import NotificationPinned from "./fragments/notification-pinned/notification-pin
 import NotificationRead from "./fragments/notification-read/notification-read.vue";
 import NotificationWarning from "./fragments/notification-warning/notification-warning.vue";
 
+// The message shared by notification test cases.
 const notificationMessage =
 	"Ullamco eu amet labore elit quis eiusmod ea consectetur fugiat do commodo esse dolore consequat ipsum.";
 
+// A notification with a stable ID for test assertions.
 const notification = { id: "notification-1", message: notificationMessage };
 
-/** @type {{ component: object, name: string, showBadge: boolean, showStripe: boolean }[]} */
+// The notification variants to test, with whether each shows a badge and a
+// stripe.
 const notificationFragments = [
 	{ component: NotificationBase, name: "notification-base", showBadge: true, showStripe: true },
 	{ component: NotificationDanger, name: "notification-danger", showBadge: true, showStripe: true },
@@ -29,12 +32,14 @@ const notificationFragments = [
 	},
 ];
 
+// Mount the fixture that exposes the read event.
 const mountNotificationBaseEmit = createMount(NotificationBaseEmitFixture, {
 	props: { notification },
 });
 
 test.describe("notification fragments", () => {
 	for (const fragment of notificationFragments) {
+		// Mount this notification variant with the shared test data.
 		const mountFragment = createMount(fragment.component, { props: { notification } });
 
 		test.describe(fragment.name, () => {

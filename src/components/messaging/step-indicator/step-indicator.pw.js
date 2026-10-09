@@ -13,9 +13,13 @@ test.describe("step-indicator", () => {
 	test("renders a step-indicator", async ({ mount, page }) => {
 		await mountStepIndicator(mount);
 
+		// The step indicator root element.
 		const stepIndicator = page.getByTestId("step-indicator");
+		// The visible label naming the steps.
 		const label = page.getByTestId("step-indicator-label");
+		// The text showing the current step.
 		const currentStep = page.getByTestId("step-indicator-current-step");
+		// The progress element reporting the current step.
 		const progress = page.getByTestId("step-indicator-progress");
 
 		await expect(stepIndicator).toBeVisible();
@@ -29,6 +33,7 @@ test.describe("step-indicator", () => {
 	test("shows complete and incomplete step segments", async ({ mount, page }) => {
 		await mountStepIndicator(mount);
 
+		// The segment for each step, marked complete or not.
 		const segments = page.locator('[data-part="segment"]');
 
 		await expect(segments).toHaveCount(5);
@@ -39,6 +44,7 @@ test.describe("step-indicator", () => {
 	test("the appropriate accessibility attributes are included", async ({ mount, page }) => {
 		await mountStepIndicator(mount);
 
+		// The step indicator root element.
 		const stepIndicator = page.getByTestId("step-indicator");
 
 		await expect(stepIndicator).toHaveAttribute("role", "progressbar");

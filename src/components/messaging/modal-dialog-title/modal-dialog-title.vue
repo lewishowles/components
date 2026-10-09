@@ -16,6 +16,9 @@
 </template>
 
 <script setup>
+/**
+ * Provides a labelled title for a modal dialog.
+ */
 import { computed, inject, useId, useSlots } from "vue";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 
@@ -29,6 +32,7 @@ defineProps({
 	},
 });
 
+// The slots that provide the title text or a custom icon.
 const slots = useSlots();
 // The id injected from the parent modal-dialog, used to link aria-labelledby on
 // the dialog element.

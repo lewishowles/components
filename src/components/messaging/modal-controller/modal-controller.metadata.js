@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate modal-controller usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// modal-controller usage.
 export const modalControllerMetadata = {
 	name: "modal-controller",
 	category: "messaging",

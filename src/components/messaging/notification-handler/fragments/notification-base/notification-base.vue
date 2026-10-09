@@ -84,12 +84,16 @@
 </template>
 
 <script setup>
+/**
+ * Provides the shared layout and read action for notification variants.
+ */
 import { computed, useSlots } from "vue";
 import { getPathValue } from "@lewishowles/helpers/object";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { resolveIconComponent } from "@/utilities/resolve-icon-component/resolve-icon-component.js";
 
+// The notification's content, actions, date, and styling options.
 const props = defineProps({
 	/**
 	 * The details of the notification to display.
@@ -185,7 +189,9 @@ const props = defineProps({
 	},
 });
 
+// The event sent when this notification is marked as read.
 const emit = defineEmits(["notification:read"]);
+// The slots for notification actions and a custom view-more label.
 const slots = useSlots();
 // The ID for this notification, used to mark it as read.
 const notificationId = computed(() => getPathValue(props, "notification.id"));

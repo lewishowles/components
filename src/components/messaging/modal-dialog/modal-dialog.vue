@@ -31,12 +31,16 @@
 </template>
 
 <script setup>
+/**
+ * Displays a modal dialog with accessible title and close behaviour.
+ */
 import { computed, onMounted, provide, useAttrs, useId, useSlots, useTemplateRef } from "vue";
 import { callComponentMethod, isNonEmptySlot } from "@lewishowles/helpers/vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 
 import ConditionalWrapper from "@/components/general/conditional-wrapper/conditional-wrapper.vue";
 
+// The dialog's opening, focus, variant, and inert options.
 const props = defineProps({
 	/**
 	 * Whether the dialog should open itself immediately. Defaults to true,
@@ -69,8 +73,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * Whether this dialog is inert (disabled and not interactive). Forwarded
-	 * to base-modal, for use when stacking modals via modal-controller.
+	 * Whether this dialog is inert (disabled and not interactive). Forwarded to
+	 * base-modal when stacking modals via modal-controller.
 	 */
 	inert: {
 		type: Boolean,
@@ -78,10 +82,13 @@ const props = defineProps({
 	},
 });
 
+// The close event forwarded from the base modal.
 const emit = defineEmits(["dialog:close"]);
+// The attributes forwarded to the base modal.
 const attrs = useAttrs();
 // A reference to the base-modal component.
 const dialog = useTemplateRef("dialog");
+// The slots that provide the dialog's title and actions.
 const slots = useSlots();
 // A stable id for the title element, provided to modal-dialog-title via
 // injection so it can apply it as its own id.
@@ -105,9 +112,10 @@ const haveAccessibleName = computed(
 // The ARIA role override: "alertdialog" for alert variants, null otherwise
 // (preserving the native implicit "dialog" role).
 const dialogRole = computed(() => (props.variant === "alert" ? "alertdialog" : null));
-// aria-labelledby points to the title element when a title slot is populated.
+// The title ID for aria-labelledby when a title slot is populated, otherwise
+// null.
 const ariaLabelledby = computed(() => (haveTitle.value ? titleId : null));
-// aria-describedby points to the description element for alert dialogs.
+// The description ID for aria-describedby on alert dialogs, otherwise null.
 const ariaDescribedby = computed(() => (props.variant === "alert" ? descriptionId : null));
 
 // Props forwarded to base-modal, keeping variant out of the spread so it

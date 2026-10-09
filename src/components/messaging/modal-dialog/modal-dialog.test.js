@@ -3,7 +3,9 @@ import { createDeepMount } from "@lewishowles/testing/vue";
 
 import ModalDialog from "./modal-dialog.vue";
 
+// The visible slot content shared by these component tests.
 const defaultSlots = { title: "Modal dialog title" };
+// Mount the titled dialog with its real child components.
 const mount = createDeepMount(ModalDialog, { slots: defaultSlots });
 
 afterEach(() => {

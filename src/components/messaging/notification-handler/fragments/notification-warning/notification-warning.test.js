@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import NotificationWarning from "./notification-warning.vue";
 
+// Mount the warning notification with shallow child stubs.
 const mount = createMount(NotificationWarning);
 
 describe("notification-warning", () => {

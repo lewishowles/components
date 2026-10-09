@@ -11,10 +11,15 @@ import NotificationHandlerWarningMarkReadFixture from "./notification-handler-wa
 const notificationMessage =
 	"Mollit esse mollit aute id adipisicing. Do reprehenderit consequat non amet eu aliqua consequat do labore cupidatat sit sint elit pariatur.";
 
+// Mount the notification handler with browser test controls.
 const mountHandler = createMount(NotificationHandlerFixture);
+// Mount an info notification with its custom read action.
 const mountWithInfoMarkRead = createMount(NotificationHandlerInfoMarkReadFixture);
+// Mount a warning notification with its custom read action.
 const mountWithWarningMarkRead = createMount(NotificationHandlerWarningMarkReadFixture);
+// Mount a danger notification with its custom read action.
 const mountWithDangerMarkRead = createMount(NotificationHandlerDangerMarkReadFixture);
+// Mount notifications with a custom view-more label.
 const mountWithViewMoreLabel = createMount(NotificationHandlerViewMoreLabelFixture);
 
 test.describe("notification-handler", () => {
@@ -411,6 +416,9 @@ async function closePanel(page) {
  *     The number of notifications to generate.
  * @param  {object}  overrides
  *     Any properties to override on each generated notification.
+ *
+ * @returns  {object[]}
+ *     The requested number of notifications with those properties.
  */
 function generateNotifications(count, overrides = {}) {
 	return Array.from({ length: count }, () => generateNotification(overrides));
@@ -421,6 +429,9 @@ function generateNotifications(count, overrides = {}) {
  *
  * @param  {object}  overrides
  *     Any properties to override on the generated notification.
+ *
+ * @returns  {object}
+ *     A notification with a generated ID and the supplied properties.
  */
 function generateNotification(overrides = {}) {
 	return {

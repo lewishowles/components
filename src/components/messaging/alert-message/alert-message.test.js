@@ -2,7 +2,9 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import AlertMessage from "./alert-message.vue";
 
+// The default inputs shared by these component tests.
 const defaultProps = { type: "muted" };
+// Mount the muted alert with shallow child stubs.
 const mount = createMount(AlertMessage, { props: defaultProps });
 
 describe("alert-message", () => {

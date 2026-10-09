@@ -37,11 +37,15 @@
 </template>
 
 <script setup>
+/**
+ * Displays dismissible content in a modal sheet.
+ */
 import { cn } from "@/utilities/cn.js";
 import { computed, nextTick, useAttrs, useTemplateRef, watch } from "vue";
 
 defineOptions({ inheritAttrs: false });
 
+// The sheet's open state, presentation, label, and Escape behaviour.
 const props = defineProps({
 	/**
 	 * Whether the owning component considers the surface open.
@@ -76,8 +80,11 @@ const props = defineProps({
 	},
 });
 
+// The dismissal event sent when the sheet closes.
 const emit = defineEmits(["dismiss"]);
+// The attributes forwarded to the sheet's root element.
 const attrs = useAttrs();
+// The underlying dialog instance controlled by this sheet.
 const dialog = useTemplateRef("dialog");
 
 // Whether the next native dialog close was initiated programmatically, avoiding
@@ -91,14 +98,13 @@ const rootClasses = computed(() =>
 
 // Fallthrough attributes excluding the separately merged root class.
 const attrsWithoutClass = computed(() => {
+	// The attributes forwarded without the merged root class.
 	const { class: _class, ...rest } = attrs;
 
 	return rest;
 });
 
-/**
- * Synchronise the native dialog with the owning component's requested state.
- */
+// Update the native dialog when the requested sheet state changes.
 watch(
 	() => props.isOpen && props.isSheet,
 	async () => {
@@ -128,6 +134,9 @@ function openDialog() {
 
 /**
  * Close the native dialog without changing the requested open state.
+ *
+ * @throws  {Error}
+ *     Any error from closing the native dialog.
  */
 function closeDialog() {
 	if (!dialog.value?.open) {

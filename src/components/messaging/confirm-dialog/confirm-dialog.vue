@@ -23,13 +23,17 @@
 </template>
 
 <script setup>
+/**
+ * Displays a modal confirmation with a cancellable action.
+ */
 import { useTemplateRef } from "vue";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 
+// The confirm button's intent and the dialog's action callbacks.
 const props = defineProps({
 	/**
-	 * Whether the confirm action is destructive, styling the confirm button
-	 * to match.
+	 * Whether the confirm action is destructive, styling the confirm button to
+	 * match.
 	 */
 	danger: {
 		type: Boolean,

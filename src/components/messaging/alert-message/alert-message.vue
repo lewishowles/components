@@ -40,10 +40,14 @@
 </template>
 
 <script setup>
+/**
+ * Displays an alert message with an accessible type prefix.
+ */
 import { computed, useSlots } from "vue";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 import { resolveIconComponent } from "@/utilities/resolve-icon-component/resolve-icon-component.js";
 
+// The alert type, icon, live-region behaviour, and title tag.
 const props = defineProps({
 	/**
 	 * The type of message, one of "success", "error", "warning", "info", or the
@@ -93,7 +97,9 @@ const alertTypes = {
 
 // The valid message types and the default to fall back to.
 const messageTypes = Object.values(alertTypes);
+// The fallback type for messages without an intent.
 const defaultMessageType = alertTypes.MUTED;
+// The slots that provide the alert title or a custom icon.
 const slots = useSlots();
 
 // The internal message type, accounting for an invalid choice by the user.
@@ -132,6 +138,7 @@ const alertLive = computed(() => {
 
 // The sr-only type prefix shown before the alert content, e.g. "Error: ".
 const alertPrefix = computed(() => {
+	// The resolved alert type, capitalised to form the prefix.
 	const type = alertType.value;
 
 	return type.charAt(0).toUpperCase() + type.slice(1);

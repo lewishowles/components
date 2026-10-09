@@ -5,6 +5,7 @@ import { defineComponent, h, nextTick } from "vue";
 import BaseModal from "@/components/messaging/base-modal/base-modal.vue";
 import ModalController from "./modal-controller.vue";
 
+// Mount the controller with shallow child stubs.
 const mount = createMount(ModalController);
 
 describe("modal-controller", () => {
@@ -58,6 +59,15 @@ describe("modal-controller", () => {
 
 				const TestModal = defineComponent({
 					props: ["onClose"],
+					/**
+					 * Render a modal that forwards its close event to the test.
+					 *
+					 * @param  {object}  props
+					 *     The callback supplied by the modal controller.
+					 *
+					 * @returns  {Function}
+					 *     The modal render function.
+					 */
 					setup(props) {
 						return () => h(BaseModal, { "onDialog:close": props.onClose });
 					},

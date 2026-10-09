@@ -125,6 +125,9 @@
 </template>
 
 <script setup>
+/**
+ * Displays notifications and controls their read, reload and pinned states.
+ */
 import { arrayLength, isNonEmptyArray, partition, pluck } from "@lewishowles/helpers/array";
 import { computed, ref, watch } from "vue";
 import { createReusableTemplate } from "@vueuse/core";
@@ -132,10 +135,11 @@ import { getPathValue } from "@lewishowles/helpers/object";
 import { isNumber } from "@lewishowles/helpers/number";
 import { useNotifications } from "@/composables/use-notifications/use-notifications.js";
 
+// The notification panel's date, alignment, display, and action options.
 const props = defineProps({
 	/**
-	 * The locale to use when displaying dates. To reset to the user's
-	 * locale settings, set the locale to undefined.
+	 * The locale to use when displaying dates. To reset to the user's locale
+	 * settings, set the locale to undefined.
 	 */
 	locale: {
 		type: String,
@@ -212,10 +216,12 @@ const props = defineProps({
 	},
 });
 
+// The reload event sent when notifications need refreshing.
 const emit = defineEmits(["notifications:reload"]);
 
 defineOptions({ inheritAttrs: false });
 
+// The shared notification markup reused across the panel.
 const [DefineTemplate, ReuseTemplate] = createReusableTemplate();
 
 import NotificationDanger from "./fragments/notification-danger/notification-danger.vue";
@@ -224,6 +230,7 @@ import NotificationPinned from "./fragments/notification-pinned/notification-pin
 import NotificationRead from "./fragments/notification-read/notification-read.vue";
 import NotificationWarning from "./fragments/notification-warning/notification-warning.vue";
 
+// The notification registry actions and current entries.
 const {
 	markAllRead: registryMarkAllRead,
 	markRead: registryMarkRead,
@@ -247,6 +254,7 @@ const triggerLabel = computed(() => {
 // composable is the source of truth for notification state; this computed
 // applies display-only concerns (read visibility, date ordering, count cap).
 const internalNotifications = computed(() => {
+	// A copy of the notifications to filter for display.
 	let notifs = [...notifications.value];
 
 	if (props.hideNotificationsWhenRead) {
@@ -291,7 +299,7 @@ const canMarkAllNotificationsRead = computed(
 	() => props.allowMarkAllRead && haveUnreadNotifications.value,
 );
 
-// Notifications split by whether they should be displayed in the pinned section.
+// Notifications split between the pinned and unpinned sections.
 const partitionedNotifications = computed(() =>
 	partition(
 		internalNotifications.value,
@@ -316,16 +324,20 @@ watch(unreadNotificationCount, (newCount, oldCount) => {
 });
 
 /**
- * Sort the given notifications by their `date` property, allowing one or both
- * notifications to be missing a date property. Notifications with dates appear
- * before those without.
+ * Sort notifications by `date` in place, newest first. Undated notifications
+ * come last.
  *
  * @param  {object[]}  notifications
  *     The notifications to sort.
+ *
+ * @returns  {object[]}
+ *     The notifications ordered from newest to oldest, with missing dates last.
  */
 function sortNotificationsByDate(notifications) {
 	return notifications.sort((a, b) => {
+		// The first notification date, if one exists.
 		const dateA = getPathValue(a, "date", null);
+		// The second notification date, if one exists.
 		const dateB = getPathValue(b, "date", null);
 
 		if (dateA === null && dateB === null) {
@@ -345,11 +357,13 @@ function sortNotificationsByDate(notifications) {
 }
 
 /**
- * Limit the number of "read" notifications, based on the value of the
- * `readNotificationCount` prop.
+ * Limit read notifications to the `readNotificationCount` prop.
  *
  * @param  {object[]}  notifications
  *     The notifications to limit.
+ *
+ * @returns  {object[]}
+ *     The notifications with the configured limit applied to read entries.
  */
 function limitReadNotifications(notifications) {
 	if (!isNumber(props.readNotificationCount)) {
@@ -360,6 +374,7 @@ function limitReadNotifications(notifications) {
 		return [];
 	}
 
+	// The number of read notifications retained so far.
 	let readCount = 0;
 
 	return notifications.filter((notification) => {
@@ -392,15 +407,17 @@ function announce(message) {
 }
 
 /**
- * Get the appropriate slot name for the given notification type, based on its
- * information.
+ * Get the slot name for a notification's read state or type.
  *
- * We don't specifically return `notification-pinned-template` here, as we still
- * want to allow the regular template to override the appearance of pinned
- * templates, but a pinned template to also exist, which takes precedence.
+ * Pinned notifications still receive their read or type slot name, so the
+ * regular template can style them. A pinned template takes precedence when
+ * provided.
  *
  * @param  {object}  notification
  *     The details of the notification to display.
+ *
+ * @returns  {string}
+ *     The slot name for the notification's read state or type.
  */
 function getNotificationSlotName(notification) {
 	if (getPathValue(notification, "read") === true) {
@@ -419,11 +436,13 @@ function getNotificationSlotName(notification) {
 }
 
 /**
- * Get the appropriate component for the given notification type, based on its
- * information.
+ * Get the component for a notification's pinned, read or type state.
  *
  * @param  {object}  notification
  *     The details of the notification to display.
+ *
+ * @returns  {object}
+ *     The component for the notification's pinned, read or type state.
  */
 function getNotificationComponent(notification) {
 	if (getPathValue(notification, "pinned") === true) {

@@ -15,22 +15,21 @@
 
 <script setup>
 /**
- * Display modals as defined in `use-modal-dialog`. Modals are defined
- * programmatically, so each pushed component is expected to be fully
- * self-contained: it renders its own `modal-dialog`, forwards the received
- * `inert` prop to it, and calls the received `onClose` prop when its dialog
- * emits `dialog:close` (covering the built-in close button, Escape, and any
- * confirm/cancel actions of its own).
+ * Display modals defined programmatically with `use-modal-dialog`. Each pushed
+ * component must be self-contained: it renders its own `modal-dialog`, forwards
+ * `inert`, and calls `onClose` when its dialog closes through the built-in
+ * close button, Escape, or its confirm or cancel actions.
  *
- * All modals in the stack stay in the DOM, which preserves focus context when
- * a stacked modal closes. Every modal except the top one receives the `inert`
- * prop, which hides it and stops interaction until it is on top again.
+ * All modals in the stack stay in the DOM, which preserves focus context when a
+ * stacked modal closes. Every modal except the top one receives `inert`, which
+ * hides it and stops interaction until it is on top again.
  */
 import { computed } from "vue";
 import { isFunction } from "@lewishowles/helpers/general";
 import { isNonEmptyArray, lastDefined } from "@lewishowles/helpers/array";
 import { useModalDialog } from "@/composables/use-modal-dialog/use-modal-dialog";
 
+// The modal stack and close action used by this controller.
 const { closeModal: closeModalById, modals } = useModalDialog();
 
 // The topmost modal: the one the user is currently interacting with.

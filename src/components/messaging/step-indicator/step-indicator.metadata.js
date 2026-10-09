@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate step-indicator usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// step-indicator usage.
 export const stepIndicatorMetadata = {
 	name: "step-indicator",
 	category: "messaging",

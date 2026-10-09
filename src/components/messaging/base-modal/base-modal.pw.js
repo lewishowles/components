@@ -53,9 +53,13 @@ test.describe("desktop viewport", () => {
 	test("positions the close button over the dialog corner", async ({ mount, page }) => {
 		await mountBaseModal(mount);
 
+		// The measured dialog layout used for positioning checks.
 		const layout = await page.getByTestId("modal-dialog").evaluate((element) => {
+			// The dialog bounds used for close-button positioning.
 			const dialogBox = element.getBoundingClientRect();
+			// The close control inside the dialog.
 			const closeButton = element.querySelector('[data-test="modal-dialog-close"]');
+			// The close control bounds used for positioning checks.
 			const closeButtonBox = closeButton.getBoundingClientRect();
 
 			return {

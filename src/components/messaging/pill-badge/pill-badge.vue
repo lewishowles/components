@@ -32,6 +32,9 @@
 </template>
 
 <script setup>
+/**
+ * Displays a compact badge with an optional intent colour.
+ */
 import { cn } from "@/utilities/cn.js";
 import { computed, useAttrs } from "vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
@@ -39,11 +42,13 @@ import { resolveIconComponent } from "@/utilities/resolve-icon-component/resolve
 
 defineOptions({ inheritAttrs: false });
 
+// The badge's colour and optional icons.
 const props = defineProps({
 	/**
 	 * The colour of this badge.
 	 *
-	 * grey, red, orange, yellow, green, teal, blue, indigo, purple, pink
+	 * Available colours: grey, red, orange, yellow, green, teal, blue, indigo,
+	 * purple and pink.
 	 */
 	colour: {
 		type: String,
@@ -67,6 +72,7 @@ const props = defineProps({
 	},
 });
 
+// The attributes forwarded to the badge element.
 const attributes = useAttrs();
 // Whether a start icon is defined.
 const haveIconStart = computed(() => isNonEmptyString(props.iconStart));
@@ -80,6 +86,7 @@ const iconEndComponent = computed(() => resolveIconComponent(props.iconEnd));
 // All attributes except class, spread onto the root element separately so that
 // class can be handled via cn() without doubling up.
 const attrsWithoutClass = computed(() => {
+	// The attributes forwarded without the merged root class.
 	const { class: _omitted, ...rest } = attributes;
 
 	return rest;

@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate alert-message usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// alert-message usage.
 export const alertMessageMetadata = {
 	name: "alert-message",
 	category: "messaging",

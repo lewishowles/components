@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate notification-handler usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// notification-handler usage.
 export const notificationHandlerMetadata = {
 	name: "notification-handler",
 	category: "messaging",

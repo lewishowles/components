@@ -47,9 +47,13 @@
 </template>
 
 <script setup>
+/**
+ * Displays the current step and progress through a sequence.
+ */
 import { clamp } from "@lewishowles/helpers/number";
 import { computed, useId } from "vue";
 
+// The current step and the total number of steps.
 const props = defineProps({
 	/**
 	 * The user's current step.
@@ -71,8 +75,9 @@ const props = defineProps({
 // The internal current value, allowing us to bind the current value to the
 // provided minimum and maximum.
 const internalCurrentStep = computed(() => clamp(props.currentStep, 1, props.stepCount));
-// The internal ID of this step indicator, used to link the bar to its label.
+// The unique part of this step indicator's ID, different for each instance.
 const uid = useId();
+// A stable ID linking the indicator to its label.
 const internalId = computed(() => `step-indicator-${uid}`);
 
 // The relative width of the bar, representing the current step.

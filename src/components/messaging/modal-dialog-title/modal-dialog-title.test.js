@@ -2,7 +2,9 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import ModalDialogTitle from "./modal-dialog-title.vue";
 
+// The visible slot content shared by these component tests.
 const defaultSlots = { default: "Confirm action" };
+// Mount the dialog title with shallow child stubs.
 const mount = createMount(ModalDialogTitle, { slots: defaultSlots });
 
 describe("modal-dialog-title", () => {

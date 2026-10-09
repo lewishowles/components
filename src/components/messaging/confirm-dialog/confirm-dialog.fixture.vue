@@ -1,11 +1,17 @@
 <script setup>
-// A fixture for testing confirm-dialog's confirm outcome, since Playwright CT
-// can't pass function props directly to mount(). Whether the dialog closed is
-// already observable via its own modal-dialog test id.
+/**
+ * Lets browser tests check the confirm action without passing a function across
+ * the Playwright CT mount boundary. The page shows whether the action ran; the
+ * dialog test ID shows whether it closed.
+ */
 import { ref } from "vue";
 
+// Whether the confirmation action has run.
 const confirmed = ref(false);
 
+/**
+ * Record that the confirmation action was selected.
+ */
 function handleConfirm() {
 	confirmed.value = true;
 }

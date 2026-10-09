@@ -7,7 +7,7 @@ import InteractionTestFixture from "./modal-dialog.fixture.vue";
 // Mount modal-dialog via interaction fixture for open/close flow tests.
 const mountInteractionTest = createMount(InteractionTestFixture);
 
-// Mount modal-dialog directly with initiallyOpen for accessibility attribute tests.
+// Mount an open dialog to check its accessibility attributes.
 const mountModalDialog = createMount(ModalDialog, { props: { initiallyOpen: true } });
 
 test.describe("modal-dialog", () => {
@@ -30,6 +30,7 @@ test.describe("modal-dialog", () => {
 		}) => {
 			await mountModalDialog(mount, { slots: { title: "Dialog title" } });
 
+			// The title ID used to check the dialog label.
 			const titleId = await page.getByTestId("modal-dialog-title").getAttribute("id");
 
 			await expect(page.getByTestId("modal-dialog")).toHaveAttribute("aria-labelledby", titleId);
@@ -65,6 +66,7 @@ test.describe("modal-dialog", () => {
 				slots: { title: "Alert title", default: "This is the alert content" },
 			});
 
+			// The description ID used to check the dialog description.
 			const descriptionId = await page.getByTestId("modal-dialog").getAttribute("aria-describedby");
 
 			await expect(page.locator(`#${descriptionId}`)).toHaveText("This is the alert content");
@@ -83,6 +85,7 @@ test.describe("modal-dialog", () => {
 		test("focuses the title", async ({ mount, page }) => {
 			await mountInteractionTest(mount);
 
+			// The title element used for focus and label checks.
 			const title = page.getByTestId("modal-dialog-title");
 
 			await page.getByTestId("modal-dialog-interaction-test-open").click();
@@ -126,8 +129,11 @@ test.describe("modal-dialog", () => {
 
 			await page.getByTestId("modal-dialog-interaction-test-open").click();
 
+			// The measured dialog layout used for positioning checks.
 			const layout = await page.getByTestId("modal-dialog").evaluate((element) => {
+				// The computed dialog styles used for positioning checks.
 				const styles = getComputedStyle(element);
+				// The computed body styles used for overflow checks.
 				const bodyStyles = getComputedStyle(element.querySelector(".modal-dialog-body"));
 
 				return {
@@ -157,9 +163,10 @@ test.describe("modal-dialog", () => {
 		test("stays in the viewport and prevents background scrolling", async ({ mount, page }) => {
 			await mountInteractionTest(mount);
 
-			// The trigger is moved down the page so opening happens after document scroll.
+			// The button that opens the dialog after the page is scrolled.
 			const openButton = page.getByTestId("modal-dialog-interaction-test-open");
-			// The rendered dialog must remain aligned to the viewport after opening.
+			// The dialog that must stay aligned with the viewport after it
+			// opens.
 			const dialog = page.getByTestId("modal-dialog");
 
 			await openButton.evaluate((element) => {
@@ -167,7 +174,7 @@ test.describe("modal-dialog", () => {
 			});
 			await openButton.scrollIntoViewIfNeeded();
 
-			// The regression requires the dialog to open from a scrolled document.
+			// The page scroll position before the dialog opens.
 			const initialScrollPosition = await page.evaluate(() => window.scrollY);
 
 			expect(initialScrollPosition).toBeGreaterThan(0);

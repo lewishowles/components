@@ -3,7 +3,7 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import StackingTestFixture from "./modal-controller.fixture.vue";
 
-// Mount modal-controller via stacking fixture to test composable-driven modal management.
+// Mount the stacking fixture to check modal management and focus restoration.
 const mountStackingTest = createMount(StackingTestFixture);
 
 test.describe("modal-controller", () => {
@@ -23,10 +23,12 @@ test.describe("modal-controller", () => {
 			await page.getByTestId("stacking-test-open-second").click();
 			await expect(page.getByTestId("stacking-test-second-content")).toBeVisible();
 
+			// The first dialog whose background state is checked.
 			const firstDialog = page
 				.getByTestId("stacking-test-first-content")
 				.locator("xpath=ancestor::dialog");
 
+			// Whether the covered dialog is inert.
 			const inert = await firstDialog.evaluate((el) => el.inert);
 
 			expect(inert).toBe(true);
@@ -42,10 +44,12 @@ test.describe("modal-controller", () => {
 			await page.getByTestId("stacking-test-open-second").click();
 			await page.getByTestId("stacking-test-close-second").click();
 
+			// The first dialog whose background state is checked.
 			const firstDialog = page
 				.getByTestId("stacking-test-first-content")
 				.locator("xpath=ancestor::dialog");
 
+			// Whether the covered dialog is inert.
 			const inert = await firstDialog.evaluate((el) => el.inert);
 
 			expect(inert).toBe(false);
@@ -70,6 +74,7 @@ test.describe("modal-controller", () => {
 			await page.getByTestId("stacking-test-open-first").click();
 			await page.getByTestId("stacking-test-open-second").click();
 
+			// The second dialog opened above the first.
 			const secondDialog = page
 				.getByTestId("stacking-test-second-content")
 				.locator("xpath=ancestor::dialog");
@@ -78,10 +83,12 @@ test.describe("modal-controller", () => {
 
 			await expect(page.getByTestId("stacking-test-second-content")).not.toBeAttached();
 
+			// The first dialog whose background state is checked.
 			const firstDialog = page
 				.getByTestId("stacking-test-first-content")
 				.locator("xpath=ancestor::dialog");
 
+			// Whether the covered dialog is inert.
 			const inert = await firstDialog.evaluate((el) => el.inert);
 
 			expect(inert).toBe(false);

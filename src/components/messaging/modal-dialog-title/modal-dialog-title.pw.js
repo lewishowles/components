@@ -28,6 +28,7 @@ test.describe("modal-dialog-title", () => {
 	test("has a non-empty id attribute", async ({ mount, page }) => {
 		await mountModalDialogTitle(mount);
 
+		// The generated title ID used by the dialog label.
 		const id = await page.getByTestId("modal-dialog-title").getAttribute("id");
 
 		expect(id).toBeTruthy();
