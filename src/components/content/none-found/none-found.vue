@@ -24,6 +24,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows an empty state with optional title and actions.
+ */
 import { computed, useSlots } from "vue";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 import { cn } from "@/utilities/cn.js";
@@ -39,7 +42,8 @@ defineProps({
 
 	/**
 	 * Additional classes to apply to the title, merged on top of the title's
-	 * base styles. Any provided classes that conflict with base classes will override as necessary.
+	 * base styles. Any provided classes that conflict with base classes will
+	 * override as necessary.
 	 */
 	titleClasses: {
 		type: [String, Array, Object],
@@ -47,6 +51,7 @@ defineProps({
 	},
 });
 
+// The slots determine which optional regions appear.
 const slots = useSlots();
 // Whether a title has been provided by the user.
 const haveTitle = computed(() => isNonEmptySlot(slots.title));

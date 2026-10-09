@@ -20,9 +20,15 @@
 </template>
 
 <script setup>
+/**
+ * Provides sample search data and options for component tests.
+ */
 import SearchableList from "./searchable-list.vue";
 
 defineProps({
+	/**
+	 * The items shown and searched in the fixture.
+	 */
 	data: {
 		type: Array,
 		default: () => [
@@ -38,26 +44,41 @@ defineProps({
 		],
 	},
 
+	/**
+	 * The search input hint shown to the user.
+	 */
 	placeholder: {
 		type: String,
 		default: "e.g. Dasher",
 	},
 
+	/**
+	 * The initial search text for a test.
+	 */
 	modelValue: {
 		type: String,
 		default: "",
 	},
 
+	/**
+	 * The item properties excluded from search.
+	 */
 	exclude: {
 		type: Array,
 		default: null,
 	},
 
+	/**
+	 * The item properties included in search.
+	 */
 	include: {
 		type: Array,
 		default: null,
 	},
 
+	/**
+	 * A test-supplied mapping from an item to searchable content.
+	 */
 	search: {
 		type: Function,
 		default: null,

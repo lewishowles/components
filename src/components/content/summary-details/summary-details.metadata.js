@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate summary-details usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// summary-details usage.
 export const summaryDetailsMetadata = {
 	name: "summary-details",
 	category: "content",

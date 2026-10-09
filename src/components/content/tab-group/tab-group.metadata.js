@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate tab-group usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// tab-group usage.
 export const tabGroupMetadata = {
 	name: "tab-group",
 	category: "content",

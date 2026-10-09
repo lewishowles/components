@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate none-found usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// none-found usage.
 export const noneFoundMetadata = {
 	name: "none-found",
 	category: "content",

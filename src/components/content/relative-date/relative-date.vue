@@ -13,10 +13,14 @@
 </template>
 
 <script setup>
+/**
+ * Displays a date relative to a comparison time and refreshes live labels.
+ */
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { getRelativeDateParts, toEpochMilliseconds } from "@lewishowles/helpers/date";
 import { capitalise as capitaliseString } from "@lewishowles/helpers/string";
 
+// The date and display options control the relative label.
 const props = defineProps({
 	/**
 	 * Whether to capitalise the generated relative date.
@@ -88,9 +92,9 @@ const dateTimeAttribute = computed(() => {
 
 	return new Date(dateEpochMilliseconds.value).toISOString();
 });
+
 // The effective comparison date: either the provided `relativeTo` or the
 // current time (which refreshes on an interval).
-
 const effectiveRelativeTo = computed(() => props.relativeTo ?? currentEpochMilliseconds.value);
 
 // The raw relative date parts, used both for the "Just now" slot check and for
@@ -117,11 +121,14 @@ const relativeDate = computed(() => {
 		return null;
 	}
 
+	// The formatter uses the requested locale for the relative label.
 	const formatter = new Intl.RelativeTimeFormat(props.locale, {
 		numeric: "auto",
 	});
 
+	// The unit and value select the matching relative-time phrase.
 	const { unit, value } = relativeDateParts.value;
+	// The relative label before optional capitalisation.
 	const formattedRelativeDate = formatter.format(value, unit);
 
 	return props.capitalise ? capitaliseString(formattedRelativeDate) : formattedRelativeDate;
@@ -138,6 +145,7 @@ onMounted(() => {
 	}, props.refreshInterval);
 });
 
+// Stop the refresh timer when the label leaves the page.
 onUnmounted(() => {
 	if (refreshTimer === null) {
 		return;

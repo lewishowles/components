@@ -22,5 +22,8 @@
 </template>
 
 <script setup>
+/**
+ * Provides a group with three tabs for component tests.
+ */
 import TabGroup from "./tab-group.vue";
 </script>

@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate searchable-list usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// searchable-list usage.
 export const searchableListMetadata = {
 	name: "searchable-list",
 	category: "content",
@@ -8,6 +9,15 @@ export const searchableListMetadata = {
 		{
 			name: "search",
 			type: "function",
+			/**
+			 * Uses each item itself as searchable content by default.
+			 *
+			 * @param  {*}  item
+			 *     The item being searched.
+			 *
+			 * @returns  {*}
+			 *     The same item, ready for searching.
+			 */
 			default: (item) => item,
 			summary: "A function used to map each item to the content that should be searched.",
 		},

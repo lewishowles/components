@@ -49,6 +49,9 @@
 </template>
 
 <script setup>
+/**
+ * Coordinates tab selection, keyboard focus, and the visible tab list.
+ */
 import { clamp } from "@lewishowles/helpers/number";
 import { computed, nextTick, provide, ref, useId, useSlots, watch } from "vue";
 import { getNextIndex, isNonEmptyArray } from "@lewishowles/helpers/array";
@@ -56,6 +59,7 @@ import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { onKeyStroke, useFocusWithin, useResizeObserver, useScroll } from "@vueuse/core";
 import { callComponentMethod, isNonEmptySlot } from "@lewishowles/helpers/vue";
 
+// The props control tab activation, selection memory, and wrapping.
 const props = defineProps({
 	/**
 	 * Whether tab activation follows focus automatically or requires a
@@ -88,10 +92,11 @@ const props = defineProps({
 	},
 });
 
+// The slots provide an optional accessible label for the tab list.
 const slots = useSlots();
 // Whether a label slot has been provided.
 const haveLabel = computed(() => isNonEmptySlot(slots.label));
-// A stable ID for this tab group instance, used to construct the label's aria-labelledby reference.
+// A stable group ID links the tab list to its optional label.
 const tabGroupId = useId();
 // Stable ID for the label slot content, used for aria-labelledby.
 const labelId = computed(() => (haveLabel.value ? `tab-group-label-${tabGroupId}` : undefined));
@@ -123,6 +128,7 @@ const tabBarReference = ref(null);
 // Whether one of our tabs has focus. If so, we allow keyboard navigation of the
 // tabs.
 const { focused: tabHasFocus } = useFocusWithin(tabBarReference);
+// The scroll state controls indicators for tabs outside the visible area.
 const { arrivedState, measure } = useScroll(tabListReference, { observe: true });
 
 useResizeObserver(tabListReference, () => measure());
@@ -147,6 +153,7 @@ const tabIds = computed(() => {
 	}
 
 	return tabs.value.reduce((ids, tab) => {
+		// Only registered tabs with IDs can be selected.
 		const tabId = tab?.tabId;
 
 		if (isNonEmptyString(tabId)) {
@@ -197,9 +204,11 @@ onKeyStroke(["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"], (event) => {
 
 	event.preventDefault();
 
+	// Up and left move towards the preceding tab.
 	const isReverse = ["ArrowUp", "ArrowLeft"].includes(event.key);
 
 	if (props.activation === "manual") {
+		// Manual activation moves focus without selecting the next tab.
 		const nextIndex = getNextIndex(focusedTabIndex.value, tabs.value, {
 			reverse: isReverse,
 			wrap: true,
@@ -275,7 +284,7 @@ function ensureActiveTab() {
  *     The index of the tab to activate.
  * @param  {object}  options
  *     Additional options when setting the active tab.
- * @param  {boolean}  rememberSelection
+ * @param  {boolean}  [options.rememberSelection=true]
  *     Whether to update the URL for this change. We don't want to do this when
  *     setting the default tab to active, for example.
  */
@@ -284,7 +293,9 @@ function setActiveTabByIndex(index, { rememberSelection = true } = {}) {
 		return;
 	}
 
+	// Clamp the requested position to an available tab.
 	const internalIndex = clamp(index, 0, tabs.value.length - 1);
+	// The ID of the tab at that position.
 	const tabId = tabs.value?.[internalIndex]?.tabId;
 
 	setActiveTabById(tabId, { rememberSelection });
@@ -297,7 +308,7 @@ function setActiveTabByIndex(index, { rememberSelection = true } = {}) {
  *     The ID of the tab to mark as active.
  * @param  {object}  options
  *     Additional options when setting the active tab.
- * @param  {boolean}  rememberSelection
+ * @param  {boolean}  [options.rememberSelection=true]
  *     Whether to update the URL for this change. We don't want to do this when
  *     setting the default tab to active, for example.
  */
@@ -323,6 +334,7 @@ function setActiveTabById(tabId, { rememberSelection = true } = {}) {
  * When selecting a tab, we focus the relevant anchor.
  */
 function selectPreviousTab() {
+	// Selection wraps from the first tab to the last.
 	const previousIndex = getNextIndex(activeTabIndex.value, tabs.value, {
 		reverse: true,
 		wrap: true,
@@ -338,6 +350,7 @@ function selectPreviousTab() {
  * When selecting a tab, we focus the relevant anchor.
  */
 function selectNextTab() {
+	// Selection wraps from the last tab to the first.
 	const nextIndex = getNextIndex(activeTabIndex.value, tabs.value, { reverse: false, wrap: true });
 
 	setActiveTabByIndex(nextIndex);
@@ -347,7 +360,7 @@ function selectNextTab() {
 /**
  * Focus a given tab to provide visual feedback to keyboard users.
  *
- * @param  {number}  index
+ * @param  {number}  tabIndex
  *     The index of the tab to focus.
  */
 async function focusTabByIndex(tabIndex) {
@@ -366,6 +379,9 @@ async function focusTabByIndex(tabIndex) {
  *
  * @param  {string}  tabId
  *     The tab ID to test.
+ *
+ * @returns  {boolean}
+ *     Whether the ID belongs to a registered tab.
  */
 function isValidTabId(tabId) {
 	if (!isNonEmptyString(tabId)) {
@@ -380,6 +396,9 @@ function isValidTabId(tabId) {
  *
  * @param  {string}  tabId
  *     The tab ID to check.
+ *
+ * @returns  {boolean}
+ *     Whether the tab is currently active.
  */
 function isActiveTab(tabId) {
 	return tabId === activeTabId.value;

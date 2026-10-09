@@ -23,5 +23,8 @@
 </template>
 
 <script setup>
+/**
+ * Shows the slot props exposed to tab labels and panels in tests.
+ */
 import TabGroup from "./tab-group.vue";
 </script>

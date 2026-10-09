@@ -78,6 +78,7 @@ import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 import { onKeyStroke, useFocusWithin } from "@vueuse/core";
 import { resolveIconComponent } from "@/utilities/resolve-icon-component/resolve-icon-component.js";
 
+// The props control disclosure behaviour and styling.
 const props = defineProps({
 	/**
 	 * Whether the details element should initially be open.
@@ -167,7 +168,8 @@ const props = defineProps({
 
 	/**
 	 * Additional classes to apply to the icon, merged on top of the icon's base
-	 * styles. Any provided classes that conflict with base classes will override as necessary.
+	 * styles. Any provided classes that conflict with base classes will
+	 * override as necessary.
 	 */
 	iconClasses: {
 		type: [String, Array, Object],
@@ -175,9 +177,9 @@ const props = defineProps({
 	},
 
 	/**
-	 * Whether to focus the first focusable element in the content area when
-	 * the details are opened. Useful when the content contains a form or an
-	 * action the user is expected to interact with immediately.
+	 * Whether to focus the first focusable element in the content area when the
+	 * details are opened. Useful when the content contains a form or an action
+	 * the user is expected to interact with immediately.
 	 */
 	autofocus: {
 		type: Boolean,
@@ -204,6 +206,7 @@ const props = defineProps({
 	},
 });
 
+// The events report when the disclosure opens or closes.
 const emit = defineEmits(["open", "close"]);
 
 // Whether the details are currently open.
@@ -252,10 +255,7 @@ const currentIcon = computed(() => {
 // The resolved component for the current icon.
 const currentIconComponent = computed(() => resolveIconComponent(currentIcon.value));
 
-/**
- * When mounting, sync up our desired initial state with the details element
- * itself.
- */
+// Sync the initial state with the details element on mount.
 onMounted(() => {
 	isOpen.value = props.open;
 
@@ -358,6 +358,7 @@ watch(isOpen, async () => {
 		await nextTick();
 
 		if (contentElement.value) {
+			// The first available control receives focus when content opens.
 			const focusable = contentElement.value.querySelector(
 				":is(button, input, select, textarea):not([disabled]), a[href], [tabindex]:not([tabindex='-1'])",
 			);

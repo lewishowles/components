@@ -3,8 +3,11 @@ import { describe, expect, test, vi } from "vite-plus/test";
 import { ref } from "vue";
 import TabItem from "./tab-item.vue";
 
+// Records each tab registration with its parent group.
 const registerTabMock = vi.fn();
+// The parent group supplies the selected tab and registration callback.
 const provide = { "tab-group": { registerTab: registerTabMock, activeTabId: ref("id-123") } };
+// Mounts a tab inside the simulated group.
 const mount = createMount(TabItem, { global: { provide } });
 
 describe("tab-item", () => {

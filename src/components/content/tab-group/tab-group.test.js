@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import TabGroup from "./tab-group.vue";
 
+// Mounts the tab group with the shared test defaults.
 const mount = createMount(TabGroup);
 
 describe("tab-group", () => {

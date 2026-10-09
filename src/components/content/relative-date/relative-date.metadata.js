@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate relative-date usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// relative-date usage.
 export const relativeDateMetadata = {
 	name: "relative-date",
 	category: "content",

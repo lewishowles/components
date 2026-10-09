@@ -13,13 +13,26 @@
 </template>
 
 <script setup>
+/**
+ * Shows searchable items whose matching text differs from their labels.
+ */
 import SearchableList from "./searchable-list.vue";
 
+// The fixture gives each person separate visible and searchable details.
 const data = [
 	{ name: "Jean-Luc Picard", searchable: ["captain", "enterprise"] },
 	{ name: "Beverly Crusher", searchable: ["doctor", "medical"] },
 ];
 
+/**
+ * Gets the terms used to search a person in the fixture.
+ *
+ * @param  {object}  item
+ *     The person to search.
+ *
+ * @returns  {string[]}
+ *     The searchable terms for that person.
+ */
 function searchBySearchable(item) {
 	return item.searchable;
 }

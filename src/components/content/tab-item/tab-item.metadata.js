@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate tab-item usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// tab-item usage.
 export const tabItemMetadata = {
 	name: "tab-item",
 	category: "content",

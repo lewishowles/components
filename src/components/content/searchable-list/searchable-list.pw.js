@@ -4,7 +4,9 @@ import { createMount } from "@lewishowles/testing/playwright";
 import SearchableListFixture from "./searchable-list.fixture.vue";
 import SearchableListCustomSearchFixture from "./searchable-list-custom-search.fixture.vue";
 
+// Mounts the list with its default search behaviour.
 const mountSearchableList = createMount(SearchableListFixture);
+// Mounts the list with a custom searchable-content mapping.
 const mountWithCustomSearch = createMount(SearchableListCustomSearchFixture);
 
 test.describe("searchable-list", () => {
@@ -129,6 +131,15 @@ test.describe("searchable-list", () => {
 	});
 });
 
+/**
+ * Finds the search input within the list's search control.
+ *
+ * @param  {import("@playwright/test").Page}  page
+ *     The component test page.
+ *
+ * @returns  {import("@playwright/test").Locator}
+ *     The search input locator.
+ */
 function getSearchInput(page) {
 	return page.getByTestId("searchable-list-search").locator("input");
 }

@@ -3,7 +3,9 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import SummaryDetails from "./summary-details.vue";
 
+// The slots provide visible labels for disclosure tests.
 const defaultSlots = { summary: "Summary label", default: "Details content" };
+// Mounts the disclosure with its default content.
 const mountSummaryDetails = createMount(SummaryDetails, { slots: defaultSlots });
 
 test.describe("summary-details", () => {
@@ -123,6 +125,7 @@ test.describe("summary-details", () => {
 		test('content has hidden="until-found" when closed', async ({ mount, page }) => {
 			await mountSummaryDetails(mount);
 
+			// Closed content remains available to find-in-page.
 			const hidden = await page.getByTestId("summary-details-content").getAttribute("hidden");
 
 			expect(hidden).toBe("until-found");
@@ -131,6 +134,7 @@ test.describe("summary-details", () => {
 		test("content does not have hidden attribute when open", async ({ mount, page }) => {
 			await mountSummaryDetails(mount, { open: true });
 
+			// Open content no longer needs the hidden attribute.
 			const hidden = await page.getByTestId("summary-details-content").getAttribute("hidden");
 
 			expect(hidden).toBeNull();

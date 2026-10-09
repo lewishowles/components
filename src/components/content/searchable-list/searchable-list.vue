@@ -62,12 +62,16 @@
 </template>
 
 <script setup>
+/**
+ * Filters a collection and exposes the matching items to its default slot.
+ */
 import { arrayLength, isNonEmptyArray } from "@lewishowles/helpers/array";
 import { computed, unref, useTemplateRef } from "vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { objectContains } from "@lewishowles/helpers/object";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 
+// The props supply the collection and its search options.
 const props = defineProps({
 	/**
 	 * The list of items to search, or display if no search is being performed.
@@ -112,6 +116,7 @@ const props = defineProps({
 	},
 });
 
+// The model holds the current search text.
 const searchQuery = defineModel({
 	type: String,
 	default: "",
@@ -158,6 +163,9 @@ const haveResults = computed(() => !performingSearch.value || resultCount.value 
  *     The content to search.
  * @param  {string}  query
  *     The normalised query to search for.
+ *
+ * @returns  {boolean}
+ *     Whether the content contains the query.
  */
 function searchableContentContains(content, query) {
 	if (Array.isArray(content) || (content !== null && typeof content === "object")) {

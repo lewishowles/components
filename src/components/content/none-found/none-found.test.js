@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import NoneFound from "./none-found.vue";
 
+// Mounts the empty state with the shared test defaults.
 const mount = createMount(NoneFound);
 
 describe("none-found", () => {

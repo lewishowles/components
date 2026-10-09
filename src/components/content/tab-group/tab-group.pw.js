@@ -4,7 +4,9 @@ import { createMount } from "@lewishowles/testing/playwright";
 import TabGroupFixture from "./tab-group.fixture.vue";
 import TabGroupSlotPropsFixture from "./tab-group-slot-props.fixture.vue";
 
+// Mounts the standard three-tab fixture.
 const mountTabGroup = createMount(TabGroupFixture);
+// Mounts tabs that expose their slot state for assertions.
 const mountTabGroupSlotProps = createMount(TabGroupSlotPropsFixture);
 
 test.describe("tab-group", () => {
@@ -159,6 +161,16 @@ test.describe("styling hooks", () => {
 	});
 });
 
+/**
+ * Checks which tab is selected and which tabs are not.
+ *
+ * @param  {import("@playwright/test").Page}  page
+ *     The component test page.
+ * @param  {number}  index
+ *     The zero-based position of the selected tab.
+ * @param  {number}  tabCount
+ *     The number of tabs to check.
+ */
 async function assertActiveTab(page, index, tabCount = 3) {
 	for (let i = 0; i < tabCount; i++) {
 		await expect(page.getByTestId("tab-group-tab").nth(i)).toHaveAttribute(
@@ -168,6 +180,14 @@ async function assertActiveTab(page, index, tabCount = 3) {
 	}
 }
 
+/**
+ * Checks that keyboard focus is on the expected tab.
+ *
+ * @param  {import("@playwright/test").Page}  page
+ *     The component test page.
+ * @param  {number}  index
+ *     The zero-based position of the focused tab.
+ */
 async function assertFocusedTab(page, index) {
 	await expect(page.getByTestId("tab-group-tab").nth(index)).toBeFocused();
 }

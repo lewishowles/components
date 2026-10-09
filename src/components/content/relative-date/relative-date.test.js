@@ -3,8 +3,11 @@ import { describe, expect, test, vi } from "vite-plus/test";
 
 import RelativeDate from "./relative-date.vue";
 
+// The fixed comparison time keeps relative labels predictable in tests.
 const relativeTo = "2025-03-29T13:15:20";
+// The default dates are 30 seconds apart.
 const defaultProps = { date: "2025-03-29T13:14:50", locale: "en-GB", relativeTo };
+// Mounts the label with the fixed dates unless a test overrides them.
 const mount = createMount(RelativeDate, { props: defaultProps });
 
 describe("relative-date", () => {

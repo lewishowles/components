@@ -11,10 +11,14 @@
 </template>
 
 <script setup>
+/**
+ * Registers a tab with its group and shows its panel while the tab is selected.
+ */
 import { computed, inject, onMounted, useId, useSlots } from "vue";
 import { isFunction } from "@lewishowles/helpers/general";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 
+// The props identify the tab and its initial presentation.
 const props = defineProps({
 	/**
 	 * Any ID to apply to this tab. This can be used in conjunction with
@@ -43,11 +47,13 @@ const props = defineProps({
 	},
 });
 
+// The group supplies registration and the currently selected tab.
 const { registerTab, activeTabId } = inject("tab-group", {});
+// The label slot becomes the content of the tab button.
 const slots = useSlots();
 // Whether this tab is active.
 const active = computed(() => activeTabId?.value === tabId.value);
-// The content of the label slot. This is rendered by `tab-group` using `component`.
+// The label slot is rendered by `tab-group` inside the tab button.
 const label = computed(() => slots.label);
 // Stable fallback ID, used when no `id` is provided.
 const generatedId = useId();
@@ -56,6 +62,7 @@ const tabId = computed(() => (isNonEmptyString(props.id) ? props.id : `tab-${gen
 // The ID of the panel associated with this tab.
 const panelId = computed(() => `${tabId.value}-panel`);
 
+// Register the tab and honour a URL fragment that points inside its panel.
 onMounted(() => {
 	if (isFunction(registerTab)) {
 		registerTab(
@@ -70,6 +77,7 @@ onMounted(() => {
 		);
 	}
 
+	// The fragment may identify the tab or content within its panel.
 	const hash = window.location.hash.slice(1);
 
 	if (!isNonEmptyString(hash)) {
