@@ -20,12 +20,32 @@
 </template>
 
 <script setup>
+/**
+ * Test how a form waits for initial data and handles a later record change.
+ */
 import { ref } from "vue";
 
-const formData = defineModel({ default: () => ({}) });
+// The values edited by the mounted form.
+const formData = defineModel({
+	/**
+	 * Provide empty values before the record data resolves.
+	 *
+	 * @returns  {object}
+	 *     Empty starting values.
+	 */
+	default: () => ({}),
+});
+
+// The record data supplied after a test action.
 const source = ref(null);
+// The current record's ID. Changing it reseeds a clean form.
 const recordId = ref(1);
-// The form waits for this getter's async source instead of seeding from v-model.
+/**
+ * Supply data that may arrive after the form mounts.
+ *
+ * @returns  {object|null}
+ *     The currently available record data.
+ */
 const initialData = () => source.value;
 
 /**

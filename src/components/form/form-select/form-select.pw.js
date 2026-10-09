@@ -19,6 +19,7 @@ test.describe("form-select", () => {
 			slots: { default: "Country" },
 		});
 
+		// The label remains available to screen readers when hidden.
 		const labelElement = page.getByTestId("form-label");
 
 		await expect(labelElement).toHaveClass(/sr-only/);

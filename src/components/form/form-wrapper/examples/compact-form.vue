@@ -32,13 +32,33 @@
 </template>
 
 <script setup>
-const formData = defineModel({ default: () => ({}) });
+/**
+ * Show compact fieldsets with form-level validation.
+ */
 
+// The field values edited in this example.
+const formData = defineModel({
+	/**
+	 * Provide empty values before the settings are edited.
+	 *
+	 * @returns  {object}
+	 *     Empty starting values.
+	 */
+	default: () => ({}),
+});
+
+// The wrapper checks these field rules before submission.
 const rules = {
 	name: [{ rule: "required", message: "Enter your full name." }],
 	email: [{ rule: "required", message: "Enter your email address." }],
 };
 
+/**
+ * Receive valid settings when the form is submitted.
+ *
+ * @param  {object}  values
+ *     The submitted settings.
+ */
 function saveSettings(values) {
 	void values;
 }

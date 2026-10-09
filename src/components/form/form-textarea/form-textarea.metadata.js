@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-textarea usage.
+// Describe the textarea's public API for docs and CLI consumers.
 export const formTextareaMetadata = {
 	name: "form-textarea",
 	category: "form",

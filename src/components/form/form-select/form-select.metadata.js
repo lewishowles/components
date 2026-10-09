@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-select usage.
+// Describe the select's public API for docs and CLI consumers.
 export const formSelectMetadata = {
 	name: "form-select",
 	category: "form",

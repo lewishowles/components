@@ -23,6 +23,9 @@
 </template>
 
 <script setup>
+/**
+ * Test form-level validation rules that compare two fields.
+ */
 // All validation lives on form-wrapper, keyed by field name. Rules use only
 // plain objects (no functions), so they survive the mount helper's deepMerge.
 // The `same` rule expresses a constraint neither field can validate on its own.

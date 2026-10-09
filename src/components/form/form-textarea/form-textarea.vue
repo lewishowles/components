@@ -53,8 +53,7 @@
 
 <script setup>
 /**
- * A useful wrapper to the `textarea` tag, providing consistent styling and
- * helpful guard rails, such as automatically linking the field and its label.
+ * Wrap a textarea with consistent styling and a linked field label.
  *
  * The `default` slot contains the label for the input. `error` and `help` slots
  * exist for additional descriptive text.
@@ -74,6 +73,7 @@ import FieldWrapper from "@/components/form/fragments/field-wrapper/field-wrappe
 import FormLabel from "@/components/form/form-label/form-label.vue";
 import FormSupplementary from "@/components/form/fragments/form-supplementary/form-supplementary.vue";
 
+// Field identity, guidance, and input attributes.
 const props = defineProps({
 	/**
 	 * Any ID to apply to this field. If an ID is not provided, one will be
@@ -112,19 +112,21 @@ const props = defineProps({
 	},
 });
 
+// The textarea value shared with its parent.
 const model = defineModel({
 	type: String,
 });
 
-// A reference to the input, which allows us to trigger focus on it.
+// The textarea element to focus on request.
 const inputElement = useTemplateRef("inputElement");
 
+// IDs and slot state for the label, help text, and error.
 const { inputId, errorId, describedBy, haveIntroduction, haveHelp, haveError } = useFormField({
 	id: props.id,
 });
 
 /**
- * Focus on our input.
+ * Focus the textarea when the parent form requests it.
  */
 function triggerFocus() {
 	callComponentMethod(inputElement.value, "focus");

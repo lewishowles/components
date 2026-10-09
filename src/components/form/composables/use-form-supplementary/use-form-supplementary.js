@@ -22,6 +22,10 @@ export default function (baseId) {
 	 * text. This is not done by computed property because those values are
 	 * provided by slots, not props.
 	 *
+	 * @param  {object}  options
+	 *     Whether each kind of supplementary content is present.
+	 * @param  {boolean}  options.haveIntroduction
+	 *     Whether introduction text is displayed.
 	 * @param  {boolean}  options.haveError
 	 *     Whether we have an error to display.
 	 * @param  {boolean}  options.haveHelp
@@ -34,6 +38,7 @@ export default function (baseId) {
 			return;
 		}
 
+		// The IDs of the supplementary content currently displayed.
 		const ids = [];
 
 		if (haveIntroduction) {

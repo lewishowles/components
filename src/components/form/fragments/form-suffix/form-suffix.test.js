@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import FormSuffix from "./form-suffix.vue";
 
+// Mount the input suffix with shallow child stubs.
 const mount = createMount(FormSuffix);
 
 describe("form-suffix", () => {

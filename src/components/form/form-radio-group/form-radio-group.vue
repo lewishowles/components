@@ -41,6 +41,10 @@
 </template>
 
 <script setup>
+/**
+ * A group of radio buttons that selects a single value, laid out by
+ * form-input-group. Additional attributes pass directly to form-input-group.
+ */
 import { computed, inject, ref, useTemplateRef, watch } from "vue";
 import { isFunction } from "@lewishowles/helpers/general";
 import { isNonEmptyObject, unwrap } from "@lewishowles/helpers/object";
@@ -48,9 +52,8 @@ import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 import useFormField from "@/components/form/composables/use-form-field/use-form-field";
 
+// Props owned by this radio wrapper.
 const props = defineProps({
-	// Any additional props will pass directly to form-input-group.
-
 	/**
 	 * Any ID to apply to this field. If an ID is not provided, one will be
 	 * generated at random. Note that when providing an ID, please make sure
@@ -99,10 +102,10 @@ const props = defineProps({
 	},
 
 	/**
-	 * The root data-component and data-test hook value, forwarded to
-	 * form-input-group. Defaults to this component's own name but is
-	 * overridden by form-button-group when it wraps this component. Not
-	 * part of the public API; consumers never set this.
+	 * The root data-component and data-test hooks passed to form-input-group.
+	 * This defaults to form-radio-group; form-button-group overrides it when
+	 * wrapping this component. It is not part of the public API, so consumers
+	 * never set it.
 	 */
 	componentName: {
 		type: String,
@@ -153,17 +156,19 @@ const props = defineProps({
 	},
 });
 
+// Notify the parent when the selected value changes.
 const emit = defineEmits(["update:modelValue"]);
+// The input group whose focus method is exposed by this component.
 const inputGroupRef = useTemplateRef("input-group");
 // The model provided by the input group, which we intend to transform.
 const internalModel = ref({});
 // Access to shared form field boilerplate.
 const { inputId } = useFormField({ id: props.id });
-// Retrieve isFieldRequired from an optional parent form host.
+// Read the required-field rule from an optional parent form host.
 const { isFieldRequired } = inject("form", {});
 // The field name of our input, preferring the provided name prop.
 const fieldName = computed(() => props.name || inputId.value);
-// The underlying value of our field.
+// The single selected value extracted from the input group's model.
 const underlyingValue = computed(() => unwrap(internalModel.value));
 
 // Whether this field is required, from the explicit prop or a `required`
@@ -206,6 +211,9 @@ watch(
 	{ immediate: true },
 );
 
+/**
+ * Focus the input group when the parent form requests it.
+ */
 function triggerFocus() {
 	callComponentMethod(inputGroupRef.value, "triggerFocus");
 }

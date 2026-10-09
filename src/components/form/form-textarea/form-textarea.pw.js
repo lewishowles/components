@@ -14,16 +14,19 @@ test.describe("form-textarea", () => {
 	test("a textarea is rendered", async ({ mount, page }) => {
 		await mountFormTextarea(mount);
 
+		// The rendered field contains its textarea and label.
 		const formTextarea = page.getByTestId("form-textarea");
 
 		await expect(formTextarea).toBeVisible();
 
+		// The textarea carries the ID used by its label.
 		const textareaElement = formTextarea.locator("textarea");
+		// The label points to the same textarea ID.
 		const labelElement = formTextarea.getByTestId("form-label");
 
 		await expect(textareaElement).toHaveAttribute("id", "id-abc");
-		// No form-wrapper ancestor is providing context here, so the optional
-		// indicator is suppressed (see form-label.test.js for the form-wrapper case).
+		// The optional indicator is hidden without a form-wrapper ancestor.
+		// See form-label.test.js for the form-wrapper case.
 		await expect(labelElement).toHaveText("Your name");
 		await expect(labelElement).toHaveAttribute("for", "id-abc");
 	});
@@ -58,6 +61,15 @@ test.describe("form-textarea", () => {
 
 	test.describe("supplementary information", () => {
 		testSupplementaryInfo(mountFormTextarea, {
+			/**
+			 * Find the textarea whose supplementary text is being tested.
+			 *
+			 * @param  {object}  page
+			 *     The current Playwright page.
+			 *
+			 * @returns  {object}
+			 *     The textarea locator.
+			 */
 			ariaTarget: (page) => page.getByTestId("form-textarea").locator("textarea"),
 		});
 	});

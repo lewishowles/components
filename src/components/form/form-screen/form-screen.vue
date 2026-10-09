@@ -29,10 +29,14 @@
 </template>
 
 <script setup>
+/**
+ * Register a form-flow screen and show its fields when the screen is active.
+ */
 import { computed, inject, onMounted, onUnmounted, useSlots, useTemplateRef } from "vue";
 import { isFunction } from "@lewishowles/helpers/general";
 import { getSlotText, isNonEmptySlot } from "@lewishowles/helpers/vue";
 
+// Screen identity and optional focus behaviour.
 const props = defineProps({
 	/**
 	 * A unique identifier used to register this screen to the active
@@ -71,6 +75,7 @@ const { isCurrentScreen, layoutClasses, registerScreen, unregisterScreen } = inj
 	{},
 );
 
+// The slots that supply the screen title and introduction.
 const slots = useSlots();
 // The visible screen root, supplied to the flow for heading fallback focus.
 const screenElement = useTemplateRef("screen-element");
@@ -85,8 +90,7 @@ const autoAdvance = computed(() => props.autoAdvance);
 // The field name to focus when this screen becomes active.
 const autoFocus = computed(() => props.autoFocus);
 
-// Show this screen when its flow marks it current. Screens without a flow are
-// visible by default.
+// Show the current screen; a screen without a flow remains visible.
 const isVisible = computed(() => {
 	if (!isFunction(isCurrentScreen)) {
 		return true;
@@ -101,12 +105,15 @@ registerScreen?.({
 	label,
 	autoAdvance,
 	autoFocus,
-	// Share the root ref so form-flow can find the title after the screen renders.
+	// The parent form-flow uses this root element to find the title after
+	// rendering.
 	element: screenElement,
 });
 
+// Warn in development when the screen lacks an accessible title.
 onMounted(() => {
 	if (import.meta.env.DEV && !haveTitle.value) {
+		// Developers need a title slot for the screen's accessible name.
 		console.warn("[form-screen] No accessible title found. Provide a `title` slot.");
 	}
 });

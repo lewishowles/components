@@ -15,6 +15,20 @@ import { nanoid } from "nanoid";
  *   descriptionKey properties.
  * - An array containing any combination of the above, or
  * - An object where each key-value pair will be turned into a single option.
+ *
+ * @param  {object[]|object|Ref<object[]|object>}  providedOptions
+ *     The options in any of the supported formats, or a ref holding them.
+ * @param  {object}  options
+ *     Keys used to read option objects.
+ * @param  {string}  [options.labelKey="label"]
+ *     The key containing each option's label.
+ * @param  {string}  [options.valueKey="value"]
+ *     The key containing each option's value.
+ * @param  {string}  [options.descriptionKey="description"]
+ *     The key containing each option's description.
+ *
+ * @returns  {object}
+ *     The standardised options as a computed value.
  */
 export default function useOptions(
 	providedOptions,
@@ -23,12 +37,14 @@ export default function useOptions(
 	// Our standardised options, converting the range of allowed options formats
 	// into an array of objects containing a label and a value.
 	const options = computed(() => {
+		// The current options supplied by the component.
 		const originalOptions = unref(providedOptions);
 
 		if (!isNonEmptyObject(providedOptions) && !isNonEmptyArray(providedOptions)) {
 			return [];
 		}
 
+		// The valid options, converted to one shared shape.
 		const internalOptions = [];
 
 		// A single object, converting each key-value pair into an option.
@@ -38,6 +54,7 @@ export default function useOptions(
 					continue;
 				}
 
+				// The object's property value becomes the displayed label.
 				const label = originalOptions[value];
 
 				internalOptions.push({
@@ -48,9 +65,10 @@ export default function useOptions(
 			}
 		}
 
-		// An array of options
+		// An array of options is converted one item at a time.
 		if (isNonEmptyArray(originalOptions)) {
 			originalOptions.forEach((option) => {
+				// Strings and numbers can supply both the label and value.
 				const isSimpleOption = isNumber(option) || isNonEmptyString(option);
 
 				if (!isSimpleOption && !isNonEmptyObject(option)) {
@@ -79,6 +97,7 @@ export default function useOptions(
 						originalOption: option,
 					};
 
+					// The option's description, if it has one.
 					const description = option[descriptionKey];
 
 					if (description !== undefined) {
@@ -94,9 +113,8 @@ export default function useOptions(
 			return [];
 		}
 
-		// Before returning, we generate a random ID for each option, to allow us to
-		// properly link labels and inputs, as well as indicators as to the position
-		// of each option in the list.
+		// Each option needs an ID to link its label and input. Its position
+		// determines which option is first or last in the list.
 		const lastOptionIndex = internalOptions.length - 1;
 
 		return internalOptions.map((option, optionIndex) => {

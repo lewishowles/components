@@ -175,11 +175,21 @@ describe("useFormField", () => {
  *     Options forwarded to useFormField.
  * @param  {object}  slots
  *     Slots to mount the component with, keyed by slot name.
+ *
+ * @returns  {object}
+ *     The composable result exposed by the test component.
  */
 function createComposable(options = {}, slots = {}) {
 	let instance;
 
+	// The test component exposes the composable result after mounting.
 	const component = defineComponent({
+		/**
+		 * Run the composable within the mounted test component.
+		 *
+		 * @returns  {function}
+		 *     A minimal render function for the test component.
+		 */
 		setup() {
 			instance = useFormField(options);
 

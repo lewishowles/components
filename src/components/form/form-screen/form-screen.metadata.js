@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-screen usage.
+// Describe the screen's public API for docs and CLI consumers.
 export const formScreenMetadata = {
 	name: "form-screen",
 	category: "form",

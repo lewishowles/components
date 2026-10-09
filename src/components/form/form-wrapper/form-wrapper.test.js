@@ -5,7 +5,9 @@ import { nextTick, ref } from "vue";
 import { useForm } from "@/composables/use-form/use-form.js";
 import FormWrapper from "./form-wrapper.vue";
 
+// Mount the form wrapper with shallow child stubs.
 const mount = createMount(FormWrapper);
+// Mount the form wrapper with real child components.
 const mountDeep = createDeepMount(FormWrapper);
 
 describe("form-wrapper", () => {

@@ -7,11 +7,11 @@ import FormWrapperFixture from "./form-wrapper.fixture.vue";
 import FormWrapperRulesFixture from "./form-wrapper-rules.fixture.vue";
 import FormWrapperSynchronousInitialDataFixture from "./form-wrapper-synchronous-initial-data.fixture.vue";
 
-// Mount form-wrapper via fixture to supply a form-field with submit-button-label.
+// Mount a form with a field and submit-button label.
 const mountFormWrapper = createMount(FormWrapperFixture);
-// Mount a fixture that resolves an initial data getter after the form mounts.
+// Mount a form whose initial data resolves after mounting.
 const mountFormWrapperAsyncInitialData = createMount(FormWrapperAsyncInitialDataFixture);
-// Mount form-wrapper with a cross-field form-level rule (password confirmation).
+// Mount a form with a rule that compares the password fields.
 const mountFormWrapperRules = createMount(FormWrapperRulesFixture);
 
 // Mount a fixture whose initial data is available immediately.
@@ -65,6 +65,7 @@ test.describe("form-wrapper", () => {
 			test("keeps a dirty form unchanged when the record changes", async ({ mount, page }) => {
 				await mountFormWrapperAsyncInitialData(mount);
 
+				// The edited field retains its value when the record changes.
 				const username = page.getByLabel("Username", { exact: true });
 
 				await page.getByRole("button", { name: "Load first record" }).click();
@@ -137,6 +138,7 @@ test.describe("form-wrapper", () => {
 				slots: { "submit-button-label": "Save" },
 			});
 
+			// The feedback displays the success state and message.
 			const statusElement = page.getByTestId("form-wrapper-status");
 
 			await expect(statusElement).toBeVisible();
@@ -152,6 +154,7 @@ test.describe("form-wrapper", () => {
 				slots: { "submit-button-label": "Save" },
 			});
 
+			// The feedback displays the error state and message.
 			const statusElement = page.getByTestId("form-wrapper-status");
 
 			await expect(statusElement).toBeVisible();
@@ -167,6 +170,7 @@ test.describe("form-wrapper", () => {
 				slots: { "submit-button-label": "Save" },
 			});
 
+			// The feedback displays the information state and message.
 			const statusElement = page.getByTestId("form-wrapper-status");
 
 			await expect(statusElement).toBeVisible();
@@ -185,6 +189,7 @@ test.describe("form-wrapper", () => {
 				slots: { "submit-button-label": "Save" },
 			});
 
+			// The feedback contains every status message.
 			const statusElement = page.getByTestId("form-wrapper-status");
 
 			await expect(statusElement).toBeVisible();
@@ -284,6 +289,7 @@ test.describe("form-wrapper", () => {
 
 			await page.getByTestId("form-wrapper-submit-button").click();
 
+			// The summary lists the field error after submission.
 			const errorSummary = page.getByTestId("form-wrapper-error-summary");
 
 			await expect(errorSummary).toBeVisible();

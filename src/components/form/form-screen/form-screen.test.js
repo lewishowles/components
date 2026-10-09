@@ -4,9 +4,20 @@ import { unref } from "vue";
 
 import FormScreen from "./form-screen.vue";
 
+// Mount the screen with shallow child stubs.
 const mount = createMount(FormScreen);
+// Mount the screen with real child components.
 const mountDeep = createDeepMount(FormScreen);
 
+/**
+ * Mount a screen with a form-flow context to inspect its registration.
+ *
+ * @param  {object}  slots
+ *     The screen slots supplied by the test.
+ *
+ * @returns  {object}
+ *     The registered label and mounted wrapper.
+ */
 function mountWithFlow(slots = {}) {
 	const registerScreen = vi.fn();
 

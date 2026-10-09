@@ -13,10 +13,14 @@ import FormSubmitFeedback from "./fragments/form-submit-feedback/form-submit-fee
 import FormSuffix from "./fragments/form-suffix/form-suffix.vue";
 import FormSupplementary from "./fragments/form-supplementary/form-supplementary.vue";
 
+// Mount the shared wrapper with field content.
 const mountFieldWrapper = createMount(FieldWrapper, { slots: { default: "Field" } });
+// Mount the action container with a placeholder form.
 const mountFormActions = createMount(FormActions, { slots: { default: "Form placeholder" } });
+// Mount a field error with its message.
 const mountFormError = createMount(FormError, { slots: { default: "Error message" } });
 
+// Mount a summary with one linked validation error.
 const mountFormErrorSummary = createMount(FormErrorSummary, {
 	props: {
 		errors: [{ fieldName: "name", id: "id-abc", message: "Enter your name." }],
@@ -25,16 +29,21 @@ const mountFormErrorSummary = createMount(FormErrorSummary, {
 	},
 });
 
+// Mount a field's help text.
 const mountFormHelp = createMount(FormHelp, { slots: { default: "Help text" } });
 
+// Mount a label linked to its input.
 const mountFormLabel = createMount(FormLabel, {
 	props: { id: "id-abc" },
 	slots: { default: "Your name" },
 });
 
+// Mount a layout with placeholder form content.
 const mountFormLayout = createMount(FormLayout, { slots: { default: "Form placeholder" } });
+// Mount an input's currency prefix.
 const mountFormPrefix = createMount(FormPrefix, { slots: { default: "£" } });
 
+// Mount submit feedback with a general error.
 const mountFormSubmitFeedback = createMount(FormSubmitFeedback, {
 	props: {
 		errors: ["The form could not be saved."],
@@ -43,7 +52,9 @@ const mountFormSubmitFeedback = createMount(FormSubmitFeedback, {
 	},
 });
 
+// Mount an input's domain suffix.
 const mountFormSuffix = createMount(FormSuffix, { slots: { default: ".com" } });
+// Mount supplementary content linked to an input.
 const mountFormSupplementary = createMount(FormSupplementary, { props: { inputId: "id-abc" } });
 
 test.describe("form fragments", () => {

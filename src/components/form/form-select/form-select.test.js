@@ -2,7 +2,9 @@ import { createDeepMount, createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test, vi } from "vite-plus/test";
 import FormSelect from "./form-select.vue";
 
+// Mount the select with shallow child stubs.
 const mount = createMount(FormSelect);
+// Mount the select with real child components.
 const mountDeep = createDeepMount(FormSelect);
 
 describe("form-select", () => {

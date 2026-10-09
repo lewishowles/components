@@ -82,12 +82,16 @@
 </template>
 
 <script setup>
-// fallow-ignore-file -- "submit" emit is used by consumers via `useForm`
-// onSubmit callback, not directly within this component.
+/**
+ * Coordinate form fields, validation, submission, and error feedback.
+ */
+// oxlint-disable-next-line comments/formatting
+// fallow-ignore-file -- "submit" is emitted via useForm's onSubmit callback.
 import { provide, ref } from "vue";
 
 import { useFormHost } from "@/composables/use-form-host/use-form-host.js";
 
+// Form-wide settings and callbacks supplied by the parent.
 const props = defineProps({
 	/**
 	 * Field-level errors managed by the parent, usually from an API response.
@@ -110,9 +114,9 @@ const props = defineProps({
 	},
 
 	/**
-	 * Called with onSubmit's resolved return value and the submitted form
-	 * data once a submit succeeds. Use for side effects such as a success
-	 * message, closing a modal, or navigating away.
+	 * Called with the value onSubmit resolves with and the submitted form data
+	 * after a successful submit. Use this to show a message, close a modal, or
+	 * navigate away.
 	 */
 	onSuccess: {
 		type: Function,
@@ -120,9 +124,9 @@ const props = defineProps({
 	},
 
 	/**
-	 * Called with onSubmit's rejection error and the submitted form data
-	 * when a submit fails. Use to log the error or show a fallback message
-	 * for failures that submitErrorsCallback can't map to a field.
+	 * Called with the error onSubmit rejects with and the submitted form data
+	 * after a failed submit. Use this to log the error or show a fallback
+	 * message for failures that submitErrorsCallback cannot map to a field.
 	 */
 	onError: {
 		type: Function,
@@ -130,8 +134,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * Called with the submit result, error, and submitted form data after
-	 * every submit attempt, regardless of outcome.
+	 * Called with the result, error, and form data after every submit attempt,
+	 * regardless of outcome.
 	 */
 	onSettled: {
 		type: Function,
@@ -149,11 +153,9 @@ const props = defineProps({
 	},
 
 	/**
-	 * Form-level validation rules, keyed by field name. Each value is an array
-	 * of rules in the same shape as `form-field`'s own `validation`, but run
-	 * against the full form data on submit. This is useful both for keeping
-	 * validation contained and not spread across fields, but it also allows
-	 * validation that relies on other fields.
+	 * Form-level rules keyed by field name. Each array uses the same shape as
+	 * `form-field`'s `validation`, but runs against all form data on submit.
+	 * This keeps rules together and supports validation across fields.
 	 */
 	rules: {
 		type: Object,
@@ -161,10 +163,10 @@ const props = defineProps({
 	},
 
 	/**
-	 * A whole-object Standard Schema (e.g. Zod, Valibot) validated against the
-	 * full form data, in addition to rules. Both run together and merge into
-	 * one per-field result. A whole-object schema can't express cross-field
-	 * constraints (same, required_if, different, custom); use rules for those.
+	 * A whole-object Standard Schema (e.g. Zod, Valibot) validated against all
+	 * form data alongside rules. Both results merge per field. A whole-object
+	 * schema cannot express cross-field constraints (same, required_if,
+	 * different, custom); use rules for those.
 	 */
 	schema: {
 		type: Object,
@@ -172,22 +174,21 @@ const props = defineProps({
 	},
 
 	/**
-	 * Form-wide status feedback displayed near the submit button. Defaults to
-	 * useForm's own submit-lifecycle status (success/error), so most forms need
-	 * not set this. Pass a value to override with app-driven state such as a
-	 * permission error or session expiry, which takes precedence until cleared.
-	 * For specific submission failures, use submitErrorsCallback.
+	 * Form-wide status shown near the submit button. By default, this uses
+	 * useForm's submit status (success/error). An app-provided status, such as
+	 * a permission error or session expiry, takes precedence until cleared.
+	 * Use submitErrorsCallback for specific submission failures.
+	 * Pass an object with a `type` of `success`, `error` or `info`, and a
+	 * `message` that is a string or an array of strings.
 	 */
 	status: {
 		type: Object,
 		default: null,
-		// Shape: { type: 'success' | 'error' | 'info', message: string | string[] }
 	},
 
 	/**
-	 * Whether failed validation prefixes the page title with
-	 * pageTitleErrorPrefix. Disable when using router-managed or app-level
-	 * title handling.
+	 * Whether failed validation adds pageTitleErrorPrefix to the page title.
+	 * Disable this when another part of the app manages the title.
 	 */
 	updatePageTitleOnError: {
 		type: Boolean,
@@ -203,8 +204,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * When true, all child form-field components become readonly. Use for
-	 * review-mode or read-only forms where the user should not edit values.
+	 * Whether child form-field components are read-only. Use this for forms
+	 * whose values should be visible without allowing edits.
 	 */
 	readonly: {
 		type: Boolean,
@@ -212,10 +213,10 @@ const props = defineProps({
 	},
 
 	/**
-	 * Whether this form should guard against losing unsaved changes: warn on
-	 * tab close/refresh while dirty, and contribute to the shared dirty-form
-	 * count that installUnsavedChangesGuard's router guard checks. Set to
-	 * false for trivial forms where the guard would be unwanted noise.
+	 * Whether to warn about unsaved changes on tab close or refresh, and
+	 * register the dirty form with installUnsavedChangesGuard's router guard.
+	 * Set this to false for simple forms where the warning would be unwanted
+	 * noise.
 	 */
 	unsavedChangesGuard: {
 		type: Boolean,
@@ -223,9 +224,9 @@ const props = defineProps({
 	},
 
 	/**
-	 * When true, reduces vertical spacing in the form layout and fieldset
-	 * headings. Cascades automatically to form-layout and form-fieldset via
-	 * provide; no prop needed on child components.
+	 * Whether to reduce spacing in the form layout and fieldset headings.
+	 * Child form-layout and form-fieldset components follow this setting
+	 * without needing their own prop.
 	 */
 	compact: {
 		type: Boolean,
@@ -243,11 +244,11 @@ const props = defineProps({
 	},
 
 	/**
-	 * Settings for each field, keyed by field name. An entry can hold `options` for
-	 * option-backed fields, a `default` for a missing starting value, a `valueType`
-	 * that converts the field's value, or `rules` that apply while the field is
-	 * mounted. A setting passed directly to `form-field` takes precedence over its
-	 * entry here. When the `rules` prop also names the field, the `rules` prop's
+	 * Settings for each field, keyed by field name. An entry can hold `options`
+	 * for option-backed fields, a `default` for a missing starting value, a
+	 * `valueType` conversion, or `rules` that run while the field is mounted. A
+	 * setting passed directly to `form-field` takes precedence over its entry
+	 * here. When the `rules` prop also names the field, the `rules` prop's
 	 * rules run first.
 	 */
 	fields: {
@@ -256,8 +257,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * An object or getter used to seed this form once it resolves. When omitted,
-	 * modelValue remains the seed source.
+	 * An object or getter used to seed this form once it resolves. When
+	 * omitted, modelValue remains the seed source.
 	 */
 	initialData: {
 		type: [Object, Function],
@@ -265,10 +266,9 @@ const props = defineProps({
 	},
 
 	/**
-	 * The stable identifier for the record that identifies the contents of this
-	 * form. When the record ID changes to a new truthy value, a clean form
-	 * waits for `initialData` to resolve and reseeds. A dirty form keeps its
-	 * edits until they are saved or discarded.
+	 * The stable ID of the record shown by this form. A new truthy ID reseeds a
+	 * clean form after `initialData` resolves. A dirty form keeps its edits
+	 * until they are saved or discarded.
 	 */
 	recordId: {
 		type: [String, Number],
@@ -288,10 +288,14 @@ const props = defineProps({
 // "submit" is emitted by the consumer's `useForm` onSubmit callback, not
 // directly within this component.
 const emit = defineEmits(["update:modelValue", "submit"]);
+// The submit button to reset after a submission attempt.
 const submitButtonRef = ref(null);
+// The validation summary to focus after field errors.
 const errorSummaryElement = ref(null);
+// The general error alert to focus after submit errors.
 const generalErrorsElement = ref(null);
 
+// Form state and actions shared with fields and the template.
 const {
 	formData,
 	errorSummary,

@@ -7,7 +7,20 @@
 </template>
 
 <script setup>
-const formData = defineModel({ default: () => ({}) });
+/**
+ * Test a form with a required username and submit button.
+ */
+
+// The current username edited by the form.
+const formData = defineModel({
+	/**
+	 * Provide empty values before the username is edited.
+	 *
+	 * @returns  {object}
+	 *     Empty starting values.
+	 */
+	default: () => ({}),
+});
 
 // Validation lives on form-wrapper, keyed by field name.
 const rules = {

@@ -64,8 +64,7 @@
 
 <script setup>
 /**
- * A useful wrapper to the `select` tag, providing consistent styling and helpful
- * guard rails, such as automatically linking the field and its label.
+ * Wrap a select with consistent styling and a linked field label.
  *
  * The `default` slot contains the label for the select.
  * `error` and `help` slots exist for additional descriptive text.
@@ -81,11 +80,12 @@ import FieldWrapper from "@/components/form/fragments/field-wrapper/field-wrappe
 import FormLabel from "@/components/form/form-label/form-label.vue";
 import FormSupplementary from "@/components/form/fragments/form-supplementary/form-supplementary.vue";
 
+// Options, labels, and attributes supplied to the select.
 const props = defineProps({
 	/**
-	 * The options for this select. Options can be a string, used for both the
-	 * label and value, an object containing a "label" and "value", or an object
-	 * in conjunction with the `labelKey` and `valueKey` props.
+	 * The select options. A string supplies both its label and value. An object
+	 * can supply `label` and `value`, or keys named by `labelKey` and
+	 * `valueKey`.
 	 */
 	options: {
 		type: [Array, Object],
@@ -111,8 +111,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * Whether to allow an empty option. Its label defaults to the field label and
-	 * can be overridden via the `empty-option-label` slot.
+	 * Whether to allow an empty option. Its label defaults to the field label
+	 * and can be overridden via the `empty-option-label` slot.
 	 */
 	allowEmpty: {
 		type: Boolean,
@@ -157,12 +157,13 @@ const props = defineProps({
 	},
 });
 
+// The currently selected option value.
 const model = defineModel({
 	type: [String, Number],
 	default: "",
 });
 
-// A reference to the input, which allows us to trigger focus on it.
+// The select element to focus on request.
 const selectElement = useTemplateRef("select-element");
 
 // Standardised options.
@@ -171,18 +172,20 @@ const { options: internalOptions } = useOptions(toRef(props, "options"), {
 	valueKey: props.valueKey,
 });
 
+// IDs and slot state for the label, help text, and error.
 const { inputId, errorId, describedBy, haveIntroduction, haveHelp, haveError } = useFormField({
 	id: props.id,
 });
 
-// When there is no empty option, keep the current value if it is one of the options.
-// Otherwise, choose the first option so the select never shows a value it cannot hold.
+// Without an empty option, keep the current value if it is one of the
+// options. Otherwise, select the first option so the select never shows a
+// value it cannot hold.
 if (!props.allowEmpty && !internalOptions.value.some(({ value }) => value === model.value)) {
 	model.value = getPathValue(firstDefined(internalOptions.value), "value");
 }
 
 /**
- * Focus on our input.
+ * Focus the select when the parent form requests it.
  */
 function triggerFocus() {
 	callComponentMethod(selectElement.value, "focus");

@@ -26,8 +26,12 @@
 </template>
 
 <script setup>
+/**
+ * Display general submit errors and status feedback beside the form actions.
+ */
 import { toRefs, useTemplateRef } from "vue";
 
+// The feedback supplied by the form host.
 const props = defineProps({
 	/**
 	 * General submit errors to render when no field owns the error.
@@ -38,7 +42,7 @@ const props = defineProps({
 	},
 
 	/**
-	 * Whether the general error alert should be shown, including custom slot content.
+	 * Whether to show the general error alert, including custom slot content.
 	 */
 	showErrors: {
 		type: Boolean,
@@ -62,7 +66,9 @@ const props = defineProps({
 	},
 });
 
+// Reactive values used by the feedback template.
 const { errors, showErrors, status, testPrefix } = toRefs(props);
+// The alert to focus when submission fails.
 const generalErrorsElement = useTemplateRef("general-errors");
 
 /**

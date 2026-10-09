@@ -3,8 +3,11 @@ import { describe, expect, test } from "vite-plus/test";
 import { h, nextTick } from "vue";
 import FormRadioGroup from "./form-radio-group.vue";
 
+// The options shared by the radio group tests.
 const defaultProps = { options: ["pineapple", "banana", "coconut"] };
+// Mount the radio group with shallow child stubs.
 const mount = createMount(FormRadioGroup, { props: defaultProps });
+// Mount the radio group with real child components.
 const deepMount = createDeepMount(FormRadioGroup, { props: defaultProps });
 
 describe("form-radio-group", () => {

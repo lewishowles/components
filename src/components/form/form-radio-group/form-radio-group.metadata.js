@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-radio-group usage.
+// Describe the radio group's public API for docs and CLI consumers.
 export const formRadioGroupMetadata = {
 	name: "form-radio-group",
 	category: "form",

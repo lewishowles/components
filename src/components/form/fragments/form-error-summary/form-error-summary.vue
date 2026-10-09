@@ -28,13 +28,16 @@
 </template>
 
 <script setup>
+/**
+ * List validation errors and link each field error to its control.
+ */
 import { toRefs, useTemplateRef } from "vue";
 
+// The errors and focus behaviour supplied by the form host.
 const props = defineProps({
 	/**
-	 * Validation error entries to list. An entry with both `id` and
-	 * `fieldName` renders as a link to that field; other entries render as
-	 * plain text.
+	 * The validation errors to list. Entries with both `id` and `fieldName`
+	 * link to their fields; other entries appear as plain text.
 	 */
 	errors: {
 		type: Array,
@@ -67,7 +70,9 @@ const props = defineProps({
 	},
 });
 
+// Reactive values used by the summary template.
 const { errors, focusField, showErrors, testPrefix } = toRefs(props);
+// The summary to focus after validation fails.
 const errorSummaryElement = useTemplateRef("error-summary");
 
 /**

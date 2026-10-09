@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate form-wrapper usage.
+// Describe the form wrapper's public API for docs and CLI consumers.
 export const formWrapperMetadata = {
 	name: "form-wrapper",
 	category: "form",

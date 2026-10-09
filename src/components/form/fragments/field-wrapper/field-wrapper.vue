@@ -13,6 +13,9 @@
 </template>
 
 <script setup>
+/**
+ * Wrap a field and mark its error state for layout and styling.
+ */
 defineProps({
 	/**
 	 * The tag to use for the wrapper, most useful when a fieldset is required,

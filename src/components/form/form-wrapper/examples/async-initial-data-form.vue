@@ -18,15 +18,27 @@
 </template>
 
 <script setup>
+/**
+ * Show a form whose data loads after it mounts and can switch records.
+ */
 import { computed, ref } from "vue";
 
-// The data captured by the form.
-const formData = defineModel({ default: () => ({}) });
+// The values edited by the form.
+const formData = defineModel({
+	/**
+	 * Provide empty values before the record data resolves.
+	 *
+	 * @returns  {object}
+	 *     Empty starting values.
+	 */
+	default: () => ({}),
+});
+
 // The source data.
 const source = ref(null);
 // The ID of the current "record".
 const recordId = ref(1);
-// The form waits for this getter's async source instead of seeding from v-model.
+// The form waits for source data instead of seeding from v-model.
 const initialData = computed(() => source.value);
 
 /**

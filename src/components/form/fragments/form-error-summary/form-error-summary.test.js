@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from "vite-plus/test";
 
 import FormErrorSummary from "./form-error-summary.vue";
 
+// Mount the error summary with shallow child stubs.
 const mount = createMount(FormErrorSummary);
 
 describe("form-error-summary", () => {

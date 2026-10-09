@@ -9,6 +9,9 @@
 </template>
 
 <script setup>
+/**
+ * Test a form whose initial record data is available at mount.
+ */
 import { ref } from "vue";
 
 // The parent-owned form data.

@@ -23,10 +23,22 @@
 </template>
 
 <script setup>
-// Current form values, exposed via v-model so a parent can observe submitted data.
-const formData = defineModel({ default: () => ({}) });
+/**
+ * Show profile fields with form-level validation and a submit callback.
+ */
 
-// Form-level validation rules, keyed by field name, run by form-wrapper before submit.
+// The parent observes the form's values through v-model.
+const formData = defineModel({
+	/**
+	 * Provide empty values before the profile is edited.
+	 *
+	 * @returns  {object}
+	 *     Empty starting values.
+	 */
+	default: () => ({}),
+});
+
+// The wrapper checks these field rules before submission.
 const rules = {
 	name: [{ rule: "required", message: "Enter your full name." }],
 	email: [{ rule: "required", message: "Enter your email address." }],
@@ -39,7 +51,7 @@ const rules = {
  *     Submitted form values.
  */
 function saveProfile(values) {
+	// Replace this placeholder with an API call to save the values.
 	void values;
-	// Submit values to your API here.
 }
 </script>
