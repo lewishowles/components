@@ -49,6 +49,9 @@
 </template>
 
 <script setup>
+/**
+ * Copy text to the clipboard and announce the result to assistive technology.
+ */
 import { cn } from "@/utilities/cn.js";
 import { getSlotText } from "@lewishowles/helpers/vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
@@ -56,6 +59,7 @@ import { computed, ref, useAttrs, useSlots } from "vue";
 
 defineOptions({ inheritAttrs: false });
 
+// The text to copy when the button is activated.
 const props = defineProps({
 	/**
 	 * The content to copy when the button is activated.
@@ -66,12 +70,15 @@ const props = defineProps({
 	},
 });
 
+// Attributes supplied to the copy button.
 const attributes = useAttrs();
+// Slot content can provide the button's visible text.
 const slots = useSlots();
 
 // All attributes except class, spread onto the root button separately so that
 // class can be handled via cn() without doubling up.
 const attributesWithoutClass = computed(() => {
+	// Forward other attributes while classes are merged separately.
 	const { class: _omitted, ...rest } = attributes;
 
 	return rest;
@@ -143,9 +150,8 @@ function displayMessage(variable) {
 }
 
 /**
- * Announce a status message to screen reader users via the live region. Uses
- * a clear-then-set pattern so repeated actions always trigger a fresh
- * announcement.
+ * Announce status through the live region. Clear the message first so repeated
+ * actions trigger a fresh announcement.
  *
  * @param  {string}  message
  *     The text to announce.

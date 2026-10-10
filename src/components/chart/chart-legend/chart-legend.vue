@@ -29,6 +29,9 @@
 </template>
 
 <script setup>
+/**
+ * Display chart series as labelled colour markers with optional values.
+ */
 import { cn } from "@/utilities/cn.js";
 import { computed, useAttrs } from "vue";
 import { isNonEmptyArray } from "@lewishowles/helpers/array";
@@ -36,6 +39,7 @@ import { isFunction } from "@lewishowles/helpers/general";
 
 defineOptions({ inheritAttrs: false });
 
+// The legend's series, layout, and value display options.
 const props = defineProps({
 	/**
 	 * The series to display, usually from `useChartConfig`. Each entry should
@@ -74,11 +78,12 @@ const props = defineProps({
 	},
 });
 
+// Attributes supplied to the legend's root element.
 const attributes = useAttrs();
 // Whether any series entries exist to render.
 const haveSeries = computed(() => isNonEmptyArray(props.series));
 
-// Classes for the root element, merging defaults, orientation, and any provided classes.
+// Merge layout and user classes on the legend's root element.
 const rootClasses = computed(() =>
 	cn(
 		"flex gap-x-6 gap-y-2",
@@ -93,17 +98,20 @@ const rootClasses = computed(() =>
 // All attributes except class, spread onto the root element separately so that
 // class can be handled via cn() without doubling up.
 const attrsWithoutClass = computed(() => {
+	// Forward every other attribute while classes are merged separately.
 	const { class: _omitted, ...rest } = attributes;
 
 	return rest;
 });
 
 /**
- * Format a value for display, using the provided `formatValue` callback when
- * available, or falling back to the raw value.
+ * Format a value with `formatValue`, or show the raw value if none is provided.
  *
  * @param  {number}  value
  *     The raw segment value.
+ *
+ * @returns  {string | number}
+ *     The formatted value, or the raw value when no formatter is provided.
  */
 function formattedValue(value) {
 	if (isFunction(props.formatValue)) {

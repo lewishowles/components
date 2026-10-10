@@ -2,14 +2,18 @@ import { createMount } from "@lewishowles/testing/vue";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import DonutChart from "./donut-chart.vue";
 
+// These segments cover the chart's default accessible table and proportions.
 const defaultSegments = [
 	{ label: "A", value: 50 },
 	{ label: "B", value: 25 },
 	{ label: "C", value: 25 },
 ];
 
+// Supply representative segments to each chart test.
 const defaultProps = { segments: defaultSegments };
+// Give the chart an accessible name through its label slot.
 const defaultSlots = { label: "Sales by region" };
+// Mount the chart with both its segments and accessible label.
 const mount = createMount(DonutChart, { props: defaultProps, slots: defaultSlots });
 
 describe("donut-chart", () => {

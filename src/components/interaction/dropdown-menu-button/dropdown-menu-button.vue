@@ -15,6 +15,9 @@
 </template>
 
 <script setup>
+/**
+ * Render a menu action that closes its parent after selection.
+ */
 import { inject } from "vue";
 
 defineProps({
@@ -39,8 +42,7 @@ defineProps({
 const { isNarrow = false, selectMenuItem } = inject("dropdown-menu", {});
 
 /**
- * Handle selection of this menu item, notifying the parent dropdown-menu so
- * it can close and restore focus to the trigger.
+ * Tell the parent to close the menu and restore trigger focus after selection.
  */
 function handleSelect() {
 	selectMenuItem?.();

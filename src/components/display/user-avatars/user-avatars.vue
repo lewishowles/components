@@ -42,6 +42,9 @@
 </template>
 
 <script setup>
+/**
+ * Show user avatars with initials and an overflow count when space is limited.
+ */
 import { arrayLength, isNonEmptyArray } from "@lewishowles/helpers/array";
 import { computed, ref } from "vue";
 import { isNonEmptyObject } from "@lewishowles/helpers/object";
@@ -49,6 +52,7 @@ import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { isNumber } from "@lewishowles/helpers/number";
 import { cn } from "@/utilities/cn.js";
 
+// The users and presentation options for the avatar list.
 const props = defineProps({
 	/**
 	 * The list of users to display. By default, the format of provided users
@@ -136,6 +140,7 @@ const internalUsers = computed(() => {
 			return users;
 		}
 
+		// Normalise each usable user before adding it to the list.
 		const internalUser = standardiseUser(user);
 
 		if (internalUser) {
@@ -199,24 +204,34 @@ const overlapClasses = computed(() => {
 const failedAvatars = ref([]);
 
 /**
- * Standardise a user's details.
- * - Determine if an avatar has been provided
- * - Add initials if necessary and a name is provided
- * - Add a tooltip if necessary
+ * Prepare a user's avatar details:
+ * - Check whether an avatar was provided.
+ * - Add initials when needed and a name is available.
+ * - Add a tooltip when needed.
+ *
+ * @param  {object}  user
+ *     The user details to prepare for display.
+ *
+ * @returns  {object | null}
+ *     The display-ready user, or `null` when no usable details exist.
  */
 function standardiseUser(user) {
 	if (!isNonEmptyObject(user)) {
 		return null;
 	}
 
+	// Check whether an image can be shown for this user.
 	const hasAvatar = isNonEmptyString(user.avatar);
+	// Use the name for the tooltip and generated initials when available.
 	const hasName = isNonEmptyString(user.name);
+	// Preserve provided initials before trying to derive them.
 	const hasInitials = isNonEmptyString(user.initials);
 
 	if (!hasAvatar && !hasName && !hasInitials) {
 		return null;
 	}
 
+	// Keep the supplied details alongside the resolved avatar state.
 	const internalUser = {
 		...user,
 		hasAvatar,

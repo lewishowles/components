@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test, vi } from "vite-plus/test";
 import StarRating from "./star-rating.vue";
 
+// Mount the rating control with default values for unit tests.
 const mount = createMount(StarRating);
 
 describe("star-rating", () => {

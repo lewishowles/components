@@ -74,6 +74,7 @@ import { resolveIconComponent } from "@/utilities/resolve-icon-component/resolve
 
 defineOptions({ inheritAttrs: false });
 
+// The button's content, state, and presentation options.
 const props = defineProps({
 	/**
 	 * An icon to display at the start of the button.
@@ -92,7 +93,7 @@ const props = defineProps({
 	},
 
 	/**
-	 * Only display an icon (with "sr-only" text)
+	 * Display only an icon visually, with screen-reader-only text.
 	 */
 	iconOnly: {
 		type: Boolean,
@@ -120,13 +121,12 @@ const props = defineProps({
 	},
 
 	/**
-	 * The pressed state of this button, for use as a toggle button. When `true`
-	 * or `false`, `aria-pressed` is set accordingly. When `null` (default),
-	 * `aria-pressed` is not set and the button behaves as a normal action button.
+	 * Set the pressed state for a toggle button. `true` and `false` set
+	 * `aria-pressed`; `null` (default) omits it for a normal action button.
 	 *
-	 * This is a controlled prop: the consumer owns the state and passes it in.
-	 * That matters because toggle actions are often async (a mute request might
-	 * fail), and `aria-pressed` must reflect actual truth, not an optimistic flip.
+	 * The parent owns this state because toggles are often async, and a mute
+	 * request might fail. `aria-pressed` must match the real result rather than
+	 * flip ahead of it.
 	 *
 	 * The visible label must remain stable across pressed and unpressed states;
 	 * `aria-pressed` alone conveys the state change to screen reader users.
@@ -156,6 +156,7 @@ const props = defineProps({
 	},
 });
 
+// Notify callers when the button is activated.
 const emit = defineEmits(["click"]);
 // Whether the button is currently reacting.
 const isReacting = ref(false);
@@ -177,7 +178,9 @@ const attrs = useAttrs();
 // attributes (aside from `class`, which is handled separately) with computed
 // aria attributes.
 const attributes = computed(() => {
+	// Merge all non-class attributes with reactive button state.
 	const { class: _omitted, ...rest } = attrs;
+	// Copy the caller's attributes so adding ARIA state never mutates them.
 	const attributes = { ...rest };
 
 	if (isReacting.value) {
@@ -203,6 +206,7 @@ const computedIconClasses = computed(() => {
 		return null;
 	}
 
+	// Keep the icon centred at either button size.
 	const baseSizeClass = props.iconOnly ? "size-[1em]" : "size-[0.857em]";
 
 	return cn("stroke-current inline-block", baseSizeClass, props.iconClasses, {
@@ -227,9 +231,13 @@ function react() {
 	// promise to watch. If we can't, the user will have to call `reset`
 	// manually.
 	if (props.loadingAuto) {
+		// Read parent click handlers so loading can follow their async work.
 		const onClick = instance?.vnode.props?.onClick;
+		// Treat a single handler and an array of handlers the same way.
 		const handlers = Array.isArray(onClick) ? onClick : [onClick].filter(Boolean);
+		// Start each click handler before checking its completion.
 		const results = handlers.map((handler) => handler());
+		// Keep the loading state until the first async handler settles.
 		const promise = results.find((result) => result instanceof Promise);
 
 		if (promise) {

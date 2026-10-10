@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import LoadingSkeleton from "./loading-skeleton.vue";
 
+// Mount the loading wrapper with its default slots.
 const mount = createMount(LoadingSkeleton);
 
 describe("loading-skeleton", () => {

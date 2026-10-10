@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate link-tag usage.
+// Describes link-tag usage for documentation and CLI generation.
 export const linkTagMetadata = {
 	name: "link-tag",
 	category: "interaction",

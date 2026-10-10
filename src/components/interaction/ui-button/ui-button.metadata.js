@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate ui-button usage.
+// Describes ui-button usage for documentation and CLI generation.
 export const uiButtonMetadata = {
 	name: "ui-button",
 	category: "interaction",

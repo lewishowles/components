@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate donut-chart usage.
+// Describes donut-chart usage for documentation and CLI generation.
 export const donutChartMetadata = {
 	name: "donut-chart",
 	category: "chart",

@@ -5,6 +5,9 @@
 </template>
 
 <script setup>
+/**
+ * Give a dropdown menu a heading at the requested level.
+ */
 defineProps({
 	/**
 	 * The heading level to use for the dropdown menu title.

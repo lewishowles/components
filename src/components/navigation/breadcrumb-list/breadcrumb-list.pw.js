@@ -3,7 +3,7 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import BreadcrumbListFixture from "./breadcrumb-list.fixture.vue";
 
-// Mount breadcrumb-list via fixture to supply breadcrumb-item children in the slot.
+// Use a fixture that supplies breadcrumb items in the list slot.
 const mountBreadcrumbList = createMount(BreadcrumbListFixture);
 
 test.describe("breadcrumb-list", () => {
@@ -18,6 +18,7 @@ test.describe("breadcrumb-list", () => {
 	test("each item contains a chevron svg", async ({ mount, page }) => {
 		await mountBreadcrumbList(mount);
 
+		// Inspect each item's rendered separator.
 		const items = page.getByTestId("breadcrumb-item");
 
 		await expect(items.nth(0).locator("svg")).toBeAttached();
@@ -30,9 +31,12 @@ test.describe("breadcrumb-list", () => {
 		await page.setViewportSize({ height: 240, width: 320 });
 		await mountBreadcrumbList(mount);
 
+		// Measure the scrolling list after it renders.
 		const list = page.getByTestId("breadcrumb-list-list");
+		// Inspect the navigation region that contains the list.
 		const nav = page.getByTestId("breadcrumb-list");
 
+		// Compare the list's scroll position with its available width.
 		const metrics = await list.evaluate((element) => ({
 			clientWidth: element.clientWidth,
 			scrollLeft: element.scrollLeft,

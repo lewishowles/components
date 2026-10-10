@@ -2,6 +2,7 @@ import { createDeepMount, createMount } from "@lewishowles/testing/vue";
 import { h, nextTick, ref } from "vue";
 import { beforeEach, describe, expect, test, vi } from "vite-plus/test";
 
+// Control the mocked breakpoint independently in each test.
 const isNarrow = ref(false);
 
 vi.mock("@vueuse/core", async (importOriginal) => ({
@@ -11,7 +12,9 @@ vi.mock("@vueuse/core", async (importOriginal) => ({
 
 import DropdownMenu from "./dropdown-menu.vue";
 
+// Mount the menu in isolation for its own markup and state.
 const mount = createMount(DropdownMenu);
+// Render child components for interaction assertions.
 const mountDeep = createDeepMount(DropdownMenu);
 
 globalThis.__dropdownMenuIsNarrow = isNarrow;

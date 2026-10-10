@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate dropdown-menu-title usage.
+// Describes dropdown-menu-title usage for documentation and CLI generation.
 export const dropdownMenuTitleMetadata = {
 	name: "dropdown-menu-title",
 	category: "interaction",

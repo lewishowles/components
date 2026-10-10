@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate breadcrumb-list usage.
+// Describes breadcrumb-list usage for documentation and CLI generation.
 export const breadcrumbListMetadata = {
 	name: "breadcrumb-list",
 	category: "navigation",

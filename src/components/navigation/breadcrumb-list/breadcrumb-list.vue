@@ -25,13 +25,15 @@
 </template>
 
 <script setup>
+/**
+ * Show a scrollable breadcrumb trail with indicators for hidden items.
+ */
 import { computed, nextTick, onMounted, ref } from "vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { useResizeObserver, useScroll } from "@vueuse/core";
 
+// The accessible label for the breadcrumb navigation.
 const props = defineProps({
-	// i18n
-
 	/**
 	 * The label for the breadcrumbs, intended to explain to screen reader users
 	 * the purpose of the navigation.
@@ -68,6 +70,7 @@ useResizeObserver(listReference, () => {
 onMounted(async () => {
 	await nextTick();
 
+	// Measure the rendered list before updating scroll indicators.
 	const list = listReference.value;
 
 	if (!list) {
@@ -81,6 +84,7 @@ onMounted(async () => {
  * Scroll the breadcrumb list to the end, so the current page is visible.
  */
 function positionListAtEnd() {
+	// Scroll the rendered list only once it has measurable width.
 	const list = listReference.value;
 
 	if (!list || hasPositionedAtEnd.value || list.clientWidth <= 0) {

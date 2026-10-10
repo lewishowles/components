@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate spark-bar usage.
+// Describes spark-bar usage for documentation and CLI generation.
 export const sparkBarMetadata = {
 	name: "spark-bar",
 	category: "chart",

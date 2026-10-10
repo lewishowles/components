@@ -10,6 +10,7 @@ test.describe("ui-button", () => {
 	test("renders a ui-button", async ({ mount, page }) => {
 		await mountUiButton(mount);
 
+		// Inspect the default button's rendered attributes.
 		const button = page.getByTestId("ui-button");
 
 		await expect(button).toBeVisible();
@@ -24,6 +25,7 @@ test.describe("ui-button", () => {
 			},
 		});
 
+		// Inspect the button after custom attributes are forwarded.
 		const button = page.getByTestId("custom-ui-button");
 
 		await expect(button).toBeVisible();
@@ -38,7 +40,9 @@ test.describe("ui-button", () => {
 			iconStart: "icon-cross",
 		});
 
+		// Measure the icon-only button's rendered shape.
 		const button = page.getByTestId("ui-button");
+		// Compare its width and height against the touch target size.
 		const bounds = await button.boundingBox();
 
 		expect(bounds?.width).toBe(bounds?.height);

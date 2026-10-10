@@ -16,6 +16,7 @@ test.describe("spark-bar", () => {
 	test("the appropriate accessibility attributes are included", async ({ mount, page }) => {
 		await mountSparkBar(mount, { props: { min: 20, max: 40, current: 30 } });
 
+		// Inspect the compact meter's accessible value.
 		const sparkBar = page.getByTestId("spark-bar");
 
 		await expect(sparkBar).toHaveAttribute("role", "meter");

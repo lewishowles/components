@@ -3,6 +3,7 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import ChartLegend from "./chart-legend.vue";
 
+// These entries cover the legend's labels, values, and colour markers.
 const defaultSeries = [
 	{ color: "var(--color-chart-1)", label: "Revenue", value: 42 },
 	{ color: "var(--color-chart-2)", label: "Costs", value: 18 },

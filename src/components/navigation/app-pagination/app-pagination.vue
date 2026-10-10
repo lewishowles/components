@@ -104,10 +104,14 @@
 </template>
 
 <script setup>
+/**
+ * Let users move between pages of a collection.
+ */
 import { breakpointsTailwind, useBreakpoints } from "@vueuse/core";
 import { computed, useId, watch } from "vue";
 import { isNumber } from "@lewishowles/helpers/number";
 
+// The collection size and current pagination state.
 const props = defineProps({
 	/**
 	 * The number of items in the paginated collection.
@@ -126,6 +130,7 @@ const props = defineProps({
 	},
 });
 
+// Notify the parent when the selected page changes.
 const emit = defineEmits(["update:page"]);
 // Tailwind breakpoints for inspection.
 const breakpoints = useBreakpoints(breakpointsTailwind);
@@ -155,7 +160,7 @@ const haveSinglePage = computed(() => pageCount.value === 1);
 // Whether we need to summarise pages before the current page. e.g. 1 ... 5 6 7.
 const displayBeforeSummary = computed(() => currentPage.value > 3 && pageCount.value > 4);
 
-// Whether we need to summarise pages after the current page. e.g. 3 4 5 ... 10
+// Summarise pages after the current page, such as 3 4 5 ... 10.
 const displayAfterSummary = computed(
 	() => currentPage.value < pageCount.value - 2 && pageCount.value > 4,
 );
@@ -180,6 +185,7 @@ const pagesToDisplay = computed(() => {
 	// exist, and the last page. We know page 2 will exist, because pagination
 	// isn't shown if there is only one page.
 	if (showingFirstPage.value) {
+		// Keep the first two pages visible near the start of the list.
 		const pages = [1, 2];
 
 		if (pageCount.value > 2) {
@@ -196,6 +202,7 @@ const pagesToDisplay = computed(() => {
 	// If we're showing the last page, we want to show the three last pages, if
 	// they exist, and the first page.
 	if (showingLastPage.value) {
+		// Keep the final page visible near the end of the list.
 		const pages = [pageCount.value];
 
 		if (pageCount.value > 1) {
@@ -292,8 +299,7 @@ watch(
 	},
 );
 
-// TODO: Add per-page options
-
+// TODO: Let callers choose the number of items shown per page.
 defineExpose({
 	currentPage,
 	totalPages: pageCount,

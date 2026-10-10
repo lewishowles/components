@@ -3,8 +3,11 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/tes
 import { nextTick } from "vue";
 import CopyContent from "./copy-content.vue";
 
+// Provide text that tests can verify after a copy action.
 const defaultProps = { content: "Content to copy" };
+// Mount the component for its own DOM and emitted events.
 const mount = createMount(CopyContent, { props: defaultProps });
+// Render child components when their DOM is part of the assertion.
 const deepMount = createDeepMount(CopyContent, { props: defaultProps });
 
 describe("copy-content", () => {

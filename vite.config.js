@@ -82,12 +82,7 @@ const lint = lintConfig([vueLint, comments], {
 			files: [
 				"src/assets/**",
 				"src/cli/**",
-				"src/components/chart/**",
-				"src/components/display/**",
-				"src/components/general/**",
 				"src/components/icon/**",
-				"src/components/interaction/**",
-				"src/components/navigation/**",
 				"src/components/component-metadata.completeness.test.js",
 				"src/components/component-metadata.js",
 				"src/components/component-registration.test.js",

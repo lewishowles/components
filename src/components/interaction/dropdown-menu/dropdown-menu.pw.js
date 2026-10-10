@@ -3,8 +3,7 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import DropdownMenuWithButtons from "./dropdown-menu.fixture.vue";
 
-// Mount the full integration fixture so that dropdown-menu-button's provide/inject
-// chain closes the menu on item selection, matching real usage.
+// Use the integration fixture to test child selection and menu closing.
 const mountDropdownMenu = createMount(DropdownMenuWithButtons);
 
 test.describe("dropdown-menu", () => {
@@ -58,6 +57,7 @@ test.describe("dropdown-menu", () => {
 
 			await page.getByTestId("dropdown-menu-trigger").click();
 
+			// Match the trigger's controlled panel to the rendered menu.
 			const controls = await page
 				.getByTestId("dropdown-menu-trigger")
 				.getAttribute("aria-controls");
@@ -72,7 +72,9 @@ test.describe("dropdown-menu", () => {
 			await page.emulateMedia({ reducedMotion: "reduce" });
 			await mountDropdownMenu(mount);
 
+			// Inspect the panel as its trigger opens the menu.
 			const panel = page.getByTestId("dropdown-menu-panel");
+			// Activate the menu from its trigger.
 			const trigger = page.getByTestId("dropdown-menu-trigger");
 
 			await expect(panel).toBeHidden();
@@ -89,7 +91,9 @@ test.describe("dropdown-menu", () => {
 			await page.emulateMedia({ reducedMotion: "no-preference" });
 			await mountDropdownMenu(mount);
 
+			// Inspect the panel while testing fixed-position placement.
 			const panel = page.getByTestId("dropdown-menu-panel");
+			// Open the panel after positioning its container.
 			const trigger = page.getByTestId("dropdown-menu-trigger");
 
 			await page.getByTestId("dropdown-menu").evaluate((element) => {
@@ -113,7 +117,9 @@ test.describe("dropdown-menu", () => {
 		test("keeps the closed panel mounted and inert after its exit", async ({ mount, page }) => {
 			await mountDropdownMenu(mount);
 
+			// Inspect the panel through its closed and open states.
 			const panel = page.getByTestId("dropdown-menu-panel");
+			// Activate the trigger after checking the closed panel.
 			const trigger = page.getByTestId("dropdown-menu-trigger");
 
 			await expect(panel).toBeAttached();
@@ -157,6 +163,7 @@ test.describe("dropdown-menu", () => {
 			await page.getByTestId("dropdown-menu-trigger").click();
 
 			await page.evaluate(() => {
+				// Add an outside target for dismissal testing.
 				const element = document.createElement("div");
 
 				element.setAttribute("data-test", "click-target");
@@ -353,13 +360,16 @@ test.describe("narrow viewport", () => {
 	test("opens as a labelled action sheet without menu semantics", async ({ mount, page }) => {
 		await mountDropdownMenu(mount);
 
+		// Open the menu to test its narrow-screen sheet.
 		const trigger = page.getByTestId("dropdown-menu-trigger");
+		// Confirm the anchored panel stays hidden on narrow screens.
 		const panel = page.getByTestId("dropdown-menu-panel");
 
 		await expect(panel).toBeHidden();
 
 		await trigger.click();
 
+		// Inspect the sheet that replaces the anchored panel.
 		const sheet = page.getByTestId("dropdown-menu-sheet");
 
 		await expect(sheet).toBeVisible();
@@ -369,7 +379,9 @@ test.describe("narrow viewport", () => {
 		await expect(panel).not.toHaveAttribute("role");
 		await expect(page.getByTestId("dropdown-menu-button").first()).not.toHaveAttribute("role");
 
+		// Check that the sheet is positioned against the viewport edge.
 		const layout = await sheet.evaluate((element) => {
+			// Read the sheet's computed placement and dimensions.
 			const styles = getComputedStyle(element);
 
 			return {
@@ -397,7 +409,9 @@ test.describe("narrow viewport", () => {
 
 		await page.getByTestId("dropdown-menu-trigger").click();
 
+		// Inspect the first selectable item in the sheet.
 		const firstButton = page.getByTestId("dropdown-menu-button").first();
+		// Inspect the following item for keyboard focus order.
 		const secondButton = page.getByTestId("dropdown-menu-button").nth(1);
 
 		await firstButton.focus();
@@ -419,6 +433,7 @@ test.describe("narrow viewport", () => {
 	}) => {
 		await mountDropdownMenu(mount);
 
+		// Check focus restoration after selecting a sheet item.
 		const trigger = page.getByTestId("dropdown-menu-trigger");
 
 		await trigger.click();
@@ -431,6 +446,7 @@ test.describe("narrow viewport", () => {
 	test("Escape dismisses the sheet and restores focus to the trigger", async ({ mount, page }) => {
 		await mountDropdownMenu(mount);
 
+		// Check focus restoration after Escape closes the sheet.
 		const trigger = page.getByTestId("dropdown-menu-trigger");
 
 		await trigger.click();
@@ -443,6 +459,7 @@ test.describe("narrow viewport", () => {
 	test("the sheet close button restores focus to the trigger", async ({ mount, page }) => {
 		await mountDropdownMenu(mount);
 
+		// Check focus restoration after using the sheet's close control.
 		const trigger = page.getByTestId("dropdown-menu-trigger");
 
 		await trigger.click();
@@ -459,12 +476,16 @@ test.describe("desktop viewport", () => {
 	test("retains menu semantics and keyboard navigation", async ({ mount, page }) => {
 		await mountDropdownMenu(mount);
 
+		// Open the menu at desktop width.
 		const trigger = page.getByTestId("dropdown-menu-trigger");
 
 		await trigger.click();
 
+		// The anchored panel, which should have the menu role.
 		const panel = page.getByTestId("dropdown-menu-panel");
+		// The first item, which should have the menuitem role.
 		const firstButton = page.getByTestId("dropdown-menu-button").first();
+		// The second item, which Arrow Down should move focus to.
 		const secondButton = page.getByTestId("dropdown-menu-button").nth(1);
 
 		await expect(trigger).toHaveAttribute("aria-haspopup", "menu");

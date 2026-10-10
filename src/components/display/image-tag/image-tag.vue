@@ -22,9 +22,13 @@
 </template>
 
 <script setup>
+/**
+ * Show an image when its source loads and fallback content otherwise.
+ */
 import { computed, ref } from "vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 
+// The image source used to decide whether an image can be shown.
 const props = defineProps({
 	/**
 	 * The source of the image.
@@ -35,6 +39,7 @@ const props = defineProps({
 	},
 });
 
+// Notify callers when loading the image fails.
 const emit = defineEmits(["error"]);
 // Whether an image src has been provided.
 const haveImageSrc = computed(() => isNonEmptyString(props.src));

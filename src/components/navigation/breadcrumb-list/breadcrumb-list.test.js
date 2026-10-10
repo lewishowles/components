@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from "vite-plus/test";
 import { nextTick } from "vue";
 import BreadcrumbList from "./breadcrumb-list.vue";
 
+// Mount the breadcrumb navigation with its default structure.
 const mount = createMount(BreadcrumbList);
 
 describe("breadcrumb-list", () => {
@@ -35,7 +36,7 @@ describe("breadcrumb-list", () => {
 			});
 
 			await nextTick();
-			// The initial measure updates arrivedState asynchronously, so the indicator class binding needs a second tick.
+			// Wait for the indicator after the first measurement settles.
 			await nextTick();
 
 			expect(list.scrollLeft).toBe(300);
@@ -53,12 +54,28 @@ describe("breadcrumb-list", () => {
 
 			vi.stubGlobal(
 				"ResizeObserver",
+				/**
+				 * A fake ResizeObserver that lets the test trigger a resize.
+				 */
 				class {
+					/**
+					 * Save the callback so the test can trigger a resize.
+					 *
+					 * @param  {Function}  callback
+					 *     The callback to invoke when the test simulates a
+					 *     resize.
+					 */
 					constructor(callback) {
 						resizeObserverCallback = callback;
 					}
 
+					/**
+					 * The test triggers resize notifications directly.
+					 */
 					observe() {}
+					/**
+					 * No observer resources need releasing.
+					 */
 					disconnect() {}
 				},
 			);

@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test, vi } from "vite-plus/test";
 import UserAvatars from "./user-avatars.vue";
 
+// These users cover avatar images and initials in unit tests.
 const users = [
 	{ name: "Mickey Mouse", initials: "MM", avatar: "https://placecats.com/100/100" },
 	{ name: "Donald Duck", initials: "DD", avatar: "https://placecats.com/101/101" },
@@ -10,7 +11,9 @@ const users = [
 	{ name: "Woody", initials: "W", avatar: "https://placecats.com/104/104" },
 ];
 
+// Supply the representative users to each avatar test.
 const defaultProps = { users };
+// Mount the avatar list with those users by default.
 const mount = createMount(UserAvatars, { props: defaultProps });
 
 describe("user-avatars", () => {

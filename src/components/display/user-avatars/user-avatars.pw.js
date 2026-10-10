@@ -3,6 +3,7 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import UserAvatars from "./user-avatars.vue";
 
+// These users cover avatar images and initials in browser tests.
 const users = [
 	{ name: "Mickey Mouse", initials: "MM", avatar: "https://placecats.com/100/100" },
 	{ name: "Donald Duck", initials: "DD", avatar: "https://placecats.com/101/101" },

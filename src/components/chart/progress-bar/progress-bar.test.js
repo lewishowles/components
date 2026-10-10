@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import ProgressBar from "./progress-bar.vue";
 
+// Mount the bar with its default progress settings.
 const mount = createMount(ProgressBar);
 
 describe("progress-bar", () => {

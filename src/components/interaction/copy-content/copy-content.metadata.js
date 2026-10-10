@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate copy-content usage.
+// Describes copy-content usage for documentation and CLI generation.
 export const copyContentMetadata = {
 	name: "copy-content",
 	category: "interaction",

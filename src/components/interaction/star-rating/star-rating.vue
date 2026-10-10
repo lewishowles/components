@@ -149,6 +149,7 @@ import useFormField from "@/components/form/composables/use-form-field/use-form-
 
 import FormLabel from "@/components/form/form-label/form-label.vue";
 
+// The field identity, rating scale, and display options.
 const props = defineProps({
 	/**
 	 * Any ID to apply to this field. If an ID is not provided, one will be
@@ -188,12 +189,14 @@ const props = defineProps({
 	},
 });
 
+// The selected rating shared with the parent form.
 const model = defineModel({
 	type: [String, Number],
 });
 
+// Slots provide the field's label and supporting content.
 const slots = useSlots();
-// Stable ID linking the readOnly label element to the display wrapper via aria-labelledby.
+// Link the read-only label to its displayed rating.
 const readOnlyLabelId = useId();
 // The currently highlighted star, allowing us to be smarter with our
 // highlighting.
@@ -204,7 +207,7 @@ const inputReferences = ref([]);
 // radio button is checked and focus the appropriate label.
 const optionsWrapperElement = ref(null);
 
-// Shared field boilerplate: ID generation, describedby, and supplementary state.
+// Share field IDs and descriptions with the form controls.
 const { inputId, errorId, describedBy, haveError, haveIntroduction } = useFormField({
 	id: props.id,
 });
@@ -213,9 +216,11 @@ const { inputId, errorId, describedBy, haveError, haveIntroduction } = useFormFi
 const haveCurrentRating = computed(() => isNonEmptySlot(slots["current-rating"]));
 // Determine whether our chosen shape is a heart or the default star.
 const isHeart = computed(() => props.shape === "heart");
+// Use a star for every shape other than a heart.
 const isStar = computed(() => !isHeart.value);
-// The unit name for a single icon, used to build accessible labels.
+// The name of one icon, "heart" or "star", used in accessible labels.
 const unitSingular = computed(() => (isHeart.value ? "heart" : "star"));
+// Use the plural shape name for scale and multiple-icon labels.
 const unitPlural = computed(() => `${unitSingular.value}s`);
 
 // The selectable rating options, derived from the maximum value.
@@ -223,8 +228,8 @@ const ratingOptions = computed(() =>
 	range(1, props.max).map((value) => ({ id: `${inputId.value}-${value}`, value })),
 );
 
-// The accessible label for the readOnly display, describing the current value.
-// "of 5 stars" always uses the plural because it refers to the scale, not the count.
+// Announce the current rating and its scale in the read-only display.
+// The scale uses the plural icon name even for a rating of one.
 const readOnlyLabel = computed(() => {
 	if (!model.value) {
 		return `${unitSingular.value[0].toUpperCase()}${unitSingular.value.slice(1)} rating`;
@@ -234,13 +239,16 @@ const readOnlyLabel = computed(() => {
 });
 
 /**
- * Return a unit-aware accessible label for a given rating value, e.g. "1 star"
- * or "3 hearts".
+ * Label a rating value with its icon name, such as "1 star" or "3 hearts".
  *
  * @param  {number}  value
  *     The rating value to label.
+ *
+ * @returns  {string}
+ *     The value with the singular or plural icon name.
  */
 function iconLabel(value) {
+	// Use the singular icon name only for a value of one.
 	const unit = value === 1 ? unitSingular.value : unitPlural.value;
 
 	return `${value} ${unit}`;
@@ -259,35 +267,42 @@ function handleStarBlur(event) {
 }
 
 /**
- * Determine whether a particular rating value is highlighted. That is, it's the
- * currently highlighted value, or the highlighted value is greater than this
- * value, and we're not highlighting ratings that are already selected.
+ * Include this value in the hover preview when it is at or below the
+ * highlighted value and is not already selected.
  *
  * @param  {number}  value
  *     The value to compare.
+ *
+ * @returns  {boolean}
+ *     Whether this option is part of the unselected hover preview.
  */
 function ratingIsHighlighted(value) {
 	return highlightedValue.value >= value && (value > model.value || !model.value);
 }
 
 /**
- * Determine whether a particular rating value is selected. That is, it's the
- * currently selected value, or the selected value is greater than this value.
+ * Include this value in the selected rating when it is at or below the selected
+ * value.
  *
  * @param  {number}  value
  *     The value to compare.
+ *
+ * @returns  {boolean}
+ *     Whether this option is included in the selected rating.
  */
 function ratingIsSelected(value) {
 	return value <= model.value;
 }
 
 /**
- * Determine whether a particular rating value is inert. That is, it is neither
- * highlighted or selected, and nothing greater than it is highlighted or
+ * Mark this value inert when neither it nor a greater value is highlighted or
  * selected.
  *
  * @param  {number}  value
  *     The value to compare.
+ *
+ * @returns  {boolean}
+ *     Whether this option is neither highlighted nor selected.
  */
 function ratingIsInert(value) {
 	return !ratingIsHighlighted(value) && !ratingIsSelected(value);
@@ -302,6 +317,7 @@ function triggerFocus() {
 		return;
 	}
 
+	// Prefer the selected input when returning focus to the rating.
 	const selectedOption = optionsWrapperElement.value.querySelector(":checked");
 
 	if (selectedOption) {
@@ -317,6 +333,7 @@ function triggerFocus() {
  * Focus the first input of the group.
  */
 function focusFirstInput() {
+	// Fall back to the first input when no rating is selected.
 	const input = head(inputReferences.value);
 
 	callComponentMethod(input, "focus");

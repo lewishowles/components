@@ -2,11 +2,13 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import ChartLegend from "./chart-legend.vue";
 
+// These entries provide the legend's expected labels and values.
 const defaultSeries = [
 	{ color: "var(--color-chart-1)", label: "Revenue", value: 42 },
 	{ color: "var(--color-chart-2)", label: "Costs", value: 18 },
 ];
 
+// Mount the legend with representative series data for each test.
 const mount = createMount(ChartLegend, { props: { series: defaultSeries } });
 
 describe("chart-legend", () => {

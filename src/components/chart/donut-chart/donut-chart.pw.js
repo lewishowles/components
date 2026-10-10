@@ -3,6 +3,7 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import DonutChart from "./donut-chart.vue";
 
+// These segments give each slice a distinct proportion in browser tests.
 const defaultProps = {
 	segments: [{ value: 10 }, { value: 20 }, { value: 30 }, { value: 40 }],
 	class: "size-40",

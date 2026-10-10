@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate progress-bar usage.
+// Describes progress-bar usage for documentation and CLI generation.
 export const progressBarMetadata = {
 	name: "progress-bar",
 	category: "chart",

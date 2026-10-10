@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate app-pagination usage.
+// Describes app-pagination usage for documentation and CLI generation.
 export const appPaginationMetadata = {
 	name: "app-pagination",
 	category: "navigation",

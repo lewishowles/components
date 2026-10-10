@@ -57,11 +57,15 @@
 </template>
 
 <script setup>
+/**
+ * Show determinate or indeterminate progress with an accessible value.
+ */
 import { clamp, toPercentage } from "@lewishowles/helpers/number";
 import { computed, useId } from "vue";
 import { isFunction } from "@lewishowles/helpers/general";
 import { cn } from "@/utilities/cn.js";
 
+// Values and display options for the progress indicator.
 const props = defineProps({
 	/**
 	 * The current value represented by the progress bar. Pass `null` to render
@@ -164,7 +168,7 @@ const resolvedTrackClasses = computed(() =>
 	),
 );
 
-// The resolved bar classes, merging the base bar styles with any user overrides.
+// Merge the bar's base styles with user classes.
 const resolvedBarClasses = computed(() => cn("h-full rounded-full bg-primary", props.barClasses));
 
 // The internal current value, clamped between min and max.
@@ -178,6 +182,7 @@ const internalValue = computed(() => {
 
 // The internal ID of this progress bar, used to link the bar to its label.
 const uid = useId();
+// Link the progress bar to its label.
 const internalId = computed(() => `progress-bar-${uid}`);
 
 // The percentage bar width; a whole number between 0 and 100.

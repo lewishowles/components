@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import ConditionalWrapper from "./conditional-wrapper.vue";
 
+// Mount the wrapper with the shared component test defaults.
 const mount = createMount(ConditionalWrapper);
 
 describe("conditional-wrapper", () => {

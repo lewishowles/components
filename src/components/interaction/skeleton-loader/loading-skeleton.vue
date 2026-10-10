@@ -20,9 +20,13 @@
 </template>
 
 <script setup>
+/**
+ * Present loading content and warn when its label is missing.
+ */
 import { computed, useSlots } from "vue";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 
+// Slots supply the loading content and its accessible label.
 const slots = useSlots();
 // Determine if we have a label. If not, show a warning to the user about
 // accessibility.

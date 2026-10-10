@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import SparkBar from "./spark-bar.vue";
 
+// Mount the compact meter with its default values.
 const mount = createMount(SparkBar);
 
 describe("spark-bar", () => {

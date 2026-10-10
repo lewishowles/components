@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate loading-skeleton usage.
+// Describes loading-skeleton usage for documentation and CLI generation.
 export const loadingSkeletonMetadata = {
 	name: "loading-skeleton",
 	category: "interaction",

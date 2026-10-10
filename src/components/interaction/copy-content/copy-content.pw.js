@@ -20,6 +20,7 @@ test.describe("copy-content", () => {
 
 			await page.getByTestId("copy-content").click();
 
+			// Confirm the button copied the expected text to the clipboard.
 			const clipboardText = await page.evaluate(() => navigator.clipboard.readText());
 
 			expect(clipboardText).toBe("Test content");
@@ -32,6 +33,7 @@ test.describe("copy-content", () => {
 			await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
 			await mountCopyContent(mount, { props: { content: "Test content" } });
 
+			// Watch the success message through its exit transition.
 			const success = page.getByTestId("copy-content-success");
 
 			await expect(success).toHaveAttribute("data-state", "closed");
@@ -39,9 +41,11 @@ test.describe("copy-content", () => {
 			await page.getByTestId("copy-content").click();
 			await expect(success).toBeVisible();
 
+			// Capture visibility when the closing state first appears.
 			const displayDuringExit = await success.evaluate(
 				(element) =>
 					new Promise((resolve) => {
+						// Resolve when the exit state changes the element.
 						const observer = new MutationObserver(() => {
 							if (element.dataset.state !== "closed") {
 								return;

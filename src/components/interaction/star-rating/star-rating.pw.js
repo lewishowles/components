@@ -14,13 +14,15 @@ test.describe("star-rating", () => {
 	test("renders a star-rating", async ({ mount, page }) => {
 		await mountStarRating(mount);
 
+		// Inspect the rating control and its labels.
 		const starRating = page.getByTestId("star-rating");
+		// Count the main label and each option label.
 		const labels = page.getByTestId("form-label");
 
 		await expect(starRating).toBeVisible();
 		await expect(labels).toHaveCount(6);
-		// No form-wrapper ancestor is providing context here, so the optional
-		// indicator is suppressed (see form-label.test.js for the form-wrapper case).
+		// The optional marker is suppressed without a form wrapper. The wrapper
+		// case is covered in form-label.test.js.
 		await expect(labels.nth(0)).toHaveText("Rate your experience");
 		await expect(labels.nth(1)).toContainText("1");
 		await expect(labels.nth(2)).toContainText("2");
@@ -45,6 +47,7 @@ test.describe("star-rating", () => {
 		test("an introduction can be supplied", async ({ mount, page }) => {
 			await mountStarRating(mount, { slots: { introduction: "Introductory text" } });
 
+			// Inspect the rating's introductory help text.
 			const introduction = page.getByTestId("form-input-group-introduction");
 
 			await expect(introduction).toBeVisible();
@@ -54,6 +57,7 @@ test.describe("star-rating", () => {
 		test("a current rating can be provided", async ({ mount, page }) => {
 			await mountStarRating(mount, { slots: { "current-rating": "4.5/5 based on 600 reviews" } });
 
+			// Inspect the read-only rating summary.
 			const currentRating = page.getByTestId("star-rating-current-rating");
 
 			await expect(currentRating).toBeVisible();
@@ -61,6 +65,15 @@ test.describe("star-rating", () => {
 		});
 
 		testSupplementaryInfo(mountStarRating, {
+			/**
+			 * Return the root element that receives supplementary descriptions.
+			 *
+			 * @param  {object}  page
+			 *     The page containing the rating.
+			 *
+			 * @returns  {object}
+			 *     The locator for the rating's root element.
+			 */
 			ariaTarget: (page) => page.getByTestId("star-rating"),
 		});
 	});

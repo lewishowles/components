@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate user-avatars usage.
+// Describes user-avatars usage for documentation and CLI generation.
 export const userAvatarsMetadata = {
 	name: "user-avatars",
 	category: "display",

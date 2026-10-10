@@ -3,7 +3,7 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import LoadingSkeletonFixture from "./loading-skeleton.fixture.vue";
 
-// Mount loading-skeleton via fixture to supply a loading-skeleton-indicator in the default slot.
+// Use a fixture that supplies the indicator in the default slot.
 const mountLoadingSkeleton = createMount(LoadingSkeletonFixture);
 
 test.describe("loading-skeleton", () => {

@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate chart-legend usage.
+// Describes chart-legend usage for documentation and CLI generation.
 export const chartLegendMetadata = {
 	name: "chart-legend",
 	category: "chart",

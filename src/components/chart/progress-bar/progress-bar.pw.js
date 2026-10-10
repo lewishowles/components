@@ -13,6 +13,7 @@ test.describe("progress-bar", () => {
 	test("renders a progress-bar", async ({ mount, page }) => {
 		await mountProgressBar(mount);
 
+		// Inspect the rendered bar's accessible state.
 		const progressBar = page.getByTestId("progress-bar");
 
 		await expect(progressBar).toBeVisible();
@@ -23,6 +24,7 @@ test.describe("progress-bar", () => {
 	test("the appropriate accessibility attributes are included", async ({ mount, page }) => {
 		await mountProgressBar(mount, { props: { min: 10, max: 90, current: 28 } });
 
+		// Inspect the rendered bar's accessible state.
 		const progressBar = page.getByTestId("progress-bar");
 
 		await expect(progressBar).toHaveAttribute("role", "progressbar");

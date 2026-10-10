@@ -3,6 +3,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { nextTick } from "vue";
 import UiButton from "./ui-button.vue";
 
+// Mount the button with its default properties for unit tests.
 const mount = createMount(UiButton);
 
 describe("ui-button", () => {

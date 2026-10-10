@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate conditional-wrapper usage.
+// Describes conditional-wrapper usage for documentation and CLI generation.
 export const conditionalWrapperMetadata = {
 	name: "conditional-wrapper",
 	category: "general",

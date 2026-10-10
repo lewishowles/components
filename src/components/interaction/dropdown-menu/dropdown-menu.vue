@@ -55,6 +55,9 @@
 </template>
 
 <script setup>
+/**
+ * Show an anchored menu or a narrow-screen sheet with keyboard navigation.
+ */
 import { computed, provide, ref, toRef, useId, useTemplateRef, watch } from "vue";
 import { getNextIndex } from "@lewishowles/helpers/array";
 import { onClickOutside, onKeyStroke, useFocusWithin } from "@vueuse/core";
@@ -63,6 +66,7 @@ import { cn } from "@/utilities/cn.js";
 
 import OverlaySheet from "@/components/messaging/overlay-sheet/overlay-sheet.vue";
 
+// Trigger, panel, and placement options for the dropdown.
 const props = defineProps({
 	/**
 	 * Any classes to add to the trigger button.
@@ -74,7 +78,7 @@ const props = defineProps({
 
 	/**
 	 * Additional classes to apply to the dropdown panel, merged on top of the
-	 * panel's base styles. Any provided classes that conflict with base classes will override as necessary.
+	 * panel's base styles. Conflicting classes override the base styles.
 	 */
 	detailsClasses: {
 		type: [String, Array, Object],
@@ -100,6 +104,7 @@ const props = defineProps({
 	},
 });
 
+// Notify callers when the menu opens or closes.
 const emit = defineEmits(["open", "close"]);
 // The menu items that can take keyboard focus, shared by every lookup so
 // that clearing their focus order on close reaches the same items.
@@ -110,7 +115,7 @@ const menuId = useId();
 const isOpen = ref(false);
 // A reference to the outermost container, used for click-outside detection.
 const menuContainerElement = useTemplateRef("menuContainerElement");
-// A reference to the menu panel, used to query items and handle keyboard events.
+// Reference the menu panel for item lookup and keyboard events.
 const menuElement = useTemplateRef("menuElement");
 // Whether focus is currently within the menu panel. Used to decide whether to
 // return focus to the trigger when the menu closes.
@@ -160,23 +165,23 @@ const resolvedPanelClasses = computed(() => {
 	);
 });
 
-// Apply caller panel classes to the sheet itself when the anchored panel is not rendered.
+// Apply panel classes to the sheet on narrow screens.
 const resolvedSheetClasses = computed(() => (isNarrow.value ? props.detailsClasses : null));
 
-// The ARIA attributes that belong on the trigger element, exposed as a slot
-// prop so users building a custom trigger can spread them onto their own element.
+// Expose the trigger's ARIA attributes to custom trigger slots.
 const triggerProps = computed(() => ({
 	"aria-haspopup": isNarrow.value ? "dialog" : "menu",
 	"aria-expanded": isOpen.value,
 	"aria-controls": menuId,
 }));
 
-// Provide child menu item components with their presentation and selection callback.
+// Give child items their display mode and selection callback.
 provide("dropdown-menu", { isNarrow, selectMenuItem });
 
 // Our type-ahead buffer keeps track of the user's typing while the menu is
 // open, enabling us to focus an element whose label matches.
 let typeaheadBuffer = "";
+// Reset the type-ahead buffer after a pause in typing.
 let typeaheadTimeout = null;
 
 // Close the menu when clicking outside of the container.
@@ -205,10 +210,10 @@ watch(
 	[isOpen, isNarrow],
 	([open, narrow], [wasOpen, wasNarrow]) => {
 		if (!open) {
-			// The panel stays in the page while closed, so clear the keyboard focus
-			// order set on its items. Otherwise the next open would start from the
-			// item that was focused last time. This queries the items directly
-			// because getMenuItems returns nothing once the menu is closed.
+			// The panel stays in the page while closed, so clear its items'
+			// tab order. Otherwise the next open starts from the item that
+			// was focused last time. Query the items directly, because
+			// getMenuItems returns nothing once the menu is closed.
 			menuElement.value
 				?.querySelectorAll(menuItemSelector)
 				.forEach((item) => item.removeAttribute("tabindex"));
@@ -267,7 +272,7 @@ function handleTypeahead(character, items) {
 
 	typeaheadBuffer += character.toLowerCase();
 
-	// Find the item that matches
+	// Find the first item whose label matches the typed prefix.
 	const match = items.find((item) =>
 		item.textContent?.trim().toLowerCase().startsWith(typeaheadBuffer),
 	);
@@ -309,12 +314,14 @@ function onMenuKeydown(event) {
 		return;
 	}
 
+	// Navigate among the open menu's enabled items.
 	const items = getMenuItems();
 
 	if (items.length === 0) {
 		return;
 	}
 
+	// Start keyboard movement from the item that currently has focus.
 	const currentIndex = items.findIndex((item) => item === document.activeElement);
 
 	switch (event.key) {
@@ -390,6 +397,7 @@ async function openMenu() {
 		return;
 	}
 
+	// Focus the first item after the panel is positioned.
 	const items = getMenuItems();
 
 	if (items.length === 0) {
@@ -414,6 +422,7 @@ function closeMenu() {
  * Close the menu and return focus to the trigger if focus was within the panel.
  */
 function closeAndRestoreFocus() {
+	// Return focus when the sheet was open or the panel contained focus.
 	const shouldRestoreFocus = isNarrow.value || hasFocus.value;
 
 	closeMenu();

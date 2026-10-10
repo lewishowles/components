@@ -7,8 +7,13 @@
 </template>
 
 <script setup>
+/**
+ * Provide the slot combinations used to test the loading skeleton.
+ */
 defineProps({
-	// Whether to include a label slot.
+	/**
+	 * Whether to include a label slot.
+	 */
 	showLabel: {
 		type: Boolean,
 		default: false,

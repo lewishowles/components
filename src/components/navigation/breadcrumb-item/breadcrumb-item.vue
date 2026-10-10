@@ -20,6 +20,9 @@
 </template>
 
 <script setup>
+/**
+ * Render a breadcrumb link or the current page label.
+ */
 defineProps({
 	/**
 	 * The link for this item. Required when `current` is false.

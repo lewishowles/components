@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate dropdown-menu usage.
+// Describes dropdown-menu usage for documentation and CLI generation.
 export const dropdownMenuMetadata = {
 	name: "dropdown-menu",
 	category: "interaction",

@@ -77,6 +77,7 @@ import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { resolveIconComponent } from "@/utilities/resolve-icon-component/resolve-icon-component.js";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 
+// The link destination, presentation, and external-link behaviour.
 const props = defineProps({
 	/**
 	 * The href for this link.
@@ -120,7 +121,7 @@ const props = defineProps({
 	},
 
 	/**
-	 * Only display an icon (with "sr-only" text)
+	 * Display only an icon visually, with screen-reader-only text.
 	 */
 	iconOnly: {
 		type: Boolean,
@@ -146,6 +147,7 @@ const shouldShowIconEnd = computed(() => haveIconEnd.value && !haveExternalIcon.
 
 // Any additional attributes to apply to the link.
 const attributes = computed(() => {
+	// Add browser attributes needed by external links.
 	const attributes = {};
 
 	if (props.external) {

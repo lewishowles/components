@@ -19,12 +19,16 @@
 </template>
 
 <script setup>
+/**
+ * Show a compact value meter with a bar and visible percentage.
+ */
 import { clamp, toPercentage } from "@lewishowles/helpers/number";
 import { computed, useAttrs } from "vue";
 import { cn } from "@/utilities/cn.js";
 
 defineOptions({ inheritAttrs: false });
 
+// Values and styling options for the compact meter.
 const props = defineProps({
 	/**
 	 * The current value represented by the spark bar.
@@ -35,8 +39,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * The minimum value of the spark bar, used to determine how much of the
-	 * bar is filled based on the current value.
+	 * The minimum value of the spark bar. This determines how much of the bar
+	 * is filled by the current value.
 	 */
 	min: {
 		type: Number,
@@ -44,8 +48,8 @@ const props = defineProps({
 	},
 
 	/**
-	 * The maximum value of the spark bar, used to determine how much of the
-	 * bar is filled based on the current value.
+	 * The maximum value of the spark bar. This determines how much of the bar
+	 * is filled by the current value.
 	 */
 	max: {
 		type: Number,
@@ -77,12 +81,14 @@ const props = defineProps({
 	},
 });
 
+// Attributes supplied to the root meter element.
 const attributes = useAttrs();
 // Classes for the root meter element.
 const rootClasses = computed(() => cn("flex items-center gap-4", attributes.class));
 
 // The attributes to forward to the root, without duplicate class handling.
 const attrsWithoutClass = computed(() => {
+	// Forward other attributes while classes are merged separately.
 	const { class: _omitted, ...rest } = attributes;
 
 	return rest;

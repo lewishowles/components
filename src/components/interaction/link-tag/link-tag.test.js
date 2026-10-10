@@ -2,7 +2,9 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import LinkTag from "./link-tag.vue";
 
+// Give the link a destination for default rendering tests.
 const defaultProps = { href: "https://howles.dev" };
+// Mount the link with its default destination.
 const mount = createMount(LinkTag, { props: defaultProps });
 
 /**

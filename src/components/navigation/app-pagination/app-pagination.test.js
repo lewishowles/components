@@ -3,7 +3,9 @@ import { createMount } from "@lewishowles/testing/vue";
 import { nextTick } from "vue";
 import AppPagination from "./app-pagination.vue";
 
+// Use enough items to exercise several pages by default.
 const defaultProps = { count: 100 };
+// Mount pagination with the representative item count.
 const mount = createMount(AppPagination, { props: defaultProps });
 
 describe("app-pagination", () => {

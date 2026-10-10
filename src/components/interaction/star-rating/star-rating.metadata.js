@@ -1,4 +1,4 @@
-// Metadata for docs and CLI consumers that need to describe or generate star-rating usage.
+// Describes star-rating usage for documentation and CLI generation.
 export const starRatingMetadata = {
 	name: "star-rating",
 	category: "interaction",
