@@ -129,12 +129,12 @@ describe("clone-form-data", () => {
 			return;
 		}
 
-		// In happy-dom, DataTransfer.files is a FileList-like object but
-		// `instanceof FileList` does not match because the constructor is not
-		// exposed on the global. cloneFormData guards via `instanceof FileList`,
-		// so it would fall through to the object branch here. Skip the
-		// reference assertion when the instanceof check doesn't hold — it is
-		// exercised at runtime in real browsers where FileList is available.
+		// In happy-dom, DataTransfer.files is a FileList-like object, but
+		// `instanceof FileList` doesn't match because the constructor isn't
+		// exposed on the global. cloneFormData relies on that check, so here it
+		// would treat the list as a plain object. Skip the reference assertion
+		// when that happens, since real browsers expose FileList and the check
+		// holds there.
 		if (typeof FileList === "undefined" || !(fileList instanceof FileList)) {
 			return;
 		}

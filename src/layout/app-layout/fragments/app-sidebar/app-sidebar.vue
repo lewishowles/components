@@ -15,6 +15,9 @@
 </template>
 
 <script setup>
+/**
+ * The docs sidebar holds the component navigation.
+ */
 import AppMenu from "./fragments/app-menu/app-menu.vue";
 import ComponentsLogo from "./fragments/components-logo/components-logo.vue";
 </script>

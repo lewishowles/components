@@ -24,9 +24,14 @@ import { componentManifest } from "virtual:components-manifest";
  * @param  {string[]}  [options.exclude]
  *     Component tags (`"ui-button"`) or export names (`"UiButton"`) to skip, so
  *     a globally registered override takes precedence.
+ *
+ * @returns  {object}
+ *     An unplugin-vue-components resolver for the library's components.
  */
 export function componentsResolver(options = {}) {
+	// Excluded tags and export names leave global overrides in place.
 	const exclude = new Set(options.exclude ?? []);
+	// Export names available for automatic imports.
 	const names = new Set();
 
 	for (const { tag, name } of componentManifest) {
@@ -40,6 +45,15 @@ export function componentsResolver(options = {}) {
 	return {
 		type: "component",
 
+		/**
+		 * Find a library component by its export name.
+		 *
+		 * @param  {string}  name
+		 *     The component export name to resolve.
+		 *
+		 * @returns  {object | undefined}
+		 *     The import to add when the component is available.
+		 */
 		resolve(name) {
 			if (names.has(name)) {
 				return { name, from: "@lewishowles/components" };

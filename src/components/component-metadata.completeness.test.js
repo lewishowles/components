@@ -6,12 +6,13 @@ import { URL, fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { componentMetadata } from "./component-metadata.js";
 
+// The repository root, which the checker's include paths are relative to.
 const root = fileURLToPath(new URL("../..", import.meta.url));
 
 // Vue adds these props to every component, so they aren't ours to document.
 const globalPropNames = new Set(["class", "style", "key", "ref", "ref_key", "ref_for"]);
 
-// These belong to v-model or to test hooks, so they aren't part of the public API.
+// These belong to v-model or test hooks, so they aren't part of the public API.
 const internalPropNames = new Set([
 	"componentName",
 	"modelValue",
@@ -19,6 +20,7 @@ const internalPropNames = new Set([
 	"dataTest",
 ]);
 
+// Reads each component's props and defaults from its Vue source.
 const checker = createCheckerByJson(root, {
 	include: ["src/components/**/*.vue"],
 	compilerOptions: {
@@ -34,9 +36,10 @@ const checker = createCheckerByJson(root, {
 // components, so they're left out.
 const componentsDir = fileURLToPath(new URL(".", import.meta.url));
 
+// Public component names paired with their Vue source files.
 const componentFileMap = buildComponentFileMap(componentsDir);
 
-// The first lookup starts TypeScript up and takes a few seconds. The rest are quick.
+// Only the first lookup is slow (a few seconds), because it starts TypeScript.
 describe("component-metadata completeness", { timeout: 30000 }, () => {
 	for (const component of componentMetadata) {
 		const filePath = componentFileMap[component.name];
@@ -69,19 +72,20 @@ describe("component-metadata completeness", { timeout: 30000 }, () => {
 });
 
 /**
- * Work out the real value a consumer gets from a prop's default, for the
- * plain cases: a string, number, boolean, null, or undefined.
+ * Work out the real value a user gets from a prop's default. Only simple
+ * defaults are read: a string, number, boolean, null, or undefined.
  *
- * vue-component-meta hands us each default as raw source text, so a string
- * default turns up with its quotes still attached and needs unwrapping
- * before we can compare it. Anything fancier (arrays, objects, function
- * calls, strings with ${...} in them) is reported as not simple and left
- * for the structured-defaults audit.
+ * The vue-component-meta package hands us each default as raw source text, so a
+ * string default turns up with its quotes still attached and needs unwrapping
+ * before we can compare it. Anything fancier (arrays, objects, function calls,
+ * strings with ${...} in them) is reported as not simple and left for the
+ * structured-defaults audit.
  *
  * @param  {string | undefined}  raw
- *     The default text from vue-component-meta, or undefined when the prop
- *     has no default.
- * @returns {object}
+ *     The default text from vue-component-meta, or undefined when the prop has
+ *     no default.
+ *
+ * @returns  {object}
  *     `{ isSimple: true, value }` when the value could be read, otherwise
  *     `{ isSimple: false }`.
  */
@@ -92,7 +96,7 @@ function normaliseSimpleDefault(raw) {
 
 	const expression = raw.trim();
 
-	// true, false, null and undefined stand for themselves.
+	// The true, false, null, and undefined literals stand for themselves.
 	const literalValues = { true: true, false: false, null: null, undefined: undefined };
 
 	if (Object.hasOwn(literalValues, expression)) {
@@ -104,7 +108,7 @@ function normaliseSimpleDefault(raw) {
 		return { isSimple: true, value: Number(expression) };
 	}
 
-	// A string in single, double, or backtick quotes and nothing else around it.
+	// Match a string in single, double, or backtick quotes and nothing else.
 	const stringLiteral = expression.match(
 		/^(?:"((?:[^"\\]|\\[\s\S])*)"|'((?:[^'\\]|\\[\s\S])*)'|`((?:[^`\\]|\\[\s\S])*)`)$/,
 	);
@@ -129,8 +133,8 @@ function normaliseSimpleDefault(raw) {
 	return { isSimple: true, value };
 }
 
-// Each simple default in the metadata should match what the Vue component
-// actually falls back to. Structured and function defaults are checked elsewhere.
+// Each simple metadata default should match the Vue component's fallback.
+// Structured and function defaults are checked elsewhere.
 describe("component-metadata simple defaults", { timeout: 30000 }, () => {
 	for (const component of componentMetadata) {
 		const filePath = componentFileMap[component.name];
@@ -153,9 +157,10 @@ describe("component-metadata simple defaults", { timeout: 30000 }, () => {
 				const label = `${component.name}.${metadataProp.name}: metadata default must match Vue source`;
 				const hasDefault = Object.hasOwn(metadataProp, "default");
 
-				// The metadata can leave the default out when the source default is
-				// undefined, or null on a required prop (decision nte_Ddx8hXM1Lde3ckD3hViRjA).
-				// If it does include one, it still has to be right.
+				// The metadata can leave out an undefined default, or a null
+				// default on a required prop (decision
+				// nte_Ddx8hXM1Lde3ckD3hViRjA). If it includes one, the value
+				// still has to be right.
 				if (value === undefined || (value === null && metadataProp.required === true)) {
 					if (hasDefault) {
 						expect(metadataProp.default, label).toBe(value);
@@ -167,8 +172,7 @@ describe("component-metadata simple defaults", { timeout: 30000 }, () => {
 				expect(hasDefault, `${label}; default key is required`).toBe(true);
 				expect(metadataProp.default, label).toBe(value);
 
-				// The stored default should be the value itself, not a string with
-				// the source quotes still on it.
+				// The stored default should be the plain value, without quotes.
 				if (typeof metadataProp.default === "string") {
 					expect(metadataProp.default, `${label}; remove source-code quotes`).not.toMatch(
 						/^(["'`])[\s\S]*\1$/,
@@ -226,7 +230,7 @@ describe("component-metadata parts completeness", () => {
 
 		const source = readFileSync(filePath, "utf8");
 
-		// Only look at the template, so selector strings in <script> don't count.
+		// Search only the template, so <script> selectors don't count.
 		const templateMatch = source.match(/^<template>([\s\S]*)<\/template>/);
 
 		if (!templateMatch) {
@@ -282,13 +286,14 @@ function validateItems(component, field, requiredKeys) {
 }
 
 /**
- * Walk a directory tree for .vue files and map each component name to its
- * full path. Fragments and examples are skipped, since those are internal
- * components with no metadata entry.
+ * Walk a directory tree for .vue files and map each component name to its full
+ * path. Fragments and examples are skipped because these internal components
+ * have no metadata entry.
  *
  * @param  {string}  dir
  *     The directory to start from.
- * @returns {Record<string, string>}
+ *
+ * @returns  {Record<string, string>}
  *     Component name to absolute file path.
  */
 function buildComponentFileMap(dir) {

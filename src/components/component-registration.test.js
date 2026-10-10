@@ -20,7 +20,7 @@ const appMenuPath = fileURLToPath(
 	),
 );
 
-// Component names with a metadata sidecar file, expected to be registered in componentMetadata.
+// Components with a metadata file, which should all be in componentMetadata.
 const metadataFileNames = readdirSync(componentsDirectory, {
 	withFileTypes: true,
 	recursive: true,
@@ -29,20 +29,21 @@ const metadataFileNames = readdirSync(componentsDirectory, {
 	.map((entry) => entry.name.replace(/\.metadata\.js$/, ""))
 	.sort();
 
-// getComponentManifest() also lists private fragments and icons; metadata sidecar presence
-// narrows it to the public components this guard checks.
+// getComponentManifest() also lists private fragments and icons. A metadata
+// sidecar identifies the public components this test checks.
 const componentManifest = getComponentManifest();
 
-// Checked against registeredMetadataNames to catch a public component with no metadata entry.
+// Public components checked for a matching metadata entry.
 const publicComponentNames = new Set(
 	componentManifest.filter(({ tag }) => metadataFileNames.includes(tag)).map(({ tag }) => tag),
 );
 
-// Checked against metadataFileNames and registeredMetadataNames to catch a metadata entry with
-// no matching component source file.
+// Manifest names checked against metadata sidecars and registered entries to
+// catch metadata with no matching component source file.
 const manifestComponentNames = new Set(componentManifest.map(({ tag }) => tag));
 
-// The name field, not the file name, ties a componentMetadata entry back to its component.
+// Metadata entries are matched to components by their name field, not by
+// their file name.
 const registeredMetadataNames = new Set(componentMetadata.map(({ name }) => name));
 
 // Excludes page-home, the / landing route, which needs no sidebar link.
@@ -64,8 +65,8 @@ const documentationRoutes = readdirSync(docsViewsDirectory, {
 	})
 	.filter(({ relativePagePath }) => relativePagePath !== "page-home/page-home.vue");
 
-// Deliberately narrow: matches only <app-menu-link to="..."> as currently authored, so this
-// fails loudly rather than silently under-checking if the sidebar template shape changes.
+// Match only the current <app-menu-link to="..."> shape. If the sidebar
+// template changes, this test should fail rather than silently miss links.
 const appMenuLinks = new Set(
 	[...readFileSync(appMenuPath, "utf8").matchAll(/<app-menu-link to="([^"]+)"/g)].map(
 		([, route]) => route,
@@ -109,11 +110,12 @@ describe("component registration", () => {
 });
 
 /**
- * Derive the route a docs page must be linked at, mirroring the page-*.vue to route conversion
- * in src/router/index.js. Keep both in sync if that conversion changes.
+ * Derive the route a docs page must be linked at, mirroring the page-*.vue to
+ * route conversion in src/router/index.js. Update both if that changes.
  *
  * @param  {string}  pagePath
  *     Absolute path to a docs page file.
+ *
  * @returns  {string}
  *     Route path the docs router generates for the page.
  */

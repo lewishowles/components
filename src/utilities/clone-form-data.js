@@ -2,17 +2,18 @@
  * Clone a form data value so later edits to the clone don't affect the
  * original.
  *
- * Arrays, plain objects, and dates can be copied safely, so those are the
- * only values actually cloned. Everything else, including files, Map, Set,
- * RegExp, and class instances, is returned unchanged: cloning them would
- * either lose information (a File can't be rebuilt from its properties) or
- * break identity checks elsewhere in the form.
+ * Arrays, plain objects, and dates can be copied safely, so those are the only
+ * values actually cloned. Everything else, including files, Map, Set, RegExp,
+ * and class instances, is returned unchanged: cloning them would either lose
+ * information (a File can't be rebuilt from its properties) or break identity
+ * checks elsewhere in the form.
  *
  * @param  {unknown}  value
  *     The value to clone.
- * @returns {unknown}
- *     A new array, object, or date built from `value`, or `value` itself
- *     when it isn't one of those three.
+ *
+ * @returns  {unknown}
+ *     A new array, object, or date built from `value`, or `value` itself when
+ *     it isn't one of those three.
  */
 export function cloneFormData(value) {
 	// File, Blob, and FileList aren't always available (Node/SSR, or a
@@ -50,6 +51,7 @@ export function cloneFormData(value) {
 		typeof value === "object" &&
 		(Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null)
 	) {
+		// A new plain object holds the recursively cloned values.
 		const result = {};
 
 		for (const [key, child] of Object.entries(value)) {

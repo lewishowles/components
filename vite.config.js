@@ -79,25 +79,7 @@ const lint = lintConfig([vueLint, comments], {
 		// shared comment rules yet. Remove an entry once its comments are
 		// fixed, so the list only ever shrinks.
 		{
-			files: [
-				"src/assets/**",
-				"src/components/component-metadata.completeness.test.js",
-				"src/components/component-metadata.js",
-				"src/components/component-registration.test.js",
-				"src/components/index.js",
-				"src/layout/**",
-				"src/router/**",
-				"src/utilities/**",
-				"src/App.vue",
-				"src/index.js",
-				"src/main.js",
-				"src/resolver.d.ts",
-				"src/resolver.js",
-				"test/**",
-				"support/**",
-				"scripts/**",
-				"bin/**",
-			],
+			files: ["test/**", "support/**", "scripts/**", "bin/**"],
 			rules: commentRulesOff,
 		},
 	],

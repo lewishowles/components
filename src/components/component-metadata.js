@@ -154,6 +154,7 @@ const componentMetadataRecords = [
 	userAvatarsMetadata,
 ];
 
+// Public metadata records with links to each component's source.
 export const componentMetadata = componentMetadataRecords.map((component) => ({
 	...component,
 	_sourceBaseUrl: componentSourceBases[component.name],

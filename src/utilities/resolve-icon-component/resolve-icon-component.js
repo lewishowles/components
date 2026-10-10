@@ -7,6 +7,9 @@ import { componentIcons } from "virtual:component-icons";
  *
  * @param  {string}  icon
  *     The icon component tag to resolve.
+ *
+ * @returns  {object | string}
+ *     The built-in component, or the original icon name.
  */
 export function resolveIconComponent(icon) {
 	if (!isNonEmptyString(icon)) {

@@ -3,6 +3,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { name as packageName, version } from "/package.json";
 import AppHeader from "./app-header.vue";
 
+// Mount the header with its link and badge components stubbed as plain markup.
 const mount = createMount(AppHeader, {
 	global: {
 		stubs: {

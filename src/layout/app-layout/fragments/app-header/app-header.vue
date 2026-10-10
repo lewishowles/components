@@ -61,6 +61,9 @@
 </template>
 
 <script setup>
+/**
+ * The docs header links to the library and controls display preferences.
+ */
 import { useDark, useToggle } from "@vueuse/core";
 import { name as packageName, version } from "/package.json";
 import useTranslationMode from "@/docs/composables/use-translation-mode/use-translation-mode";
@@ -69,7 +72,10 @@ import useTranslationMode from "@/docs/composables/use-translation-mode/use-tran
 const repositoryUrl = `https://github.com/${packageName.slice(1)}`;
 // The changelog for the current repository.
 const changelogUrl = `${repositoryUrl}/blob/main/CHANGELOG.md`;
+// Whether code samples use translation keys, and the prefix for those keys.
 const { useTranslation, translationPathPrefix } = useTranslationMode();
+// The stored colour mode for the docs app.
 const isDark = useDark({ storageKey: "lh:dark" });
+// Toggle the stored colour mode from the header control.
 const toggleDark = useToggle(isDark);
 </script>

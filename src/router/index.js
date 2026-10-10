@@ -1,24 +1,41 @@
 import { createRouter, createWebHistory } from "vue-router";
 
+// Docs pages with fixed paths. The generated routes below skip these pages.
 const baseRoutes = [
 	{
 		path: "/",
 		name: "home",
+		/**
+		 * @returns  {Promise<object>}
+		 *     The home page component.
+		 */
 		component: () => import("@/docs/views/page-home/page-home.vue"),
 	},
 	{
 		path: "/getting-started",
 		name: "getting-started",
+		/**
+		 * @returns  {Promise<object>}
+		 *     The getting started page component.
+		 */
 		component: () => import("@/docs/views/page-getting-started/page-getting-started.vue"),
 	},
 	{
 		path: "/styling-hooks",
 		name: "styling-hooks",
+		/**
+		 * @returns  {Promise<object>}
+		 *     The styling hooks page component.
+		 */
 		component: () => import("@/docs/views/page-styling-hooks/page-styling-hooks.vue"),
 	},
 	{
 		path: "/theming",
 		name: "theming",
+		/**
+		 * @returns  {Promise<object>}
+		 *     The theming page component.
+		 */
 		component: () => import("@/docs/views/page-theming/page-theming.vue"),
 	},
 ];
@@ -34,11 +51,15 @@ const routes = Object.keys(views).reduce((routes, path) => {
 		return routes;
 	}
 
+	// The folders and file name in the view's path.
+	const parts = path.split("/");
 	// Since "page" is a convention for components and unnecessary in routes, we
 	// remove it from the paths and route names.
-	const parts = path.split("/");
 	const name = parts.pop().replace("page-", "").replace(".vue", "").toLowerCase();
+	// Docs pages in a category folder, such as composables, include that
+	// category in the route.
 	const isInSubFolder = parts.length > 4;
+	// The category segment sits just before the page directory.
 	const category = isInSubFolder ? parts[parts.length - 2] : null;
 
 	routes.push({
@@ -50,9 +71,23 @@ const routes = Object.keys(views).reduce((routes, path) => {
 	return routes;
 }, []);
 
+// The docs router combines fixed pages with the generated docs pages.
 const router = createRouter({
 	history: createWebHistory(import.meta.env.BASE_URL),
 	routes: [...baseRoutes, ...routes],
+	/**
+	 * Restore a saved scroll position or move to the requested section.
+	 *
+	 * @param  {object}  to
+	 *     The destination route.
+	 * @param  {object}  from
+	 *     The route being left.
+	 * @param  {object | null}  savedPosition
+	 *     The browser's saved scroll position, when available.
+	 *
+	 * @returns  {object}
+	 *     The position or section to scroll to.
+	 */
 	scrollBehavior(to, from, savedPosition) {
 		if (to.hash) {
 			return { el: to.hash };

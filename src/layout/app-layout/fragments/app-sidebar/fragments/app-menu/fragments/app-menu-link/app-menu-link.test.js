@@ -5,6 +5,7 @@ import AppMenuLink from "./app-menu-link.vue";
 
 vi.mock("vue-router");
 
+// Mount a menu link with the shared test defaults.
 const mount = createMount(AppMenuLink);
 
 describe("app-menu-link", () => {

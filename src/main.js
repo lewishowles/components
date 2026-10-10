@@ -6,6 +6,7 @@ import components from "./index";
 import router from "@/router";
 import registerDocumentationComponents from "@/docs/helpers/register-documentation-components";
 
+// The docs app, with the library components, docs components, and router.
 const app = createApp(App);
 
 registerDocumentationComponents(app);

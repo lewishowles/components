@@ -30,5 +30,6 @@ import useTitle from "@/docs/composables/use-title/use-title";
 import AppHeader from "./fragments/app-header/app-header.vue";
 import AppSidebar from "./fragments/app-sidebar/app-sidebar.vue";
 
+// The current page title, announced to screen readers whenever a page sets it.
 const { title } = useTitle();
 </script>

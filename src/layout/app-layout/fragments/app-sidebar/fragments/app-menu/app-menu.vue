@@ -176,6 +176,7 @@ import { callComponentMethod } from "@lewishowles/helpers/vue";
 import AppMenuLink from "./fragments/app-menu-link/app-menu-link.vue";
 import AppMenuSection from "./fragments/app-menu-section/app-menu-section.vue";
 
+// Share the same menu content between the full and floating layouts.
 const [DefineTemplate, ReuseTemplate] = createReusableTemplate();
 // Access the route information.
 const route = useRoute();
@@ -187,6 +188,7 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
 // breakpoint.
 const showFullMenu = breakpoints.greaterOrEqual("lg");
 
+// Close the floating menu when navigation changes the current route.
 watch(
 	() => route.fullPath,
 	() => {

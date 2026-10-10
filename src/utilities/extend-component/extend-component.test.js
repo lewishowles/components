@@ -12,6 +12,23 @@ const BaseComponent = {
 		modelValue: { type: String, default: "" },
 	},
 	emits: ["ping"],
+	/**
+	 * Expose a method and render props and slots for the wrapper tests.
+	 *
+	 * @param  {object}  props
+	 *     The test component's props.
+	 * @param  {object}  context
+	 *     The test component's setup context.
+	 * @param  {Function}  context.emit
+	 *     The function used to emit test events.
+	 * @param  {Function}  context.expose
+	 *     The function used to expose the test method.
+	 * @param  {object}  context.slots
+	 *     Slots passed to the test component.
+	 *
+	 * @returns  {Function}
+	 *     The test component's render function.
+	 */
 	setup(props, { emit, expose, slots }) {
 		expose({ shout: () => "loud" });
 
