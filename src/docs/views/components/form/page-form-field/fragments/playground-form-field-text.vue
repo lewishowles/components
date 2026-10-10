@@ -35,6 +35,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows a text input through the form-field type mapping.
+ */
 import { ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -66,5 +69,6 @@ const textSlots = ref({
 	},
 });
 
+// Generates the copyable form-field markup from the playground settings.
 const template = useTemplateGenerator("form-field", { slots: textSlots });
 </script>

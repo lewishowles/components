@@ -35,6 +35,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows custom classes for radio option rows.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -101,6 +104,7 @@ const optionTemplate = [
 	"\t</template>",
 ].join("\n");
 
+// Generates the copyable form-radio-group markup from the playground settings.
 const template = useTemplateGenerator("form-radio-group", {
 	additionalContent: optionTemplate,
 	props,

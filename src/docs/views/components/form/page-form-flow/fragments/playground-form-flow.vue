@@ -29,6 +29,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows staged form entry with validation and submission feedback.
+ */
 import { ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 

@@ -27,6 +27,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows a prefilled form flow with a review destination.
+ */
 import { ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 

@@ -152,5 +152,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents multiline text entry and validation.
+ */
 import PlaygroundFormTextarea from "./fragments/playground-form-textarea.vue";
 </script>

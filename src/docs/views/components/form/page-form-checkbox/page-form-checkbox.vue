@@ -146,5 +146,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents single checkbox state and validation.
+ */
 import PlaygroundFormCheckbox from "./fragments/playground-form-checkbox.vue";
 </script>

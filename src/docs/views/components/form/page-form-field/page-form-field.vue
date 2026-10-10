@@ -349,6 +349,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents field type mapping and validation display.
+ */
 import PlaygroundFormFieldFormButtonGroup from "./fragments/playground-form-field-form-button-group.vue";
 import PlaygroundFormFieldCheckbox from "./fragments/playground-form-field-checkbox.vue";
 import PlaygroundFormFieldCheckboxGroup from "./fragments/playground-form-field-checkbox-group.vue";

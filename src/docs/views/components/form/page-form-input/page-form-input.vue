@@ -211,6 +211,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents text input slots, adornments, and validation.
+ */
 import PlaygroundFormInput from "./fragments/playground-form-input.vue";
 import PlaygroundFormInputIcon from "./fragments/playground-form-input-icon.vue";
 import PlaygroundFormInputPrefixSuffix from "./fragments/playground-form-input-prefix-suffix.vue";

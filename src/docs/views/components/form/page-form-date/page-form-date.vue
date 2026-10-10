@@ -316,5 +316,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents date input formats and selection helpers.
+ */
 import PlaygroundFormDate from "./fragments/playground-form-date.vue";
 </script>

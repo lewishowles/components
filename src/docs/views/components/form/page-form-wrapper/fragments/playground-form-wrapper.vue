@@ -10,6 +10,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows form state updates in an interactive wrapper example.
+ */
 import { ref } from "vue";
 import BasicForm from "@/components/form/form-wrapper/examples/basic-form.vue";
 import basicFormSource from "@/components/form/form-wrapper/examples/basic-form.vue?raw";

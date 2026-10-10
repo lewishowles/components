@@ -25,6 +25,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows radio options arranged on one line.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -73,5 +76,6 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generates the copyable form-radio-group markup from the playground settings.
 const template = useTemplateGenerator("form-radio-group", { slots: textSlots, props });
 </script>

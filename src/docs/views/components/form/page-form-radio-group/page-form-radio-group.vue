@@ -256,6 +256,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents single-choice options and styling.
+ */
 import PlaygroundFormRadioGroup from "./fragments/playground-form-radio-group.vue";
 import PlaygroundFormRadioGroupCardOption from "./fragments/playground-form-radio-group-card-option.vue";
 import PlaygroundFormRadioGroupInline from "./fragments/playground-form-radio-group-inline.vue";

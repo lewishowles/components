@@ -45,5 +45,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents form action layout and its control slots.
+ */
 import PlaygroundFormActions from "./fragments/playground-form-actions.vue";
 </script>

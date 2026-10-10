@@ -240,6 +240,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents checkbox group options, values, and styling.
+ */
 import PlaygroundFormCheckboxGroup from "./fragments/playground-form-checkbox-group.vue";
 import PlaygroundFormCheckboxGroupCardOption from "./fragments/playground-form-checkbox-group-card-option.vue";
 import PlaygroundFormCheckboxGroupOptionClasses from "./fragments/playground-form-checkbox-group-option-classes.vue";

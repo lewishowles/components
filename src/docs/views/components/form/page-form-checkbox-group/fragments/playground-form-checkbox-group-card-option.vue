@@ -30,6 +30,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows checkbox options rendered as selectable cards.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -87,6 +90,8 @@ const optionTemplate = [
 	"\t</template>",
 ].join("\n");
 
+// Generates the copyable form-checkbox-group markup from the playground
+// settings.
 const template = useTemplateGenerator("form-checkbox-group", {
 	additionalContent: optionTemplate,
 	props,

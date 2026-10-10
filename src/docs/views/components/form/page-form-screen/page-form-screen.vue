@@ -133,5 +133,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents individual screens within a form flow.
+ */
 import PlaygroundFormScreen from "./fragments/playground-form-screen.vue";
 </script>

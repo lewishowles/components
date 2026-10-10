@@ -43,6 +43,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows name and email fields grouped under a shared legend.
+ */
 import { ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -59,6 +62,7 @@ const textSlots = ref({
 	},
 });
 
+// Provides the copyable name field inside the composed example.
 const nameFieldTemplate = useTemplateGenerator("form-field", {
 	props: {
 		name: {
@@ -84,6 +88,7 @@ const nameFieldTemplate = useTemplateGenerator("form-field", {
 	indent: 1,
 });
 
+// Provides the copyable email field inside the composed example.
 const emailFieldTemplate = useTemplateGenerator("form-field", {
 	props: {
 		name: {
@@ -107,6 +112,8 @@ const emailFieldTemplate = useTemplateGenerator("form-field", {
 	indent: 1,
 });
 
+// Places both field examples inside the copied layout.
 const additionalContent = [nameFieldTemplate, emailFieldTemplate];
+// Generates the copyable form-fieldset markup from the playground settings.
 const template = useTemplateGenerator("form-fieldset", { slots: textSlots, additionalContent });
 </script>

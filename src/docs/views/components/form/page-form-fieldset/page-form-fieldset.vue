@@ -119,5 +119,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents related field grouping and legend content.
+ */
 import PlaygroundFormFieldset from "./fragments/playground-form-fieldset.vue";
 </script>

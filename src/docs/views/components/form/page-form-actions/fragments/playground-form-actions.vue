@@ -13,9 +13,14 @@
 </template>
 
 <script setup>
+/**
+ * Shows a submit button in the main action slot and a cancel link in the
+ * tertiary actions slot.
+ */
 import { computed } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
+// Provides the submit button used in the copied action layout.
 const buttonTemplate = useTemplateGenerator("ui-button", {
 	props: {
 		type: {
@@ -37,6 +42,7 @@ const buttonTemplate = useTemplateGenerator("ui-button", {
 	indent: 1,
 });
 
+// Provides the cancel link used in the copied action layout.
 const linkTemplate = useTemplateGenerator("link-tag", {
 	props: {
 		href: {
@@ -54,6 +60,7 @@ const linkTemplate = useTemplateGenerator("link-tag", {
 	indent: 2,
 });
 
+// Places the generated controls in their matching action slots.
 const slots = computed(() => ({
 	default: {
 		value: buttonTemplate.value,
@@ -63,5 +70,6 @@ const slots = computed(() => ({
 	},
 }));
 
+// Generates the fixed form-actions markup that readers can copy.
 const template = useTemplateGenerator("form-actions", { slots: slots.value });
 </script>

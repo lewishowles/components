@@ -1042,6 +1042,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents multi-screen form navigation and validation.
+ */
 import PlaygroundFormFlow from "./fragments/playground-form-flow.vue";
 import PlaygroundFormFlowReview from "./fragments/playground-form-flow-review.vue";
 </script>

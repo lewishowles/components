@@ -217,5 +217,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents select options and model values.
+ */
 import PlaygroundFormSelect from "./fragments/playground-form-select.vue";
 </script>

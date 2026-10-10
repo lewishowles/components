@@ -225,5 +225,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents file selection, validation, and display.
+ */
 import PlaygroundFormFile from "./fragments/playground-form-file.vue";
 </script>

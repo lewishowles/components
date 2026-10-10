@@ -17,6 +17,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows an input with an icon at the start of the field.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -31,7 +34,7 @@ const textSlots = ref({
 	},
 });
 
-// The fixed icon displayed before the field label.
+// The fixed icon shown at the start of the field.
 const slots = computed(() => ({
 	...textSlots.value,
 	prefix: {
@@ -39,5 +42,6 @@ const slots = computed(() => ({
 	},
 }));
 
+// Generates the copyable form-input markup from the playground settings.
 const template = useTemplateGenerator("form-input", { slots });
 </script>

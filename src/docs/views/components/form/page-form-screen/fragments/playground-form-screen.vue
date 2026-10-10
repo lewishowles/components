@@ -22,6 +22,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows a screen controlled by its parent form flow.
+ */
 import { ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 

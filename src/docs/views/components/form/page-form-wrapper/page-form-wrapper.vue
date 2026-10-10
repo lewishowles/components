@@ -880,10 +880,14 @@
 </template>
 
 <script setup>
+/**
+ * Documents form state, validation, submission, and errors.
+ */
 import PlaygroundFormWrapper from "./fragments/playground-form-wrapper.vue";
 import PlaygroundCompactFormWrapper from "./fragments/playground-compact-form-wrapper.vue";
 import PlaygroundAsyncInitialData from "./fragments/playground-async-initial-data.vue";
 
+// Shows how the wrapper connects useForm state to child fields.
 const useFormExample = `import { useForm } from "@lewishowles/components/composables";
 
 const {
@@ -909,11 +913,16 @@ provide("form", {
 	updateFieldValue,
 });`;
 
+// Shows the field error values accepted by the wrapper.
 const fieldErrorsExample = `const fieldErrors = { date: "The date must be in the future", email: ["The email address provided already exists"], };`;
+// Shows how to disable editing throughout a form.
 const readonlyExample = `<form-wrapper v-bind="{ readonly: true }">…</form-wrapper>`;
+// Shows how to request compact field spacing.
 const compactExample = `<form-wrapper v-bind="{ compact: true }">…</form-wrapper>`;
+// Shows how to declare fields that can hold null.
 const fieldTypesExample = `<form-wrapper v-bind="{ fieldTypes: { age: 'nullable-number' } }">…</form-wrapper>`;
 
+// Shows how to map an asynchronously loaded record into form data.
 const initialDataExample = `import { computed } from "vue";
 import { mapFormData } from "@lewishowles/components/composables";
 
@@ -929,6 +938,7 @@ const initialData = computed(() => {
 
 <form-wrapper v-model="formData" v-bind="{ fieldTypes: { age: 'nullable-number' }, initialData }">…</form-wrapper>`;
 
+// Shows field rules that compare values across the form.
 const rulesExample = `const rules = {
 	confirmPassword: [{ rule: "same", field: "password", message: "Passwords must match" }],
 	endDate: [{ rule: "custom", validate: (value, formData) => !value || !formData.startDate || value > formData.startDate, message: "End date must be after the start date" }],
@@ -939,6 +949,7 @@ const rulesExample = `const rules = {
 </form-wrapper>
 `;
 
+// Shows schema validation supplied to the wrapper.
 const schemaExample = `import { z } from "zod";
 
 const schema = z.object({
@@ -950,18 +961,30 @@ const schema = z.object({
 </form-wrapper>
 `;
 
+// Shows a required-field rule with a custom message.
 const ruleRequired = `[{ rule: "required", message: "Enter your name so we know what to call you" }]`;
+// Shows an email-format rule with a custom message.
 const ruleEmail = `[{ rule: "email", message: "We need an email address to set up your account" }]`;
+// Shows an exact-length rule with a custom message.
 const ruleSize = `[{ rule: "size", size: 11, message: "Your phone number should be 11 digits long" }]`;
+// Shows a minimum-length rule with a custom message.
 const ruleMin = `[{ rule: "min", min: 11, message: "Your phone number should be at least 11 digits long" }]`;
+// Shows a maximum-length rule with a custom message.
 const ruleMax = `[{ rule: "max", max: 11, message: "Your phone number should be no more than 11 digits long" }]`;
+// Shows a length-range rule with a custom message.
 const ruleBetween = `[{ rule: "between", min: 5, max: 8, message: "Your post code should be between 5 and 8 characters" }]`;
+// Shows a rule that accepts a listed set of values.
 const ruleIn = `[{ rule: "in", options: ["a", "b", "c"], message: "Your choice should be a, b, or c" }]`;
+// Shows a rule that rejects a listed set of values.
 const ruleNotIn = `[{ rule: "not_in", options: ["a", "b", "c"], message: "Your choice should not include a, b, or c" }]`;
+// Shows a pattern-matching rule with a custom message.
 const ruleRegexp = `[{ rule: "regexp", regexp: /[abc]+/, message: "Your ID should only contain the letters a, b, and c" }]`;
+// Shows a rule that compares a field with another field.
 const ruleSame = `[{ rule: "same", field: "password", message: "Passwords must match" }]`;
+// Shows custom validation using the full form data.
 const ruleCustom = `[{ rule: "custom", validate: (value, formData) => value > formData.startDate, message: "End date must be after the start date" }]`;
 
+// Shows standalone validator functions as rule entries.
 const ruleFunction = `[
 	(v) => !!v || "Enter your name",
 	(v) => /^[a-z]+$/i.test(v) || "Name must only contain letters",

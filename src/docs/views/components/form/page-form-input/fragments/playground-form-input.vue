@@ -25,6 +25,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers try a text input and copy its configuration.
+ */
 import { ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -56,5 +59,6 @@ const textSlots = ref({
 	},
 });
 
+// Generates the copyable form-input markup from the playground settings.
 const template = useTemplateGenerator("form-input", { slots: textSlots });
 </script>

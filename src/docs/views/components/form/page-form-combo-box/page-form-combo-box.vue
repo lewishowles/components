@@ -310,5 +310,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents searchable form options and model values.
+ */
 import PlaygroundFormComboBox from "./fragments/playground-form-combo-box.vue";
 </script>

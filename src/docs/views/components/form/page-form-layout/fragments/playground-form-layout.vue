@@ -35,8 +35,12 @@
 </template>
 
 <script setup>
+/**
+ * Shows name and email fields in a composed form layout.
+ */
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
+// Provides the copyable name field inside the composed example.
 const nameFieldTemplate = useTemplateGenerator("form-field", {
 	props: {
 		name: {
@@ -62,6 +66,7 @@ const nameFieldTemplate = useTemplateGenerator("form-field", {
 	indent: 1,
 });
 
+// Provides the copyable email field inside the composed example.
 const emailFieldTemplate = useTemplateGenerator("form-field", {
 	props: {
 		name: {
@@ -85,6 +90,8 @@ const emailFieldTemplate = useTemplateGenerator("form-field", {
 	indent: 1,
 });
 
+// Places both field examples inside the copied layout.
 const additionalContent = [nameFieldTemplate, emailFieldTemplate];
+// Generates the fixed form-layout markup that readers can copy.
 const template = useTemplateGenerator("form-layout", { additionalContent });
 </script>

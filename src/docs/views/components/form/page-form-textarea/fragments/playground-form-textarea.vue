@@ -25,6 +25,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers try multiline text and copy its configuration.
+ */
 import { ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -55,5 +58,6 @@ const textSlots = ref({
 	},
 });
 
+// Generates the copyable form-textarea markup from the playground settings.
 const template = useTemplateGenerator("form-textarea", { slots: textSlots });
 </script>

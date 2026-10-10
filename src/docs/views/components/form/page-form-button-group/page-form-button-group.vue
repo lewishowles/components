@@ -164,5 +164,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents button group selection and field integration.
+ */
 import PlaygroundFormButtonGroup from "./fragments/playground-form-button-group.vue";
 </script>

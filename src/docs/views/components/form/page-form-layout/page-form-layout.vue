@@ -31,5 +31,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents form field layout and responsive composition.
+ */
 import PlaygroundFormLayout from "./fragments/playground-form-layout.vue";
 </script>

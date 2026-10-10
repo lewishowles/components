@@ -57,6 +57,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows record search with distinct IDs for matching labels.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -86,6 +89,8 @@ const textSlots = ref({
 	},
 });
 
+// The records offered as options. Two share a name, so their IDs tell them
+// apart.
 const records = [
 	{
 		id: "record-42",
@@ -139,7 +144,8 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
-// Keep the copied example rich enough to show how matching labels can be disambiguated.
+// Keep the copied example rich enough to show how matching labels can be
+// disambiguated.
 const optionTemplate = [
 	'\t<template #option="{ option, highlighted, selected }">',
 	'\t\t<div :class="{ \'text-content-strong\': highlighted }" class="flex items-center justify-between gap-4">',
@@ -153,6 +159,7 @@ const optionTemplate = [
 	"\t</template>",
 ].join("\n");
 
+// Generates the copyable form-combo-box markup from the playground settings.
 const template = useTemplateGenerator("form-combo-box", {
 	additionalContent: optionTemplate,
 	props,
