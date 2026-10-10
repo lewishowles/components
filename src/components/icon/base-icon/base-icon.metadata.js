@@ -1,4 +1,5 @@
-// Metadata for docs and CLI consumers that need to describe or generate base-icon usage.
+// Metadata for docs and CLI consumers that need to describe or generate
+// base-icon usage.
 export const baseIconMetadata = {
 	name: "base-icon",
 	category: "icon",

@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import IconSpanner from "./icon-spanner.vue";
 
+// Mount the icon with shared test defaults.
 const mount = createMount(IconSpanner);
 
 describe("icon-spanner", () => {

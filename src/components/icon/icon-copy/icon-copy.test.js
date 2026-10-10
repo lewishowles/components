@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import IconCopy from "./icon-copy.vue";
 
+// Mount the icon with shared test defaults.
 const mount = createMount(IconCopy);
 
 describe("icon-copy", () => {

@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import IconChevronDownCircled from "./icon-chevron-down-circled.vue";
 
+// Mount the icon with shared test defaults.
 const mount = createMount(IconChevronDownCircled);
 
 describe("icon-chevron-down-circled", () => {

@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import IconPadlockUnlocked from "./icon-padlock-unlocked.vue";
 
+// Mount the icon with shared test defaults.
 const mount = createMount(IconPadlockUnlocked);
 
 describe("icon-padlock-unlocked", () => {

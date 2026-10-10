@@ -2,6 +2,7 @@ import { createMount } from "@lewishowles/testing/vue";
 import { describe, expect, test } from "vite-plus/test";
 import IconReload from "./icon-reload.vue";
 
+// Mount the icon with shared test defaults.
 const mount = createMount(IconReload);
 
 describe("icon-reload", () => {
