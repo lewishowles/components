@@ -143,5 +143,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents navigation trails from a root to the current page.
+ */
 import PlaygroundBreadcrumbList from "./fragments/playground-breadcrumb-list.vue";
 </script>

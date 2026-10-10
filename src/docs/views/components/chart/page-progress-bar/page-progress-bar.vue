@@ -219,6 +219,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents determinate and indeterminate progress states.
+ */
 import PlaygroundProgressBar from "./fragments/playground-progress-bar.vue";
 import PlaygroundProgressBarCustomDesign from "./fragments/playground-progress-bar-custom-design.vue";
 import PlaygroundProgressBarIndeterminate from "./fragments/playground-progress-bar-indeterminate.vue";

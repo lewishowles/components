@@ -1136,6 +1136,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents table columns, sorting, filtering and row display.
+ */
 import serverDataTableSource from "./examples/server-data-table.vue?raw";
 import PlaygroundDataTable from "./fragments/playground-data-table.vue";
 import PlaygroundDataTableScrollLayout from "./fragments/playground-data-table-scroll-layout.vue";

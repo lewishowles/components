@@ -17,6 +17,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers toggle the pressed state of a button.
+ */
 import { ref } from "vue";
 import { uiButtonMetadata } from "@/components/interaction/ui-button/ui-button.metadata.js";
 
@@ -25,6 +28,7 @@ import { useComponentPlayground } from "@/docs/views/components/composables/use-
 // Whether the toggle button is currently pressed.
 const isPressed = ref(false);
 
+// Reuse the selected metadata example in this playground.
 const { componentProps, example, template, textSlots } = useComponentPlayground(
 	uiButtonMetadata,
 	"toggle",

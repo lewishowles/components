@@ -25,6 +25,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows filtering controls when a table has no matching rows.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 

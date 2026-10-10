@@ -129,6 +129,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents human-readable dates and their formatting options.
+ */
 import PlaygroundDisplayDate from "./fragments/playground-display-date.vue";
 import PlaygroundDisplayDateLocale from "./fragments/playground-display-date-locale.vue";
 import PlaygroundDisplayDateFormat from "./fragments/playground-display-date-format.vue";

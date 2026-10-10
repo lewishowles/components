@@ -182,5 +182,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents modal focus, inert background and close behaviour.
+ */
 import PlaygroundModalDialog from "./fragments/playground-modal-dialog.vue";
 </script>

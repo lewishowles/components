@@ -92,5 +92,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents confirm and cancel decisions in modal dialogs.
+ */
 import PlaygroundConfirmDialog from "./fragments/playground-confirm-dialog.vue";
 </script>

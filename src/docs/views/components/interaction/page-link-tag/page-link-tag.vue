@@ -175,6 +175,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents links with optional icons and destinations.
+ */
 import PlaygroundLinkTag from "./fragments/playground-link-tag.vue";
 import PlaygroundLinkTagExternal from "./fragments/playground-link-tag-external.vue";
 import PlaygroundLinkTagIconStart from "./fragments/playground-link-tag-icon-start.vue";

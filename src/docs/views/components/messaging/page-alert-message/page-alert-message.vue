@@ -125,6 +125,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents accessible messages for different alert intents.
+ */
 import PlaygroundAlertMessage from "./fragments/playground-alert-message.vue";
 import PlaygroundAlertMessageInfo from "./fragments/playground-alert-message-info.vue";
 import PlaygroundAlertMessageSuccess from "./fragments/playground-alert-message-success.vue";

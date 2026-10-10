@@ -150,6 +150,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents compact range bars and their percentage calculation.
+ */
 import PlaygroundSparkBar from "./fragments/playground-spark-bar.vue";
 import PlaygroundSparkBarCustomDesign from "./fragments/playground-spark-bar-custom-design.vue";
 import PlaygroundSparkBarCustomRange from "./fragments/playground-spark-bar-custom-range.vue";

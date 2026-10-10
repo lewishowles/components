@@ -15,7 +15,11 @@
 </template>
 
 <script setup>
+/**
+ * Shows a small spinning icon while work is pending.
+ */
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("loading-spinner");
 </script>

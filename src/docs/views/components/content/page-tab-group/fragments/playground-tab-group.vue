@@ -24,6 +24,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers switch between tabbed content panels.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -35,6 +38,7 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Show the companion markup needed for this example.
 const additionalContent = [
 	useTemplateGenerator("tab-item", {
 		slots: {
@@ -92,5 +96,6 @@ const additionalContent = [
 	}),
 ];
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("tab-group", { props, additionalContent });
 </script>

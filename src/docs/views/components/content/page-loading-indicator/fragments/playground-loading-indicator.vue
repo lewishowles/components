@@ -17,6 +17,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows a loading notice for a small pending area.
+ */
 import { ref } from "vue";
 
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
@@ -29,5 +32,6 @@ const textSlots = ref({
 	},
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("loading-indicator", { slots: textSlots });
 </script>

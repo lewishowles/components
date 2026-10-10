@@ -9,6 +9,9 @@
 </template>
 
 <script setup>
+/**
+ * Asks for confirmation before deleting an account.
+ */
 defineProps({
 	/**
 	 * Called when the confirm action is chosen.

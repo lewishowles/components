@@ -172,6 +172,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents selectable ratings and aggregate rating display.
+ */
 import PlaygroundStarRating from "./fragments/playground-star-rating.vue";
 import PlaygroundStarRatingCurrentRating from "./fragments/playground-star-rating-current-rating.vue";
 import PlaygroundStarRatingReadOnly from "./fragments/playground-star-rating-read-only.vue";

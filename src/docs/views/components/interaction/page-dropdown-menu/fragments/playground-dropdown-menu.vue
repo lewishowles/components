@@ -23,6 +23,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers open a keyboard-accessible action menu.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -37,6 +40,7 @@ const textSlots = ref({
 	},
 });
 
+// Show the companion markup needed for this example.
 const additionalContent = [
 	useTemplateGenerator("dropdown-menu-button", {
 		props: { icon: { value: "icon-pencil", isInline: true } },
@@ -64,6 +68,7 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("dropdown-menu", {
 	slots: textSlots,
 	props,

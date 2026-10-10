@@ -342,5 +342,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents floating disclosure content and its trigger.
+ */
 import PlaygroundFloatingDetails from "./fragments/playground-floating-details.vue";
 </script>

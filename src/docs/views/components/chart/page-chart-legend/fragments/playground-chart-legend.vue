@@ -11,16 +11,21 @@
 </template>
 
 <script setup>
+/**
+ * Shows chart labels and values beside their colours.
+ */
 import { computed, ref } from "vue";
 import { useChartConfig } from "@/composables/use-chart-config/use-chart-config";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
+// Provide chart segments for the legend example.
 const rawSegments = [
 	{ label: "Revenue", value: 42 },
 	{ label: "Costs", value: 18 },
 	{ label: "Profit", value: 24 },
 ];
 
+// Turn the sample chart segments into legend series.
 const { series } = useChartConfig(rawSegments);
 
 // Props both for the template and for the component example itself.
@@ -47,5 +52,6 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("chart-legend", { props });
 </script>

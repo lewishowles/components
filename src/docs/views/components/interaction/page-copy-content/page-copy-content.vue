@@ -101,5 +101,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents copying supplied content through a button.
+ */
 import PlaygroundCopyContent from "./fragments/playground-copy-content.vue";
 </script>

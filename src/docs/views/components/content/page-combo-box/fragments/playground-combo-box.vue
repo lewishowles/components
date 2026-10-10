@@ -49,6 +49,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers search a crew list with keyboard-driven suggestions.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -65,6 +68,7 @@ const textSlots = ref({
 	},
 });
 
+// Provide sample crew members for search results.
 const crew = [
 	{
 		id: "550e8400-e29b-41d4-a716-446655440000",
@@ -101,6 +105,7 @@ const crew = [
 // The crew filtered by the current query. This stands in for whatever matching
 // a real source would do before handing results to the combo box.
 const filteredCrew = computed(() => {
+	// Match crew members without case or surrounding spaces.
 	const normalisedQuery = query.value.trim().toLowerCase();
 
 	if (!normalisedQuery) {
@@ -190,6 +195,7 @@ const additionalContent = [
 	}),
 ];
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("combo-box", {
 	slots: textSlots,
 	props,

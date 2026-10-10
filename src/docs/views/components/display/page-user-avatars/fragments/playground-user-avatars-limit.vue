@@ -19,12 +19,16 @@
 </template>
 
 <script setup>
+/**
+ * Shows a capped group of user avatars.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
 // The current model value.
 const componentModel = ref(null);
 
+// Provide sample people for the avatar example.
 const users = [
 	{ name: "Woody", initials: "W", avatar: "https://picsum.photos/100/100.webp?random=1" },
 	{ name: "Lotso", initials: "L", avatar: "https://picsum.photos/100/100.webp?random=2" },
@@ -55,5 +59,6 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("user-avatars", { props });
 </script>

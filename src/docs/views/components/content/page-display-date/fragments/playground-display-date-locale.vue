@@ -13,6 +13,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows default date formatting with a custom locale.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -35,5 +38,6 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("display-date", { props });
 </script>

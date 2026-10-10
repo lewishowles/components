@@ -98,6 +98,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents dates expressed relative to another date.
+ */
 import PlaygroundRelativeDate from "./fragments/playground-relative-date.vue";
 import PlaygroundRelativeDateLocale from "./fragments/playground-relative-date-locale.vue";
 </script>

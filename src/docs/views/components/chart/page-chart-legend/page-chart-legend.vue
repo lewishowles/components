@@ -86,5 +86,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents colour-keyed chart legends built from chart series.
+ */
 import PlaygroundChartLegend from "./fragments/playground-chart-legend.vue";
 </script>

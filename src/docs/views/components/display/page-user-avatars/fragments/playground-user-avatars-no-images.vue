@@ -19,12 +19,16 @@
 </template>
 
 <script setup>
+/**
+ * Shows initials when user images are unavailable.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
 // The current model value.
 const componentModel = ref(null);
 
+// Provide sample people for the avatar example.
 const users = [
 	{ name: "Woody", initials: "W" },
 	{ name: "Lotso", initials: "L" },
@@ -50,5 +54,6 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("user-avatars", { props });
 </script>

@@ -19,6 +19,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers compare badges for different statuses.
+ */
 import { pick } from "@lewishowles/helpers/object";
 import { pillBadgeMetadata } from "@/components/messaging/pill-badge/pill-badge.metadata.js";
 import { useComponentPlayground } from "@/docs/views/components/composables/use-component-playground/use-component-playground";

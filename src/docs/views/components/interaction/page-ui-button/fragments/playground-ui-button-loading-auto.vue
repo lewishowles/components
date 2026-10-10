@@ -22,21 +22,27 @@
 </template>
 
 <script setup>
+/**
+ * Shows automatic loading while a click handler promise is pending.
+ */
 import { ref } from "vue";
 import { uiButtonMetadata } from "@/components/interaction/ui-button/ui-button.metadata.js";
 import { useComponentPlayground } from "@/docs/views/components/composables/use-component-playground/use-component-playground";
 
 // A processing flag to demonstrate when our async function is invoked.
 const processing = ref(false);
-// Mock a "save complete" state so that we can demonstrate a workflow to the user.
+// Show that the sample save operation has finished.
 const saveComplete = ref(false);
 
+// Reuse the selected metadata example in this playground.
 const { componentProps, example, template, textSlots } = useComponentPlayground(
 	uiButtonMetadata,
 	"loading-auto",
 );
 
-// Simulate an async operation to demonstrate loadingAuto.
+/**
+ * Simulate a save so the button can show its automatic loading state.
+ */
 async function simulateSave() {
 	processing.value = true;
 	saveComplete.value = false;

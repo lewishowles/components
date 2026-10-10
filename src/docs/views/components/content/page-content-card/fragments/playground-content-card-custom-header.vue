@@ -32,9 +32,13 @@
 </template>
 
 <script setup>
+/**
+ * Shows a custom header inside the card header shell.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
+// Generate the warning text shown in the custom header.
 const warningTemplate = useTemplateGenerator("p", {
 	props: {
 		class: {
@@ -53,6 +57,7 @@ const warningTemplate = useTemplateGenerator("p", {
 	indent: 1,
 });
 
+// Generate the title shown in the custom header.
 const titleTemplate = useTemplateGenerator("h3", {
 	props: {
 		class: {
@@ -70,6 +75,7 @@ const titleTemplate = useTemplateGenerator("h3", {
 	indent: 1,
 });
 
+// Combine the custom header title and warning.
 const headerInnerTemplate = useTemplateGenerator("div", {
 	props: {
 		class: {
@@ -83,6 +89,7 @@ const headerInnerTemplate = useTemplateGenerator("div", {
 	indent: 1,
 });
 
+// Generate the header markup used in the example.
 const headerTemplate = useTemplateGenerator("content-card-header", {
 	slots: computed(() => ({
 		header: { value: headerInnerTemplate.value },
@@ -90,6 +97,7 @@ const headerTemplate = useTemplateGenerator("content-card-header", {
 	indent: 1,
 });
 
+// Provide the slot content shown in the example.
 const slots = ref({
 	default: {
 		label: "Content",
@@ -98,11 +106,13 @@ const slots = ref({
 	},
 });
 
+// Generate the section markup used in the example.
 const sectionTemplate = useTemplateGenerator("content-card-section", {
 	slots: computed(() => ({ default: slots.value.default })),
 	indent: 1,
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("content-card", {
 	additionalContent: [headerTemplate, sectionTemplate],
 });

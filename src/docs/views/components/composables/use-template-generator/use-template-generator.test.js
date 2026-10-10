@@ -2,8 +2,9 @@ import { beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { ref } from "vue";
 import useTemplateGenerator from "./use-template-generator";
 
-// Mock useTranslationMode
+// Control translation mode in these tests.
 let useTranslationValue = ref(false);
+// Control the translation path in these tests.
 let translationPathPrefixValue = ref("");
 
 vi.mock("@/docs/composables/use-translation-mode/use-translation-mode", () => ({

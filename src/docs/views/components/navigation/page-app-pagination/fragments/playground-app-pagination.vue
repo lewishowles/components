@@ -17,6 +17,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers move through a paged list of items.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -37,5 +40,6 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("app-pagination", { props });
 </script>

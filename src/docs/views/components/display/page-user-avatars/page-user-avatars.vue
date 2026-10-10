@@ -147,9 +147,13 @@
 </template>
 
 <script setup>
+/**
+ * Documents avatar groups and their fallback information.
+ */
 import PlaygroundUserAvatars from "./fragments/playground-user-avatars.vue";
 import PlaygroundUserAvatarsNoImages from "./fragments/playground-user-avatars-no-images.vue";
 import PlaygroundUserAvatarsLimit from "./fragments/playground-user-avatars-limit.vue";
 
+// Show the sample avatar data in the documentation.
 const usersExample = `[{ name: "Sophie Wardhaugh", initials: "SW", avatar: "/absolute/path/to/avatar" }]`;
 </script>

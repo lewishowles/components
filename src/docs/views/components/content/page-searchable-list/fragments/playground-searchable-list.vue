@@ -35,6 +35,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers filter sample items through a search box.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -49,6 +52,7 @@ const textSlots = ref({
 	},
 });
 
+// Provide sample rows for this example.
 const data = [
 	{
 		id: "550e8400-e29b-41d4-a716-446655440000",
@@ -121,6 +125,7 @@ const props = ref({
 	},
 });
 
+// Show the companion markup needed for this example.
 const additionalContent = [
 	useTemplateGenerator("template", {
 		props: {
@@ -186,6 +191,7 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("searchable-list", {
 	slots: textSlots,
 	props,

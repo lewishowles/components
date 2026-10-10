@@ -63,6 +63,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents image display and automatic fallback content.
+ */
 import PlaygroundImageTag from "./fragments/playground-image-tag.vue";
 import PlaygroundImageTagFallback from "./fragments/playground-image-tag-fallback.vue";
 import PlaygroundImageTagCustomFallback from "./fragments/playground-image-tag-custom-fallback.vue";

@@ -23,12 +23,16 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers sort and inspect sample rows with a formatted cell.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
 // The current model value.
 const componentModel = ref(null);
 
+// Provide sample rows for this example.
 const data = [
 	{
 		title: "Incredibles 2",
@@ -152,6 +156,7 @@ const data = [
 	},
 ];
 
+// Describe the columns shown in the sample table.
 const columns = {
 	title: {
 		label: "Title",
@@ -203,5 +208,6 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("data-table", { props });
 </script>

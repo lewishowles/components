@@ -246,5 +246,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents filtering items while controlling result markup.
+ */
 import PlaygroundSearchableList from "./fragments/playground-searchable-list.vue";
 </script>

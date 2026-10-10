@@ -26,5 +26,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents the loading icon used inside loading notices.
+ */
 import PlaygroundLoadingSpinner from "./fragments/playground-loading-spinner.vue";
 </script>

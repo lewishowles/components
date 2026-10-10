@@ -84,5 +84,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents how flash messages appear in matching outlets.
+ */
 import PlaygroundFlashMessages from "./fragments/playground-flash-messages.vue";
 </script>

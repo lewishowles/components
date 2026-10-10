@@ -144,5 +144,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents compact status labels with optional icons.
+ */
 import PlaygroundPillBadge from "./fragments/playground-pill-badge.vue";
 </script>

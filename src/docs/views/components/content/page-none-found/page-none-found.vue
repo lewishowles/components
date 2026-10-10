@@ -73,5 +73,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents messages and actions for empty result lists.
+ */
 import PlaygroundNoneFound from "./fragments/playground-none-found.vue";
 </script>

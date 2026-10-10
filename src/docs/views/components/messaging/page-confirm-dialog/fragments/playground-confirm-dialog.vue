@@ -24,24 +24,38 @@
 </template>
 
 <script setup>
+/**
+ * Shows the result of confirming or closing a delete dialog.
+ */
 import { ref } from "vue";
 import { useModalDialog } from "@/composables/use-modal-dialog/use-modal-dialog";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
 import DeleteAccountConfirm from "./delete-account-confirm.vue";
 
+// Open the dialog used in this example.
 const { openModal } = useModalDialog();
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("confirm-dialog");
 // The outcome of the most recent confirmation, for demonstration purposes.
 const result = ref("");
 
+/**
+ * Open the confirmation dialog and show the chosen result.
+ */
 function confirmDeleteAccount() {
 	result.value = "";
 
 	openModal(DeleteAccountConfirm, {
+		/**
+		 * Show when the account deletion is confirmed.
+		 */
 		onConfirm: () => {
 			result.value = "Account deleted.";
 		},
+		/**
+		 * Show when the dialog closes without confirmation.
+		 */
 		onClose: () => {
 			if (!result.value) {
 				result.value = "Dialog closed without confirming.";
@@ -50,6 +64,7 @@ function confirmDeleteAccount() {
 	});
 }
 
+// Show the confirmation dialog code beside the example.
 const deleteAccountConfirmCode = [
 	"<!-- delete-account-confirm.vue -->",
 	"<template>",
@@ -87,6 +102,7 @@ const deleteAccountConfirmCode = [
 	"<\/script>",
 ].join("\n");
 
+// Show how the example opens a confirmation dialog.
 const openModalCode = [
 	'import { useModalDialog } from "@lewishowles/components";',
 	'import DeleteAccountConfirm from "./delete-account-confirm.vue";',

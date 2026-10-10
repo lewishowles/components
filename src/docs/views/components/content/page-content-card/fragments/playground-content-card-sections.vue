@@ -31,28 +31,36 @@
 </template>
 
 <script setup>
+/**
+ * Shows several card sections with shared borders.
+ */
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
+// Generate the header markup used in the example.
 const headerTemplate = useTemplateGenerator("content-card-header", {
 	slots: { default: { value: "Camera overview" } },
 	indent: 1,
 });
 
+// Generate the first section of the example.
 const section1Template = useTemplateGenerator("content-card-section", {
 	slots: { default: { value: "Front door" } },
 	indent: 1,
 });
 
+// Generate the second section of the example.
 const section2Template = useTemplateGenerator("content-card-section", {
 	slots: { default: { value: "Back garden" } },
 	indent: 1,
 });
 
+// Generate the third section of the example.
 const section3Template = useTemplateGenerator("content-card-section", {
 	slots: { default: { value: "Garage" } },
 	indent: 1,
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("content-card", {
 	additionalContent: [headerTemplate, section1Template, section2Template, section3Template],
 });

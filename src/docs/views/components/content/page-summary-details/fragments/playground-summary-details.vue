@@ -43,6 +43,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers reveal content beneath a summary.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -65,6 +68,7 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Show the companion markup needed for this example.
 const additionalContent = useTemplateGenerator("div", {
 	props: { class: { value: "prose", isInline: true } },
 	additionalContent: [
@@ -99,6 +103,7 @@ const additionalContent = useTemplateGenerator("div", {
 	indent: 1,
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("summary-details", {
 	slots: textSlots,
 	props,

@@ -75,6 +75,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents animated loading notices for pending content.
+ */
 import PlaygroundLoadingIndicator from "./fragments/playground-loading-indicator.vue";
 import PlaygroundLoadingIndicatorLarge from "./fragments/playground-loading-indicator-large.vue";
 </script>

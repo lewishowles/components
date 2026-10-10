@@ -23,6 +23,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers open a floating panel from its summary.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -55,6 +58,7 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Show the companion markup needed for this example.
 const additionalContent = useTemplateGenerator("div", {
 	props: { class: { value: "flex flex-col gap-4", isInline: true } },
 	additionalContent: [
@@ -86,6 +90,7 @@ const additionalContent = useTemplateGenerator("div", {
 	indent: 1,
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("floating-details", {
 	slots: textSlots,
 	props,

@@ -352,5 +352,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents accessible tabs and their associated panels.
+ */
 import PlaygroundTabGroup from "./fragments/playground-tab-group.vue";
 </script>

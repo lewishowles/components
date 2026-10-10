@@ -53,6 +53,9 @@
 </template>
 
 <script setup>
+/**
+ * Compares button text sizes and icon placements in a grid.
+ */
 // The icon placements shown as columns, one button per placement.
 const iconPlacements = [
 	{
@@ -83,7 +86,8 @@ const iconPlacements = [
 	},
 ];
 
-// The text sizes shown as rows, to check how each icon placement scales with the text around it.
+// The text sizes shown as rows, so each icon placement can be compared at every
+// size.
 const fontSizeRows = [
 	{ className: "text-base", label: "Base" },
 	{ className: "text-sm", label: "Small" },

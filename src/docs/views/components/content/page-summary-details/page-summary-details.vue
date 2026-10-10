@@ -362,5 +362,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents disclosure content built on the details element.
+ */
 import PlaygroundSummaryDetails from "./fragments/playground-summary-details.vue";
 </script>

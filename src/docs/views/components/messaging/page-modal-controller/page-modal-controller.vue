@@ -50,5 +50,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents the stack of modals opened by a composable.
+ */
 import PlaygroundModalController from "./fragments/playground-modal-controller.vue";
 </script>

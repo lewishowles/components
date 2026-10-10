@@ -19,6 +19,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers try the button variants defined in metadata.
+ */
 import { pick } from "@lewishowles/helpers/object";
 import { uiButtonMetadata } from "@/components/interaction/ui-button/ui-button.metadata.js";
 import { useComponentPlayground } from "@/docs/views/components/composables/use-component-playground/use-component-playground";

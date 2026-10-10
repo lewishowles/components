@@ -489,5 +489,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents displaying and managing stored notifications.
+ */
 import PlaygroundNotificationHandler from "./fragments/playground-notification-handler.vue";
 </script>

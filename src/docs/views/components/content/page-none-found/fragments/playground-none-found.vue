@@ -21,9 +21,13 @@
 </template>
 
 <script setup>
+/**
+ * Shows an empty-state message with a reload action.
+ */
 import { computed } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
+// Generate the action shown in the empty state.
 const buttonTemplate = useTemplateGenerator("ui-button", {
 	props: {
 		class: {
@@ -41,6 +45,7 @@ const buttonTemplate = useTemplateGenerator("ui-button", {
 	indent: 1,
 });
 
+// Provide the slot content shown in the example.
 const slots = computed(() => ({
 	title: {
 		label: "Title",
@@ -55,5 +60,6 @@ const slots = computed(() => ({
 	},
 }));
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("none-found", { slots: slots.value });
 </script>

@@ -301,6 +301,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents button variants, icons and interaction states.
+ */
 import PlaygroundUiButton from "./fragments/playground-ui-button.vue";
 import PlaygroundUiButtonLoadingAuto from "./fragments/playground-ui-button-loading-auto.vue";
 import PlaygroundUiButtonOverview from "./fragments/playground-ui-button-overview.vue";

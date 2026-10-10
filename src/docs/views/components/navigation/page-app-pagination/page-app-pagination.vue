@@ -310,5 +310,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents page controls built from a total item count.
+ */
 import PlaygroundAppPagination from "./fragments/playground-app-pagination.vue";
 </script>

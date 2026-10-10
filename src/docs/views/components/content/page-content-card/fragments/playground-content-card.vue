@@ -21,9 +21,13 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers edit the title and body of a basic card.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
+// Keep the playground text editable for the example.
 const textSlots = ref({
 	title: {
 		label: "Title",
@@ -36,16 +40,19 @@ const textSlots = ref({
 	},
 });
 
+// Generate the header markup used in the example.
 const headerTemplate = useTemplateGenerator("content-card-header", {
 	slots: computed(() => ({ default: textSlots.value.title })),
 	indent: 1,
 });
 
+// Generate the section markup used in the example.
 const sectionTemplate = useTemplateGenerator("content-card-section", {
 	slots: computed(() => ({ default: textSlots.value.default })),
 	indent: 1,
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("content-card", {
 	additionalContent: [headerTemplate, sectionTemplate],
 });

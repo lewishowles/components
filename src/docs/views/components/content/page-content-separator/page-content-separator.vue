@@ -66,5 +66,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents visual separators and semantic content breaks.
+ */
 import PlaygroundContentSeparator from "./fragments/playground-content-separator.vue";
 </script>

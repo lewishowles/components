@@ -297,5 +297,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents search input, result list and keyboard behaviour.
+ */
 import PlaygroundComboBox from "./fragments/playground-combo-box.vue";
 </script>

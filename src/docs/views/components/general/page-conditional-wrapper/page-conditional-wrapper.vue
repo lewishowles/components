@@ -62,5 +62,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents content that gains a wrapper only when needed.
+ */
 import PlaygroundConditionalWrapper from "./fragments/playground-conditional-wrapper.vue";
 </script>

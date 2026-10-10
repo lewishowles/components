@@ -91,5 +91,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents proportional slices and accessible labels for donut charts.
+ */
 import PlaygroundDonutChart from "./fragments/playground-donut-chart.vue";
 </script>

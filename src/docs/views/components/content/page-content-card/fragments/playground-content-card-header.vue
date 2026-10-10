@@ -29,9 +29,13 @@
 </template>
 
 <script setup>
+/**
+ * Shows an icon and extra content in a card header.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
+// Generate the badge shown in the card header.
 const pillBadgeContent = useTemplateGenerator("pill-badge", {
 	slots: {
 		default: {
@@ -41,6 +45,7 @@ const pillBadgeContent = useTemplateGenerator("pill-badge", {
 	indent: 1,
 });
 
+// Provide the slot content shown in the example.
 const slots = ref({
 	icon: {
 		label: "Icon",
@@ -61,6 +66,7 @@ const slots = ref({
 	},
 });
 
+// Generate the header markup used in the example.
 const headerTemplate = useTemplateGenerator("content-card-header", {
 	slots: computed(() => ({
 		icon: slots.value.icon,
@@ -70,11 +76,13 @@ const headerTemplate = useTemplateGenerator("content-card-header", {
 	indent: 1,
 });
 
+// Generate the section markup used in the example.
 const sectionTemplate = useTemplateGenerator("content-card-section", {
 	slots: computed(() => ({ default: slots.value.default })),
 	indent: 1,
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("content-card", {
 	additionalContent: [headerTemplate, sectionTemplate],
 });

@@ -49,15 +49,22 @@
 </template>
 
 <script setup>
+/**
+ * Documents the available icons and how to use their names.
+ */
+// Find the icon components shown on this page.
 const iconsFiles = import.meta.glob("@/components/icon/**/*.vue");
 
+// Build the list of available icon names.
 const icons = Object.keys(iconsFiles).reduce((icons, iconPath) => {
 	// We exclude our base icon, since it can't be displayed anyway.
 	if (iconPath.includes("base-icon")) {
 		return icons;
 	}
 
+	// Separate the icon path into its name and folders.
 	const parts = iconPath.split("/");
+	// Get the icon name from its component file.
 	const name = parts.pop().replace("page-", "").replace(".vue", "").toLowerCase();
 
 	icons.push({

@@ -333,5 +333,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents grouped disclosure panels and their accessible controls.
+ */
 import PlaygroundAccordionGroup from "./fragments/playground-accordion-group.vue";
 </script>

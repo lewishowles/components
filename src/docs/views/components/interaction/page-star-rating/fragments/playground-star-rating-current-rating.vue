@@ -25,6 +25,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows an average rating alongside a selectable value.
+ */
 import { ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -47,5 +50,6 @@ const textSlots = ref({
 	},
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("star-rating", { slots: textSlots });
 </script>

@@ -36,9 +36,13 @@
 </template>
 
 <script setup>
+/**
+ * Shows how a card footer accepts additional styling.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
+// Keep the playground text editable for the example.
 const textSlots = ref({
 	title: {
 		label: "Title",
@@ -55,6 +59,7 @@ const textSlots = ref({
 	},
 });
 
+// Generate the header markup used in the example.
 const headerTemplate = useTemplateGenerator("content-card-header", {
 	props: { iconClasses: { value: "text-success" } },
 	slots: computed(() => ({
@@ -64,17 +69,20 @@ const headerTemplate = useTemplateGenerator("content-card-header", {
 	indent: 1,
 });
 
+// Generate the section markup used in the example.
 const sectionTemplate = useTemplateGenerator("content-card-section", {
 	slots: computed(() => ({ default: textSlots.value.default })),
 	indent: 1,
 });
 
+// Generate the footer markup used in the example.
 const footerTemplate = useTemplateGenerator("content-card-footer", {
 	props: { class: { value: "bg-grey-50", isInline: true } },
 	slots: computed(() => ({ default: textSlots.value.footer })),
 	indent: 1,
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("content-card", {
 	additionalContent: [headerTemplate, sectionTemplate, footerTemplate],
 });

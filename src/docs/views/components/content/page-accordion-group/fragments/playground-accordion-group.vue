@@ -58,6 +58,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers open panels and change the accordion labels.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -87,6 +90,7 @@ const textSlots = ref({
 // Props both for the template and for the component example itself.
 const props = ref({});
 
+// Show the companion markup needed for this example.
 const additionalContent = [
 	useTemplateGenerator("accordion-panel", {
 		slots: {
@@ -149,6 +153,7 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("accordion-group", {
 	slots: textSlots,
 	props,

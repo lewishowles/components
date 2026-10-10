@@ -17,6 +17,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows a loading notice for a whole pending section.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -42,5 +45,6 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("loading-indicator", { slots: textSlots, props });
 </script>

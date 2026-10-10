@@ -42,5 +42,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents accessible labels for grouped loading placeholders.
+ */
 import PlaygroundLoadingSkeleton from "./fragments/playground-loading-skeleton.vue";
 </script>

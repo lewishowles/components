@@ -159,6 +159,9 @@
 </template>
 
 <script setup>
+/**
+ * Documents how headers, sections and footers compose a card.
+ */
 import PlaygroundContentCard from "./fragments/playground-content-card.vue";
 import PlaygroundContentCardCustomHeader from "./fragments/playground-content-card-custom-header.vue";
 import PlaygroundContentCardFooter from "./fragments/playground-content-card-footer.vue";

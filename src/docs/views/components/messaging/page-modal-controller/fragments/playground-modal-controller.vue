@@ -16,19 +16,28 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers open a modal through the shared controller.
+ */
 import { useModalDialog } from "@/composables/use-modal-dialog/use-modal-dialog";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
 import InceptionModal from "./inception-modal.vue";
 
+// Open the dialog used in this example.
 const { openModal } = useModalDialog();
 
+/**
+ * Open the nested modal used in the controller example.
+ */
 function displayModal() {
 	openModal(InceptionModal);
 }
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("modal-controller");
 
+// Show the modal dialog code beside the example.
 const modalDialogTemplateCode = [
 	"<template>",
 	'\t<modal-dialog @dialog:close="onClose?.()">',
@@ -64,6 +73,7 @@ const modalDialogTemplateCode = [
 	"<\/script>",
 ].join("\n");
 
+// Show how the example opens a modal dialog.
 const useModalDialogCode = [
 	'import { useModalDialog } from "@lewishowles/components";',
 	'import DeleteUserDialog from "./dialogs/delete-user-dialog";',

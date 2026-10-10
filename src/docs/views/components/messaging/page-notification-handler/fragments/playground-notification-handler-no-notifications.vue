@@ -19,6 +19,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows the notification handler when there are no notifications.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -54,6 +57,7 @@ const textSlots = ref({
 	},
 });
 
+// Start with no notifications for the empty-state example.
 const notifications = [];
 
 // Props both for the template and for the component example itself.
@@ -70,5 +74,6 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("notification-handler", { slots: textSlots, props });
 </script>

@@ -23,6 +23,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows how a button trigger responds to reactive state.
+ */
 import { useTemplateRef } from "vue";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 import { uiButtonMetadata } from "@/components/interaction/ui-button/ui-button.metadata.js";
@@ -32,6 +35,7 @@ import { useComponentPlayground } from "@/docs/views/components/composables/use-
 // Our reactive button.
 const buttonElement = useTemplateRef("button");
 
+// Reuse the selected metadata example in this playground.
 const { componentProps, example, template, textSlots } = useComponentPlayground(
 	uiButtonMetadata,
 	"trigger-reactive-state",

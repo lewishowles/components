@@ -22,12 +22,16 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers toggle a wrapper around the same content.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
 // Whether the conditional wrapper should be active.
 const shouldWrap = ref(true);
 
+// Provide the slot content shown in the example.
 const slots = computed(() => ({
 	default: {
 		value: [useTemplateGenerator("div", { slots: { default: { value: "Inner peace" } } })],
@@ -53,5 +57,6 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("conditional-wrapper", { slots: slots.value, props });
 </script>

@@ -300,5 +300,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents button-triggered action menus and keyboard controls.
+ */
 import PlaygroundDropdownMenu from "./fragments/playground-dropdown-menu.vue";
 </script>

@@ -14,6 +14,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows how a wide comparison table scrolls in a narrow container.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 

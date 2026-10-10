@@ -21,9 +21,13 @@
 </template>
 
 <script setup>
+/**
+ * Shows how nested modals close in last-in first-out order.
+ */
 import InceptionModal from "./inception-modal.vue";
 import { useModalDialog } from "@/composables/use-modal-dialog/use-modal-dialog";
 
+// The modal's ID and the close callback from modal-controller.
 const props = defineProps({
 	/**
 	 * The ID of this modal, allowing multiple copies of the same modal to show
@@ -43,10 +47,15 @@ const props = defineProps({
 	},
 });
 
+// Open the dialog used in this example.
 const { openModal } = useModalDialog();
 
+// Give each nested modal a distinct identifier.
 let localModalId = props.modalId;
 
+/**
+ * Open another modal with an identifier distinct from this one.
+ */
 function displayModal() {
 	localModalId++;
 

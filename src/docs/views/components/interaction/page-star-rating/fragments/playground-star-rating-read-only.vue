@@ -25,6 +25,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows a rating that can be viewed but not changed.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -61,5 +64,6 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("star-rating", { slots: textSlots, props });
 </script>

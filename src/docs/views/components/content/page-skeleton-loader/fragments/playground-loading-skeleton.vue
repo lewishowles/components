@@ -22,6 +22,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows labelled placeholders while content loads.
+ */
 import { ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -33,6 +36,7 @@ const textSlots = ref({
 	},
 });
 
+// Generate the loading placeholder for a sample user.
 const userSkeleton = useTemplateGenerator("loading-skeleton-indicator", {
 	props: {
 		class: {
@@ -43,6 +47,7 @@ const userSkeleton = useTemplateGenerator("loading-skeleton-indicator", {
 	indent: 1,
 });
 
+// Show the companion markup needed for this example.
 const additionalContent = useTemplateGenerator("div", {
 	props: {
 		class: {
@@ -54,5 +59,6 @@ const additionalContent = useTemplateGenerator("div", {
 	indent: 1,
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("loading-skeleton", { slots: textSlots, additionalContent });
 </script>

@@ -33,6 +33,9 @@ function openDialog() {
 </template>
 
 <script setup>
+/**
+ * Lets readers open a modal and inspect its focus behaviour.
+ */
 import { computed, ref, useTemplateRef } from "vue";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";

@@ -17,9 +17,13 @@
 </template>
 
 <script setup>
+/**
+ * Shows a date with a custom format, locale and time zone.
+ */
 import { computed, ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
+// Offer the date formats used in the example.
 const format = {
 	year: "numeric",
 	month: "long",
@@ -53,5 +57,6 @@ const componentProps = computed(() => {
 	return Object.fromEntries(Object.entries(props.value).map(([key, prop]) => [key, prop.value]));
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("display-date", { props });
 </script>

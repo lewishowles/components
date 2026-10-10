@@ -23,6 +23,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows how a set of sample notifications can be managed.
+ */
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { useNotifications } from "@/composables/use-notifications/use-notifications.js";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
@@ -59,6 +62,7 @@ const textSlots = ref({
 	},
 });
 
+// Provide notifications for the demonstration.
 const sampleNotifications = [
 	{
 		id: "f78e6fd5-a84a-49fa-8b6c-e30279ff805a",
@@ -113,15 +117,19 @@ const { add } = useNotifications();
 
 sampleNotifications.forEach(notification => add(notification));`;
 
+// Add and remove the sample notifications.
 const { add, clear } = useNotifications();
 
+// Seed the notification list when the example mounts.
 onMounted(() => {
 	sampleNotifications.forEach((notification) => add(notification));
 });
 
+// Clear the sample notifications when the example leaves the page.
 onBeforeUnmount(() => {
 	clear();
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("notification-handler", { slots: textSlots });
 </script>

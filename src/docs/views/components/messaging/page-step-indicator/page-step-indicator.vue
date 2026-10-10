@@ -68,5 +68,8 @@
 </template>
 
 <script setup>
+/**
+ * Documents the current step in a discrete process.
+ */
 import PlaygroundStepIndicator from "./fragments/playground-step-indicator.vue";
 </script>

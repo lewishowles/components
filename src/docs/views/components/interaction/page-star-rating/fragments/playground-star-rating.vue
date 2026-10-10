@@ -21,6 +21,9 @@
 </template>
 
 <script setup>
+/**
+ * Lets readers select a value from one to five stars.
+ */
 import { ref } from "vue";
 import useTemplateGenerator from "@/docs/views/components/composables/use-template-generator/use-template-generator";
 
@@ -39,5 +42,6 @@ const textSlots = ref({
 	},
 });
 
+// Generate the example code shown beside this playground.
 const template = useTemplateGenerator("star-rating", { slots: textSlots });
 </script>
