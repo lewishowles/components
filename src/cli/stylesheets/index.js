@@ -25,11 +25,13 @@ export function getSheets() {
 /**
  * Builds the note added to the top of every copied file.
  *
- * @param   {string}  filename
+ * @param  {string}  filename
  *     The stylesheet filename, e.g. `buttons.css`.
- * @returns {string}
+ *
+ * @returns  {string}
  */
 export function buildCopiedFileHeader(filename) {
+	// The sheet name without its .css extension.
 	const name = filename.replace(".css", "");
 
 	return `/* Copied from ${PACKAGE_NAME}@${VERSION}: ${filename}. Compare: npx ${PACKAGE_NAME} stylesheet diff ${name} */\n`;
@@ -39,9 +41,10 @@ export function buildCopiedFileHeader(filename) {
  * Strips the copied-file note from the top of a CSS string so the remaining
  * content can be compared against the installed version.
  *
- * @param   {string}  content
+ * @param  {string}  content
  *     Raw CSS content, with or without a copied-file note.
- * @returns {string}
+ *
+ * @returns  {string}
  */
 export function stripCopiedFileHeader(content) {
 	return content.replace(/^\/\* Copied from [^\n]+\*\/\n/, "");
@@ -50,15 +53,20 @@ export function stripCopiedFileHeader(content) {
 /**
  * Parses CLI arguments into named flags and sheet names.
  *
- * @param   {string[]}  argv
+ * @param  {string[]}  argv
  *     Arguments following the subcommand name.
- * @returns {{ names: string[], flags: { all: boolean, dest: string, force: boolean, help: boolean } }}
+ *
+ * @returns  {{ names: string[], flags: object }}
+ *     The sheet names and flags: boolean all, force and help, and string dest.
  */
 export function parseSheetArguments(argv) {
+	// Flags for copy and diff, with their defaults.
 	const flags = { all: false, dest: DEFAULT_DEST, force: false, help: false };
+	// The stylesheet names given as arguments.
 	const names = [];
 
 	for (let i = 0; i < argv.length; i++) {
+		// The argument being read.
 		const arg = argv[i];
 
 		if (arg === "--all") {
@@ -89,6 +97,7 @@ export function parseSheetArguments(argv) {
  *     A cli-style instance from createCliStyle().
  */
 export function validateSheetNames(names, sheets, ui) {
+	// Names that don't match a published stylesheet.
 	const invalid = names.filter((name) => !sheets.includes(name));
 
 	if (!invalid.length) {
@@ -103,9 +112,10 @@ export function validateSheetNames(names, sheets, ui) {
 /**
  * Returns the help section for the stylesheet commands.
  *
- * @returns {{ footer: string, commands: { description: string, name: string }[], group: string }}
+ * @returns  {{ footer: string, commands: { description: string, name: string }[], group: string }}
  */
 export function getHelpSection() {
+	// The stylesheets to list in the help text.
 	const sheets = getSheets();
 
 	return {

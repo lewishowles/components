@@ -1,7 +1,15 @@
 import { describe, expect, test, vi } from "vite-plus/test";
 import { printHelp } from "./help.js";
 
-// Build a fake cli-style instance, capturing every printed line.
+/**
+ * Builds a fake cli-style instance that captures printed output.
+ *
+ * @param  {object}  options
+ *     Overrides for the fake terminal options.
+ *
+ * @returns  {object}
+ *     The fake UI with a print spy.
+ */
 function createUi(options = {}) {
 	return {
 		options: { colour: false, unicode: true, width: 80, ...options },
@@ -9,6 +17,15 @@ function createUi(options = {}) {
 	};
 }
 
+/**
+ * Joins the lines printed by the fake UI.
+ *
+ * @param  {object}  ui
+ *     The fake UI with a print spy.
+ *
+ * @returns  {string}
+ *     All printed lines as one string.
+ */
 function printedLines(ui) {
 	return ui.print.mock.calls.map(([line]) => line).join("\n");
 }

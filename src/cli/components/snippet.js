@@ -12,6 +12,12 @@ import {
 	printExamples,
 } from "./index.js";
 
+/**
+ * Describes the snippet command for the root help list.
+ *
+ * @returns  {object}
+ *     The command name and one-line description, in the Components group.
+ */
 export function getHelpSection() {
 	return {
 		commands: [{ description: "Discover and copy component examples", name: "snippet" }],
@@ -25,12 +31,16 @@ export function getHelpSection() {
  *
  * @param  {string[]}  argv
  *     Arguments following the `snippet` subcommand.
- * @returns {object}
+ *
+ * @returns  {object}
  */
 export function parseSnippetArguments(argv) {
+	// Set by --help and --list.
 	const flags = { help: false, list: false };
 
+	// The example to print, or null to choose one.
 	let example = null;
+	// The component to print an example for, or null to choose one.
 	let name = null;
 
 	for (const argument of argv) {
@@ -70,9 +80,11 @@ export function parseSnippetArguments(argv) {
  *     The name of the example to generate.
  * @param  {object}  ui
  *     A cli-style instance from createCliStyle().
- * @returns {string}
+ *
+ * @returns  {string}
  */
 export function generateSnippet(component, exampleName, ui) {
+	// The example with the requested name, if the component has one.
 	const example = component.examples.find((example) => example.name === exampleName);
 
 	if (!example) {
@@ -86,6 +98,7 @@ export function generateSnippet(component, exampleName, ui) {
 		process.exit(1);
 	}
 
+	// The example's structured snippet metadata.
 	const { snippet } = example;
 
 	if (snippet.source) {
@@ -95,10 +108,14 @@ export function generateSnippet(component, exampleName, ui) {
 		})}`;
 	}
 
+	// Prop and event attributes for the component tag.
 	const attributes = buildTemplateAttributes(snippet);
+	// The attributes with a leading space, or nothing when there are none.
 	const attributeString = attributes.length ? " " + attributes.join(" ") : "";
+	// The default slot content, or null for a self-closing tag.
 	const slotContent = snippet.slots?.default?.value ?? null;
 
+	// The component tag, self-closing when it has no slot content.
 	const template =
 		slotContent === null
 			? `<${component.name}${attributeString} />`
@@ -112,11 +129,12 @@ export function generateSnippet(component, exampleName, ui) {
  * SFCs are reduced to their inner template content; richer SFCs are returned in
  * full so script and style setup stay intact.
  *
- * @param   {object}  component
+ * @param  {object}  component
  *     Component metadata record.
- * @param   {string}  source
+ * @param  {string}  source
  *     Source path relative to the component metadata base.
- * @returns {string}
+ *
+ * @returns  {string}
  */
 function readSourceSnippet(component, source) {
 	if (!component._sourceBaseUrl) {
@@ -124,7 +142,9 @@ function readSourceSnippet(component, source) {
 		process.exit(1);
 	}
 
+	// The example's source file, relative to the component's metadata.
 	const sourceUrl = new URL(source, component._sourceBaseUrl);
+	// The example source without surrounding blank lines.
 	const sourceContent = readFileSync(sourceUrl, "utf8").trim();
 
 	return normaliseSourceSnippet(sourceContent);
@@ -134,13 +154,17 @@ function readSourceSnippet(component, source) {
  * Returns inner template content for template-only SFCs, otherwise returns the
  * original source unchanged.
  *
- * @param   {string}  source
+ * @param  {string}  source
  *     Raw snippet source.
- * @returns {string}
+ *
+ * @returns  {string}
  */
 function normaliseSourceSnippet(source) {
+	// The source without surrounding blank lines.
 	const trimmedSource = source.trim();
+	// The body of a <template> wrapper, if the source has one.
 	const templateMatch = trimmedSource.match(/^<template>\s*([\s\S]*?)\s*<\/template>$/);
+	// The template body, or the whole source when there is no wrapper.
 	const result = templateMatch ? templateMatch[1].trim() : trimmedSource;
 
 	return result.replace(/\t/g, "  ");
@@ -158,6 +182,7 @@ function normaliseSourceSnippet(source) {
  *     A cli-style instance from createCliStyle().
  */
 export async function runSnippet(rawArguments, ui) {
+	// The component, example and flags from the arguments.
 	const { example, flags, name } = parseSnippetArguments(rawArguments);
 
 	if (flags.help) {
@@ -185,7 +210,9 @@ export async function runSnippet(rawArguments, ui) {
 	}
 
 	if (name !== null) {
+		// The component's metadata; an unknown name exits with an error.
 		const component = lookupComponent(name, ui);
+		// The named example, or null when the user still needs to choose one.
 		const resolvedExample = resolveSnippetExample(component);
 
 		if (resolvedExample !== null) {
@@ -199,6 +226,7 @@ export async function runSnippet(rawArguments, ui) {
 			process.exit(1);
 		}
 
+		// The example the user picked.
 		const exampleChoice = await promptExample(component);
 
 		printSnippet(component, exampleChoice, ui);
@@ -211,6 +239,7 @@ export async function runSnippet(rawArguments, ui) {
 		process.exit(1);
 	}
 
+	// The picked component and example, or null when none has examples.
 	const selected = await promptSnippet(ui);
 
 	if (selected === null) {
@@ -225,9 +254,10 @@ export async function runSnippet(rawArguments, ui) {
  * Returns the only available example for a component, or null when the user
  * still needs to choose an example.
  *
- * @param   {object}  component
+ * @param  {object}  component
  *     Component metadata record.
- * @returns {string | null}
+ *
+ * @returns  {string | null}
  */
 function resolveSnippetExample(component) {
 	if (component.examples?.length === 1) {
@@ -240,12 +270,14 @@ function resolveSnippetExample(component) {
 /**
  * Shows interactive prompts to pick a component and snippet example.
  *
- * @param   {object}  ui
+ * @param  {object}  ui
  *     A cli-style instance from createCliStyle().
- * @returns {Promise<{ component: string, example: string } | null>}
+ *
+ * @returns  {Promise<{component:string,example:string}|null>}
  *     The selected component and example names.
  */
 async function promptSnippet(ui) {
+	// Only components with snippet examples can be offered.
 	const components = componentMetadata.filter((component) => component.examples?.length > 0);
 
 	if (!components.length) {
@@ -254,6 +286,7 @@ async function promptSnippet(ui) {
 
 	intro(PACKAGE_NAME);
 
+	// The component the user picked.
 	const componentChoice = await select({
 		message: "Choose a component",
 		options: components.map((component) => ({
@@ -268,8 +301,10 @@ async function promptSnippet(ui) {
 		process.exit(0);
 	}
 
+	// The picked component's metadata.
 	const component = lookupComponent(componentChoice, ui);
 
+	// The example the user picked.
 	const exampleChoice = await select({
 		message: `Choose a ${component.name} example`,
 		options: component.examples.map((example) => ({
@@ -290,14 +325,16 @@ async function promptSnippet(ui) {
 /**
  * Shows an interactive prompt to pick an example for a known component.
  *
- * @param   {object}  component
+ * @param  {object}  component
  *     Component metadata record.
- * @returns {Promise<string>}
+ *
+ * @returns  {Promise<string>}
  *     The selected example name.
  */
 async function promptExample(component) {
 	intro(PACKAGE_NAME);
 
+	// The example the user picked.
 	const exampleChoice = await select({
 		message: `Choose a ${component.name} example`,
 		options: component.examples.map((example) => ({
@@ -329,4 +366,5 @@ function printSnippet(component, exampleName, ui) {
 	console.log(generateSnippet(component, exampleName, ui));
 }
 
+// Private helpers, exported only for unit tests.
 export const _test = { normaliseSourceSnippet, resolveSnippetExample };

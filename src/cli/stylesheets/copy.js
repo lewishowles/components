@@ -14,9 +14,9 @@ import {
 } from "./index.js";
 
 /**
- * Copies one or more stylesheets into the user's project, adding a note to
- * each file. Asks before overwriting when the terminal can answer; exits
- * with an error otherwise unless --force is set.
+ * Copies one or more stylesheets into the user's project, adding a note to each
+ * file. Asks before overwriting when the terminal can answer; exits with an
+ * error otherwise unless --force is set.
  *
  * @param  {string[]}  rawArgs
  *     Arguments following the `copy` subcommand.
@@ -24,8 +24,11 @@ import {
  *     A cli-style instance from createCliStyle().
  */
 export async function runCopy(rawArgs, ui) {
+	// The sheet names and flags from the arguments.
 	const { flags, names: argNames } = parseSheetArguments(rawArgs);
+	// Every stylesheet the package publishes.
 	const sheets = getSheets();
+	// --all copies every sheet; otherwise only the named ones.
 	const names = flags.all ? sheets : argNames;
 
 	if (flags.help || !names.length) {
@@ -36,6 +39,7 @@ export async function runCopy(rawArgs, ui) {
 
 	validateSheetNames(names, sheets, ui);
 
+	// The --dest folder, relative to where the command is run.
 	const destDir = join(process.cwd(), flags.dest);
 
 	if (!existsSync(destDir)) {
@@ -43,8 +47,11 @@ export async function runCopy(rawArgs, ui) {
 	}
 
 	for (const name of names) {
+		// The sheet's CSS file name.
 		const filename = `${name}.css`;
+		// Where the copy goes in the user's project.
 		const destPath = join(destDir, filename);
+		// The published stylesheet in this package.
 		const srcPath = join(CSS_DIR, filename);
 
 		if (existsSync(destPath) && !flags.force) {
@@ -56,6 +63,7 @@ export async function runCopy(rawArgs, ui) {
 				process.exit(1);
 			}
 
+			// The user's reply to the overwrite question.
 			const answer = await prompt(`Overwrite ${flags.dest}/${filename}? [y/N] `);
 
 			if (answer.toLowerCase() !== "y") {
@@ -64,6 +72,7 @@ export async function runCopy(rawArgs, ui) {
 			}
 		}
 
+		// The published stylesheet's content.
 		const source = readFileSync(srcPath, "utf8");
 
 		writeFileSync(destPath, buildCopiedFileHeader(filename) + source);
@@ -80,10 +89,13 @@ export async function runCopy(rawArgs, ui) {
 /**
  * Prompts the user for a yes/no answer. Returns the raw input string.
  *
- * @param   {string}  question
- * @returns {Promise<string>}
+ * @param  {string}  question
+ *     The question to show.
+ *
+ * @returns  {Promise<string>}
  */
 function prompt(question) {
+	// A one-off terminal reader for the overwrite question.
 	const rl = createInterface({ input: process.stdin, output: process.stdout });
 
 	return new Promise((resolve) => {

@@ -11,13 +11,15 @@ export { componentMetadata };
  * Resolves a component name to its metadata record. Exits with an error if the
  * name is not found, printing the same listing `list`/`info --help` show.
  *
- * @param   {string}  name
+ * @param  {string}  name
  *     The kebab-case component name to look up.
- * @param   {object}  ui
+ * @param  {object}  ui
  *     A cli-style instance from createCliStyle().
- * @returns {object}
+ *
+ * @returns  {object}
  */
 export function lookupComponent(name, ui) {
+	// The component's metadata, or undefined for an unknown name.
 	const component = componentMetadataByName[name];
 
 	if (!component) {
@@ -42,13 +44,17 @@ export function lookupComponent(name, ui) {
  *
  * @param  {object}  snippet
  *     The example's snippet object, containing props and events.
- * @returns {string[]}
+ *
+ * @returns  {string[]}
  */
 export function buildTemplateAttributes(snippet) {
+	// The attributes in the order they appear on the tag.
 	const attrs = [];
 
 	for (const [key, config] of Object.entries(snippet.props ?? {})) {
+		// Metadata keys are camelCase; template attributes are kebab-case.
 		const name = toKebabCase(key);
+		// How the prop's value is written, and the value itself.
 		const { isInline, isVariable, type, value } = config;
 
 		if (isInline) {
@@ -78,8 +84,10 @@ export function buildTemplateAttributes(snippet) {
  *     A cli-style instance from createCliStyle().
  */
 export function printExamples(component, ui) {
+	// The component's example names and summaries.
 	const items = getExampleItems(component);
 
+	// The examples table and usage line.
 	const lines = [
 		"",
 		style(`Snippet examples for ${component.name}`, "bold", ui.options),
@@ -105,8 +113,10 @@ export function printExamples(component, ui) {
 /**
  * Gets display-ready items from component examples.
  *
- * @param   {object}  component
- * @returns {{ name: string, summary: string }[]}
+ * @param  {object}  component
+ *     Component metadata record.
+ *
+ * @returns  {{ name: string, summary: string }[]}
  */
 function getExampleItems(component) {
 	return component.examples.map((example) => ({
@@ -115,4 +125,5 @@ function getExampleItems(component) {
 	}));
 }
 
+// Private helpers, exported only for unit tests.
 export const _test = { getExampleItems };

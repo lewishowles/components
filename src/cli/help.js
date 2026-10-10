@@ -11,7 +11,9 @@ import { PACKAGE_NAME } from "./utils/constants.js";
  *     options and print to stdout.
  */
 export function printHelp(sections, ui) {
+	// Every command across all help sections.
 	const allCommands = sections.flatMap((section) => section.commands);
+	// The longest command name, so the descriptions line up in one column.
 	const width = Math.max(...allCommands.map((command) => command.name.length));
 
 	ui.print(`\n${style(`Usage: ${PACKAGE_NAME} [command]`, "bold", ui.options)}\n`);

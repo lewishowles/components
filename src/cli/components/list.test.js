@@ -1,9 +1,18 @@
 import { describe, expect, test, vi } from "vite-plus/test";
 import { _test, printAllComponents } from "./list.js";
 
+// The private helper under test.
 const { groupByCategory } = _test;
 
-// Build a fake cli-style instance, capturing every printed line.
+/**
+ * Builds a fake cli-style instance that captures printed output.
+ *
+ * @param  {object}  options
+ *     Overrides for the fake terminal options.
+ *
+ * @returns  {object}
+ *     The fake UI with a print spy.
+ */
 function createUi(options = {}) {
 	return {
 		options: { colour: false, unicode: true, width: 80, ...options },

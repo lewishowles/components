@@ -1,23 +1,28 @@
-/** Prefix and suffix values that name an icon component, rendered as that component instead of text. */
+// A prefix or suffix value matching this names an icon component, which is
+// rendered instead of text.
 const iconPattern = /^icon-[a-z][a-z0-9-]*$/;
-/** Object keys that can be written without quotes in the generated fields object. */
+// Keys that can be written without quotes in the generated fields object.
 const identifierPattern = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/;
 
 /**
  * Generates pasteable Vue source from the records returned by parseForm.
- * Throws when the records contain no fields or the output mode is unknown.
  *
  * @param  {object[]}  records
  *     Ordered fields and sections returned by parseForm.
  * @param  {object}  options
  *     Generation settings. outputMode is full (the default) for a complete
  *     component with a form-wrapper, or fields for a template with the card
- *     layout and form-field markup followed by a script with only the fields object.
- *     Fields mode has no form-wrapper or submit handling.
- * @returns {string}
+ *     layout and form-field markup followed by a script with only the fields
+ *     object. Fields mode has no form-wrapper or submit handling.
+ *
+ * @throws  {Error}
+ *     When records contain no fields or the output mode is unknown.
+ *
+ * @returns  {string}
  *     Pasteable Vue source.
  */
 function generateForm(records, options = {}) {
+	// Read the requested output mode, defaulting to a complete form.
 	const { outputMode = "full" } = options;
 
 	if (!Array.isArray(records) || !records.some((record) => record.kind === "field")) {
@@ -28,11 +33,16 @@ function generateForm(records, options = {}) {
 		throw new Error(`Unknown output mode: ${outputMode}`);
 	}
 
+	// Full output wraps the fields in a form-wrapper with submit handling.
 	const isFull = outputMode === "full";
+	// Each field's non-default settings, keyed by field name.
 	const fields = {};
+	// Sections in the order they appear in the form list.
 	const sections = [];
+	// Fields before the first section heading, rendered outside any section.
 	const leadingFields = [];
 
+	// The section that new fields join, or null before the first heading.
 	let currentSection = null;
 
 	for (const record of records) {
@@ -43,6 +53,7 @@ function generateForm(records, options = {}) {
 			continue;
 		}
 
+		// The field's non-default settings.
 		const settings = {};
 
 		if (record.options) {
@@ -68,7 +79,9 @@ function generateForm(records, options = {}) {
 		}
 	}
 
+	// The fields object as JavaScript source.
 	const fieldLiteral = formatLiteral(fields);
+	// The lines of the generated script block.
 	const scriptLines = ["<script setup>"];
 
 	if (isFull) {
@@ -88,8 +101,11 @@ function generateForm(records, options = {}) {
 
 	scriptLines.push("</script>");
 
+	// The complete script block.
 	const script = scriptLines.join("\n");
+	// The card sits one level deeper when a form-wrapper surrounds it.
 	const cardDepth = isFull ? 2 : 1;
+	// Leading fields and sections inside the card, in order.
 	const bodyParts = [];
 
 	if (leadingFields.length) {
@@ -98,7 +114,9 @@ function generateForm(records, options = {}) {
 
 	bodyParts.push(...sections.map((section) => renderSection(section, cardDepth + 1)));
 
+	// The card contents, with a blank line between each part.
 	const body = bodyParts.join("\n\n");
+	// The lines of the generated template block.
 	const templateLines = ["<template>"];
 
 	if (isFull) {
@@ -134,7 +152,8 @@ function generateForm(records, options = {}) {
  *     A field setting, array or nested object.
  * @param  {number}  depth
  *     The current indentation depth.
- * @returns {string}
+ *
+ * @returns  {string}
  *     The JavaScript source for the value.
  */
 function formatLiteral(value, depth = 0) {
@@ -143,12 +162,14 @@ function formatLiteral(value, depth = 0) {
 	}
 
 	if (value !== null && typeof value === "object" && !(value instanceof RegExp)) {
+		// The object's properties; an empty object is written as {}.
 		const entries = Object.entries(value);
 
 		if (entries.length === 0) {
 			return "{}";
 		}
 
+		// One indented line per property.
 		const properties = entries.map(([key, entry]) => {
 			return `${"\t".repeat(depth + 1)}${formatKey(key)}: ${formatLiteral(entry, depth + 1)},`;
 		});
@@ -164,7 +185,8 @@ function formatLiteral(value, depth = 0) {
  *
  * @param  {unknown}  value
  *     A value inside a generated array.
- * @returns {string}
+ *
+ * @returns  {string}
  *     The JavaScript source for the value.
  */
 function formatInlineLiteral(value) {
@@ -177,6 +199,7 @@ function formatInlineLiteral(value) {
 	}
 
 	if (value !== null && typeof value === "object") {
+		// Each property as key: value, for a one-line object.
 		const properties = Object.entries(value).map(
 			([key, entry]) => `${formatKey(key)}: ${formatInlineLiteral(entry)}`,
 		);
@@ -184,7 +207,7 @@ function formatInlineLiteral(value) {
 		return properties.length ? `{ ${properties.join(", ")} }` : "{}";
 	}
 
-	// Escaping < stops a value containing </script> from ending the script block early.
+	// Escape < so a value containing </script> cannot end the script block.
 	return JSON.stringify(value).replaceAll("<", "\\u003c");
 }
 
@@ -193,7 +216,8 @@ function formatInlineLiteral(value) {
  *
  * @param  {string}  key
  *     A key in the generated fields object.
- * @returns {string}
+ *
+ * @returns  {string}
  *     The key as JavaScript source.
  */
 function formatKey(key) {
@@ -207,10 +231,12 @@ function formatKey(key) {
  *     The fields before the first section.
  * @param  {number}  depth
  *     The number of tabs before the element.
- * @returns {string}
+ *
+ * @returns  {string}
  *     The Vue template fragment.
  */
 function renderLeadingFields(fields, depth) {
+	// The tabs before each field element.
 	const indent = "\t".repeat(depth);
 
 	return [
@@ -227,12 +253,15 @@ function renderLeadingFields(fields, depth) {
  *     A parsed section with its fields.
  * @param  {number}  depth
  *     The number of tabs before the element.
- * @returns {string}
+ *
+ * @returns  {string}
  *     The Vue template fragment.
  */
 function renderSection(section, depth) {
+	// The tabs before the section element.
 	const indent = "\t".repeat(depth);
 
+	// The section markup, one entry per line.
 	const lines = [
 		`${indent}<content-card-section class="p-8">`,
 		`${indent}\t<form-fieldset>`,
@@ -264,11 +293,14 @@ function renderSection(section, depth) {
  *     A parsed field record.
  * @param  {number}  depth
  *     The number of tabs before the field.
- * @returns {string}
+ *
+ * @returns  {string}
  *     The Vue template fragment.
  */
 function renderField(field, depth) {
+	// The tabs before the form-field element.
 	const indent = "\t".repeat(depth);
+	// Every field has a type and name; optional attributes are added below.
 	const attributes = [`type="${escapeHtml(field.type)}"`, `name="${escapeHtml(field.name)}"`];
 
 	if (field.placeholder) {
@@ -279,6 +311,7 @@ function renderField(field, depth) {
 		attributes.push(`id="${escapeHtml(field.id)}"`);
 	}
 
+	// The form-field element, with slot templates added below.
 	const lines = [
 		`${indent}<form-field ${attributes.join(" ")}>`,
 		`${indent}\t${escapeHtml(field.label)}`,
@@ -289,8 +322,10 @@ function renderField(field, depth) {
 			continue;
 		}
 
+		// The text the form list gave for this slot.
 		const content = field[slot];
 
+		// An icon name renders as that icon; anything else is text.
 		const slotContent =
 			(slot === "prefix" || slot === "suffix") && iconPattern.test(content)
 				? `<${content} />`
@@ -315,7 +350,8 @@ function renderField(field, depth) {
  *
  * @param  {string}  value
  *     The text to insert.
- * @returns {string}
+ *
+ * @returns  {string}
  *     Safe HTML text or an attribute value.
  */
 function escapeHtml(value) {

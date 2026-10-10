@@ -1,7 +1,12 @@
 import { describe, expect, test, vi } from "vite-plus/test";
 import { runDiff } from "./diff.js";
 
-// Build a fake cli-style instance, capturing every printed line.
+/**
+ * Builds a fake cli-style instance that captures printed output.
+ *
+ * @returns  {object}
+ *     The fake UI with a print spy.
+ */
 function createUi() {
 	return {
 		options: { colour: false, unicode: true, width: 80 },

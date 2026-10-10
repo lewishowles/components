@@ -3,9 +3,10 @@ import { getHelpSection, parseFormArguments, printFormHelp, runForm } from "./fo
 import { ruleNames, types } from "./form-parser.js";
 
 /**
- * Creates a stand-in for the cli-style instance that records everything printed, with colour off so output can be matched as plain text.
+ * Creates a stand-in for the cli-style instance that records everything
+ * printed, with colour off so output can be matched as plain text.
  *
- * @returns {object}
+ * @returns  {object}
  */
 function createUi() {
 	return {

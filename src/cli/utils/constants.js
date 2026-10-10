@@ -13,6 +13,7 @@ export const CSS_DIR = join(__dirname, "../../../dist/css");
 // Default destination directory, relative to the user's project root.
 export const DEFAULT_DEST = "src/assets/css";
 
-// Package name and version from the manifest.
+// The package name from the manifest.
 export const PACKAGE_NAME = PKG.name;
+// The package version from the manifest.
 export const VERSION = PKG.version;

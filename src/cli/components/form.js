@@ -7,7 +7,7 @@ import { parseForm, ruleNames, types } from "./form-parser.js";
 /**
  * Describes the form command for the root help list.
  *
- * @returns {object}
+ * @returns  {object}
  *     The command name and one-line description, in the Components group.
  */
 export function getHelpSection() {
@@ -23,11 +23,15 @@ export function getHelpSection() {
  *
  * @param  {string[]}  argv
  *     Arguments following the form command.
- * @returns {{ fields: boolean, help: boolean, file: string | null }}
+ *
+ * @returns  {{ fields: boolean, help: boolean, file: string | null }}
  */
 export function parseFormArguments(argv) {
+	// Set by --fields, for the fields object without a form-wrapper.
 	let fields = false;
+	// Set by --help.
 	let help = false;
+	// The form list file, or null to read piped input.
 	let file = null;
 
 	for (const argument of argv) {
@@ -62,10 +66,11 @@ export function parseFormArguments(argv) {
 export function printFormHelp(ui) {
 	// Each type symbol shown beside the form-field type it produces.
 	const typeSymbols = Object.entries(types).map(([symbol, name]) => `/${symbol} ${name}`);
-	// The parser knows custom only to reject it, so the cheat sheet leaves it out.
+	// The parser knows custom only to reject it, so the help leaves it out.
 	const ruleMarkers = [...ruleNames].filter((name) => name !== "custom").map((name) => `!${name}`);
 	// Where each list breaks, so it fills two lines of about the same length.
 	const typeMidpoint = Math.ceil(typeSymbols.length / 2);
+	// The same break point for the rule list.
 	const ruleMidpoint = Math.ceil(ruleMarkers.length / 2);
 
 	ui.print(
@@ -103,7 +108,8 @@ export function printFormHelp(ui) {
 
 /**
  * Prints Vue source generated from a field list in a file or piped input, or
- * the cheat sheet when --help is given. Errors print as a styled block to stderr.
+ * the cheat sheet when --help is given. Errors print as a styled block to
+ * stderr.
  *
  * @param  {string[]}  rawArguments
  *     Arguments following the form command.
@@ -111,12 +117,15 @@ export function printFormHelp(ui) {
  *     A cli-style instance from createCliStyle().
  * @param  {object}  input
  *     The file reader, input stream, and stderr writer, replaceable in tests.
- * @returns {number}
+ *
+ * @returns  {number}
  *     The exit code: 0 on success, or 1 when there is no input, the input
  *     cannot be read, or a line is invalid.
  */
 export function runForm(rawArguments, ui, input = {}) {
+	// Tests can replace the file reader, input stream and error output.
 	const { readFile = readFileSync, stdin = process.stdin, writeError = console.error } = input;
+	// The output mode, help flag and input file from the arguments.
 	const { fields, file, help } = parseFormArguments(rawArguments);
 
 	if (help) {
@@ -133,11 +142,13 @@ export function runForm(rawArguments, ui, input = {}) {
 		return 1;
 	}
 
+	// The form list text, from the file or piped input.
 	let source;
 
 	try {
 		source = readFile(file ?? 0, "utf8");
 	} catch (error) {
+		// The input that could not be read, for the error message.
 		const label = file === null ? "piped input" : `file ${JSON.stringify(file)}`;
 
 		printFormError(`Could not read ${label}: ${error.message}`, ui, writeError);
@@ -146,7 +157,9 @@ export function runForm(rawArguments, ui, input = {}) {
 	}
 
 	try {
+		// Fields only with --fields, otherwise a full form.
 		const outputMode = fields ? "fields" : "full";
+		// The generated Vue source.
 		const output = generateForm(parseForm(source), { outputMode });
 
 		ui.print(output);

@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 import { formWrapperMetadata } from "../../components/form/form-wrapper/form-wrapper.metadata.js";
 import { _test, generateSnippet, parseSnippetArguments } from "./snippet.js";
 
+// The private helpers under test.
 const { normaliseSourceSnippet, resolveSnippetExample } = _test;
 
 describe("parseSnippetArguments", () => {

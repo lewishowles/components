@@ -15,8 +15,8 @@ import {
 } from "./index.js";
 
 /**
- * Compares one or more local stylesheet copies against the installed
- * versions. Exits with a non-zero code if any differ.
+ * Compares one or more local stylesheet copies against the installed versions.
+ * Exits with a non-zero code if any differ.
  *
  * @param  {string[]}  rawArguments
  *     Arguments following the `diff` subcommand.
@@ -24,8 +24,11 @@ import {
  *     A cli-style instance from createCliStyle().
  */
 export function runDiff(rawArguments, ui) {
+	// The sheet names and flags from the arguments.
 	const { flags, names: argumentNames } = parseSheetArguments(rawArguments);
+	// Every stylesheet the package publishes.
 	const sheets = getSheets();
+	// --all compares every sheet; otherwise only the named ones.
 	const names = flags.all ? sheets : argumentNames;
 
 	if (flags.help) {
@@ -44,14 +47,18 @@ export function runDiff(rawArguments, ui) {
 
 	validateSheetNames(names, sheets, ui);
 
+	// The --dest folder, relative to where the command is run.
 	const destinationDirectory = join(process.cwd(), flags.dest);
 
 	// Track whether any sheets differ so the exit code reflects the result.
 	let areAllClean = true;
 
 	for (const name of names) {
+		// The sheet's CSS file name.
 		const filename = `${name}.css`;
+		// The user's local copy of the sheet.
 		const destinationPath = join(destinationDirectory, filename);
+		// The published stylesheet in this package.
 		const sourcePath = join(CSS_DIR, filename);
 
 		if (!existsSync(destinationPath)) {
@@ -65,7 +72,9 @@ export function runDiff(rawArguments, ui) {
 			continue;
 		}
 
+		// The published stylesheet's content.
 		const installed = readFileSync(sourcePath, "utf8");
+		// The local copy without its copy note, so only real edits differ.
 		const local = stripCopiedFileHeader(readFileSync(destinationPath, "utf8"));
 
 		if (installed === local) {
@@ -78,15 +87,19 @@ export function runDiff(rawArguments, ui) {
 
 		areAllClean = false;
 
+		// A temporary folder for the two files the diff command compares.
 		const temporaryDirectory = mkdtempSync(join(tmpdir(), "components-diff-"));
 
 		try {
+			// The published version's temporary file.
 			const installedFile = join(temporaryDirectory, "installed.css");
+			// The local version's temporary file.
 			const localFile = join(temporaryDirectory, "local.css");
 
 			writeFileSync(installedFile, installed);
 			writeFileSync(localFile, local);
 
+			// The system diff command's output for the two files.
 			const result = spawnSync(
 				"diff",
 				[

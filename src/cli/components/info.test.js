@@ -2,9 +2,18 @@ import { describe, expect, test, vi } from "vite-plus/test";
 import { dataTableMetadata } from "../../components/content/data-table/data-table.metadata.js";
 import { _test, printInfo } from "./info.js";
 
+// The private helpers under test.
 const { formatProp, formatSlot, parseInfoArguments, pushSection } = _test;
 
-// Build a fake cli-style instance, capturing every printed line.
+/**
+ * Builds a fake cli-style instance that captures printed output.
+ *
+ * @param  {object}  options
+ *     Overrides for the fake terminal options.
+ *
+ * @returns  {object}
+ *     The fake UI with a print spy.
+ */
 function createUi(options = {}) {
 	return {
 		options: { colour: false, unicode: true, width: 80, ...options },

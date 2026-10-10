@@ -3,6 +3,12 @@ import { PACKAGE_NAME } from "../utils/constants.js";
 import { componentMetadata, lookupComponent } from "./index.js";
 import { printAllComponents } from "./list.js";
 
+/**
+ * Describes the info command for the root help list.
+ *
+ * @returns  {object}
+ *     The command name and one-line description, in the Components group.
+ */
 export function getHelpSection() {
 	return {
 		commands: [
@@ -17,11 +23,14 @@ export function getHelpSection() {
  *
  * @param  {string[]}  argv
  *     Arguments following the `info` subcommand.
- * @returns {{ flags: { help: boolean }, name: string | null }}
+ *
+ * @returns  {{ flags: { help: boolean }, name: string | null }}
  */
 export function parseInfoArguments(argv) {
+	// Set by --help.
 	const flags = { help: false };
 
+	// The component to describe, or null when none is given.
 	let name = null;
 
 	for (const argument of argv) {
@@ -52,6 +61,7 @@ export function parseInfoArguments(argv) {
  *     A cli-style instance from createCliStyle().
  */
 export function runInfo(argv, ui) {
+	// The component name and --help flag from the arguments.
 	const { flags, name } = parseInfoArguments(argv);
 
 	if (flags.help || name === null) {
@@ -72,6 +82,7 @@ export function runInfo(argv, ui) {
  *     A cli-style instance from createCliStyle().
  */
 export function printInfo(component, ui) {
+	// The printed reference, built up one section at a time.
 	const lines = [
 		"",
 		`${style(component.name, "bold", ui.options)}  ${foreground(component.category, "muted", ui.options)}`,
@@ -141,15 +152,15 @@ const propColumns = [
 /**
  * Appends a labelled table section to the output when rows are present.
  *
- * @param  {string[]}   lines
+ * @param  {string[]}  lines
  *     The lines accumulator to push onto.
- * @param  {string}     label
+ * @param  {string}  label
  *     The section heading.
- * @param  {object[]}   rows
+ * @param  {object[]}  rows
  *     Table rows, matching the shape of `columns`.
- * @param  {object}     ui
+ * @param  {object}  ui
  *     A cli-style instance from createCliStyle().
- * @param  {object[]}   [columns]
+ * @param  {object[]}  [columns]
  *     Table columns; defaults to a `{ name, description }` shape.
  */
 function pushSection(lines, label, rows, ui, columns = defaultColumns) {
@@ -161,14 +172,16 @@ function pushSection(lines, label, rows, ui, columns = defaultColumns) {
 }
 
 /**
- * Renders a default value as a trailing chip, so it reads as a distinct
- * badge after the description rather than competing with it for the same
- * column, and without needing a dedicated Default column.
+ * Renders a default value as a trailing chip, so it reads as a distinct badge
+ * after the description rather than competing with it for the same column, and
+ * without needing a dedicated Default column.
  *
- * @param   {unknown}  defaultValue
- * @param   {object}   ui
+ * @param  {unknown}  defaultValue
+ *     The prop or slot default, if it has one.
+ * @param  {object}  ui
  *     A cli-style instance from createCliStyle().
- * @returns {string}
+ *
+ * @returns  {string}
  */
 function formatDefault(defaultValue, ui) {
 	if (defaultValue === null || defaultValue === undefined) {
@@ -179,13 +192,15 @@ function formatDefault(defaultValue, ui) {
 }
 
 /**
- * Converts a prop metadata record into a display row. The description
- * carries a trailing default chip; type gets its own column.
+ * Converts a prop metadata record into a display row. The description carries a
+ * trailing default chip; type gets its own column.
  *
- * @param   {object}  prop
- * @param   {object}  ui
+ * @param  {object}  prop
+ *     A prop metadata record.
+ * @param  {object}  ui
  *     A cli-style instance from createCliStyle().
- * @returns {{ description: string, name: string, type: string }}
+ *
+ * @returns  {{ description: string, name: string, type: string }}
  */
 function formatProp(prop, ui) {
 	return {
@@ -196,13 +211,15 @@ function formatProp(prop, ui) {
 }
 
 /**
- * Converts a slot metadata record into a display row. The description
- * carries a trailing default chip when one is defined.
+ * Converts a slot metadata record into a display row. The description carries a
+ * trailing default chip when one is defined.
  *
- * @param   {object}  slot
- * @param   {object}  ui
+ * @param  {object}  slot
+ *     A slot metadata record.
+ * @param  {object}  ui
  *     A cli-style instance from createCliStyle().
- * @returns {{ description: string, name: string }}
+ *
+ * @returns  {{ description: string, name: string }}
  */
 function formatSlot(slot, ui) {
 	return {
@@ -211,4 +228,5 @@ function formatSlot(slot, ui) {
 	};
 }
 
+// Private helpers, exported only for unit tests.
 export const _test = { formatDefault, formatProp, formatSlot, parseInfoArguments, pushSection };
