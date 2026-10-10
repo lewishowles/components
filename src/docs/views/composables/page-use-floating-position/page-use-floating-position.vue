@@ -160,6 +160,11 @@
 </template>
 
 <script setup>
+/**
+ * Shows how to position floating content near an anchor.
+ */
+
+// The example showing anchored floating content.
 const floatingPositionExample = `<template>
 	<button ref="triggerElement" type="button" @click="togglePanel">Toggle panel</button>
 

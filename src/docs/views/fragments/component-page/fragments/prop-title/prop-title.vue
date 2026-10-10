@@ -31,6 +31,9 @@
 </template>
 
 <script setup>
+/**
+ * Shows the name and status of a documented prop.
+ */
 import { computed, useSlots } from "vue";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 
@@ -46,6 +49,7 @@ defineProps({
 	},
 });
 
+// The slots supplied to this documentation fragment.
 const slots = useSlots();
 // Whether a "type" slot has been provided.
 const haveType = computed(() => isNonEmptySlot(slots.type));

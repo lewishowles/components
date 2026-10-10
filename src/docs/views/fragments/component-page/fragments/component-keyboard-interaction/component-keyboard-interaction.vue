@@ -7,5 +7,8 @@
 </template>
 
 <script setup>
+/**
+ * Describes keyboard behaviour for a component.
+ */
 import ComponentTab from "@/docs/views/fragments/component-page/fragments/component-tab/component-tab.vue";
 </script>

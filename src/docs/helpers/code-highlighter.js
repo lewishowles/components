@@ -18,7 +18,8 @@ let highlighterPromise;
 /**
  * Lazily load and memoise the MicroLighter module.
  *
- * @returns {Promise<typeof import("microlighter")>}
+ * @returns  {Promise<typeof import("microlighter")>}
+ *     The MicroLighter module, shared across code blocks.
  */
 function getHighlighter() {
 	if (!highlighterPromise) {
@@ -33,13 +34,16 @@ function getHighlighter() {
  *
  * @param  {string|null}  code
  *     The code sample to normalise.
- * @returns {string}
+ *
+ * @returns  {string}
+ *     The code without surrounding blank lines or common indentation.
  */
 export function normaliseCodeText(code) {
 	if (!isNonEmptyString(code)) {
 		return "";
 	}
 
+	// The code lines after line endings are normalised.
 	const lines = code.replace(/\r\n/g, "\n").split("\n");
 
 	while (lines[0]?.trim() === "") {
@@ -50,6 +54,7 @@ export function normaliseCodeText(code) {
 		lines.pop();
 	}
 
+	// The smallest indent shared by non-empty code lines.
 	const indentation = lines
 		.filter((line) => line.trim() !== "")
 		.map((line) => line.match(/^\s*/)[0].length)
@@ -69,9 +74,12 @@ export function normaliseCodeText(code) {
  *     The code sample to render.
  * @param  {string|null}  language
  *     The requested language.
- * @returns {string}
+ *
+ * @returns  {string}
+ *     The escaped HTML for the plain code block.
  */
 export function renderFallbackHtml(code, language) {
+	// The language used for the plain code block.
 	const resolvedLanguage = resolveLanguage(code, language);
 
 	return renderPlainCodeHtml(code, resolvedLanguage);
@@ -82,13 +90,13 @@ export function renderFallbackHtml(code, language) {
  *
  * @param  {HTMLElement|null}  codeContainer
  *     The rendered code block container.
- * @returns {void}
  */
 export function queueCodeHighlight(codeContainer) {
 	if (typeof CSS === "undefined" || !CSS.highlights || !codeContainer) {
 		return;
 	}
 
+	// The docs content region used for the next highlight scan.
 	const contentRoot = codeContainer.closest("main") ?? codeContainer.ownerDocument;
 
 	clearTimeout(highlightTimer);
@@ -110,7 +118,6 @@ export function queueCodeHighlight(codeContainer) {
  *
  * @param  {ParentNode}  contentRoot
  *     The docs content region containing code blocks.
- * @returns {void}
  */
 function startHighlight(contentRoot) {
 	highlightPromise = highlightCodeBlocks(contentRoot);
@@ -120,8 +127,6 @@ function startHighlight(contentRoot) {
 
 /**
  * Run one queued scan after the active scan completes.
- *
- * @returns {void}
  */
 function runQueuedHighlight() {
 	highlightPromise = undefined;
@@ -132,6 +137,7 @@ function runQueuedHighlight() {
 
 	highlightQueued = false;
 
+	// The docs content region used for the next highlight scan.
 	const contentRoot = queuedContentRoot;
 
 	queuedContentRoot = undefined;
@@ -144,7 +150,9 @@ function runQueuedHighlight() {
  *
  * @param  {ParentNode}  contentRoot
  *     The docs content region containing code blocks.
- * @returns {Promise<void>}
+ *
+ * @returns  {Promise<void>}
+ *     A promise that settles when highlighting finishes.
  */
 async function highlightCodeBlocks(contentRoot) {
 	if (typeof CSS === "undefined" || !CSS.highlights || !contentRoot.querySelector(syntaxSelector)) {
@@ -152,11 +160,12 @@ async function highlightCodeBlocks(contentRoot) {
 	}
 
 	try {
+		// The highlight function, loaded only when a code block needs it.
 		const { highlightAll } = await getHighlighter();
 
 		await highlightAll({ root: contentRoot, selector: syntaxSelector });
 	} catch {
-		// Escaped code remains readable when syntax enhancement cannot load.
+		// Escaped code remains readable if highlighting fails.
 	}
 }
 
@@ -167,13 +176,16 @@ async function highlightCodeBlocks(contentRoot) {
  *     The code sample to inspect.
  * @param  {string|null}  language
  *     The explicitly provided language.
- * @returns {string}
+ *
+ * @returns  {string}
+ *     The detected language name.
  */
 function resolveLanguage(code, language) {
 	if (isNonEmptyString(language)) {
 		return normaliseLanguage(language);
 	}
 
+	// The code without surrounding whitespace for language detection.
 	const trimmedCode = code.trim();
 
 	if (trimmedCode.startsWith("<")) {
@@ -192,9 +204,12 @@ function resolveLanguage(code, language) {
  *
  * @param  {string}  language
  *     The provided code language.
- * @returns {string}
+ *
+ * @returns  {string}
+ *     The language name recognised by MicroLighter.
  */
 function normaliseLanguage(language) {
+	// The lowercase language name used to match aliases.
 	const normalisedLanguage = language.toLowerCase();
 
 	if (["sh", "shell"].includes(normalisedLanguage)) {
@@ -219,7 +234,9 @@ function normaliseLanguage(language) {
  *     The code sample to render.
  * @param  {string}  language
  *     The resolved language.
- * @returns {string}
+ *
+ * @returns  {string}
+ *     The HTML containing the escaped code.
  */
 function renderPlainCodeHtml(code, language) {
 	return `<pre tabindex="0"><code class="language-${language}">${escapeHtml(code)}</code></pre>`;
@@ -230,7 +247,9 @@ function renderPlainCodeHtml(code, language) {
  *
  * @param  {string}  code
  *     The code sample to escape.
- * @returns {string}
+ *
+ * @returns  {string}
+ *     The code with HTML special characters escaped.
  */
 function escapeHtml(code) {
 	return code

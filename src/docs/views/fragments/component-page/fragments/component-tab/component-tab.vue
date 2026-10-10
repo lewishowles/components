@@ -23,6 +23,9 @@
 </template>
 
 <script setup>
+/**
+ * Arranges the sections shown in a component reference tab.
+ */
 import { arrayLength, isNonEmptyArray } from "@lewishowles/helpers/array";
 import { computed, provide, ref } from "vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
@@ -43,11 +46,11 @@ provide("component-tab", {
  * Register a section, which can then be used in the table of contents.
  *
  * @param  {object}  options
- *     Additional options
+ *     The section details to register.
  * @param  {string}  options.id
- *     The ID of the section
+ *     The ID of the section.
  * @param  {string}  options.title
- *     The title of the section
+ *     The title of the section.
  */
 function registerSection({ id, title }) {
 	if (!isNonEmptyString(id) || !isNonEmptyString(title)) {

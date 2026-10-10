@@ -13,21 +13,29 @@ const menuItems = ref([]);
  * if a menu item is removed from the template, or not included based on some
  * check, it won't register itself, and won't appear anywhere else the menu is
  * accessed.
+ *
+ * @returns  {object}
+ *     The shared menu items and functions to register or reset them.
  */
 export default function useMenu() {
 	/**
 	 * Register a menu item, and the section it belongs to.
 	 *
+	 * @param  {object}  options
+	 *     The menu item's section, label, and destination.
 	 * @param  {string}  options.section
 	 *     The section this menu item belongs to, representing the main menu.
 	 * @param  {string}  options.label
 	 *     The label for this menu item.
-	 * @param  {string}  options.href
-	 *     The href for the link, used in a `router-link`'s `to` property.
+	 * @param  {string|object}  options.to
+	 *     The destination used in a `router-link`'s `to` property.
 	 */
 	function registerMenuItem({ section, label, to }) {
+		// The section name after resolving a possible ref.
 		const internalSection = unref(section);
+		// The label after resolving a possible ref.
 		const internalLabel = unref(label);
+		// The link destination after resolving a possible ref.
 		const internalTo = unref(to);
 
 		// If we can't determine a key piece of information for a menu item, we

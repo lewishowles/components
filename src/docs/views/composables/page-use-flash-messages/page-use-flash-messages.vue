@@ -102,6 +102,11 @@
 </template>
 
 <script setup>
+/**
+ * Shows how to display messages through the shared composable.
+ */
+
+// The example showing flash messages in a component.
 const flashMessagesExample = `<template>
 	<button type="button" @click="saveProfile">Save profile</button>
 	<flash-messages v-bind="{ namespace }" />

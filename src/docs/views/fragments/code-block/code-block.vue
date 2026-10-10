@@ -19,6 +19,9 @@
 </template>
 
 <script setup>
+/**
+ * Displays copyable code samples with optional syntax highlighting.
+ */
 import { computed, nextTick, ref, useSlots, watch } from "vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { getSlotText } from "@lewishowles/helpers/vue";
@@ -28,6 +31,7 @@ import {
 	renderFallbackHtml,
 } from "@/docs/helpers/code-highlighter.js";
 
+// The code sample, its file name, and its language.
 const props = defineProps({
 	/**
 	 * An alternative way of providing code to display. Content in the `default`
@@ -53,6 +57,7 @@ const props = defineProps({
 	},
 });
 
+// The slots supplied to this documentation fragment.
 const slots = useSlots();
 // The container MicroLighter scans after Vue has rendered the escaped code.
 const codeContainer = ref(null);

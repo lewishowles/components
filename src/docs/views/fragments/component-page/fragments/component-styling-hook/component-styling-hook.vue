@@ -9,6 +9,9 @@
 </template>
 
 <script setup>
+/**
+ * Describes one stable component styling attribute.
+ */
 import ComponentTabSection from "@/docs/views/fragments/component-page/fragments/component-tab-section/component-tab-section.vue";
 
 defineProps({

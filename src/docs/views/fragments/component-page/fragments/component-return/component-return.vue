@@ -13,5 +13,8 @@
 </template>
 
 <script setup>
+/**
+ * Describes one value returned by a method.
+ */
 import ComponentTabSection from "@/docs/views/fragments/component-page/fragments/component-tab-section/component-tab-section.vue";
 </script>

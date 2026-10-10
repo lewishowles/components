@@ -430,8 +430,12 @@
 </template>
 
 <script setup>
+/**
+ * Explains the stylesheets and tokens used to theme components.
+ */
 import useTitle from "@/docs/composables/use-title/use-title";
 
+// The page title setter shared by the docs app.
 const { setTitle } = useTitle();
 
 setTitle("Theming");

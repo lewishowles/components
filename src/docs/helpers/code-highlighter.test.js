@@ -1,6 +1,7 @@
 import { describe, expect, test, vi } from "vite-plus/test";
 import { normaliseCodeText, queueCodeHighlight, renderFallbackHtml } from "./code-highlighter";
 
+// The highlight spy, created early so the module mock can return it.
 const mockHighlightAll = vi.hoisted(() => vi.fn());
 
 vi.mock("microlighter", () => ({ highlightAll: mockHighlightAll }));

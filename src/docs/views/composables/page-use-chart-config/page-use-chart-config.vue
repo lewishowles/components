@@ -81,6 +81,11 @@
 </template>
 
 <script setup>
+/**
+ * Explains how chart configuration is shared with chart components.
+ */
+
+// The example sharing chart configuration with child charts.
 const chartConfigExample = `import { useChartConfig } from "@lewishowles/components/composables";
 
 const segments = [

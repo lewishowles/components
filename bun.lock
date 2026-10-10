@@ -19,7 +19,7 @@
       "devDependencies": {
         "@arethetypeswrong/cli": "^0.18.5",
         "@eslint/js": "^10.0.1",
-        "@lewishowles/lint-config": "^0.8.0",
+        "@lewishowles/lint-config": "^0.9.1",
         "@lewishowles/pkg-checks": "^0.2.4",
         "@lewishowles/testing": "^1.2.1",
         "@playwright/experimental-ct-vue": "^1.62.1",
@@ -174,7 +174,7 @@
 
     "@lewishowles/helpers": ["@lewishowles/helpers@1.7.1", "", { "dependencies": { "dayjs": "^1.11.21", "temporal-polyfill": "^1.0.1" }, "peerDependencies": { "vue": "^3.5.39" }, "optionalPeers": ["vue"] }, "sha512-qo1c3EhG0qiNwRdsW+10iGXEy4BtzuhpCbFqJQLtHpKP+hctOPcUXLbD6CdMkUj8eo+7HyE9PZqGXfwbEcyXnQ=="],
 
-    "@lewishowles/lint-config": ["@lewishowles/lint-config@0.8.0", "", { "peerDependencies": { "@stylistic/eslint-plugin": "*", "vite-plus": "^1.0.0" } }, "sha512-RYgGYyxnUYJlsvk1Cw9S5qfvzyQLW+ymKz0N7vJzNKDYrDt5HzkwSHFnpenwD57ohF4NwfGOgB3cXJ3emoYgwA=="],
+    "@lewishowles/lint-config": ["@lewishowles/lint-config@0.9.1", "", { "peerDependencies": { "@stylistic/eslint-plugin": "*", "vite-plus": "^1.0.0" } }, "sha512-d1wHHgWKIY3XEozHDTXTah95+Cx1Ul0OczDuL4+zNcZX7qx13LwSED67pV3w6VrgNZC/wtDLDv3LHSBIBi+c2Q=="],
 
     "@lewishowles/pkg-checks": ["@lewishowles/pkg-checks@0.2.4", "", { "dependencies": { "@lewishowles/cli-style": "0.12.1" }, "bin": { "pkg-checks": "src/cli.js" } }, "sha512-pvDCMLH/ETVQao/OaYEcT7wSWzo71PoGFxJH9csHb4RhdJNRDyM575cvYaifZigyt/nyFs05+MjRdo//kS0HZQ=="],
 

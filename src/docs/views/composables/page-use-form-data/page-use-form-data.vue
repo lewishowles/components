@@ -130,6 +130,11 @@
 </template>
 
 <script setup>
+/**
+ * Explains how to manage and validate form data.
+ */
+
+// The example validating form data in a component.
 const formDataExample = `<template>
 	<form-wrapper v-if="isReady" v-model="formData" @submit="saveProfile">
 		<form-field name="name">Full name</form-field>
@@ -153,6 +158,7 @@ const formData = useFormData(profile, (data) => ({
 }));
 \x3c/script>`;
 
+// The example defining form fields and validation rules.
 const fieldsExample = `const formData = useFormData(profile, {
 	fields: { name: "firstName", email: "emailAddress" },
 	fieldTypes: { age: "nullable-number" },

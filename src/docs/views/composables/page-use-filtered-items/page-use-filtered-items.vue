@@ -68,6 +68,11 @@
 </template>
 
 <script setup>
+/**
+ * Explains how to filter and navigate a list of items.
+ */
+
+// The example showing filtered items and keyboard navigation.
 const filteredItemsExample = `import { useFilteredItems } from "@lewishowles/components/composables";
 
 const users = [

@@ -7,5 +7,8 @@
 </template>
 
 <script setup>
+/**
+ * Lists a component's public props.
+ */
 import ComponentTab from "@/docs/views/fragments/component-page/fragments/component-tab/component-tab.vue";
 </script>

@@ -76,6 +76,11 @@
 </template>
 
 <script setup>
+/**
+ * Shows how to control a modal dialog with the public composable.
+ */
+
+// The example controlling a modal dialog.
 const modalDialogExample = `<template>
 	<button type="button" @click="confirmDeleteUser(user)">Delete user</button>
 	<modal-controller />

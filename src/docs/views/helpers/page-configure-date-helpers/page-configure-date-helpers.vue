@@ -171,6 +171,11 @@
 </template>
 
 <script setup>
+/**
+ * Explains how to configure date helper defaults.
+ */
+
+// The example showing global date helper configuration.
 const configurationExample = `import { configureDateHelpers } from "@lewishowles/helpers/date";
 
 configureDateHelpers({

@@ -7,6 +7,9 @@
 </template>
 
 <script setup>
+/**
+ * Lists the values returned by a method.
+ */
 import ComponentTab from "@/docs/views/fragments/component-page/fragments/component-tab/component-tab.vue";
 
 defineProps({

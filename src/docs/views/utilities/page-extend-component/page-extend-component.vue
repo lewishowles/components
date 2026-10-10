@@ -132,6 +132,11 @@
 </template>
 
 <script setup>
+/**
+ * Shows how to extend a component without replacing its public API.
+ */
+
+// The example showing component auto imports.
 const autoImportExample = `<!-- src/components/form/form-wrapper/form-wrapper.vue -->
 <script setup>
 import { extendComponent } from "@lewishowles/components/utilities";
@@ -151,6 +156,7 @@ const ExtendedComponent = extendComponent(FormWrapper, {
 	</extended-component>
 </template>`;
 
+// The example defining a component extension.
 const definitionExample = `import { extendComponent } from "@lewishowles/components/utilities";
 import { parseApiFieldErrors } from "@/helpers/api";
 
@@ -161,12 +167,14 @@ export default extendComponent(FormWrapper, {
 	props: { fieldErrorsCallback: parseApiFieldErrors },
 });`;
 
+// The example using the extended component.
 const usageExample = `<form-wrapper v-model="form" @submit="save">
 	<form-field name="email">Email</form-field>
 
 	<template #submit-button-label>Create account</template>
 </form-wrapper>`;
 
+// The example importing the extended component directly.
 const manualImportExample = `import FormWrapper from "@/components/form/form-wrapper";
 
 <form-wrapper v-model="form" @submit="save">

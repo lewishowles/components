@@ -197,6 +197,11 @@
 </template>
 
 <script setup>
+/**
+ * Shows how to display notifications from shared state.
+ */
+
+// The example showing shared notifications in a component.
 const notificationsExample = `<template>
 	<button type="button" @click="notifyReportReady">Add notification</button>
 	<notification-handler />

@@ -17,6 +17,9 @@
 </template>
 
 <script setup>
+/**
+ * Renders a linkable heading for a documentation section.
+ */
 defineProps({
 	/**
 	 * The ID of this section, allow it to be linked to.

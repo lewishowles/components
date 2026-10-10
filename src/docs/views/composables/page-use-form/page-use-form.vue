@@ -391,12 +391,18 @@
 </template>
 
 <script setup>
+/**
+ * Explains form state, submission, and unsaved changes.
+ */
+
+// The example installing the unsaved changes guard.
 const unsavedChangesExample = `import { installUnsavedChangesGuard } from "@lewishowles/components/composables";
 
 const router = createRouter({ ... });
 
 installUnsavedChangesGuard(router);`;
 
+// The example handling an asynchronous form submission.
 const asyncExample = `<template>
 	<form-wrapper v-if="isReady" v-bind="form">
 		<form-field name="name">Full name</form-field>
@@ -424,6 +430,7 @@ const { form } = useForm({
 });
 \x3c/script>`;
 
+// The example handling a synchronous form submission.
 const syncExample = `<template>
 	<form-wrapper v-bind="form">
 		<form-field name="name">Full name</form-field>
@@ -446,6 +453,7 @@ const { form } = useForm({
 });
 \x3c/script>`;
 
+// The example mapping form values before submission.
 const mapperExample = `const { form } = useForm({
 	initialData: userDetails,
 	mapper: (data) => ({
@@ -455,6 +463,7 @@ const mapperExample = `const { form } = useForm({
 	onSubmit: (values) => console.log(values),
 });`;
 
+// The example watching form state for changes.
 const watchExample = `import { watch } from "vue";
 
 const { form, formData } = useForm({ ... });

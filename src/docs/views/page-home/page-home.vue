@@ -67,6 +67,9 @@
 </template>
 
 <script setup>
+/**
+ * Introduces the library and organises its documentation sections.
+ */
 import { computed } from "vue";
 import { isNonEmptyArray } from "@lewishowles/helpers/array";
 import useMenu from "@/docs/composables/use-menu/use-menu";
@@ -83,10 +86,12 @@ import IconInteraction from "./fragments/icon/icon-interaction.vue";
 import IconMessaging from "./fragments/icon/icon-messaging.vue";
 import IconNavigation from "./fragments/icon/icon-navigation.vue";
 
+// The page title setter shared by the docs app.
 const { setTitle } = useTitle();
 
 setTitle("");
 
+// The menu entries used to build the home page sections.
 const { menuItems } = useMenu();
 
 // Our section configuration allows the menu to be built dynamically in the
@@ -154,6 +159,7 @@ const internalSections = computed(() => {
 		return [];
 	}
 
+	// The home page sections grouped by menu category.
 	const sections = {};
 
 	menuItems.value.forEach((item) => {

@@ -68,6 +68,9 @@
 </template>
 
 <script setup>
+/**
+ * Renders an interactive component example with copyable code.
+ */
 import { computed, inject, ref, useSlots, watch } from "vue";
 import { deepCopy, isNonEmptyObject, isObject } from "@lewishowles/helpers/object";
 import { getSlotText, isNonEmptySlot } from "@lewishowles/helpers/vue";
@@ -78,6 +81,7 @@ import useTranslationMode from "@/docs/composables/use-translation-mode/use-tran
 
 import SectionTitle from "@/docs/views/fragments/component-page/fragments/section-title/section-title.vue";
 
+// The section ID, the code to copy, and the example's current model value.
 const props = defineProps({
 	/**
 	 * The ID of this section, allow it to be linked to.
@@ -105,6 +109,7 @@ const props = defineProps({
 	},
 });
 
+// Registers this section with the parent tab's navigation.
 const { registerSection } = inject("component-tab");
 
 // Whether a component model value has been provided.
@@ -132,12 +137,13 @@ const haveComponentModel = computed(() => {
 	return false;
 });
 
+// The slots supplied to this documentation fragment.
 const slots = useSlots();
-// Whether a title has been provided
+// Whether a title has been provided.
 const haveTitle = computed(() => isNonEmptySlot(slots.title));
 // The text contained in our title slot.
 const titleText = computed(() => getSlotText(slots.title));
-// Whether an introduction has been provided
+// Whether an introduction has been provided.
 const haveIntroduction = computed(() => isNonEmptySlot(slots.introduction));
 
 // Unique key for persisted playground text-slot values.
@@ -197,6 +203,7 @@ function initialise() {
 			return;
 		}
 
+		// The saved value for this editable text slot.
 		const storedTextValue = storedTextSlots.value[slotKey];
 
 		if (!isNonEmptyString(storedTextValue)) {

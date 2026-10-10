@@ -93,12 +93,17 @@
 </template>
 
 <script setup>
+/**
+ * Explains how to install and configure the component library.
+ */
 import useTitle from "@/docs/composables/use-title/use-title";
 
+// The page title setter shared by the docs app.
 const { setTitle } = useTitle();
 
 setTitle("Getting started");
 
+// The example installing the component library as a Vue plugin.
 const pluginSetupCode = `import { createApp } from "vue";
 import App from "./App.vue";
 import components from "@lewishowles/components";
@@ -108,9 +113,13 @@ const app = createApp(App);
 app.use(components);
 app.mount("#app");`;
 
+// The stylesheet import shown in the setup guide.
 const sourceExample = `@import "@lewishowles/components/styles";`;
+// The script tag name, kept out of the example text so the SFC parser
+// does not read it as this file's closing tag.
 const scriptTag = "script";
 
+// The example importing a component by name.
 const namedImportExample = `<${scriptTag} setup>
 import { UiButton } from "@lewishowles/components";
 </${scriptTag}>
@@ -121,6 +130,7 @@ import { UiButton } from "@lewishowles/components";
 	</ui-button>
 </template>`;
 
+// The example configuring automatic component resolution.
 const resolverConfigExample = `import { componentsResolver } from "@lewishowles/components/resolver";
 import Components from "unplugin-vue-components/vite";
 
@@ -130,11 +140,13 @@ export default defineConfig({
 	],
 });`;
 
+// The example mapping a component to a local replacement.
 const overridesExample = `import UiButton from "./translations/ui-button.vue";
 
 export const overrides = { "ui-button": UiButton };
 `;
 
+// The example registering local component overrides.
 const overrideRegistrationExample = `import { overrides } from "./overrides";
 
 Object.entries(overrides).forEach(([name, component]) => {
@@ -142,6 +154,7 @@ Object.entries(overrides).forEach(([name, component]) => {
 });
 `;
 
+// The example resolving local component overrides.
 const overrideResolverExample = `import { overrides } from "./overrides";
 
 Components({

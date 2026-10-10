@@ -107,17 +107,23 @@
 </template>
 
 <script setup>
+/**
+ * Explains the attributes exposed for component styling.
+ */
 import useTitle from "@/docs/composables/use-title/use-title";
 
+// The page title setter shared by the docs app.
 const { setTitle } = useTitle();
 
 setTitle("Styling hooks");
 
+// The example showing a component root styling attribute.
 const dataComponentExample = `<!-- rendered HTML -->
 <details data-component="floating-details">
 	...
 </details>`;
 
+// The example showing an internal part styling attribute.
 const dataPartExample = `<!-- rendered HTML -->
 <details data-component="accordion-group">
 	<div data-part="panel" data-state="open">
@@ -126,18 +132,21 @@ const dataPartExample = `<!-- rendered HTML -->
 	</div>
 </details>`;
 
+// The example showing an open or closed state attribute.
 const dataStateExample = `<!-- open -->
 <div data-part="panel" data-state="open">...</div>
 
 <!-- closed -->
 <div data-part="panel" data-state="closed">...</div>`;
 
+// The example showing a scoped styling attribute.
 const dataScopedExample = `<!-- checked checkbox -->
 <span data-part="indicator" data-checked>...</span>
 
 <!-- invalid input -->
 <div data-component="form-input" data-invalid>...</div>`;
 
+// The example styling an open accordion panel.
 const cssExample = `/* Style the panel when the accordion is open */
 [data-component="accordion-group"] [data-part="panel"][data-state="open"] {
 	border-color: var(--colour-brand);

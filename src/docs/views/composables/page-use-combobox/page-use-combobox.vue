@@ -194,6 +194,11 @@
 </template>
 
 <script setup>
+/**
+ * Shows how to build a combobox with the public composable.
+ */
+
+// The example connecting combobox state to its controls.
 const comboboxExample = `<template>
 	<input
 		v-model="search"

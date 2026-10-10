@@ -7,6 +7,9 @@
 </template>
 
 <script setup>
+/**
+ * Lists the parameters of a component method.
+ */
 import ComponentTab from "@/docs/views/fragments/component-page/fragments/component-tab/component-tab.vue";
 
 defineProps({

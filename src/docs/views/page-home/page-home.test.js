@@ -4,6 +4,7 @@ import useMenu from "@/docs/composables/use-menu/use-menu";
 
 import PageHome from "./page-home.vue";
 
+// Mounts the home page with the shared test defaults.
 const mount = createMount(PageHome);
 
 describe("page-home", () => {

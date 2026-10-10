@@ -13,6 +13,9 @@
 </template>
 
 <script setup>
+/**
+ * Groups the interactive examples for a component.
+ */
 import ComponentTab from "@/docs/views/fragments/component-page/fragments/component-tab/component-tab.vue";
 
 defineProps({
