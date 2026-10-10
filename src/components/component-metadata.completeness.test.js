@@ -8,7 +8,6 @@ import { componentMetadata } from "./component-metadata.js";
 
 // The repository root, which the checker's include paths are relative to.
 const root = fileURLToPath(new URL("../..", import.meta.url));
-
 // Vue adds these props to every component, so they aren't ours to document.
 const globalPropNames = new Set(["class", "style", "key", "ref", "ref_key", "ref_for"]);
 
@@ -35,7 +34,6 @@ const checker = createCheckerByJson(root, {
 // Map each component name to its .vue file. Fragments and examples aren't real
 // components, so they're left out.
 const componentsDir = fileURLToPath(new URL(".", import.meta.url));
-
 // Public component names paired with their Vue source files.
 const componentFileMap = buildComponentFileMap(componentsDir);
 
@@ -60,7 +58,6 @@ describe("component-metadata completeness", { timeout: 30000 }, () => {
 				.map((prop) => prop.name);
 
 			const metadataPropNames = new Set(component.props?.map((p) => p.name) ?? []);
-
 			const missing = extractedPropNames.filter((name) => !metadataPropNames.has(name));
 
 			expect(
@@ -95,7 +92,6 @@ function normaliseSimpleDefault(raw) {
 	}
 
 	const expression = raw.trim();
-
 	// The true, false, null, and undefined literals stand for themselves.
 	const literalValues = { true: true, false: false, null: null, undefined: undefined };
 
@@ -119,7 +115,6 @@ function normaliseSimpleDefault(raw) {
 	}
 
 	const content = stringLiteral[1] ?? stringLiteral[2] ?? stringLiteral[3];
-
 	// The escape sequences we expect to see in a real default.
 	const escapes = { n: "\n", r: "\r", t: "\t", "\\": "\\", '"': '"', "'": "'", "`": "`" };
 
@@ -229,7 +224,6 @@ describe("component-metadata parts completeness", () => {
 		}
 
 		const source = readFileSync(filePath, "utf8");
-
 		// Search only the template, so <script> selectors don't count.
 		const templateMatch = source.match(/^<template>([\s\S]*)<\/template>/);
 

@@ -20,7 +20,6 @@ describe("form-fieldset", () => {
 	describe("titleClasses", () => {
 		test("applies default title classes when no titleClasses provided", () => {
 			const wrapper = mount({ slots: { title: "Section title" } });
-
 			const heading = wrapper.find("h2");
 
 			expect(heading.classes()).toContain("text-3xl");
@@ -99,7 +98,6 @@ describe("form-fieldset", () => {
 
 		test("uses default spacing when compact is not provided", () => {
 			const wrapper = mount({ slots: { title: "Section title" } });
-
 			const header = wrapper.find(".border-b");
 
 			expect(header.classes()).toContain("mb-6");

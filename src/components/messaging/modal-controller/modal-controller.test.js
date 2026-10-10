@@ -34,7 +34,6 @@ describe("modal-controller", () => {
 		test("should detect an existing modal", () => {
 			const wrapper = mount();
 			const vm = wrapper.vm;
-
 			const { openModal } = useModalDialog();
 
 			expect(vm.currentModal).toBe(null);

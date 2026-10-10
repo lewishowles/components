@@ -997,6 +997,7 @@ describe("form-flow", () => {
 			});
 
 			await flushPromises();
+
 			const input = wrapper.get('[data-screen-id="first"] input');
 
 			await input.setValue("first change");

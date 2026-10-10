@@ -201,7 +201,6 @@ async function expectDecorationsToMatchInputHeight(page) {
 	const inputElement = formInput.locator("input");
 	// The position and size of the input.
 	const inputBounds = await inputElement.boundingBox();
-
 	// The position and size of the prefix.
 	const prefixBounds = await page.getByTestId("form-prefix").boundingBox();
 	// The position and size of the suffix.

@@ -6,7 +6,6 @@ import FlashMessagesFixture from "./flash-messages.fixture.vue";
 
 // Mount the fixture so messages can be sent before flash-messages renders.
 const mountFlashMessages = createMount(FlashMessagesFixture);
-
 // Mount the custom-slot fixture for scoped slot rendering tests.
 const mountFlashMessagesCustomSlot = createMount(FlashMessagesCustomSlotFixture);
 

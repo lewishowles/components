@@ -8,7 +8,6 @@ import { componentMetadata } from "./component-metadata.js";
 
 // Scanned recursively for every component's *.metadata.js sidecar file.
 const componentsDirectory = fileURLToPath(new URL(".", import.meta.url));
-
 // Scanned recursively for every docs page-*.vue file the sidebar must link.
 const docsViewsDirectory = fileURLToPath(new URL("../docs/views/", import.meta.url));
 
@@ -41,7 +40,6 @@ const publicComponentNames = new Set(
 // Manifest names checked against metadata sidecars and registered entries to
 // catch metadata with no matching component source file.
 const manifestComponentNames = new Set(componentManifest.map(({ tag }) => tag));
-
 // Metadata entries are matched to components by their name field, not by
 // their file name.
 const registeredMetadataNames = new Set(componentMetadata.map(({ name }) => name));

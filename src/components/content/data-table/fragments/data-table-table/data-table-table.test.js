@@ -73,6 +73,7 @@ function mountTable(options = {}) {
 	};
 
 	context.getColumnLabel = (key) => context.visibleColumnDefinitions.value[key]?.label;
+
 	context.getColumnSortDirection = (key) => {
 		if (!context.enableSort.value || context.sortedColumn.value !== key) {
 			return null;
@@ -80,6 +81,7 @@ function mountTable(options = {}) {
 
 		return context.isAscending.value ? "ascending" : "descending";
 	};
+
 	context.getHeadingClasses = () => "";
 	context.getCellClasses = () => "";
 	context.getSortIcon = () => null;

@@ -13,10 +13,8 @@ const notificationMessage =
 
 // A notification with a stable ID for test assertions.
 const notification = { id: "notification-1", message: notificationMessage };
-
 // Mount the notification panel with shallow child stubs.
 const mount = createMount(NotificationHandler, { props: {} });
-
 // The shared notification registry and its test controls.
 const { add, clear, notifications } = useNotifications();
 

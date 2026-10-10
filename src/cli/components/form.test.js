@@ -72,7 +72,6 @@ describe("Form command output", () => {
 	test("Reads a file and prints the full form", () => {
 		const ui = createUi();
 		const readFile = vi.fn(() => "Email@email/e!r");
-
 		const code = runForm(["fields.txt"], ui, { readFile, stdin: { isTTY: true } });
 
 		expect(code).toBe(0);
@@ -84,7 +83,6 @@ describe("Form command output", () => {
 	test("Reads piped input and prints fields without a wrapper", () => {
 		const ui = createUi();
 		const readFile = vi.fn(() => "Role@role/s[Admin, Editor]=Editor!r");
-
 		const code = runForm(["--fields"], ui, { readFile, stdin: { isTTY: false } });
 
 		expect(code).toBe(0);
@@ -97,7 +95,6 @@ describe("Form command output", () => {
 	test("Prints help without reading input", () => {
 		const ui = createUi();
 		const readFile = vi.fn();
-
 		const code = runForm(["--help"], ui, { readFile, stdin: { isTTY: true } });
 
 		expect(code).toBe(0);
@@ -111,7 +108,6 @@ describe("Form command errors", () => {
 		const ui = createUi();
 		const readFile = vi.fn();
 		const writeError = vi.fn();
-
 		const code = runForm([], ui, { readFile, stdin: { isTTY: true }, writeError });
 
 		expect(code).toBe(1);
@@ -124,6 +120,7 @@ describe("Form command errors", () => {
 	test("Names an unreadable file", () => {
 		const ui = createUi();
 		const writeError = vi.fn();
+
 		const readFile = vi.fn(() => {
 			throw new Error("ENOENT");
 		});
@@ -139,7 +136,6 @@ describe("Form command errors", () => {
 		const ui = createUi();
 		const readFile = vi.fn(() => "Email@email/not-a-type");
 		const writeError = vi.fn();
-
 		const code = runForm([], ui, { readFile, stdin: { isTTY: false }, writeError });
 
 		expect(code).toBe(1);
@@ -153,7 +149,6 @@ describe("Form command errors", () => {
 		const ui = createUi();
 		const readFile = vi.fn(() => "\n");
 		const writeError = vi.fn();
-
 		const code = runForm([], ui, { readFile, stdin: { isTTY: false }, writeError });
 
 		expect(code).toBe(1);

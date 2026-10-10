@@ -21,7 +21,6 @@ describe("page-home", () => {
 			test("should combine section configuration with menu items", () => {
 				const wrapper = mount();
 				const vm = wrapper.vm;
-
 				const menu = useMenu();
 
 				menu.registerMenuItem({ section: "Form", label: "form-wrapper", to: "/form/form-wrapper" });
@@ -43,7 +42,6 @@ describe("page-home", () => {
 			test("should configure form fields with the form icon", () => {
 				const wrapper = mount();
 				const vm = wrapper.vm;
-
 				const menu = useMenu();
 
 				menu.registerMenuItem({

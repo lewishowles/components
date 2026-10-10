@@ -4,7 +4,6 @@ import SummaryDetails from "./summary-details.vue";
 
 // The summary slot gives the trigger an accessible name in most tests.
 const defaultSlots = { summary: "Summary details title" };
-
 // Mounts the disclosure with its named summary slot.
 const mount = createMount(SummaryDetails, { slots: defaultSlots });
 

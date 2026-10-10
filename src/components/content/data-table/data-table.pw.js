@@ -124,10 +124,8 @@ const extendedData = [
 
 // Mount data-table with sensible defaults for testing.
 const mountDataTable = createMount(DataTable, { props: { data, columns } });
-
 // Mount without merged defaults to check the configured column order.
 const mountDataTableRaw = createMount(DataTable);
-
 // A toolbar mount with its default controls.
 const mountDataTableToolbar = createMount(ToolbarFixture);
 // A toolbar mount with search controls after its content.

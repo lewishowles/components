@@ -23,7 +23,6 @@ describe("getComponentManifest", () => {
 
 	test("Excludes .fixture.vue files", () => {
 		const manifest = getComponentManifest();
-
 		const hasFixture = manifest.some(({ tag }) => tag.endsWith(".fixture"));
 
 		expect(hasFixture).toBe(false);
@@ -31,7 +30,6 @@ describe("getComponentManifest", () => {
 
 	test("Excludes non-.vue files", () => {
 		const manifest = getComponentManifest();
-
 		const hasNonVue = manifest.some(({ path }) => !path.endsWith(".vue"));
 
 		expect(hasNonVue).toBe(false);

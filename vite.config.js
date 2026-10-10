@@ -34,14 +34,6 @@ const lint = lintConfig([vueLint, comments], {
 	},
 	ignorePatterns: ["**/dist/*", "**/dist-docs/*", "**/.*"],
 	overrides: [
-		// Keep the blank-line rule off in tests until lint-config stops
-		// removing the blank line between a test's actions and assertions.
-		{
-			files: ["**/*.test.js", "**/*.pw.js"],
-			rules: {
-				"@stylistic/padding-line-between-statements": "off",
-			},
-		},
 		{
 			files: [
 				"bin/**/*.js",
@@ -54,9 +46,8 @@ const lint = lintConfig([vueLint, comments], {
 			},
 		},
 		// Node loads these files directly, so the @/ alias doesn't work there
-		// and
-		// they keep their relative ../ imports. The registration test imports
-		// support/, which has no alias.
+		// and they keep their relative ../ imports. The registration test
+		// imports support/, which has no alias.
 		{
 			files: [
 				"bin/**",

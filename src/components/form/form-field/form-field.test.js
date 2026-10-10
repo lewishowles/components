@@ -37,7 +37,6 @@ const provide = {
 const mount = createMount(FormField, { props: defaultProps, global: { provide } });
 // Mount the field with child components rendered.
 const mountDeep = createDeepMount(FormField, { props: defaultProps, global: { provide } });
-
 // The development warning for a field inside a form without a name.
 const missingNameWarning = "[form-field] A non-empty `name` is required inside `form-wrapper`.";
 // The development warning for an unsupported field type.
@@ -626,7 +625,6 @@ describe("form-field", () => {
 
 			test("should add props for the `required` prop", () => {
 				const wrapper = mount({ required: true });
-
 				const vm = wrapper.vm;
 
 				expect(vm.fieldProps).toEqual({

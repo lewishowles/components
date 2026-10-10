@@ -163,6 +163,7 @@ describe("overlay-sheet", () => {
 
 			await wrapper.setProps({ isOpen: true });
 			await waitForDialogUpdate();
+
 			const content = wrapper.find('[data-test="content"]');
 
 			expect(content.element.parentElement).not.toBe(wrapper.find("dialog").element);

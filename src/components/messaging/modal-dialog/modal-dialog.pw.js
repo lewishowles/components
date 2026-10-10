@@ -6,7 +6,6 @@ import InteractionTestFixture from "./modal-dialog.fixture.vue";
 
 // Mount modal-dialog via interaction fixture for open/close flow tests.
 const mountInteractionTest = createMount(InteractionTestFixture);
-
 // Mount an open dialog to check its accessibility attributes.
 const mountModalDialog = createMount(ModalDialog, { props: { initiallyOpen: true } });
 

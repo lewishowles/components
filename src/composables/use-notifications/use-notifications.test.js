@@ -3,7 +3,6 @@ import { useNotifications } from "./use-notifications.js";
 
 // A reusable message for notification storage tests.
 const notificationMessage = "Exercitation laboris aliquip magna proident voluptate.";
-
 // A notification with a stable ID for lookup and callback tests.
 const notification = { id: "notification-1", message: notificationMessage };
 

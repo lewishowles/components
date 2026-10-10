@@ -349,6 +349,7 @@ describe("form-combo-box", () => {
 
 		test("warns and drops later options with duplicate values", async () => {
 			vi.stubEnv("DEV", true);
+
 			const warningSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
 			const wrapper = mountDeep({

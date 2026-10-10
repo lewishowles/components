@@ -32,7 +32,6 @@ describe("donut-chart", () => {
 	describe("Accessibility", () => {
 		test("Warns and omits chart output when no label slot is provided", () => {
 			const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-
 			const wrapper = mount({ slots: { label: null } });
 
 			expect(warn).toHaveBeenCalledWith(
@@ -44,7 +43,6 @@ describe("donut-chart", () => {
 
 		test("Keeps labelled chart and table output without a warning", () => {
 			const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-
 			const wrapper = mount();
 			const chart = wrapper.get("svg");
 			const label = wrapper.get("span[id]");

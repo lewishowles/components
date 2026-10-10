@@ -116,7 +116,6 @@ describe("useFormData", () => {
 	describe("Object convention: fields", () => {
 		test("should pick listed keys when fields is an array", () => {
 			const source = ref({ name: "Alice", email: "alice@example.com", age: 30 });
-
 			const formData = useFormData(source, { fields: ["name", "email"] });
 
 			expect(formData.value).toEqual({

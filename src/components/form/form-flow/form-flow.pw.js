@@ -11,13 +11,10 @@ import FormFlowReviewFixture from "./form-flow-review.fixture.vue";
 const mountFormFlow = createMount(FormFlowFixture);
 // Mount a flow with removable screens for empty-state checks.
 const mountEmptyFormFlow = createMount(FormFlowEmptyFixture);
-
 // Mount a flow with controls for final-error focus checks.
 const mountErrorRoutingFormFlow = createMount(FormFlowErrorRoutingFixture);
-
 // Mount a flow with an autoFocus field for focus-target checks.
 const mountFocusFormFlow = createMount(FormFlowFocusFixture);
-
 // Mount a flow with answer review and final submission.
 const mountReviewFormFlow = createMount(FormFlowReviewFixture);
 
@@ -237,6 +234,7 @@ test.describe("form-flow", () => {
 
 			await formFlow.evaluate((element) => {
 				element.style.marginBlock = "200vh";
+
 				// The initial scroll leaves the flow top inside the viewport.
 				const flowTop = element.getBoundingClientRect().top + window.scrollY;
 

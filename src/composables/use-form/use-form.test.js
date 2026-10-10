@@ -1025,6 +1025,7 @@ describe("useForm", () => {
 			await vi.waitFor(() => expect(handler).toHaveBeenCalledOnce());
 
 			formData.value.name = "Carol";
+
 			const secondSubmit = handleFormSubmit();
 
 			await vi.waitFor(() => expect(handler).toHaveBeenCalledTimes(2));
@@ -1174,7 +1175,6 @@ describe("useForm", () => {
 		test("sets status to error when a submit error is unhandled", async () => {
 			const error = new Error("Server error");
 			const handler = vi.fn().mockRejectedValue(error);
-
 			const { handleFormSubmit, status } = createForm({ props: { onSubmit: handler } });
 
 			await expect(handleFormSubmit()).rejects.toThrow(error);
@@ -1286,6 +1286,7 @@ describe("useForm", () => {
 			});
 
 			await registerField({ name: "email", id: "email-id" });
+
 			const result = await validate();
 
 			expect(result).toBe(false);

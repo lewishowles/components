@@ -64,7 +64,6 @@ describe("form-checkbox", () => {
 		describe("variant", () => {
 			test("marks a selected card with stable state attributes", () => {
 				const wrapper = mount({ props: { modelValue: true, variant: "card" } });
-
 				const card = wrapper.get('[data-test="form-checkbox-card"]');
 
 				expect(card.attributes("data-variant")).toBe("card");

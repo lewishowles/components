@@ -97,6 +97,7 @@ describe("parseForm", () => {
 			co: "combo-box",
 			f: "file",
 		};
+
 		const lines = Object.entries(pairs).flatMap(([shortcut, type], index) => [
 			`Short@short${index}/${shortcut}`,
 			`Long@long${index}/${type}`,

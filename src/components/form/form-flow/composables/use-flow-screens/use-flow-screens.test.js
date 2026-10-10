@@ -84,6 +84,7 @@ describe("useFlowScreens", () => {
 			const field = { name: "email", label: "Email", displayValue: ref("a@example.com") };
 
 			flow.registerScreen({ id: "contact" });
+
 			const registration = flow.registerFlowField(field);
 
 			expect(registration).toBe("registered");

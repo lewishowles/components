@@ -40,7 +40,6 @@ describe("use-chart-config", () => {
 
 		test("Assigns a different colour to each segment", () => {
 			const { series } = useChartConfig(segments);
-
 			const colours = series.value.map((entry) => entry.color);
 
 			expect(new Set(colours).size).toBe(colours.length);

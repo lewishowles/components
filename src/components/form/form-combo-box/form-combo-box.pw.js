@@ -142,6 +142,7 @@ test.describe("form-combo-box", () => {
 			await expect(options.nth(1)).toHaveAttribute("data-state", "unselected");
 
 			await input.press("ArrowDown");
+
 			// The ID of the first result.
 			const firstOptionId = await options.nth(0).getAttribute("id");
 
@@ -152,6 +153,7 @@ test.describe("form-combo-box", () => {
 			await expect(options.nth(1)).not.toHaveAttribute("data-active");
 
 			await input.press("ArrowDown");
+
 			// The ID of the second result.
 			const secondOptionId = await options.nth(1).getAttribute("id");
 
@@ -177,6 +179,7 @@ test.describe("form-combo-box", () => {
 
 			await input.focus();
 			await input.press("ArrowUp");
+
 			// The ID of the last result.
 			const lastOptionId = await options.nth(1).getAttribute("id");
 
@@ -205,6 +208,7 @@ test.describe("form-combo-box", () => {
 			await expect(input).toBeFocused();
 
 			await input.press("ArrowDown");
+
 			// The rendered result options.
 			const options = page.getByTestId("form-combo-box-option");
 

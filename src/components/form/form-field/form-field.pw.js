@@ -74,6 +74,7 @@ test.describe("form-field", () => {
 			await expect(options.nth(1)).toHaveAttribute("aria-selected", "false");
 
 			await input.press("ArrowDown");
+
 			// The ID of the first result.
 			const firstOptionId = await options.nth(0).getAttribute("id");
 
@@ -81,6 +82,7 @@ test.describe("form-field", () => {
 			await expect(input).toHaveAttribute("aria-activedescendant", firstOptionId);
 
 			await input.press("ArrowDown");
+
 			// The ID of the second result.
 			const secondOptionId = await options.nth(1).getAttribute("id");
 

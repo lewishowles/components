@@ -156,6 +156,7 @@ describe("dropdown-menu", () => {
 
 		test("Hides the narrow sheet panel immediately when closed", async () => {
 			isNarrow.value = true;
+
 			const wrapper = mountDeep();
 			const panel = wrapper.find('[data-test="dropdown-menu-panel"]');
 

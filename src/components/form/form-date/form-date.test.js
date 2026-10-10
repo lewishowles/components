@@ -8,7 +8,6 @@ import FormDate from "./form-date.vue";
 const mount = createMount(FormDate);
 // Mount the date field with child components rendered.
 const deepMount = createDeepMount(FormDate);
-
 // A valid date shared by several tests.
 const standardDate = { day: "01", month: "02", year: "2000" };
 // Fixed date used by date-helper tests.
@@ -451,7 +450,6 @@ describe("form-date", () => {
 		describe("required", () => {
 			test("passes required to all date sub-inputs", () => {
 				const wrapper = deepMount({ props: { required: true } });
-
 				const inputs = wrapper.findAllComponents({ name: "FormInput" });
 
 				expect(inputs.length).toBeGreaterThan(0);
