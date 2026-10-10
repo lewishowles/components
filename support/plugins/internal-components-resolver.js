@@ -15,8 +15,12 @@ import { getComponentManifest } from "../component-manifest.js";
  *
  * The component list comes from `getComponentManifest()`, which also feeds the
  * library exports and the public resolver, keeping all three in step.
+ *
+ * @returns  {object}
+ *     The internal component resolver.
  */
 export function internalComponentsResolver() {
+	// Component source paths, keyed by both kebab-case tag and PascalCase name.
 	const byName = new Map();
 
 	for (const { tag, name, path } of getComponentManifest()) {
@@ -27,7 +31,19 @@ export function internalComponentsResolver() {
 	return {
 		type: "component",
 
+		/**
+		 * Find the source module for an internal component name.
+		 *
+		 * @param  {string}  name
+		 *     The component tag or PascalCase export name.
+		 *
+		 * @returns  {object | undefined}
+		 *     `{ from: path }` for a library component, or `undefined` for any
+		 *     other name.
+		 */
 		resolve(name) {
+			// The source path of the requested component, if it's in the
+			// library.
 			const path = byName.get(name);
 
 			if (path) {

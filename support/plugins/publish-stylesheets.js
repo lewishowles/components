@@ -12,8 +12,12 @@ const DOCS_ONLY_STYLESHEETS = ["docs.css", "font.css"];
  *   import or copy them via the CLI.
  * - Docs build: serves sheets in dev and emits them for the docs site download
  *   links on the theming page.
+ *
+ * @returns  {object}
+ *     The stylesheet publishing plugin.
  */
 export function publishStylesheets() {
+	// The folder of source stylesheets that both builds publish.
 	const stylesheetDirectory = fileURLToPath(new URL("../../src/assets/css", import.meta.url));
 
 	// Every stylesheet the library ships (docs-only sheets excluded).
@@ -24,6 +28,12 @@ export function publishStylesheets() {
 	return {
 		name: "publish-stylesheets",
 
+		/**
+		 * Serve the published stylesheets during docs development.
+		 *
+		 * @param  {object}  server
+		 *     The Vite development server.
+		 */
 		configureServer(server) {
 			for (const file of stylesheetFiles) {
 				server.middlewares.use(`/css/${file}`, (request, response) => {
@@ -33,6 +43,9 @@ export function publishStylesheets() {
 			}
 		},
 
+		/**
+		 * Add each published stylesheet to the build output.
+		 */
 		generateBundle() {
 			for (const file of stylesheetFiles) {
 				this.emitFile({

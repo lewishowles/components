@@ -6,11 +6,17 @@
  * - `styles.css`: the composed entry: imports the full consumer baseline
  *   (main.css and its partials) plus the source scan. The one-import common
  *   case: `@import "@lewishowles/components/styles"`.
+ *
+ * @returns  {object}
+ *     The component source stylesheet plugin.
  */
 export function createComponentSource() {
 	return {
 		name: "create-component-source",
 
+		/**
+		 * Write `source.css` and `styles.css` to the build output.
+		 */
 		generateBundle() {
 			this.emitFile({
 				type: "asset",

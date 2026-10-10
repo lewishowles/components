@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { toPascalCase } from "@lewishowles/helpers/string";
 
+// The folder of public component source files.
 const componentsRoot = fileURLToPath(new URL("../src/components", import.meta.url));
 
 /**
@@ -16,10 +17,19 @@ const componentsRoot = fileURLToPath(new URL("../src/components", import.meta.ur
  * @returns  {Array<{ tag: string, name: string, path: string }>}
  */
 export function getComponentManifest() {
+	// The public components found so far, sorted by export name before
+	// returning.
 	const manifest = [];
 
+	/**
+	 * Walk component directories and add public Vue files to the manifest.
+	 *
+	 * @param  {string}  directory
+	 *     The directory to scan.
+	 */
 	function walk(directory) {
 		for (const entry of readdirSync(directory, { withFileTypes: true })) {
+			// The full path of the current directory entry.
 			const entryPath = path.join(directory, entry.name);
 
 			if (entry.isDirectory()) {
@@ -38,6 +48,7 @@ export function getComponentManifest() {
 				continue;
 			}
 
+			// The component's kebab-case tag, taken from its filename.
 			const tag = entry.name.replace(/\.vue$/, "");
 
 			manifest.push({ tag, name: toPascalCase(tag), path: entryPath });

@@ -14,8 +14,10 @@ import { runList } from "../src/cli/components/list.js";
 import { runPattern } from "../src/cli/components/pattern.js";
 import { runSnippet } from "../src/cli/components/snippet.js";
 
+// The command name and the arguments that follow it.
 const [, , command, ...rest] = process.argv;
 
+// The terminal output styles passed to every command handler.
 const ui = createCliStyle({
 	argv: process.argv.slice(2),
 	env: process.env,
@@ -23,6 +25,7 @@ const ui = createCliStyle({
 });
 
 if (command === "stylesheet") {
+	// The stylesheet action to run and the arguments for it.
 	const [subcommand, ...subArgs] = rest;
 
 	if (subcommand === "copy") {

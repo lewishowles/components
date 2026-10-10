@@ -9,9 +9,9 @@ export default defineConfig({
 	plugins: [
 		vue(),
 		tailwindcss(),
-		// MicroLighter loads grammars via a dynamic import inside its own package code;
-		// Vite/Rolldown don't bundle dependency-internal dynamic imports by default,
-		// so without this the grammar files are silently missing from the built docs site.
+		// Bundle MicroLighter's dynamically imported grammars. Vite/Rolldown do
+		// not bundle dependency-internal dynamic imports by default, leaving
+		// grammar files missing from the built docs site.
 		dynamicImportVariables({
 			include: "**/node_modules/microlighter/**/*.js",
 		}),

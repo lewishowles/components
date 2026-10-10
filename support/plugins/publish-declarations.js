@@ -3,14 +3,17 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 
 /**
- * Recursively find all `.d.ts` files under the given directory, returning
- * their absolute paths.
+ * Find all `.d.ts` files under the given directory recursively, returning their
+ * absolute paths.
  *
  * @param  {string}  dir
  *     The directory to scan.
+ *
  * @returns  {string[]}
+ *     The absolute path of each `.d.ts` file found.
  */
 function findDeclarationFiles(dir) {
+	// The declaration file paths found so far.
 	const results = [];
 
 	for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -32,10 +35,15 @@ function findDeclarationFiles(dir) {
  *     Absolute paths of the co-located declaration files.
  * @param  {string}  groupDir
  *     Absolute path of the group's source directory (`src/composables` etc.).
+ *
  * @returns  {string}
+ *     The barrel file source, with one `export *` line per declaration.
  */
 function generateBarrel(absolutePaths, groupDir) {
+	// One `export *` line per declaration file.
 	const exports = absolutePaths.map((absolutePath) => {
+		// The declaration's import path from the group folder, with a `.js`
+		// extension.
 		const rel = relative(groupDir, absolutePath).replace(/\.d\.ts$/, ".js");
 
 		return `export * from "./${rel}";`;
@@ -58,22 +66,33 @@ function generateBarrel(absolutePaths, groupDir) {
  * so it always stays in sync without manual maintenance.
  *
  * Single-file extras (e.g. `resolver.d.ts`) are emitted as-is.
+ *
+ * @returns  {object}
+ *     The declaration publishing plugin.
  */
 export function publishDeclarations() {
+	// The repository root, used to find the source folders.
 	const root = fileURLToPath(new URL("../..", import.meta.url));
 
+	// The source folders whose declarations are published, each with its own
+	// barrel file.
 	const groups = [
 		{ dir: join(root, "src/composables"), entryName: "composables" },
 		{ dir: join(root, "src/utilities"), entryName: "utilities" },
 	];
 
+	// Single declaration files published as they are, outside any group.
 	const extras = [{ dest: "resolver.d.ts", src: "src/resolver.d.ts" }];
 
 	return {
 		name: "publish-declarations",
 
+		/**
+		 * Copy declarations and generate their public barrel files.
+		 */
 		generateBundle() {
 			for (const { dir, entryName } of groups) {
+				// Every declaration file in this group's folder.
 				const declarationFiles = findDeclarationFiles(dir);
 
 				// Emit each co-located declaration file at its relative path.

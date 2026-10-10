@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/experimental-ct-vue";
 
 /**
- * Generates the three standard supplementary-information tests shared across form components:
- * help alone, error alone, and both together. Each test verifies visibility, text content,
- * element IDs, and the `aria-describedby` value on the field's interactive element.
+ * Generate the three standard supplementary-information tests shared across
+ * form components: help alone, error alone, and both together. Each test
+ * verifies visibility, text content, element IDs, and the `aria-describedby`
+ * value on the field's interactive element.
  *
  * @param  {Function}  mountFn
  *     The component's mount function, created with `createMount`.
@@ -12,7 +13,8 @@ import { expect, test } from "@playwright/experimental-ct-vue";
  *     A function that receives `page` and returns the locator that should carry
  *     `aria-describedby`: typically the input, textarea, or fieldset element.
  * @param  {string}  [options.id="id-abc"]
- *     The `id` prop used when mounting, which drives the help/error element IDs.
+ *     The `id` prop used when mounting, which drives the help/error element
+ *     IDs.
  */
 export function testSupplementaryInfo(mountFn, { ariaTarget, id = "id-abc" }) {
 	test("help can be supplied", async ({ mount, page }) => {

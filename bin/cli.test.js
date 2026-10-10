@@ -2,17 +2,37 @@ import { describe, expect, test } from "vite-plus/test";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 
+// The path to the real CLI entrypoint that the tests run.
 const cliPath = join(process.cwd(), "bin/cli.js");
 
-// Runs the real CLI as a subprocess. Unit tests on individual command files
-// only prove a command behaves correctly when given a `ui` instance; they
-// can't catch the entrypoint itself forgetting to pass one through.
+/**
+ * Run the real CLI as a subprocess. Unit tests on individual command files only
+ * prove a command behaves correctly when given a `ui` instance; they can't
+ * catch the entrypoint itself forgetting to pass one through.
+ *
+ * @param  {string[]}  args
+ *     Arguments to pass to the CLI.
+ *
+ * @returns  {string}
+ *     The CLI's standard output.
+ */
 function runCli(args) {
 	return execFileSync("node", [cliPath, ...args], { encoding: "utf8" });
 }
 
-// Runs the CLI expecting a non-zero exit, returning its stdout. Fails loudly
-// if the command unexpectedly succeeds, rather than masking it.
+/**
+ * Run the CLI expecting a non-zero exit, returning its stdout. Fail loudly if
+ * the command unexpectedly succeeds, rather than masking it.
+ *
+ * @param  {string[]}  args
+ *     Arguments to pass to the CLI.
+ *
+ * @throws  {Error}
+ *     When the command succeeds or fails without an exit status.
+ *
+ * @returns  {string}
+ *     The failed CLI's standard output.
+ */
 function runCliExpectingFailure(args) {
 	try {
 		runCli(args);
