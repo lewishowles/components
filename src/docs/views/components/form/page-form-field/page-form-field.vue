@@ -37,6 +37,7 @@
 				<ul>
 					<li><code>text</code></li>
 					<li><code>email</code></li>
+					<li><code>time</code></li>
 					<li><code>password</code></li>
 					<li><code>textarea</code></li>
 					<li><code>select</code></li>
@@ -48,6 +49,15 @@
 					<li><code>date</code></li>
 					<li><code>file</code></li>
 				</ul>
+
+				<p>
+					The
+					<code>time</code>
+					type uses the browser's native time input. Its value is the time string the browser gives
+					back, such as
+					<code>14:30</code>
+					.
+				</p>
 
 				<p>
 					Any unknown type will default to
@@ -334,6 +344,7 @@
 		<component-playgrounds>
 			<playground-form-field-text />
 			<playground-form-field-email />
+			<playground-form-field-time />
 			<playground-form-field-password />
 			<playground-form-field-textarea />
 			<playground-form-field-checkbox />
@@ -364,4 +375,5 @@ import PlaygroundFormFieldRadioGroup from "./fragments/playground-form-field-rad
 import PlaygroundFormFieldSelect from "./fragments/playground-form-field-select.vue";
 import PlaygroundFormFieldText from "./fragments/playground-form-field-text.vue";
 import PlaygroundFormFieldTextarea from "./fragments/playground-form-field-textarea.vue";
+import PlaygroundFormFieldTime from "./fragments/playground-form-field-time.vue";
 </script>

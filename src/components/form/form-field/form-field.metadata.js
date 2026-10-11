@@ -12,6 +12,7 @@ export const formFieldMetadata = {
 			values: [
 				"text",
 				"email",
+				"time",
 				"password",
 				"textarea",
 				"checkbox",
@@ -23,7 +24,8 @@ export const formFieldMetadata = {
 				"date",
 				"file",
 			],
-			summary: "The control to render.",
+			summary:
+				"The control to render. The time type uses the browser's native time input, and its value is the time string the browser gives back, such as 14:30.",
 		},
 		{
 			name: "name",

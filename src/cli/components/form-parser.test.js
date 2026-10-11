@@ -89,6 +89,7 @@ describe("parseForm", () => {
 			pw: "password",
 			ta: "textarea",
 			d: "date",
+			t: "time",
 			s: "select",
 			cb: "checkbox",
 			cbg: "checkbox-group",
@@ -171,6 +172,7 @@ describe("parseForm", () => {
 
 		for (const type of [
 			"date",
+			"time",
 			"select",
 			"checkbox",
 			"checkbox-group",
@@ -193,6 +195,7 @@ describe("parseForm", () => {
 			password: ["~", "?", "<", ">"],
 			textarea: ["~", "?"],
 			date: ["~", "?"],
+			time: ["~", "?", "<", ">"],
 			select: ["~", "?"],
 			checkbox: ["?"],
 			"checkbox-group": ["~", "?"],
@@ -251,7 +254,16 @@ describe("parseForm", () => {
 	});
 
 	test("Rejects options on field types without options", () => {
-		for (const type of ["text", "email", "password", "textarea", "date", "checkbox", "file"]) {
+		for (const type of [
+			"text",
+			"email",
+			"password",
+			"textarea",
+			"date",
+			"time",
+			"checkbox",
+			"file",
+		]) {
 			expect(() => parseForm(`Field@field/${type}[One, Two]`)).toThrow(
 				/Line 1, token "\[One, Two\]"/,
 			);

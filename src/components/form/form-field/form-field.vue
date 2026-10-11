@@ -207,6 +207,10 @@ const fieldTypes = {
 		component: FormInput,
 		props: { inputAttributes: { type: "email" } },
 	},
+	time: {
+		component: FormInput,
+		props: { inputAttributes: { type: "time" } },
+	},
 	password: {
 		component: FormInput,
 		props: { inputAttributes: { type: "password" } },

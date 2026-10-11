@@ -536,6 +536,7 @@ describe("form-field", () => {
 				test.for([
 					["text", {}],
 					["email", {}],
+					["time", {}],
 					["password", {}],
 					["textarea", {}],
 					["checkbox", {}],
@@ -589,6 +590,7 @@ describe("form-field", () => {
 				test.for([
 					[{ type: "text" }, FormInput],
 					[{ type: "email" }, FormInput],
+					[{ type: "time" }, FormInput],
 					[{ type: "password" }, FormInput],
 					[{ type: "textarea" }, FormTextarea],
 					[{ type: "checkbox" }, FormCheckbox],
@@ -620,6 +622,16 @@ describe("form-field", () => {
 				expect(vm.fieldProps).toEqual({
 					id: expect.any(String),
 					inputAttributes: { type: "email" },
+				});
+			});
+
+			test("should add props for the `time` field type", () => {
+				const wrapper = mount({ type: "time" });
+				const vm = wrapper.vm;
+
+				expect(vm.fieldProps).toEqual({
+					id: expect.any(String),
+					inputAttributes: { type: "time" },
 				});
 			});
 

@@ -51,6 +51,7 @@ The type of field. Known types include:
 
 - `text`
 - `email`
+- `time`
 - `password`
 - `textarea`
 - `select`
@@ -63,6 +64,8 @@ The type of field. Known types include:
 - `file`
 
 Any unknown type will default to `text`.
+
+The `time` type uses the browser's native time input. Its value is the time string the browser gives back, such as `14:30`.
 
 ### `name`
 

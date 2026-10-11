@@ -1,10 +1,11 @@
 import { describe, expect, test } from "vite-plus/test";
 import { formFieldMetadata } from "./form-field.metadata.js";
 
-// The 12 types supported by form-field.vue fieldTypes map.
+// The 13 types supported by form-field.vue fieldTypes map.
 const SUPPORTED_TYPES = [
 	"text",
 	"email",
+	"time",
 	"password",
 	"textarea",
 	"checkbox",
