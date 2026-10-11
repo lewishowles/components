@@ -38,6 +38,15 @@ const baseRoutes = [
 		 */
 		component: () => import("@/docs/views/page-theming/page-theming.vue"),
 	},
+	{
+		path: "/stylesheet-utilities",
+		name: "stylesheet-utilities",
+		/**
+		 * @returns  {Promise<object>}
+		 *     The stylesheet utilities page component.
+		 */
+		component: () => import("@/docs/views/page-stylesheet-utilities/page-stylesheet-utilities.vue"),
+	},
 ];
 
 // We want to auto-generate routes from our available views.

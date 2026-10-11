@@ -459,6 +459,11 @@ const stylesheets = [
 		description: "Buttons and variants.",
 	},
 	{
+		file: "typography.css",
+		importPath: "@lewishowles/components/styles/typography",
+		description: "Heading utilities from heading-1 to heading-5.",
+	},
+	{
 		file: "form.css",
 		importPath: "@lewishowles/components/styles/form",
 		description: "Form control styling.",
