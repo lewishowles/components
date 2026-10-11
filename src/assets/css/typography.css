@@ -1,11 +1,15 @@
 /**
  * The page title. It moves up a text size on large screens.
+ *
+ * Small screens use a fixed 36px line height, because tight leading at this
+ * size gives 37.5px, which pushes everything below the title half a pixel off
+ * the pixel grid.
  */
 @utility heading-1 {
-	@apply text-content-strong text-3xl leading-tight font-bold tracking-tight;
+	@apply text-content-strong text-3xl leading-9 font-bold tracking-tight;
 
 	@media (width >= theme(--breakpoint-lg)) {
-		@apply text-4xl;
+		@apply text-4xl leading-tight;
 	}
 }
 

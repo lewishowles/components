@@ -4,7 +4,7 @@
 		class="border-border mb-6 border-b pb-6"
 		data-test="data-table-header"
 	>
-		<component :is="headingLevel" v-if="haveTitle" class="text-content-strong text-3xl font-bold">
+		<component :is="headingLevel" v-if="haveTitle" class="heading-1">
 			<slot name="table-title" />
 		</component>
 

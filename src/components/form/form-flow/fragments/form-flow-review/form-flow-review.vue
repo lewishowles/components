@@ -8,7 +8,7 @@
 			data-test="form-flow-review-screen"
 		>
 			<h3
-				class="text-content-strong text-lg font-bold"
+				class="heading-3"
 				data-part="review-screen-title"
 				data-test="form-flow-review-screen-title"
 			>
