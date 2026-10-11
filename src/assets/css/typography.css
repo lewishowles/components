@@ -1,0 +1,38 @@
+/**
+ * The page title. It moves up a text size on large screens.
+ */
+@utility heading-1 {
+	@apply text-content-strong text-3xl leading-tight font-bold tracking-tight;
+
+	@media (width >= theme(--breakpoint-lg)) {
+		@apply text-4xl;
+	}
+}
+
+/**
+ * The heading for a main page section, such as a page subtitle.
+ */
+@utility heading-2 {
+	@apply text-content-strong text-2xl font-bold;
+}
+
+/**
+ * The heading for a section inside a card or form.
+ */
+@utility heading-3 {
+	@apply text-content-strong text-xl font-bold;
+}
+
+/**
+ * The heading for a small group inside a section.
+ */
+@utility heading-4 {
+	@apply text-content-strong text-lg font-semibold;
+}
+
+/**
+ * The smallest heading, at body size with a heavier weight.
+ */
+@utility heading-5 {
+	@apply text-content-strong text-base font-semibold;
+}
