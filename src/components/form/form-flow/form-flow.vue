@@ -47,7 +47,7 @@
 		<section v-if="isShowingReview" data-part="review" data-test="form-flow-review">
 			<h2
 				ref="review-heading"
-				class="text-content-strong mbe-6 text-2xl font-bold focus-visible:shadow-none focus-visible:outline-none"
+				class="heading-2 mbe-6 focus-visible:shadow-none focus-visible:outline-none"
 				tabindex="-1"
 				data-part="review-title"
 				data-test="form-flow-review-title"
