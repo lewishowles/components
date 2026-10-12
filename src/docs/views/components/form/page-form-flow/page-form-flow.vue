@@ -295,20 +295,45 @@
 				<template #default-value>{}</template>
 
 				<p>
-					Settings keyed by field name. Use
+					Settings keyed by field name. Each entry can hold any prop, attribute, or event listener
+					accepted by its
+					<code>form-field</code>
+					tag. The flow keeps
+					<code>rules</code>
+					,
+					<code>default</code>
+					,
+					<code>valueType</code>
+					,
+					<code>name</code>
+					,
+					<code>modelValue</code>
+					, and
+					<code>onUpdate:modelValue</code>
+					. A setting written on the tag wins; plain objects merge by key with the tag's keys
+					winning, while arrays, listeners, and other values are replaced. Missing or
+					<code>undefined</code>
+					tag settings leave the entry in effect. Refs and computed values stay live, except
+					<code>id</code>
+					,
+					<code>labelKey</code>
+					, and
+					<code>valueKey</code>
+					, which are read once. See the
+					<router-link :to="{ name: 'form-wrapper', hash: '#prop-fields' }">
+						form-wrapper fields example
+					</router-link>
+					.
+				</p>
+
+				<p>
+					Use
 					<code>valueType</code>
 					for
 					<code>nullable-number</code>
 					or
 					<code>nullable-string</code>
-					conversion on initial and submitted values. Use
-					<code>options</code>
-					for radio, checkbox, button group, combo-box, and select fields. Options may be a plain
-					value, ref, or computed value. A directly passed
-					<code>options</code>
-					attribute on
-					<code>form-field</code>
-					takes precedence. For example,
+					conversion on initial and submitted values. For example,
 					<code>{ age: { valueType: 'nullable-number' } }</code>
 					stores the age answer as a number, or null when it is empty.
 				</p>

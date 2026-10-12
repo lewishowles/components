@@ -368,20 +368,57 @@
 				<template #default-value>{}</template>
 
 				<p>
-					Settings keyed by field name. Use
+					Settings keyed by field name. Each entry can hold any prop, attribute, or event listener
+					accepted by its
+					<code>form-field</code>
+					tag. Every field still needs a tag. The form keeps
+					<code>rules</code>
+					,
+					<code>default</code>
+					, and
+					<code>valueType</code>
+					for itself. It also keeps
+					<code>name</code>
+					,
+					<code>modelValue</code>
+					, and
+					<code>onUpdate:modelValue</code>
+					so an entry cannot change the field's identity or model.
+				</p>
+
+				<p>
+					A setting written on the tag wins over the same setting in its entry. A missing or
+					<code>undefined</code>
+					tag setting leaves the entry in effect, even when the prop has a default. Plain objects
+					such as
+					<code>inputAttributes</code>
+					merge by key, with the tag's keys winning. Arrays such as
+					<code>options</code>
+					, event listeners, and other values are replaced. Entry values may be plain values, refs,
+					or computed values and update the field when they change. The exceptions are
+					<code>id</code>
+					,
+					<code>labelKey</code>
+					, and
+					<code>valueKey</code>
+					, which are read once when the field is created.
+				</p>
+
+				<p>
+					Share settings across entries, then override individual keys on a field's tag. Here, the
+					end time uses 30-minute steps instead of 15-minute steps.
+				</p>
+
+				<code-block v-bind="{ code: fieldsExample }" />
+
+				<p>
+					Use
 					<code>valueType</code>
 					for
 					<code>nullable-number</code>
 					or
 					<code>nullable-string</code>
-					conversion on initial and submitted values. Use
-					<code>options</code>
-					for radio, checkbox, button group, combo-box, and select fields. Options may be a plain
-					value, ref, or computed value. A directly passed
-					<code>options</code>
-					attribute on
-					<code>form-field</code>
-					takes precedence. For example,
+					conversion on initial and submitted values. For example,
 					<code>{ age: { valueType: 'nullable-number' } }</code>
 					stores the age answer as a number, or null when it is empty.
 				</p>
@@ -919,6 +956,19 @@ const fieldErrorsExample = `const fieldErrors = { date: "The date must be in the
 const readonlyExample = `<form-wrapper v-bind="{ readonly: true }">…</form-wrapper>`;
 // Shows how to request compact field spacing.
 const compactExample = `<form-wrapper v-bind="{ compact: true }">…</form-wrapper>`;
+
+// Shows shared field settings and a setting overridden on a field tag.
+const fieldsExample = `const timeSettings = { type: "time", inputAttributes: { step: 900 } };
+const fields = {
+	startTime: { ...timeSettings },
+	endTime: { ...timeSettings },
+};
+
+<form-wrapper :fields="fields">
+	<form-field name="startTime">Start time</form-field>
+	<form-field name="endTime" :input-attributes="{ step: 1800 }">End time</form-field>
+</form-wrapper>`;
+
 // Shows how to declare fields that can hold null.
 const fieldTypesExample = `<form-wrapper v-bind="{ fieldTypes: { age: 'nullable-number' } }">…</form-wrapper>`;
 

@@ -192,13 +192,16 @@
 					<code>multiple</code>
 					applies to
 					<code>file</code>
-					fields, while option-bearing fields use their documented options configuration. Radio,
-					checkbox, button group, combo-box, and select fields can read options from the parent
-					form's
+					fields, while option-bearing fields use their documented options configuration. Any
+					setting accepted by
+					<code>form-field</code>
+					can come from the parent form's
 					<code>fields</code>
-					map. A directly passed
-					<code>options</code>
-					attribute takes precedence; the answer summary uses the same options as the control.
+					map. See the
+					<router-link :to="{ name: 'form-wrapper', hash: '#prop-fields' }">
+						form-wrapper fields example
+					</router-link>
+					for precedence and shared settings.
 				</p>
 			</component-prop>
 		</component-props>

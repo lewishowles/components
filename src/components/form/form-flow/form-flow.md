@@ -199,7 +199,7 @@ Field type transformations applied to initial and submitted form data, keyed by 
 - type: `object`
 - default: `{}`
 
-Settings keyed by field name. Each entry can hold any prop, attribute, or event listener accepted by the matching `form-field` tag, such as `type`, `inputAttributes`, `options`, or `label`. Every field still needs a `form-field` tag. The form keeps `rules`, `default`, and `valueType` for validation, starting values, and conversion; it also keeps `name`, `modelValue`, and `onUpdate:modelValue` so the entry cannot change the field's identity or model.
+Settings keyed by field name. Each entry can hold any prop, attribute, or event listener accepted by the matching `form-field` tag, such as `type`, `inputAttributes`, `options`, or `displayLabel`. Every field still needs a `form-field` tag. The form keeps `rules`, `default`, and `valueType` for validation, starting values, and conversion; it also keeps `name`, `modelValue`, and `onUpdate:modelValue` so the entry cannot change the field's identity or model.
 
 A setting written on the `form-field` tag takes precedence over the same setting in its entry. A missing or `undefined` tag setting leaves the entry in effect, even when that prop has a default. Plain objects such as `inputAttributes` merge by key, with the tag's keys winning. Arrays such as `options`, event listeners, and other values are replaced. Entry values may be plain values, refs, or computed values and update the field when they change. The exceptions are `id`, `labelKey`, and `valueKey`, which are read once when the field is created. Option-bearing fields use the resulting `options`, `labelKey`, and `valueKey` for both the control and its displayed answer.
 
