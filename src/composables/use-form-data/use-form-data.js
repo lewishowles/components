@@ -1,4 +1,5 @@
 import { pick, pickAs } from "@lewishowles/helpers/object";
+import { getDateParts } from "@lewishowles/helpers/date";
 import { ref, toRaw, watch } from "vue";
 import { cloneFormData } from "@/utilities/clone-form-data.js";
 
@@ -9,7 +10,8 @@ import { cloneFormData } from "@/utilities/clone-form-data.js";
  *     The picked/renamed form data object.
  * @param  {object}  fieldTypes
  *     Field type transformations keyed by form field name, each value one of
- *     "nullable-number" or "nullable-string".
+ *     "nullable-number", "nullable-string", "epoch-milliseconds",
+ *     "epoch-seconds", or "iso-date".
  *
  * @returns  {object}
  *     A new object with normalised values.
@@ -26,6 +28,24 @@ export function normaliseForInitialisation(data, fieldTypes) {
 			result[key] = value == null ? "" : String(value);
 		} else if (fieldType === "nullable-string") {
 			result[key] = value == null ? "" : value;
+		} else if (["epoch-milliseconds", "epoch-seconds", "iso-date"].includes(fieldType)) {
+			// Seconds must become milliseconds before the date helper reads
+			// them.
+			const dateValue =
+				fieldType === "epoch-seconds" && value != null && value !== "" ? value * 1000 : value;
+
+			// The stored date's day, month and year, or null when the value is
+			// missing or invalid.
+			const parts = getDateParts(dateValue);
+
+			result[key] =
+				parts === null
+					? { day: "", month: "", year: "" }
+					: {
+							day: String(parts.day),
+							month: String(parts.month),
+							year: String(parts.year),
+						};
 		} else {
 			result[key] = value;
 		}

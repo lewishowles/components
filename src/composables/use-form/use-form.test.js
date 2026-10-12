@@ -172,6 +172,26 @@ describe("useForm", () => {
 			expect(formData.value).toEqual({ age: "30", name: "Alice" });
 		});
 
+		test("seeds date parts before taking the clean baseline", () => {
+			const { formData, isDirty } = createForm({
+				initialData: { date: 1718406000000 },
+				props: { fieldTypes: { date: "epoch-milliseconds" } },
+			});
+
+			expect(formData.value.date).toEqual({ day: "15", month: "6", year: "2024" });
+			expect(isDirty.value).toBe(false);
+		});
+
+		test("a caller mapper overrides date seed conversion", () => {
+			const { formData } = createForm({
+				initialData: { date: "2024-06-15" },
+				mapper: (data) => data,
+				props: { fieldTypes: { date: "iso-date" } },
+			});
+
+			expect(formData.value.date).toBe("2024-06-15");
+		});
+
 		test("clones untyped nested values when fieldTypes are declared", () => {
 			const initialData = {
 				age: 30,
@@ -1541,6 +1561,44 @@ describe("useForm", () => {
 });
 
 describe("normaliseForSubmit", () => {
+	// The parts the date field holds for 15 June 2024.
+	const juneDate = { day: "15", month: "6", year: "2024" };
+
+	test("epoch-milliseconds submits midnight in the configured timezone", () => {
+		expect(normaliseForSubmit({ date: juneDate }, { date: "epoch-milliseconds" })).toEqual({
+			date: 1718406000000,
+		});
+	});
+
+	test("epoch-seconds submits midnight in the configured timezone as whole seconds", () => {
+		expect(normaliseForSubmit({ date: juneDate }, { date: "epoch-seconds" })).toEqual({
+			date: 1718406000,
+		});
+	});
+
+	test("iso-date submits a date string", () => {
+		expect(normaliseForSubmit({ date: juneDate }, { date: "iso-date" })).toEqual({
+			date: "2024-06-15",
+		});
+	});
+
+	for (const fieldType of ["epoch-milliseconds", "epoch-seconds", "iso-date"]) {
+		for (const value of [
+			null,
+			undefined,
+			"",
+			{ day: "", month: "", year: "" },
+			{ day: "15", month: "", year: "2024" },
+			{ day: "30", month: "2", year: "2024" },
+		]) {
+			test(`${fieldType} submits null for empty or invalid parts: ${JSON.stringify(value)}`, () => {
+				expect(normaliseForSubmit({ date: value }, { date: fieldType })).toEqual({
+					date: null,
+				});
+			});
+		}
+	}
+
 	test("nullable-number converts an empty string to null", () => {
 		expect(normaliseForSubmit({ age: "" }, { age: "nullable-number" })).toEqual({ age: null });
 	});

@@ -17,6 +17,7 @@ import { isEqual, isFunction } from "@lewishowles/helpers/general";
 import { isNonEmptyArray } from "@lewishowles/helpers/array";
 import { isNonEmptyObject, isObject } from "@lewishowles/helpers/object";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
+import { toDateFromParts, toEpochMilliseconds } from "@lewishowles/helpers/date";
 import { mapFormData } from "@/composables/use-form-data/use-form-data.js";
 import { cloneFormData } from "@/utilities/clone-form-data.js";
 import { registerDirtyForm, unregisterDirtyForm } from "./dirty-forms-registry.js";
@@ -1014,7 +1015,8 @@ function submitErrorMessage(error) {
  *     The form data to normalise.
  * @param  {object}  fieldTypes
  *     Field type transformations keyed by field name, each value one of
- *     "nullable-number" or "nullable-string".
+ *     "nullable-number", "nullable-string", "epoch-milliseconds",
+ *     "epoch-seconds", or "iso-date".
  *
  * @returns  {object}
  *     A new object with normalised values.
@@ -1038,6 +1040,23 @@ export function normaliseForSubmit(data, fieldTypes) {
 			}
 		} else if (fieldType === "nullable-string") {
 			result[key] = value === "" ? null : value;
+		} else if (["epoch-milliseconds", "epoch-seconds", "iso-date"].includes(fieldType)) {
+			// The date the parts describe, or null when they are empty,
+			// incomplete or invalid.
+			const date = toDateFromParts(value);
+
+			if (date === null) {
+				result[key] = null;
+			} else if (fieldType === "iso-date") {
+				result[key] = date.toString();
+			} else {
+				// The date becomes midnight in the date helpers' configured
+				// timezone, which is Europe/London unless the app changes it.
+				const milliseconds = toEpochMilliseconds(date);
+
+				result[key] =
+					fieldType === "epoch-seconds" ? Math.floor(milliseconds / 1000) : milliseconds;
+			}
 		} else {
 			result[key] = value;
 		}

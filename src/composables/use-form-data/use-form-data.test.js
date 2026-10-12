@@ -243,6 +243,51 @@ describe("useFormData", () => {
 });
 
 describe("normaliseForInitialisation", () => {
+	// The parts of a date field with nothing entered.
+	const emptyDate = { day: "", month: "", year: "" };
+	// The parts the date field holds for 15 June 2024.
+	const juneDate = { day: "15", month: "6", year: "2024" };
+
+	test("epoch-milliseconds seeds date parts", () => {
+		expect(
+			normaliseForInitialisation({ date: 1718406000000 }, { date: "epoch-milliseconds" }),
+		).toEqual({ date: juneDate });
+	});
+
+	test("epoch-milliseconds keeps date parts during a second seed", () => {
+		expect(normaliseForInitialisation({ date: juneDate }, { date: "epoch-milliseconds" })).toEqual({
+			date: juneDate,
+		});
+	});
+
+	test("epoch-seconds seeds date parts", () => {
+		expect(normaliseForInitialisation({ date: 1718406000 }, { date: "epoch-seconds" })).toEqual({
+			date: juneDate,
+		});
+	});
+
+	test("iso-date seeds date parts", () => {
+		expect(normaliseForInitialisation({ date: "2024-06-15" }, { date: "iso-date" })).toEqual({
+			date: juneDate,
+		});
+	});
+
+	for (const fieldType of ["epoch-milliseconds", "epoch-seconds", "iso-date"]) {
+		for (const value of [null, undefined, ""]) {
+			test(`${fieldType} seeds empty parts from ${String(value)}`, () => {
+				expect(normaliseForInitialisation({ date: value }, { date: fieldType })).toEqual({
+					date: emptyDate,
+				});
+			});
+		}
+	}
+
+	test("an invalid date seeds empty parts", () => {
+		expect(normaliseForInitialisation({ date: "2024-02-30" }, { date: "iso-date" })).toEqual({
+			date: emptyDate,
+		});
+	});
+
 	test("nullable-number converts null to empty string", () => {
 		expect(normaliseForInitialisation({ age: null }, { age: "nullable-number" })).toEqual({
 			age: "",
