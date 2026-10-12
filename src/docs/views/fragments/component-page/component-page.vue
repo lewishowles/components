@@ -1,6 +1,6 @@
 <template>
 	<div class="*:animate-fade-in *:stagger docs-page-introduction flex flex-col gap-4">
-		<h1 class="text-content-strong mb-2 text-3xl font-bold">
+		<h1 class="heading-1 mb-2">
 			<slot name="title" />
 		</h1>
 

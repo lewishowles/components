@@ -1113,7 +1113,7 @@
 		<component-tab v-bind="{ id: 'tab-examples', icon: 'icon-code' }">
 			<template #title>Examples</template>
 
-			<h3 class="text-content-strong mt-8 mb-4 text-lg font-bold">Server-controlled data</h3>
+			<h3 class="heading-4 mt-8 mb-4">Server-controlled data</h3>
 
 			<p class="mb-4">
 				The application fetches each page of raw resource rows. Use

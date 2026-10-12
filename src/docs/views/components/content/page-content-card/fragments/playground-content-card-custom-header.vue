@@ -19,7 +19,7 @@
 							Warning
 						</p>
 
-						<h3 class="text-content-strong text-xl font-bold">Camera offline</h3>
+						<h3 class="heading-3">Camera offline</h3>
 					</div>
 				</template>
 			</content-card-header>
@@ -61,7 +61,7 @@ const warningTemplate = useTemplateGenerator("p", {
 const titleTemplate = useTemplateGenerator("h3", {
 	props: {
 		class: {
-			value: "text-content-strong text-xl font-bold",
+			value: "heading-3",
 			isInline: true,
 		},
 	},

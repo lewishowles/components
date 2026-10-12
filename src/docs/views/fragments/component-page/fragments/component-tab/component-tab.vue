@@ -5,7 +5,7 @@
 		</template>
 
 		<div class="docs-component-tab *:animate-fade-in *:stagger mb-4 space-y-4">
-			<h2 class="text-content-strong mt-8 mb-4 text-xl font-bold"><slot name="title" /></h2>
+			<h2 class="heading-2 mt-8 mb-4"><slot name="title" /></h2>
 
 			<slot name="post-title" />
 

@@ -8,7 +8,7 @@
 			<span class="sr-only">Link to this section</span>
 		</a>
 
-		<h3 class="text-content-strong mt-8 mb-4 text-xl font-bold">
+		<h3 class="heading-3 mt-8 mb-4">
 			<slot name="title" />
 		</h3>
 
