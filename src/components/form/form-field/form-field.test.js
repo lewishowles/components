@@ -10,6 +10,7 @@ import FormField from "./form-field.vue";
 import FormFile from "@/components/form/form-file/form-file.vue";
 import FormInput from "@/components/form/form-input/form-input.vue";
 import FormRadioGroup from "@/components/form/form-radio-group/form-radio-group.vue";
+import FormSelect from "@/components/form/form-select/form-select.vue";
 import FormTextarea from "@/components/form/form-textarea/form-textarea.vue";
 
 // Return the field's errors, which are empty unless a test overrides them.
@@ -41,6 +42,26 @@ const mountDeep = createDeepMount(FormField, { props: defaultProps, global: { pr
 const missingNameWarning = "[form-field] A non-empty `name` is required inside `form-wrapper`.";
 // The development warning for an unsupported field type.
 const unknownTypeWarning = '[form-field] Unknown type "unknown". Falling back to "text".';
+
+/**
+ * Render a field with settings supplied by a parent form.
+ *
+ * @param  {object}  settings
+ *     The settings for the named field.
+ * @param  {object}  [options]
+ *     Props and slots written on the field tag.
+ *
+ * @returns  {object}
+ *     The mounted field.
+ */
+function mountWithFieldSettings(settings, options = {}) {
+	const mountField = createDeepMount(FormField, {
+		props: defaultProps,
+		global: { provide: { form: { ...provide.form, fieldSettingsFor: () => settings } } },
+	});
+
+	return mountField(options);
+}
 
 /**
  * Stub the development flag and silence console.warn so a test can check
@@ -307,7 +328,7 @@ describe("form-field", () => {
 			expect(field.displayValue.value).toBe("Email");
 		});
 
-		test("does not pass mapped options to a text field", () => {
+		test("passes mapped options to a text field like any other setting", () => {
 			const mountWithSettings = createMount(FormField, {
 				props: defaultProps,
 				global: {
@@ -322,7 +343,7 @@ describe("form-field", () => {
 
 			const wrapper = mountWithSettings({ props: { type: "text" } });
 
-			expect(wrapper.vm.fieldProps).not.toHaveProperty("options");
+			expect(wrapper.vm.fieldProps.options).toEqual(["Unused"]);
 		});
 
 		test("prefers directly supplied options over mapped options", () => {
@@ -348,8 +369,153 @@ describe("form-field", () => {
 
 			const field = registerFieldMock.mock.calls.at(-1)?.[0];
 
-			expect(wrapper.vm.fieldProps).not.toHaveProperty("options");
+			expect(wrapper.vm.fieldProps.options).toEqual([{ label: "Direct", value: "direct" }]);
 			expect(field.displayValue.value).toBe("Direct");
+		});
+
+		test("uses entry options when the tag options are undefined", () => {
+			const wrapper = mountWithFieldSettings(
+				{ type: "select", options: ["Email"] },
+				{ props: { options: undefined } },
+			);
+
+			expect(wrapper.findComponent(FormSelect).props("options")).toEqual(["Email"]);
+		});
+
+		test("uses the entry type when the tag type is undefined", () => {
+			const wrapper = mountWithFieldSettings(
+				{ type: "select", options: ["Email"] },
+				{ props: { type: undefined } },
+			);
+
+			expect(wrapper.findComponent(FormSelect).exists()).toBe(true);
+		});
+
+		test("passes mapped input attributes to the input", () => {
+			const wrapper = mountWithFieldSettings({ inputAttributes: { type: "time" } });
+
+			expect(wrapper.get('[data-test="form-input"] input').attributes("type")).toBe("time");
+		});
+
+		test("merges object settings and gives tag values precedence", () => {
+			const wrapper = mountWithFieldSettings(
+				{ inputAttributes: { type: "time", autocomplete: "off" }, placeholder: "Mapped" },
+				{
+					props: { inputAttributes: { type: "email" }, placeholder: "Tag" },
+				},
+			);
+
+			expect(wrapper.get('[data-test="form-input"] input').attributes("type")).toBe("email");
+			expect(wrapper.get('[data-test="form-input"] input').attributes("autocomplete")).toBe("off");
+			expect(wrapper.findComponent(FormInput).props("placeholder")).toBe("Tag");
+		});
+
+		test("uses a mapped type to choose the control", () => {
+			const wrapper = mountWithFieldSettings({ type: "select", options: ["Email"] });
+
+			expect(wrapper.findComponent(FormSelect).exists()).toBe(true);
+		});
+
+		test("uses a mapped displayLabel when the tag omits it", () => {
+			const wrapper = mountWithFieldSettings(
+				{ displayLabel: false },
+				{ slots: { default: "Email" } },
+			);
+
+			expect(wrapper.findComponent(FormInput).props("displayLabel")).toBe(false);
+			expect(wrapper.get('[data-test="form-label"]').attributes("class")).toContain("sr-only");
+		});
+
+		test("updates a tag prop when its value changes after mount", async () => {
+			const wrapper = mountWithFieldSettings({ type: "select" }, { props: { type: "textarea" } });
+
+			expect(wrapper.findComponent(FormTextarea).exists()).toBe(true);
+
+			await wrapper.setProps({ type: "text" });
+
+			expect(wrapper.findComponent(FormInput).exists()).toBe(true);
+			expect(wrapper.findComponent(FormSelect).exists()).toBe(false);
+		});
+
+		test("marks the input required when the entry requires it", () => {
+			const wrapper = mountWithFieldSettings({ required: true });
+
+			expect(wrapper.get('[data-test="form-input"] input').attributes("required")).toBe("");
+		});
+
+		test("uses mapped option keys for the displayed label", () => {
+			mountWithFieldSettings(
+				{
+					type: "select",
+					options: [{ text: "Email", id: "email" }],
+					labelKey: "text",
+					valueKey: "id",
+				},
+				{ props: { modelValue: "email" } },
+			);
+
+			const field = registerFieldMock.mock.calls.at(-1)?.[0];
+
+			expect(field.displayValue.value).toBe("Email");
+		});
+
+		test("keeps reserved form settings away from the control", () => {
+			const wrapper = mountWithFieldSettings({
+				rules: ["required"],
+				default: "initial",
+				valueType: "string",
+				name: "other",
+				modelValue: "other value",
+				"onUpdate:modelValue": vi.fn(),
+			});
+
+			for (const key of ["rules", "default", "valueType", "onUpdate:modelValue"]) {
+				expect(wrapper.vm.fieldProps).not.toHaveProperty(key);
+			}
+
+			expect(wrapper.findComponent(FormInput).props("modelValue")).toBeUndefined();
+			expect(registerFieldMock).toHaveBeenCalledWith(expect.objectContaining({ name: "username" }));
+		});
+
+		test("calls a mapped event listener on the event, as a tag listener is", async () => {
+			const mappedClick = vi.fn();
+			const tagClick = vi.fn();
+			const mappedField = mountWithFieldSettings({ onClick: mappedClick });
+			const taggedField = mountDeep({ props: { onClick: tagClick } });
+
+			expect(mappedClick).not.toHaveBeenCalled();
+			expect(tagClick).not.toHaveBeenCalled();
+
+			await mappedField.get('[data-test="form-input"] input').trigger("click");
+			await taggedField.get('[data-test="form-input"] input').trigger("click");
+
+			expect(mappedClick).toHaveBeenCalledTimes(1);
+			expect(tagClick).toHaveBeenCalledTimes(1);
+		});
+
+		test("uses a tag listener instead of the entry listener for the same event", async () => {
+			const entryClick = vi.fn();
+			const tagClick = vi.fn();
+
+			const wrapper = mountWithFieldSettings(
+				{ onClick: entryClick },
+				{ props: { onClick: tagClick } },
+			);
+
+			await wrapper.get('[data-test="form-input"] input').trigger("click");
+
+			expect(tagClick).toHaveBeenCalledTimes(1);
+			expect(entryClick).not.toHaveBeenCalled();
+		});
+
+		test("uses a mapped ID for the input and label", () => {
+			const wrapper = mountWithFieldSettings(
+				{ id: "mapped-email" },
+				{ slots: { default: "Email" } },
+			);
+
+			expect(wrapper.get('[data-test="form-input"] input').attributes("id")).toBe("mapped-email");
+			expect(wrapper.get('[data-test="form-label"]').attributes("for")).toBe("mapped-email");
 		});
 
 		test("should not expose an option value when its label cannot be resolved", () => {

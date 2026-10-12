@@ -6,7 +6,7 @@
 	>
 		<template #title>&lt;form-field&gt; &mdash; Unknown type</template>
 
-		Unknown field type `{{ type }}`. Falling back to `text`.
+		Unknown field type `{{ requestedType }}`. Falling back to `text`.
 	</alert-message>
 
 	<alert-message
@@ -49,21 +49,22 @@
  */
 import {
 	computed,
+	getCurrentInstance,
 	inject,
 	onMounted,
 	onUnmounted,
 	ref,
-	toValue,
+	unref,
 	useAttrs,
 	useSlots,
 	watch,
 } from "vue";
 
 import { callComponentMethod, getSlotText } from "@lewishowles/helpers/vue";
-import { deepMerge, pick } from "@lewishowles/helpers/object";
+import { deepMerge, isPlainObject, omit, pick } from "@lewishowles/helpers/object";
 import { ensureArray, isNonEmptyArray } from "@lewishowles/helpers/array";
 import { isFunction } from "@lewishowles/helpers/general";
-import { isNonEmptyString } from "@lewishowles/helpers/string";
+import { isNonEmptyString, toKebabCase } from "@lewishowles/helpers/string";
 import { isNumber } from "@lewishowles/helpers/number";
 
 import useInputId from "@/components/form/composables/use-input-id/use-input-id";
@@ -153,10 +154,11 @@ const props = defineProps({
 
 // The value bound with `v-model`.
 const model = defineModel();
-// Read fallthrough attributes so a supplied ID can be preserved.
+// Attributes and listeners written on the tag that are not form-field props.
 const attrs = useAttrs();
-// Generate an appropriate input ID.
-const { inputId } = useInputId(attrs.id);
+// The component instance, used to tell props written on the tag from props
+// left at their default.
+const instance = getCurrentInstance();
 // Form fields may be used without a form host, so we provide a default
 // value for our injection in case it isn't provided.
 const formContext = inject("form", {});
@@ -174,8 +176,79 @@ const updateFieldValue = formContext?.updateFieldValue;
 const isReadonly = formContext?.isReadonly;
 // The parent callback that says whether a field is required.
 const isFieldRequired = formContext?.isFieldRequired;
-// Look up the parent form's settings for a field by name, such as its options.
+// Look up the parent form's settings for a field by name.
 const fieldSettingsFor = formContext?.fieldSettingsFor;
+
+// This field's settings from its entry in the parent form's fields map, with
+// anything written on the tag taking priority.
+const fieldSettings = computed(() => {
+	// Keys that stay with the form: its own rules, default and value type, and
+	// the name and value that link the entry to this field.
+	const reservedKeys = [
+		"rules",
+		"default",
+		"valueType",
+		"name",
+		"modelValue",
+		"onUpdate:modelValue",
+	];
+
+	// This field's entry in the fields map. Values may be refs, so they are
+	// unwrapped with `unref`, which leaves listener functions uncalled.
+	const entry = isFunction(fieldSettingsFor) ? fieldSettingsFor(props.name) : {};
+	// The combined settings, starting from the entry and then overlaid by the
+	// tag.
+	const settings = {};
+
+	for (const [key, value] of Object.entries(entry ?? {})) {
+		if (!reservedKeys.includes(key)) {
+			settings[key] = unref(value);
+		}
+	}
+
+	for (const [key, value] of Object.entries(attrs)) {
+		if (value === undefined) {
+			continue;
+		}
+
+		settings[key] =
+			isPlainObject(settings[key]) && isPlainObject(value)
+				? deepMerge(settings[key], value)
+				: value;
+	}
+
+	// The props as written on the tag. Vue fills in defaults for missing props,
+	// so only these show which props the tag actually set.
+	const rawProps = instance.vnode.props ?? {};
+
+	for (const key of Object.keys(props)) {
+		// The prop name as it may be written in a template, such as
+		// `display-label`.
+		const kebabKey = toKebabCase(key);
+		// The prop's value. Reading it here means the settings update when the
+		// tag changes this value, although adding or removing a tag setting
+		// without changing its value is not noticed.
+		const value = props[key];
+		// The value written on the tag under either spelling of the prop name.
+		// A missing or undefined value leaves the entry in effect.
+		const rawValue = Object.hasOwn(rawProps, key) ? rawProps[key] : rawProps[kebabKey];
+
+		if (rawValue === undefined || reservedKeys.includes(key)) {
+			continue;
+		}
+
+		settings[key] =
+			isPlainObject(settings[key]) && isPlainObject(value)
+				? deepMerge(settings[key], value)
+				: value;
+	}
+
+	return settings;
+});
+
+// The input's ID, from the tag or the fields map. It is read once, so the
+// label, help text and errors stay linked to the same input.
+const { inputId } = useInputId(fieldSettings.value.id);
 
 // All error messages for this field, sourced from the wrapper's single merge
 // point. Returns an empty array when the field is used outside form-wrapper.
@@ -258,19 +331,23 @@ const fieldTypes = {
 	},
 };
 
+// The type from the tag or the fields map, before an unknown type falls back
+// to text.
+const requestedType = computed(() => fieldSettings.value.type);
+
 // The field type to use, falling back to the default if an unknown type is
 // encountered.
 const fieldType = computed(() => {
-	if (!Object.hasOwn(fieldTypes, props.type)) {
+	if (!Object.hasOwn(fieldTypes, requestedType.value)) {
 		return defaultType;
 	}
 
-	return props.type;
+	return requestedType.value;
 });
 
 // Whether a given type is set but not present in the field-type registry.
 const haveUnknownType = computed(
-	() => isNonEmptyString(props.type) && !Object.hasOwn(fieldTypes, props.type),
+	() => isNonEmptyString(requestedType.value) && !Object.hasOwn(fieldTypes, requestedType.value),
 );
 
 // Whether the unknown-type diagnostic renders; development builds only.
@@ -278,25 +355,14 @@ const showUnknownTypeDiagnostic = computed(() => import.meta.env.DEV && haveUnkn
 // The config for the resolved field type.
 const fieldConfiguration = computed(() => fieldTypes[fieldType.value]);
 
-// Use the field's options attribute when set, otherwise the options in the
-// parent form's settings for this field.
-const resolvedOptions = computed(() => {
-	if (attrs.options !== undefined) {
-		return attrs.options;
-	}
-
-	if (!fieldConfiguration.value.usesOptions || !isFunction(fieldSettingsFor)) {
-		return undefined;
-	}
-
-	return toValue(fieldSettingsFor(props.name)?.options);
-});
-
 // Standardised options used to resolve displayed labels for option fields.
-const { options: internalOptions } = useOptions(resolvedOptions, {
-	labelKey: attrs.labelKey,
-	valueKey: attrs.valueKey,
-});
+const { options: internalOptions } = useOptions(
+	computed(() => fieldSettings.value.options),
+	{
+		labelKey: fieldSettings.value.labelKey,
+		valueKey: fieldSettings.value.valueKey,
+	},
+);
 
 // The current displayable value, or undefined when it should be omitted.
 const fieldDisplayValue = computed(() => {
@@ -354,41 +420,49 @@ const fieldComponent = computed(() => {
 	return fieldConfiguration.value.component;
 });
 
-// Whether this field should be marked required, from an explicit prop or a
-// `required` rule cascaded from the parent form-wrapper.
+// Whether this field should be marked required, from the tag, the fields map,
+// or a `required` rule cascaded from the parent form.
 const isRequired = computed(() => {
-	if (props.required) {
+	if (fieldSettings.value.required) {
 		return true;
 	}
 
 	return isFunction(isFieldRequired) && isFieldRequired(props.name);
 });
 
-// Any additional props to pass to the field, including default props, required
-// state, and any provided directly.
+// Everything passed to the chosen control: its type's defaults, this field's
+// settings, and form state such as required and read-only.
 const fieldProps = computed(() => {
+	// Each control receives only the declared form-field props it supports.
+	const forwardedProps = pick(
+		{ ...props, ...fieldSettings.value },
+		fieldConfiguration.value.forward,
+	);
+
+	// Every other setting, such as attributes and listeners. form-field's own
+	// props and the ID are left out, because each control gets those only
+	// through its forward list and the input ID above.
+	const forwardedSettings = omit(fieldSettings.value, [...Object.keys(props), "id"]);
+
 	// The prop sets merged into the control's props, where later sets win.
 	const attributeGroups = [
 		{ id: inputId.value },
 		fieldConfiguration.value.props,
-		pick(props, fieldConfiguration.value.forward),
+		forwardedProps,
+		forwardedSettings,
 	];
 
 	if (isRequired.value) {
 		attributeGroups.push({ required: true });
 	}
 
-	if (props.inputAttributes) {
-		attributeGroups.push({ inputAttributes: props.inputAttributes });
+	if (fieldSettings.value.inputAttributes) {
+		attributeGroups.push({ inputAttributes: fieldSettings.value.inputAttributes });
 	}
 
 	// Cascade form-wrapper readonly to child fields.
 	if (isReadonly?.value) {
 		attributeGroups.push({ readonly: true });
-	}
-
-	if (resolvedOptions.value !== undefined && attrs.options === undefined) {
-		attributeGroups.push({ options: resolvedOptions.value });
 	}
 
 	return deepMerge(...attributeGroups);
@@ -449,7 +523,9 @@ onMounted(async () => {
 	// Log one warning per diagnostic case.
 	if (import.meta.env.DEV) {
 		if (haveUnknownType.value) {
-			console.warn(`[form-field] Unknown type "${props.type}". Falling back to "${defaultType}".`);
+			console.warn(
+				`[form-field] Unknown type "${requestedType.value}". Falling back to "${defaultType}".`,
+			);
 		}
 
 		if (!haveNameIfRequired.value) {
