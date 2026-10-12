@@ -16,7 +16,7 @@ Custom content for this field's answer value in a `form-flow` review row. The ro
 
 By default, non-empty strings, numbers, and booleans are shown. Option-bearing fields show the selected option labels instead of their stored values. Password and file fields, `File` or `Blob` values, and arbitrary objects or arrays have no default answer summary.
 
-For `radio-group`, `checkbox-group`, `button-group`, `combo-box`, and `select`, options can come from the parent form's `fields` map. A directly passed `options` attribute takes precedence. The answer summary uses the same options as the control.
+For `radio-group`, `checkbox-group`, `button-group`, `combo-box`, and `select`, the answer summary uses the same `options`, `labelKey`, and `valueKey` as the control, whether they come from the parent form's `fields` map or the tag. Settings written on the tag take precedence.
 
 Use this slot to replace a field's default answer or render no content to omit that field's answer. It does not replace or alter validation error summaries.
 
@@ -108,7 +108,11 @@ Any additional attributes to pass to the input itself, such as `autocomplete` or
 
 ### Additional props
 
-Some field types expose additional props. Props that change a field's value shape belong on `form-field`, so the field type and its value are clear in one place. For example, `multiple` applies to `file` fields, while option-bearing fields use their documented `options` prop or the parent form's `fields` map.
+Some field types expose additional props. Props that change a field's value shape belong on `form-field`, so the field type and its value are clear in one place. For example, `multiple` applies to `file` fields.
+
+A parent `form-wrapper` or `form-flow` can supply any prop, attribute, or event listener accepted by `form-field` through the matching entry in its `fields` map. This includes `type`, `inputAttributes`, `multiple`, and the documented `options` prop of option-bearing fields. The form keeps `rules`, `default`, `valueType`, `name`, `modelValue`, and `onUpdate:modelValue`; these keys do not reach the field from the map.
+
+A setting written on the tag takes precedence over the same setting in the map. A missing or `undefined` tag setting leaves the mapped setting in effect, even if the prop has a default. Plain objects such as `inputAttributes` merge by key, with the tag's keys winning; arrays, listeners, and other values are replaced. Mapped refs and computed values update the field when they change, except `id`, `labelKey`, and `valueKey`, which are read once when the field is created.
 
 ## Events
 

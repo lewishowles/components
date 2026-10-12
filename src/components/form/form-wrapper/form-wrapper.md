@@ -162,7 +162,11 @@ Field type transformations applied to initial and submitted form data, keyed by 
 - type: `object`
 - default: `{}`
 
-Settings keyed by field name. Use `valueType` for `nullable-number` or `nullable-string` conversion on initial and submitted values. Use `options` for `radio-group`, `checkbox-group`, `button-group`, `combo-box`, and `select` fields. Options may be a plain value, ref, or computed value and update when their source changes. An `options` attribute on `form-field` takes precedence over mapped options.
+Settings keyed by field name. Each entry can hold any prop, attribute, or event listener accepted by the matching `form-field` tag, such as `type`, `inputAttributes`, `options`, or `label`. Every field still needs a `form-field` tag. The form keeps `rules`, `default`, and `valueType` for validation, starting values, and conversion; it also keeps `name`, `modelValue`, and `onUpdate:modelValue` so the entry cannot change the field's identity or model.
+
+A setting written on the `form-field` tag takes precedence over the same setting in its entry. A missing or `undefined` tag setting leaves the entry in effect, even when that prop has a default. Plain objects such as `inputAttributes` merge by key, with the tag's keys winning. Arrays such as `options`, event listeners, and other values are replaced. Entry values may be plain values, refs, or computed values and update the field when they change. The exceptions are `id`, `labelKey`, and `valueKey`, which are read once when the field is created. Option-bearing fields use the resulting `options`, `labelKey`, and `valueKey` for both the control and its displayed answer.
+
+Use `valueType` for `nullable-number` or `nullable-string` conversion on initial and submitted values.
 
 Use `default` to give a field a starting value when its value is missing or `undefined`. `null` and an empty string stay as supplied. A default may be a plain value, ref, or computed value, and is read when the form's starting data is ready. Defaulted values count as unchanged when the form checks for unsaved changes, including when `initialData` arrives later or a new `recordId` reloads the form. When the form starts from `modelValue` and fills a default, it sends the completed value back through `update:modelValue` once.
 

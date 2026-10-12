@@ -3,7 +3,7 @@ export const formFieldMetadata = {
 	name: "form-field",
 	category: "form",
 	summary:
-		"A smart field wrapper that selects the right control by type, forwards every consumer-provided slot and its scoped props to that control, and wires it into the parent form. Radio, checkbox, button group, combo-box, and select fields read options from the parent form's fields map unless options are passed directly.",
+		"A field that picks its control by type, passes slots and their scoped props through to that control, and connects it to the parent form. Settings can also come from the parent form's fields map, and settings written on the tag take precedence.",
 	props: [
 		{
 			name: "type",
@@ -116,7 +116,7 @@ export const formFieldMetadata = {
 		{
 			name: "answer-summary",
 			summary:
-				"Custom content for this field's answer value in a form-flow review row. The row's label and Change control are rendered separately and are not part of this slot. Receives answer, fieldName, and label for reference. By default, non-empty strings, numbers, and booleans are shown, while option-bearing fields use selected option labels. Password and file fields, File or Blob values, and arbitrary objects or arrays have no default answer summary. Render no content to omit this field's answer. Does not replace or alter validation error summaries.",
+				"Custom content for this field's answer value in a form-flow review row. The row's label and Change control are rendered separately and are not part of this slot. Receives answer, fieldName, and label for reference. By default, non-empty strings, numbers, and booleans are shown, while option-bearing fields use selected option labels from the options, labelKey, and valueKey the control uses, whether they come from the tag or the parent fields map. Password and file fields, File or Blob values, and arbitrary objects or arrays have no default answer summary. Render no content to omit this field's answer. Does not replace or alter validation error summaries.",
 		},
 		{
 			name: "help",

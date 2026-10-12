@@ -244,12 +244,17 @@ const props = defineProps({
 	},
 
 	/**
-	 * Settings for each field, keyed by field name. An entry can hold `options`
-	 * for option-backed fields, a `default` for a missing starting value, a
-	 * `valueType` conversion, or `rules` that run while the field is mounted. A
-	 * setting passed directly to `form-field` takes precedence over its entry
-	 * here. When the `rules` prop also names the field, the `rules` prop's
-	 * rules run first.
+	 * Settings for each field, keyed by field name. An entry can hold any prop,
+	 * attribute, or event listener that `form-field` accepts, and the field
+	 * applies it as if it were written on the tag. The form uses `rules` for
+	 * validation, `default` for a missing starting value, and `valueType` to
+	 * convert the value, and never passes them, `name`, or the field's model to
+	 * the field. A setting written on the tag takes precedence: plain objects
+	 * such as `inputAttributes` merge key by key, and anything else is
+	 * replaced. Refs and computed values update the field when they change,
+	 * except `id`, `labelKey`, and `valueKey`, which are read once. Mapped
+	 * rules run while the field is mounted, after the `rules` prop's rules for
+	 * the same field.
 	 */
 	fields: {
 		type: Object,
