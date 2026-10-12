@@ -1560,6 +1560,120 @@ describe("useForm", () => {
 	});
 });
 
+describe("Seeded date values", () => {
+	// The stored timestamp is 14:30 on 15 June in the configured timezone.
+	const timestamp = Date.parse("2024-06-15T13:30:00Z");
+	// The date field represents the same day for each stored format.
+	const juneDate = { day: "15", month: "6", year: "2024" };
+
+	for (const [fieldType, originalValue] of [
+		["epoch-milliseconds", timestamp],
+		["epoch-seconds", timestamp / 1000],
+		["iso-date", "2024-06-15"],
+	]) {
+		test(`${fieldType} submits the original value when the date is unchanged`, async () => {
+			const { formData, getSubmitData, isDirty, registerField } = createForm({
+				initialData: { date: originalValue },
+				props: { fieldTypes: { date: fieldType } },
+			});
+
+			await registerField({ name: "date", id: "date-id" });
+
+			expect(formData.value.date).toEqual(juneDate);
+			expect(isDirty.value).toBe(false);
+			expect(getSubmitData()).toEqual({ date: originalValue });
+		});
+	}
+
+	test("submits the original value after retyping the same day", async () => {
+		const { formData, getSubmitData, registerField } = createForm({
+			initialData: { date: timestamp },
+			props: { fieldTypes: { date: "epoch-milliseconds" } },
+		});
+
+		await registerField({ name: "date", id: "date-id" });
+
+		formData.value.date = { day: "15", month: "06", year: "2024" };
+
+		expect(getSubmitData()).toEqual({ date: timestamp });
+	});
+
+	test("submits the new type's format when the field type changes after seeding", async () => {
+		// The form's declared value type can change after it is seeded.
+		const fieldTypes = ref({ date: "epoch-milliseconds" });
+
+		const { getSubmitData, registerField } = createForm({
+			initialData: { date: timestamp },
+			props: { fieldTypes },
+		});
+
+		await registerField({ name: "date", id: "date-id" });
+
+		fieldTypes.value = { date: "iso-date" };
+
+		expect(getSubmitData()).toEqual({ date: "2024-06-15" });
+	});
+
+	test("submits midnight for a changed date and null for a cleared date", async () => {
+		const { formData, getSubmitData, registerField } = createForm({
+			initialData: { date: timestamp },
+			props: { fieldTypes: { date: "epoch-milliseconds" } },
+		});
+
+		await registerField({ name: "date", id: "date-id" });
+
+		formData.value.date = { day: "16", month: "6", year: "2024" };
+
+		expect(getSubmitData()).toEqual({ date: Date.parse("2024-06-15T23:00:00Z") });
+
+		formData.value.date = { day: "", month: "", year: "" };
+
+		expect(getSubmitData()).toEqual({ date: null });
+	});
+
+	test("replaces the original value when a clean form is reseeded", async () => {
+		// The record the form is seeded from.
+		const source = ref({ date: timestamp });
+		// The identity of the record being edited.
+		const recordId = ref(1);
+
+		const { formData, getSubmitData, isDirty, registerField } = createForm({
+			initialData: source,
+			recordId,
+			props: { fieldTypes: { date: "epoch-milliseconds" } },
+		});
+
+		await registerField({ name: "date", id: "date-id" });
+
+		// The next record has the same day but a different stored time.
+		const nextTimestamp = Date.parse("2024-06-15T16:00:00Z");
+
+		recordId.value = 2;
+
+		await nextTick();
+
+		source.value = { date: nextTimestamp };
+
+		await nextTick();
+
+		expect(formData.value.date).toEqual(juneDate);
+		expect(isDirty.value).toBe(false);
+		expect(getSubmitData()).toEqual({ date: nextTimestamp });
+	});
+
+	test("submits midnight when a caller mapper seeds the date", async () => {
+		const { getSubmitData, registerField } = createForm({
+			initialData: { date: timestamp },
+			mapper: () => ({ date: juneDate }),
+			props: { fieldTypes: { date: "epoch-milliseconds" } },
+		});
+
+		await registerField({ name: "date", id: "date-id" });
+
+		expect(getSubmitData()).toEqual({ date: Date.parse("2024-06-14T23:00:00Z") });
+	});
+});
+
 describe("normaliseForSubmit", () => {
 	// The parts the date field holds for 15 June 2024.
 	const juneDate = { day: "15", month: "6", year: "2024" };

@@ -1,5 +1,6 @@
 import { pick, pickAs } from "@lewishowles/helpers/object";
 import { getDateParts } from "@lewishowles/helpers/date";
+import { isDefined } from "@lewishowles/helpers/general";
 import { ref, toRaw, watch } from "vue";
 import { cloneFormData } from "@/utilities/clone-form-data.js";
 
@@ -25,14 +26,14 @@ export function normaliseForInitialisation(data, fieldTypes) {
 		const fieldType = fieldTypes[key];
 
 		if (fieldType === "nullable-number") {
-			result[key] = value == null ? "" : String(value);
+			result[key] = isDefined(value) ? String(value) : "";
 		} else if (fieldType === "nullable-string") {
-			result[key] = value == null ? "" : value;
+			result[key] = isDefined(value) ? value : "";
 		} else if (["epoch-milliseconds", "epoch-seconds", "iso-date"].includes(fieldType)) {
 			// Seconds must become milliseconds before the date helper reads
 			// them.
 			const dateValue =
-				fieldType === "epoch-seconds" && value != null && value !== "" ? value * 1000 : value;
+				fieldType === "epoch-seconds" && isDefined(value) && value !== "" ? value * 1000 : value;
 
 			// The stored date's day, month and year, or null when the value is
 			// missing or invalid.

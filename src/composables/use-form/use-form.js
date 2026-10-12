@@ -13,7 +13,7 @@ import {
 	watch,
 } from "vue";
 
-import { isEqual, isFunction } from "@lewishowles/helpers/general";
+import { isDefined, isEqual, isFunction } from "@lewishowles/helpers/general";
 import { isNonEmptyArray } from "@lewishowles/helpers/array";
 import { isNonEmptyObject, isObject } from "@lewishowles/helpers/object";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
@@ -25,6 +25,8 @@ import { validateForm } from "@lewishowles/helpers/form";
 
 // Key used for errors without a field name.
 const ROOT_ERROR_KEY = "";
+// Stored date formats that use date parts inside the form.
+const DATE_VALUE_TYPES = ["epoch-milliseconds", "epoch-seconds", "iso-date"];
 
 /**
  * Manage form data, validation, and submission for form-wrapper or direct use.
@@ -134,6 +136,9 @@ export function useForm({
 	// A snapshot of formData taken immediately after the last (re)seed,
 	// compared against for isDirty.
 	const baseline = ref({});
+	// The value each date field was seeded with and the day it describes, so an
+	// unchanged date submits its original value, time of day included.
+	const seededDateValues = new Map();
 	// A reference to each of our form fields once registered.
 	const formFields = reactive({});
 	// Whether we have any form fields registered to the form.
@@ -386,7 +391,8 @@ export function useForm({
 
 	/**
 	 * (Re)seed formData from a resolved initialData value, snapshotting the
-	 * result as the new isDirty baseline.
+	 * result as the new isDirty baseline and remembering each date field's
+	 * original value for submit.
 	 *
 	 * @param  {unknown}  value
 	 *     The resolved initialData value to seed from.
@@ -406,6 +412,25 @@ export function useForm({
 
 		// Mapped source values become the form data and clean baseline.
 		const seededData = mapFormData(value, seededMapper);
+
+		// A new seed replaces the dates remembered for the previous record.
+		seededDateValues.clear();
+
+		// Only dates this form converted itself have an original value to keep.
+		if (!isDefined(mapper)) {
+			for (const [fieldName, fieldType] of Object.entries(declaredFieldTypes ?? {})) {
+				if (!DATE_VALUE_TYPES.includes(fieldType) || !Object.hasOwn(seededData, fieldName)) {
+					continue;
+				}
+
+				// The seeded day, or null when the parts are empty or invalid.
+				const date = toDateFromParts(seededData[fieldName]);
+
+				if (date !== null) {
+					seededDateValues.set(fieldName, { value: value[fieldName], date, fieldType });
+				}
+			}
+		}
 
 		formData.value = seededData;
 		baseline.value = cloneFormData(toRaw(seededData));
@@ -839,7 +864,30 @@ export function useForm({
 			}
 		}
 
-		return normaliseForSubmit(registeredData, toValue(fieldTypes) ?? {});
+		// The field types declared when the form is submitted.
+		const currentFieldTypes = toValue(fieldTypes) ?? {};
+		// Submit-ready values after the normal field-type conversions.
+		const submittedData = normaliseForSubmit(registeredData, currentFieldTypes);
+
+		for (const [fieldName, original] of seededDateValues) {
+			// Skip unsubmitted fields and fields now declared as another type.
+			if (
+				!Object.hasOwn(registeredData, fieldName) ||
+				currentFieldTypes[fieldName] !== original.fieldType
+			) {
+				continue;
+			}
+
+			// The date the field describes now, or null when it is cleared or
+			// incomplete.
+			const date = toDateFromParts(registeredData[fieldName]);
+
+			if (date?.equals(original.date)) {
+				submittedData[fieldName] = original.value;
+			}
+		}
+
+		return submittedData;
 	}
 
 	/**
@@ -1030,7 +1078,7 @@ export function normaliseForSubmit(data, fieldTypes) {
 		const fieldType = fieldTypes[key];
 
 		if (fieldType === "nullable-number") {
-			if (value === "" || value == null) {
+			if (value === "" || !isDefined(value)) {
 				result[key] = null;
 			} else {
 				// Invalid parsed numbers become null below.
@@ -1040,7 +1088,7 @@ export function normaliseForSubmit(data, fieldTypes) {
 			}
 		} else if (fieldType === "nullable-string") {
 			result[key] = value === "" ? null : value;
-		} else if (["epoch-milliseconds", "epoch-seconds", "iso-date"].includes(fieldType)) {
+		} else if (DATE_VALUE_TYPES.includes(fieldType)) {
 			// The date the parts describe, or null when they are empty,
 			// incomplete or invalid.
 			const date = toDateFromParts(value);
