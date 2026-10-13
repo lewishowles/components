@@ -7,13 +7,13 @@
 		<component :is="headingLevel" class="py-6" data-test="accordion-panel-title">
 			<button
 				type="button"
-				class="group flex flex-col items-start"
+				class="group flex w-full flex-col items-start"
 				v-bind="{ 'aria-controls': id, 'aria-expanded': isVisible, 'aria-labelledby': titleId }"
 				data-part="trigger"
 				data-test="accordion-panel-button"
 				@click="toggle"
 			>
-				<span :id="titleId" class="heading-2 mb-1">
+				<span :id="titleId" class="heading-2 mb-1 w-full">
 					<slot name="title" />
 				</span>
 
