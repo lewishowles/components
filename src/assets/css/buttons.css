@@ -370,6 +370,10 @@
 	cursor: not-allowed;
 	font-weight: normal;
 
+	&.link {
+		background-color: transparent;
+	}
+
 	/**
 	 * Keep the icon at a readable size when the disabled button has no visible
 	 * label. It wins over the layered button icon sizing, and over utility
