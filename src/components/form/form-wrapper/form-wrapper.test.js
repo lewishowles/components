@@ -1,8 +1,9 @@
 import { createDeepMount, createMount } from "@lewishowles/testing/vue";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vite-plus/test";
-import { nextTick, ref } from "vue";
+import { h, nextTick, ref } from "vue";
 import { useForm } from "@/composables/use-form/use-form.js";
+import FormField from "@/components/form/form-field/form-field.vue";
 import FormWrapper from "./form-wrapper.vue";
 
 // Mount the form wrapper with shallow child stubs.
@@ -240,6 +241,60 @@ describe("form-wrapper", () => {
 		});
 
 		describe("initialData", () => {
+			for (const [valueType, storedValue] of [
+				["epoch-milliseconds", Date.parse("2024-06-15T13:30:00Z")],
+				["epoch-seconds", Date.parse("2024-06-15T13:30:00Z") / 1000],
+				["iso-date", "2024-06-15"],
+			]) {
+				test(`${valueType} seeds date parts without dirtying the form and submits the stored value`, async () => {
+					const onSubmit = vi.fn();
+
+					const wrapper = mount({
+						props: {
+							fields: { date: { type: "date", valueType } },
+							modelValue: { date: storedValue },
+							onSubmit,
+						},
+					});
+
+					expect(wrapper.vm.formData.date).toEqual({ day: "15", month: "6", year: "2024" });
+					expect(wrapper.vm.isDirty).toBe(false);
+
+					wrapper.vm.registerField({ name: "date", id: "date-id" });
+					await wrapper.vm.handleFormSubmit();
+
+					expect(onSubmit).toHaveBeenCalledWith({ date: storedValue });
+				});
+			}
+
+			test("submits midnight in the stored format when the date changes", async () => {
+				const onSubmit = vi.fn();
+
+				const wrapper = mountDeep({
+					props: {
+						fields: { date: { type: "date", valueType: "epoch-milliseconds" } },
+						modelValue: { date: Date.parse("2024-06-15T13:30:00Z") },
+						onSubmit,
+					},
+					slots: {
+						default: () => h(FormField, { name: "date", type: "date" }, { default: () => "Date" }),
+						"submit-button-label": "Submit form",
+					},
+				});
+
+				// Let the date field register before typing into it.
+				await nextTick();
+				await wrapper.get('[data-test="form-date-day"] input').setValue("16");
+				await wrapper.get('[data-test="form-date-month"] input').setValue("6");
+				await wrapper.get('[data-test="form-date-year"] input').setValue("2024");
+				await wrapper.get('[data-test="form-wrapper"]').trigger("submit");
+				await flushPromises();
+
+				expect(onSubmit).toHaveBeenCalledWith({
+					date: Date.parse("2024-06-15T23:00:00Z"),
+				});
+			});
+
 			test("seeds mapped defaults before value conversion without dirtying the form", () => {
 				const wrapper = mount({
 					props: {

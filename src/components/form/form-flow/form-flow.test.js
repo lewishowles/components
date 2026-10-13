@@ -342,6 +342,95 @@ describe("form-flow", () => {
 			expect(wrapper.vm.formData).toEqual({ first: "Ready", second: "Later" });
 			expect(wrapper.vm.isDirty).toBe(false);
 		});
+
+		for (const [valueType, storedValue] of [
+			["epoch-milliseconds", Date.parse("2024-06-15T13:30:00Z")],
+			["epoch-seconds", Date.parse("2024-06-15T13:30:00Z") / 1000],
+			["iso-date", "2024-06-15"],
+		]) {
+			test(`${valueType} seeds date parts without dirtying the flow and submits the stored value`, async () => {
+				const onSubmit = vi.fn();
+
+				const wrapper = mountDeep({
+					props: {
+						fields: { date: { type: "date", valueType } },
+						modelValue: { date: storedValue },
+						onSubmit,
+					},
+					slots: {
+						default: () => screen("date", "date"),
+						"submit-button-label": "Submit form",
+					},
+				});
+
+				await nextTick();
+
+				expect(wrapper.vm.formData.date).toEqual({ day: "15", month: "6", year: "2024" });
+				expect(wrapper.vm.isDirty).toBe(false);
+
+				await wrapper.get('[data-test="form-flow"]').trigger("submit");
+				await flushPromises();
+
+				expect(onSubmit).toHaveBeenCalledWith({ date: storedValue });
+			});
+		}
+
+		test("submits midnight in the stored format when the date changes", async () => {
+			const onSubmit = vi.fn();
+
+			const wrapper = mountDeep({
+				props: {
+					fields: { date: { type: "date", valueType: "epoch-milliseconds" } },
+					modelValue: { date: Date.parse("2024-06-15T13:30:00Z") },
+					onSubmit,
+				},
+				slots: {
+					default: () => screen("date", "date"),
+					"submit-button-label": "Submit form",
+				},
+			});
+
+			// Let the date field register with the flow before typing into it.
+			await nextTick();
+			await wrapper.get('[data-test="form-date-day"] input').setValue("16");
+			await wrapper.get('[data-test="form-date-month"] input').setValue("6");
+			await wrapper.get('[data-test="form-date-year"] input').setValue("2024");
+			await wrapper.get('[data-test="form-flow"]').trigger("submit");
+			await flushPromises();
+
+			expect(onSubmit).toHaveBeenCalledWith({
+				date: Date.parse("2024-06-15T23:00:00Z"),
+			});
+		});
+
+		test("submits a stored date from a screen that was never mounted", async () => {
+			const onSubmit = vi.fn();
+			const state = { first: ref(true), second: ref(false) };
+			const storedValue = Date.parse("2024-06-15T13:30:00Z");
+
+			const wrapper = mountConditionalFlow(state, ["first", "second"], {
+				fields: { second: { valueType: "epoch-milliseconds" } },
+				modelValue: { first: "Ready", second: storedValue },
+				onSubmit,
+			});
+
+			await nextTick();
+
+			expect(wrapper.find('[data-screen-id="second"]').exists()).toBe(false);
+
+			expect(wrapper.getComponent(FormFlow).vm.formData.second).toEqual({
+				day: "15",
+				month: "6",
+				year: "2024",
+			});
+
+			expect(wrapper.getComponent(FormFlow).vm.isDirty).toBe(false);
+
+			await wrapper.get('[data-test="form-flow"]').trigger("submit");
+			await flushPromises();
+
+			expect(onSubmit).toHaveBeenCalledWith({ first: "Ready", second: storedValue });
+		});
 	});
 
 	describe("Navigation", () => {
