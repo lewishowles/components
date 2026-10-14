@@ -54,6 +54,7 @@ import {
 	onMounted,
 	onUnmounted,
 	ref,
+	toRaw,
 	unref,
 	useAttrs,
 	useSlots,
@@ -154,6 +155,11 @@ const props = defineProps({
 
 // The value bound with `v-model`.
 const model = defineModel();
+
+// The value the form last gave this field. The field never sends it back, so a
+// newer value set on the form in the meantime is not overwritten.
+let lastFormValue;
+
 // Attributes and listeners written on the tag that are not form-field props.
 const attrs = useAttrs();
 // The component instance, used to tell props written on the tag from props
@@ -483,10 +489,15 @@ const haveNameIfRequired = computed(() => {
 // Whether the missing-name diagnostic renders; development builds only.
 const showMissingNameDiagnostic = computed(() => import.meta.env.DEV && !haveNameIfRequired.value);
 
-// Fires on every model change to keep form-wrapper's data current.
+// Send each change to the field's value to the parent form, except values that
+// came from the form itself.
 watch(model, () => {
 	// Without a name, we can't assign a value.
 	if (!haveNameIfRequired.value) {
+		return;
+	}
+
+	if (toRaw(model.value) === toRaw(lastFormValue)) {
 		return;
 	}
 
@@ -503,6 +514,9 @@ watch(
 			return;
 		}
 
+		// Track values sent by the form, so we know not to return them back
+		// arbitrarily.
+		lastFormValue = value;
 		model.value = value;
 	},
 );
@@ -575,6 +589,7 @@ async function registerCurrentField(fieldName) {
 	});
 
 	if (registration?.hasPreviousValue) {
+		lastFormValue = registration.value;
 		model.value = registration.value;
 	}
 }

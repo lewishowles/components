@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixes
+
+- Calling `setValue` on `form-wrapper` or `form-flow` straight after a field mounts no longer reverts to the value the field started with.
+
 ## 3.6.1 - 2026-10-07
 
 ### Fixes

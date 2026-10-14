@@ -343,6 +343,20 @@ describe("form-flow", () => {
 			expect(wrapper.vm.isDirty).toBe(false);
 		});
 
+		test("keeps text set immediately after a seeded field mounts", async () => {
+			const wrapper = mountDeep({
+				props: { modelValue: { first: "Earlier" } },
+				slots: { default: () => screen("first", "first") },
+			});
+
+			await nextTick();
+			await wrapper.vm.setValue("first", "Latest");
+			await flushPromises();
+
+			expect(wrapper.vm.formData.first).toBe("Latest");
+			expect(wrapper.get('[data-screen-id="first"] input').element.value).toBe("Latest");
+		});
+
 		for (const [valueType, storedValue] of [
 			["epoch-milliseconds", Date.parse("2024-06-15T13:30:00Z")],
 			["epoch-seconds", Date.parse("2024-06-15T13:30:00Z") / 1000],

@@ -295,6 +295,52 @@ describe("form-wrapper", () => {
 				});
 			});
 
+			test("keeps a date set immediately after a seeded field mounts", async () => {
+				const wrapper = mountDeep({
+					props: { modelValue: { date: { day: "15", month: "6", year: "2024" } } },
+					slots: {
+						default: () => h(FormField, { name: "date", type: "date" }, { default: () => "Date" }),
+					},
+				});
+
+				await nextTick();
+				await wrapper.vm.setValue("date", { day: "16", month: "6", year: "2024" });
+				await flushPromises();
+
+				expect(wrapper.vm.formData.date).toEqual({ day: "16", month: "6", year: "2024" });
+				expect(wrapper.get('[data-test="form-date-day"] input').element.value).toBe("16");
+			});
+
+			test("keeps checkbox selections set immediately after a seeded field mounts", async () => {
+				const wrapper = mountDeep({
+					props: { modelValue: { contactMethods: ["email"] } },
+					slots: {
+						default: () =>
+							h(
+								FormField,
+								{
+									name: "contactMethods",
+									options: [
+										{ label: "Email", value: "email" },
+										{ label: "SMS", value: "sms" },
+									],
+									type: "checkbox-group",
+								},
+								{ default: () => "Contact methods" },
+							),
+					},
+				});
+
+				await nextTick();
+				await wrapper.vm.setValue("contactMethods", ["sms"]);
+				await flushPromises();
+
+				expect(wrapper.vm.formData.contactMethods).toEqual(["sms"]);
+				expect(
+					wrapper.findAll('input[type="checkbox"]').map(({ element }) => element.checked),
+				).toEqual([false, true]);
+			});
+
 			test("seeds mapped defaults before value conversion without dirtying the form", () => {
 				const wrapper = mount({
 					props: {

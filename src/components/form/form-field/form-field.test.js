@@ -683,8 +683,7 @@ describe("form-field", () => {
 			await nextTick();
 
 			expect(wrapper.findComponent(FormInput).props("modelValue")).toBe("Lewis");
-			expect(updateFieldValue).toHaveBeenCalledTimes(1);
-			expect(updateFieldValue).toHaveBeenCalledWith("displayName", "Lewis");
+			expect(updateFieldValue).not.toHaveBeenCalled();
 			expect(formData.value).toEqual({ displayName: "Lewis", username: "Ada" });
 		});
 	});
