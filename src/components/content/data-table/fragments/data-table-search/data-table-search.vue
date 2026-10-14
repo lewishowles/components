@@ -4,7 +4,7 @@
 			ref="searchQueryInput"
 			v-bind="{ placeholder: searchPlaceholder, showOptionalIndicator: false }"
 			v-model="searchQuery"
-			class="w-full"
+			class="w-full shrink-0"
 			data-test="data-table-search-input"
 		>
 			<slot name="search-label">Search</slot>
