@@ -70,7 +70,9 @@ const lint = lintConfig([vueLint, comments], {
 export default defineConfig({
 	staged: {
 		"*": "vp check --fix",
-		"src/{composables,utilities}/**/*.js": "bun run check:declarations",
+		// Calls node directly so the hook works in git clients where bun isn't
+		// on the PATH.
+		"src/{composables,utilities}/**/*.js": "node scripts/check-declarations.js",
 	},
 	fmt,
 	lint,
