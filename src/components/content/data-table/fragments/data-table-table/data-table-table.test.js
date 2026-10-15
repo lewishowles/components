@@ -126,80 +126,152 @@ describe("data-table-table", () => {
 	afterEach(() => vi.restoreAllMocks());
 
 	describe("Render", () => {
-		test("only enables the card container for the cards layout", async () => {
-			const { context, wrapper } = mountTable();
-			const indicators = wrapper.get('[data-test="data-table-scroll-indicators"]');
+		describe("Cards", () => {
+			test("only enables the card container for the cards layout", async () => {
+				const { context, wrapper } = mountTable();
+				const indicators = wrapper.get('[data-test="data-table-scroll-indicators"]');
 
-			expect(indicators.classes()).toContain("@container/data-table");
+				expect(indicators.classes()).toContain("@container/data-table");
 
-			context.narrowLayout.value = "scroll";
-			await nextTick();
+				context.narrowLayout.value = "scroll";
+				await nextTick();
 
-			expect(indicators.classes()).not.toContain("@container/data-table");
-		});
-
-		test("gives every table part an explicit role so the card layout keeps table semantics", () => {
-			const { wrapper } = mountTable({
-				context: {
-					enableSelection: ref(true),
-					visibleColumnDefinitions: ref({
-						title: makeColumn("Title", { primary: true, last: false }),
-						year: makeColumn("Year", { first: false, sortable: false }),
-					}),
-					paginatedRows: ref([makeRow(sampleRow, { title: "Toy Story", year: "1995" })]),
-				},
+				expect(indicators.classes()).not.toContain("@container/data-table");
 			});
 
-			for (const [selector, role] of [
-				["table", "table"],
-				["thead, tbody", "rowgroup"],
-				["tr", "row"],
-				["thead th", "columnheader"],
-				["tbody th", "rowheader"],
-				["td", "cell"],
-			]) {
-				for (const element of wrapper.findAll(selector)) {
-					expect(element.attributes("role")).toBe(role);
+			test("gives every table part an explicit role so the card layout keeps table semantics", () => {
+				const { wrapper } = mountTable({
+					context: {
+						enableSelection: ref(true),
+						visibleColumnDefinitions: ref({
+							title: makeColumn("Title", { primary: true, last: false }),
+							year: makeColumn("Year", { first: false, sortable: false }),
+						}),
+						paginatedRows: ref([makeRow(sampleRow, { title: "Toy Story", year: "1995" })]),
+					},
+				});
+
+				for (const [selector, role] of [
+					["table", "table"],
+					["thead, tbody", "rowgroup"],
+					["tr", "row"],
+					["thead th", "columnheader"],
+					["tbody th", "rowheader"],
+					["td", "cell"],
+				]) {
+					for (const element of wrapper.findAll(selector)) {
+						expect(element.attributes("role")).toBe(role);
+					}
 				}
-			}
-		});
-
-		test.each([
-			["loading", "isLoading"],
-			["error", "haveError"],
-		])("keeps roles on the %s row", (_name, state) => {
-			const { wrapper } = mountTable({ context: { [state]: ref(true) } });
-			const row = wrapper.get("tbody tr");
-
-			expect(row.attributes("role")).toBe("row");
-			expect(row.get("td").attributes("role")).toBe("cell");
-		});
-
-		test("keeps the configured label in sortable headings with a custom heading slot", () => {
-			const { wrapper } = mountTable({ slots: { title_heading: "Film title" } });
-			const heading = wrapper.get('[data-test="data-table-heading"]');
-
-			expect(heading.get('[data-test="data-table-card-heading"]').text()).toBe("Title");
-			expect(heading.get('[data-test="data-table-sort"]').text()).toContain("Film title");
-		});
-
-		test("shows each configured column label in cards, ignoring custom heading content, hidden from screen readers", () => {
-			const { wrapper } = mountTable({
-				context: {
-					enableSelection: ref(true),
-					visibleColumnDefinitions: ref({
-						title: makeColumn("Title", { primary: true, last: false }),
-						year: makeColumn("Release year", { first: false, sortable: false }),
-					}),
-					paginatedRows: ref([makeRow(sampleRow, { title: "Toy Story", year: "1995" })]),
-				},
-				slots: { title_heading: "Film title", year_heading: "Film year" },
 			});
 
-			const labels = wrapper.findAll('[data-test="data-table-field-label"]');
+			test.each([
+				["loading", "isLoading"],
+				["error", "haveError"],
+			])("keeps roles on the %s row", (_name, state) => {
+				const { wrapper } = mountTable({ context: { [state]: ref(true) } });
+				const row = wrapper.get("tbody tr");
 
-			expect(labels.map((label) => label.text())).toEqual(["Title", "Release year"]);
-			expect(labels.every((label) => label.attributes("aria-hidden") === "true")).toBe(true);
+				expect(row.attributes("role")).toBe("row");
+				expect(row.get("td").attributes("role")).toBe("cell");
+			});
+
+			test("keeps the configured label in sortable headings with a custom heading slot", () => {
+				const { wrapper } = mountTable({ slots: { title_heading: "Film title" } });
+				const heading = wrapper.get('[data-test="data-table-heading"]');
+
+				expect(heading.get('[data-test="data-table-card-heading"]').text()).toBe("Title");
+				expect(heading.get('[data-test="data-table-sort"]').text()).toContain("Film title");
+			});
+
+			test("shows each configured column label in cards, ignoring custom heading content, hidden from screen readers", () => {
+				const { wrapper } = mountTable({
+					context: {
+						enableSelection: ref(true),
+						visibleColumnDefinitions: ref({
+							title: makeColumn("Title", { primary: true, last: false }),
+							year: makeColumn("Release year", { first: false, sortable: false }),
+						}),
+						paginatedRows: ref([makeRow(sampleRow, { title: "Toy Story", year: "1995" })]),
+					},
+					slots: { title_heading: "Film title", year_heading: "Film year" },
+				});
+
+				const labels = wrapper.findAll('[data-test="data-table-field-label"]');
+
+				expect(labels.map((label) => label.text())).toEqual(["Title", "Release year"]);
+				expect(labels.every((label) => label.attributes("aria-hidden") === "true")).toBe(true);
+			});
+
+			test("keeps default card cells when no row-card slot is given", () => {
+				const { wrapper } = mountTable();
+
+				expect(wrapper.find('[data-test="data-table-row-card"]').exists()).toBe(false);
+				expect(wrapper.get('[data-test="data-table-cell"]').classes()).toContain(
+					"@max-xl/data-table:block",
+				);
+			});
+
+			test("shows custom row content only in cards and keeps wide column cells", () => {
+				const rows = [sampleRow, { id: "456", title: "Aladdin" }];
+				const receivedProps = [];
+
+				const { wrapper } = mountTable({
+					context: { paginatedRows: ref(rows.map((row) => makeRow(row))) },
+					slots: {
+						"row-card": (slotProps) => {
+							receivedProps.push(slotProps);
+
+							return `${slotProps.rowNumber}. ${slotProps.row.title}`;
+						},
+					},
+				});
+
+				expect(receivedProps.map(({ row, rowNumber }) => ({ row, rowNumber }))).toEqual([
+					{ row: rows[0], rowNumber: 1 },
+					{ row: rows[1], rowNumber: 2 },
+				]);
+
+				const cards = wrapper.findAll('[data-test="data-table-row-card"]');
+
+				expect(cards).toHaveLength(2);
+				expect(cards.map((card) => card.text())).toEqual(["1. Toy Story", "2. Aladdin"]);
+				expect(cards[0].element.tagName).toBe("TD");
+				expect(cards[0].classes()).toContain("hidden");
+				expect(cards[0].classes()).toContain("@max-xl/data-table:block");
+
+				const wideCells = wrapper.findAll('[data-test="data-table-cell"]');
+
+				expect(wideCells).toHaveLength(2);
+				expect(wideCells[0].classes()).toContain("@max-xl/data-table:hidden");
+				expect(wideCells[0].element.tagName).toBe("TD");
+			});
+
+			test("spans visible data columns including injected actions in a row card", () => {
+				const visibleColumnDefinitions = {
+					title: makeColumn("Title", { last: false }),
+					actions: makeColumn("Actions", { first: false, sortable: false }),
+				};
+
+				const { wrapper } = mountTable({
+					context: { visibleColumnDefinitions: ref(visibleColumnDefinitions) },
+					slots: { "row-card": "Custom card" },
+				});
+
+				expect(wrapper.get('[data-test="data-table-row-card"]').attributes("colspan")).toBe("2");
+			});
+
+			test("keeps selection with custom card content", () => {
+				const { wrapper } = mountTable({
+					context: { enableSelection: ref(true) },
+					slots: { "row-card": "Custom card" },
+				});
+
+				const row = wrapper.get('[data-test="data-table-row"]');
+
+				expect(row.find('[data-test="data-table-select-row"]').exists()).toBe(true);
+				expect(row.get('[data-test="data-table-row-card"]').text()).toBe("Custom card");
+			});
 		});
 
 		test("shows the caption sort hint only while sorting is enabled", async () => {

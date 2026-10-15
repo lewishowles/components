@@ -158,6 +158,17 @@ describe("data-table", () => {
 			expect(wrapper.get('[data-test="data-table-field-value"]').text()).toBe("Film: Toy Story");
 		});
 
+		test("forwards the row-card slot with the raw row and row number", () => {
+			const wrapper = deepMount({
+				props: { columns: { title: { label: "Title", primary: true } }, enableSearch: false },
+				slots: {
+					"row-card": ({ row, rowNumber }) => `${rowNumber}. ${row.title}`,
+				},
+			});
+
+			expect(wrapper.get('[data-test="data-table-row-card"]').text()).toBe("1. Toy Story");
+		});
+
 		test("hides the configured actions column and sort buttons", () => {
 			const wrapper = deepMount({
 				props: {

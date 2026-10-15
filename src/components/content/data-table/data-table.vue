@@ -501,6 +501,7 @@ function getTableSlotNames() {
 		"error",
 		"select-all-rows-label",
 		"select-row-label",
+		"row-card",
 	];
 
 	// The keys of the visible columns, including any injected actions column.

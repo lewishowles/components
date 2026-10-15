@@ -138,237 +138,269 @@ test.describe("data-table", () => {
 		await expect(page.getByTestId("data-table")).toBeVisible();
 	});
 
-	test("shows cards at narrow component widths while keeping table headers", async ({
-		mount,
-		page,
-	}) => {
-		await mountDataTableRaw(mount, {
-			props: {
-				data: [data[0]],
-				columns,
-				enableSelection: true,
-			},
-			slots: { title_heading: "Film title" },
-		});
-
-		await setTableWidth(page, "30rem");
-
-		// The table whose narrow layout is checked.
-		const table = page.getByTestId("data-table-table");
-		// The row whose narrow layout is checked.
-		const row = page.getByTestId("data-table-row");
-		// The first heading in the narrow table.
-		const titleHeading = heading(page, 0);
-
-		await expect(table).toHaveCSS("display", "block");
-		await expect(row).toHaveCSS("display", "block");
-		await expect(rowCell(page, 0, 1)).toHaveCSS("display", "block");
-		await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toHaveText("Title");
-		await expect(rowCell(page, 0, 1).getByTestId("data-table-field-label")).toHaveText(
-			"Release year",
-		);
-		await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toHaveAttribute(
-			"aria-hidden",
-			"true",
-		);
-		await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toBeVisible();
-		await expect(titleHeading).toHaveAttribute("role", "columnheader");
-		await expect(titleHeading.getByTestId("data-table-card-heading")).toHaveText("Title");
-		await expect(titleHeading.getByTestId("data-table-sort")).toBeHidden();
-		await expect(selectAll(page)).toBeHidden();
-		await expect(page.getByTestId("data-table-card-controls")).toBeVisible();
-		await expect(page.getByRole("combobox", { name: "Sort by" })).toBeVisible();
-		await expect(page.getByTestId("data-table-card-select-all-rows")).toBeVisible();
-
-		await setTableWidth(page, "40rem");
-
-		await expect(table).toHaveCSS("display", "table");
-		await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toBeHidden();
-		await expect(titleHeading.getByTestId("data-table-sort")).toBeVisible();
-		await expect(selectAll(page)).toBeVisible();
-		await expect(page.getByTestId("data-table-card-controls")).toBeHidden();
-	});
-
-	test("card controls sort and select the same rows as the table header", async ({
-		mount,
-		page,
-	}) => {
-		await mountDataTableRaw(mount, {
-			props: { columns, data, enableSelection: true },
-			slots: {
-				"sort-by-label": "Order films by",
-				"sort-ascending-label": "Ascending order",
-				"sort-descending-label": "Descending order",
-				"sort-direction-label": "Direction:",
-			},
-		});
-		await setTableWidth(page, "30rem");
-
-		// The card sorting control.
-		const cardSort = page.getByRole("combobox", { name: "Order films by" });
-		// The card sort direction control.
-		const direction = page.getByTestId("data-table-card-sort-direction");
-		// The card select-all checkbox.
-		const cardSelectAll = page.getByTestId("data-table-card-select-all-rows").locator("input");
-
-		await expect(direction).toHaveCount(0);
-		await expect(cardSort.locator("option")).toHaveText([
-			"Order films by",
-			"Title",
-			"Release year",
-			"Box office ($m)",
-		]);
-		await cardSort.selectOption("title");
-
-		await expect(direction).toHaveCount(1);
-		await expect(direction).toHaveAccessibleName("Direction: Ascending order");
-		await expect(cardSort.locator("option")).toHaveText([
-			"Title",
-			"Release year",
-			"Box office ($m)",
-		]);
-		await expect(page.getByTestId("data-table-row").first()).toContainText("Aladdin");
-
-		await direction.focus();
-		await direction.press("Space");
-
-		await expect(direction).toHaveAccessibleName("Direction: Descending order");
-		await expect(page.getByTestId("data-table-row").first()).toContainText("Up");
-
-		await cardSelectAll.focus();
-		await cardSelectAll.press("Space");
-
-		await expect(cardSelectAll).toBeChecked();
-		await expect(rowCheckbox(page, 0)).toBeChecked();
-
-		await setTableWidth(page, "40rem");
-
-		await expect(cardSort).toBeHidden();
-		await expect(selectAll(page)).toBeChecked();
-		await sortByColumn(page, "Title");
-		await expect(page.getByTestId("data-table-row").first()).toContainText("Aladdin");
-		await selectAll(page).uncheck();
-		await setTableWidth(page, "30rem");
-
-		await expect(direction).toHaveAccessibleName("Direction: Ascending order");
-		await expect(cardSelectAll).not.toBeChecked();
-	});
-
-	test("keeps a narrow comparison table scrollable when cards are disabled", async ({
-		mount,
-		page,
-	}) => {
-		await mountDataTableRaw(mount, {
-			props: {
-				columns: {
-					device: { label: "Device name" },
-					last_seen: { label: "Last seen" },
+	test.describe("cards", () => {
+		test("shows cards at narrow component widths while keeping table headers", async ({
+			mount,
+			page,
+		}) => {
+			await mountDataTableRaw(mount, {
+				props: {
+					data: [data[0]],
+					columns,
+					enableSelection: true,
 				},
-				data: [{ device: longDeviceName, last_seen: "4 minutes ago" }],
-				narrowLayout: "scroll",
-				overflowLabel: "Device comparison table",
-			},
+				slots: { title_heading: "Film title" },
+			});
+
+			await setTableWidth(page, "30rem");
+
+			// The table whose narrow layout is checked.
+			const table = page.getByTestId("data-table-table");
+			// The row whose narrow layout is checked.
+			const row = page.getByTestId("data-table-row");
+			// The first heading in the narrow table.
+			const titleHeading = heading(page, 0);
+
+			await expect(table).toHaveCSS("display", "block");
+			await expect(row).toHaveCSS("display", "block");
+			await expect(rowCell(page, 0, 1)).toHaveCSS("display", "block");
+			await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toHaveText("Title");
+			await expect(rowCell(page, 0, 1).getByTestId("data-table-field-label")).toHaveText(
+				"Release year",
+			);
+			await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toHaveAttribute(
+				"aria-hidden",
+				"true",
+			);
+			await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toBeVisible();
+			await expect(titleHeading).toHaveAttribute("role", "columnheader");
+			await expect(titleHeading.getByTestId("data-table-card-heading")).toHaveText("Title");
+			await expect(titleHeading.getByTestId("data-table-sort")).toBeHidden();
+			await expect(selectAll(page)).toBeHidden();
+			await expect(page.getByTestId("data-table-card-controls")).toBeVisible();
+			await expect(page.getByRole("combobox", { name: "Sort by" })).toBeVisible();
+			await expect(page.getByTestId("data-table-card-select-all-rows")).toBeVisible();
+
+			await setTableWidth(page, "40rem");
+
+			await expect(table).toHaveCSS("display", "table");
+			await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toBeHidden();
+			await expect(titleHeading.getByTestId("data-table-sort")).toBeVisible();
+			await expect(selectAll(page)).toBeVisible();
+			await expect(page.getByTestId("data-table-card-controls")).toBeHidden();
 		});
 
-		await setTableWidth(page, "30rem");
+		test("shows custom card content with the table card styling and selection", async ({
+			mount,
+			page,
+		}) => {
+			await mountDataTableRaw(mount, {
+				props: { data: [data[0]], columns, enableSelection: true },
+				slots: { "row-card": '<div data-test="custom-card-content">Film details</div>' },
+			});
 
-		// The table inside the horizontal scroll region.
-		const table = page.getByTestId("data-table-table");
-		// The named region that contains the table.
-		const scrollRegion = page.getByRole("region", { name: "Device comparison table" });
+			await setTableWidth(page, "30rem");
 
-		await expect(table).toHaveCSS("display", "table");
-		await expect(page.getByTestId("data-table-row")).toHaveCSS("display", "table-row");
-		await expect(page.getByTestId("data-table-heading").first()).toBeVisible();
-		await expect(page.getByTestId("data-table-sort").first()).toBeVisible();
-		await expect(page.getByTestId("data-table-field-label").first()).toBeHidden();
-		await expect(page.getByTestId("data-table-card-controls")).toBeHidden();
+			// The row supplies the card's border and padding.
+			const row = page.getByTestId("data-table-row");
+			// The user's content lives in one table cell.
+			const card = page.getByTestId("data-table-row-card");
 
-		// The measured widths of the region and table.
-		const widths = await scrollRegion.evaluate((element) => ({
-			client: element.clientWidth,
-			scroll: element.scrollWidth,
-		}));
+			await expect(row).toHaveCSS("display", "block");
+			await expect(row).toHaveCSS("border-top-style", "solid");
+			await expect(row).toHaveCSS("padding-top", "12px");
+			await expect(card).toBeVisible();
+			await expect(card.getByTestId("custom-card-content")).toHaveText("Film details");
+			await expect(page.getByTestId("data-table-cell").first()).toBeHidden();
+			await expect(page.getByTestId("data-table-select-row")).toBeVisible();
 
-		expect(widths.scroll).toBeGreaterThan(widths.client);
-	});
+			await setTableWidth(page, "40rem");
 
-	test("keeps selection, sort, search and page state without extra emits across width changes", async ({
-		mount,
-		page,
-	}) => {
-		await mount(CardWidthStateFixture);
-
-		await rowCheckbox(page, 0).click();
-		await sortByColumn(page, "Title");
-		await searchInput(page).fill("film");
-		await selectPage(page, 2);
-
-		// The displayed card width state.
-		const state = page.getByTestId("data-table-card-width-state");
-		// The displayed card selection state.
-		const selection = page.getByTestId("data-table-card-width-selection");
-		// The count of card width state updates.
-		const stateUpdates = page.getByTestId("data-table-card-width-state-updates");
-		// The count of card selection updates.
-		const selectionUpdates = page.getByTestId("data-table-card-width-selection-updates");
-
-		await expect(state).toContainText('"page":2');
-		await expect(state).toContainText('"search":"film"');
-		await expect(state).toContainText('"column":"title"');
-		await expect(selection).toContainText('"uuid":"server-a"');
-
-		// The card width state before resizing.
-		const stateBeforeResize = await state.textContent();
-		// The card selection before resizing.
-		const selectionBeforeResize = await selection.textContent();
-		// The width update count before resizing.
-		const stateUpdatesBeforeResize = await stateUpdates.textContent();
-		// The selection update count before resizing.
-		const selectionUpdatesBeforeResize = await selectionUpdates.textContent();
-
-		await setTableWidth(page, "30rem");
-
-		await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toBeVisible();
-		await expect(state).toHaveText(stateBeforeResize);
-		await expect(selection).toHaveText(selectionBeforeResize);
-		await expect(stateUpdates).toHaveText(stateUpdatesBeforeResize);
-		await expect(selectionUpdates).toHaveText(selectionUpdatesBeforeResize);
-
-		await setTableWidth(page, "40rem");
-
-		await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toBeHidden();
-		await expect(state).toHaveText(stateBeforeResize);
-		await expect(selection).toHaveText(selectionBeforeResize);
-		await expect(stateUpdates).toHaveText(stateUpdatesBeforeResize);
-		await expect(selectionUpdates).toHaveText(selectionUpdatesBeforeResize);
-	});
-
-	test("keeps the selection column header in cards while hiding select-all", async ({
-		mount,
-		page,
-	}) => {
-		await mountDataTableRaw(mount, {
-			props: { data: [data[0]], columns, enableSelection: true },
-			slots: { "select-all-rows-label": "Choose all films" },
+			await expect(card).toBeHidden();
+			await expect(page.getByTestId("data-table-cell").first()).toBeVisible();
 		});
 
-		await setTableWidth(page, "30rem");
+		test("card controls sort and select the same rows as the table header", async ({
+			mount,
+			page,
+		}) => {
+			await mountDataTableRaw(mount, {
+				props: { columns, data, enableSelection: true },
+				slots: {
+					"sort-by-label": "Order films by",
+					"sort-ascending-label": "Ascending order",
+					"sort-descending-label": "Descending order",
+					"sort-direction-label": "Direction:",
+				},
+			});
+			await setTableWidth(page, "30rem");
 
-		// The column headers in the table.
-		const headerCells = page.locator('thead [role="columnheader"]');
+			// The card sorting control.
+			const cardSort = page.getByRole("combobox", { name: "Order films by" });
+			// The card sort direction control.
+			const direction = page.getByTestId("data-table-card-sort-direction");
+			// The card select-all checkbox.
+			const cardSelectAll = page.getByTestId("data-table-card-select-all-rows").locator("input");
 
-		// The visible body cells in the table.
-		const bodyCells = page
-			.getByTestId("data-table-row")
-			.locator('[role="cell"], [role="rowheader"]');
+			await expect(direction).toHaveCount(0);
+			await expect(cardSort.locator("option")).toHaveText([
+				"Order films by",
+				"Title",
+				"Release year",
+				"Box office ($m)",
+			]);
+			await cardSort.selectOption("title");
 
-		await expect(selectAll(page)).toBeHidden();
-		await expect(headerCells).toHaveCount(4);
-		await expect(bodyCells).toHaveCount(4);
-		await expect(headerCells.first()).toContainText("Choose all films");
-		await expect(headerCells.nth(1).getByTestId("data-table-card-heading")).toHaveText("Title");
-		await expect(rowCell(page, 0, 0)).toContainText("Toy Story");
+			await expect(direction).toHaveCount(1);
+			await expect(direction).toHaveAccessibleName("Direction: Ascending order");
+			await expect(cardSort.locator("option")).toHaveText([
+				"Title",
+				"Release year",
+				"Box office ($m)",
+			]);
+			await expect(page.getByTestId("data-table-row").first()).toContainText("Aladdin");
+
+			await direction.focus();
+			await direction.press("Space");
+
+			await expect(direction).toHaveAccessibleName("Direction: Descending order");
+			await expect(page.getByTestId("data-table-row").first()).toContainText("Up");
+
+			await cardSelectAll.focus();
+			await cardSelectAll.press("Space");
+
+			await expect(cardSelectAll).toBeChecked();
+			await expect(rowCheckbox(page, 0)).toBeChecked();
+
+			await setTableWidth(page, "40rem");
+
+			await expect(cardSort).toBeHidden();
+			await expect(selectAll(page)).toBeChecked();
+			await sortByColumn(page, "Title");
+			await expect(page.getByTestId("data-table-row").first()).toContainText("Aladdin");
+			await selectAll(page).uncheck();
+			await setTableWidth(page, "30rem");
+
+			await expect(direction).toHaveAccessibleName("Direction: Ascending order");
+			await expect(cardSelectAll).not.toBeChecked();
+		});
+
+		test("keeps a narrow comparison table scrollable when cards are disabled", async ({
+			mount,
+			page,
+		}) => {
+			await mountDataTableRaw(mount, {
+				props: {
+					columns: {
+						device: { label: "Device name" },
+						last_seen: { label: "Last seen" },
+					},
+					data: [{ device: longDeviceName, last_seen: "4 minutes ago" }],
+					narrowLayout: "scroll",
+					overflowLabel: "Device comparison table",
+				},
+			});
+
+			await setTableWidth(page, "30rem");
+
+			// The table inside the horizontal scroll region.
+			const table = page.getByTestId("data-table-table");
+			// The named region that contains the table.
+			const scrollRegion = page.getByRole("region", { name: "Device comparison table" });
+
+			await expect(table).toHaveCSS("display", "table");
+			await expect(page.getByTestId("data-table-row")).toHaveCSS("display", "table-row");
+			await expect(page.getByTestId("data-table-heading").first()).toBeVisible();
+			await expect(page.getByTestId("data-table-sort").first()).toBeVisible();
+			await expect(page.getByTestId("data-table-field-label").first()).toBeHidden();
+			await expect(page.getByTestId("data-table-card-controls")).toBeHidden();
+
+			// The measured widths of the region and table.
+			const widths = await scrollRegion.evaluate((element) => ({
+				client: element.clientWidth,
+				scroll: element.scrollWidth,
+			}));
+
+			expect(widths.scroll).toBeGreaterThan(widths.client);
+		});
+
+		test("keeps selection, sort, search and page state without extra emits across width changes", async ({
+			mount,
+			page,
+		}) => {
+			await mount(CardWidthStateFixture);
+
+			await rowCheckbox(page, 0).click();
+			await sortByColumn(page, "Title");
+			await searchInput(page).fill("film");
+			await selectPage(page, 2);
+
+			// The displayed card width state.
+			const state = page.getByTestId("data-table-card-width-state");
+			// The displayed card selection state.
+			const selection = page.getByTestId("data-table-card-width-selection");
+			// The count of card width state updates.
+			const stateUpdates = page.getByTestId("data-table-card-width-state-updates");
+			// The count of card selection updates.
+			const selectionUpdates = page.getByTestId("data-table-card-width-selection-updates");
+
+			await expect(state).toContainText('"page":2');
+			await expect(state).toContainText('"search":"film"');
+			await expect(state).toContainText('"column":"title"');
+			await expect(selection).toContainText('"uuid":"server-a"');
+
+			// The card width state before resizing.
+			const stateBeforeResize = await state.textContent();
+			// The card selection before resizing.
+			const selectionBeforeResize = await selection.textContent();
+			// The width update count before resizing.
+			const stateUpdatesBeforeResize = await stateUpdates.textContent();
+			// The selection update count before resizing.
+			const selectionUpdatesBeforeResize = await selectionUpdates.textContent();
+
+			await setTableWidth(page, "30rem");
+
+			await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toBeVisible();
+			await expect(state).toHaveText(stateBeforeResize);
+			await expect(selection).toHaveText(selectionBeforeResize);
+			await expect(stateUpdates).toHaveText(stateUpdatesBeforeResize);
+			await expect(selectionUpdates).toHaveText(selectionUpdatesBeforeResize);
+
+			await setTableWidth(page, "40rem");
+
+			await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toBeHidden();
+			await expect(state).toHaveText(stateBeforeResize);
+			await expect(selection).toHaveText(selectionBeforeResize);
+			await expect(stateUpdates).toHaveText(stateUpdatesBeforeResize);
+			await expect(selectionUpdates).toHaveText(selectionUpdatesBeforeResize);
+		});
+
+		test("keeps the selection column header in cards while hiding select-all", async ({
+			mount,
+			page,
+		}) => {
+			await mountDataTableRaw(mount, {
+				props: { data: [data[0]], columns, enableSelection: true },
+				slots: { "select-all-rows-label": "Choose all films" },
+			});
+
+			await setTableWidth(page, "30rem");
+
+			// The column headers in the table.
+			const headerCells = page.locator('thead [role="columnheader"]');
+
+			// The visible body cells in the table.
+			const bodyCells = page
+				.getByTestId("data-table-row")
+				.locator('[role="cell"], [role="rowheader"]');
+
+			await expect(selectAll(page)).toBeHidden();
+			await expect(headerCells).toHaveCount(4);
+			await expect(bodyCells).toHaveCount(4);
+			await expect(headerCells.first()).toContainText("Choose all films");
+			await expect(headerCells.nth(1).getByTestId("data-table-card-heading")).toHaveText("Title");
+			await expect(rowCell(page, 0, 0)).toContainText("Toy Story");
+		});
 	});
 
 	test.describe("rendering", () => {

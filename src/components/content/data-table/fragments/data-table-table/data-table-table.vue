@@ -1,5 +1,6 @@
 <template>
-	<!-- Every card style depends on this named container, so leaving it off in the scroll layout keeps the ordinary table at every width. -->
+	<!-- Every card style depends on this named container, so leaving it off in
+	the scroll layout keeps the ordinary table at every width. -->
 	<div
 		:class="[scrollIndicatorClasses, { '@container/data-table': narrowLayout === 'cards' }]"
 		data-part="scroll-indicators"
@@ -62,7 +63,10 @@
 				<thead class="@max-xl/data-table:sr-only" role="rowgroup">
 					<tr class="border-border-strong border-b" role="row">
 						<th v-if="enableSelection" scope="col" role="columnheader" class="w-px px-4">
-							<!-- The card layout hides the select-all checkbox, so this keeps a header for the selection column and each card's checkbox still pairs with the right column header. -->
+							<!-- The card layout hides the select-all checkbox,
+							so this keeps a header for the selection column and
+							each card's checkbox still pairs with the right
+							column header. -->
 							<span class="hidden @max-xl/data-table:sr-only @max-xl/data-table:block">
 								<slot name="select-all-rows-label">Select all rows</slot>
 							</span>
@@ -99,7 +103,9 @@
 							]"
 							data-test="data-table-heading"
 						>
-							<!-- The card layout hides the sort button, so this keeps the column label available to screen readers. -->
+							<!-- The card layout hides the sort button, so this
+							keeps the column label available to screen
+							readers. -->
 							<span
 								v-if="isColumnSortable(column)"
 								class="hidden @max-xl/data-table:sr-only @max-xl/data-table:block"
@@ -150,7 +156,9 @@
 								:name="`${columnKey}_heading`"
 								v-bind="{ key: columnKey, label: column.label }"
 							>
-								<!-- The auto-injected actions column hides its heading text from view. An #actions_heading slot replaces that text and shows it visibly. -->
+								<!-- The auto-injected actions column hides its
+								heading text from view. An #actions_heading slot
+								replaces that text and shows it visibly. -->
 								<span v-if="column.visuallyHiddenHeading" class="sr-only">
 									{{ column.label }}
 								</span>
@@ -225,6 +233,19 @@
 									</slot>
 								</form-checkbox>
 							</td>
+							<!-- The card cell spans every data column, so the
+							row covers the same columns as the header row when
+							the card is shown. -->
+							<td
+								v-if="hasRowCard"
+								:colspan="Object.keys(visibleColumnDefinitions).length"
+								class="hidden @max-xl/data-table:block @max-xl/data-table:w-full @max-xl/data-table:min-w-0 @max-xl/data-table:break-words"
+								role="cell"
+								data-test="data-table-row-card"
+							>
+								<slot name="row-card" v-bind="{ row: getRawRow(row), rowNumber: rowIndex + 1 }" />
+							</td>
+
 							<component
 								:is="column.primary ? 'th' : 'td'"
 								v-for="(column, columnKey) in visibleColumnDefinitions"
@@ -239,9 +260,11 @@
 										'text-start': column.align !== 'right',
 										'text-end': column.align === 'right',
 										'tabular-nums': column.tabularNums,
+										'@max-xl/data-table:hidden': hasRowCard,
+										'@max-xl/data-table:block @max-xl/data-table:w-auto @max-xl/data-table:min-w-0 @max-xl/data-table:px-0 @max-xl/data-table:py-1 @max-xl/data-table:text-start @max-xl/data-table:break-words':
+											!hasRowCard,
 									},
 									getCellClasses(column),
-									'@max-xl/data-table:block @max-xl/data-table:w-auto @max-xl/data-table:min-w-0 @max-xl/data-table:px-0 @max-xl/data-table:py-1 @max-xl/data-table:text-start @max-xl/data-table:break-words',
 								]"
 								data-test="data-table-cell"
 							>
@@ -253,6 +276,7 @@
 								>
 									{{ column.label }}
 								</span>
+
 								<div data-part="field-value" data-test="data-table-field-value">
 									<slot
 										:name="columnKey"
@@ -313,8 +337,13 @@ const {
 	selectedRowIds,
 } = inject("data-table");
 
-// The user's slots, used to check whether a caption was provided.
+// The user's slots, used to check whether a caption or custom card was
+// provided.
 const slots = useSlots();
+// Whether the user passed a row card slot. This checks only that the slot
+// exists, so an empty row card still hides the default cells. Checking its
+// content would mean calling it, and it needs a row to render.
+const hasRowCard = computed(() => Boolean(slots["row-card"]));
 // Whether an explicit label is available for an overflowing table.
 const haveOverflowLabel = computed(() => isNonEmptyString(overflowLabel.value));
 // A reference to the horizontal scroll region.
