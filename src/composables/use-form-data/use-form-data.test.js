@@ -254,6 +254,12 @@ describe("normaliseForInitialisation", () => {
 		).toEqual({ date: juneDate });
 	});
 
+	test("epoch-milliseconds seeds empty parts from a numeric string", () => {
+		expect(
+			normaliseForInitialisation({ date: "1718406000000" }, { date: "epoch-milliseconds" }),
+		).toEqual({ date: emptyDate });
+	});
+
 	test("epoch-milliseconds keeps date parts during a second seed", () => {
 		expect(normaliseForInitialisation({ date: juneDate }, { date: "epoch-milliseconds" })).toEqual({
 			date: juneDate,

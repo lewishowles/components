@@ -1,6 +1,11 @@
 import type { Ref } from "vue";
 
-type FieldType = "nullable-number" | "nullable-string";
+type FieldType =
+	| "nullable-number"
+	| "nullable-string"
+	| "epoch-milliseconds"
+	| "epoch-seconds"
+	| "iso-date";
 
 type FormDataOptions<T> = {
 	fields?: string[] | Record<string, string>;

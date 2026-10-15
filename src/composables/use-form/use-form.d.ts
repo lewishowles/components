@@ -1,6 +1,11 @@
 import type { ComputedRef, MaybeRefOrGetter, Ref } from "vue";
 
-type FieldType = "nullable-number" | "nullable-string";
+type FieldType =
+	| "nullable-number"
+	| "nullable-string"
+	| "epoch-milliseconds"
+	| "epoch-seconds"
+	| "iso-date";
 
 export type FormStatus = {
 	type: "success" | "error";

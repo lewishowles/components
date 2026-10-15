@@ -166,7 +166,15 @@ Settings keyed by field name. Each entry can hold any prop, attribute, or event 
 
 A setting written on the `form-field` tag takes precedence over the same setting in its entry. A missing or `undefined` tag setting leaves the entry in effect, even when that prop has a default. Plain objects such as `inputAttributes` merge by key, with the tag's keys winning. Arrays such as `options`, event listeners, and other values are replaced. Entry values may be plain values, refs, or computed values and update the field when they change. The exceptions are `id`, `labelKey`, and `valueKey`, which are read once when the field is created. Option-bearing fields use the resulting `options`, `labelKey`, and `valueKey` for both the control and its displayed answer.
 
-Use `valueType` for `nullable-number` or `nullable-string` conversion on initial and submitted values.
+Use `valueType` to convert initial and submitted values:
+
+- `nullable-number`: an empty value becomes `null`; other values become numbers, or `null` when they are not numeric
+- `nullable-string`: an empty string becomes `null`; other values stay as supplied
+- `epoch-milliseconds`: a date stored as a whole number of milliseconds since the epoch
+- `epoch-seconds`: a date stored as a whole number of seconds since the epoch
+- `iso-date`: a date stored as a `YYYY-MM-DD` string
+
+The three date types turn a stored date into day, month and year parts for `form-date`. Missing or invalid dates start with empty parts; empty, incomplete or invalid parts submit as `null`. An unchanged date submits its original stored value, including any time of day. A changed date submits the new date: epoch values represent midnight in the date helpers' app-wide timezone, which defaults to Europe/London and can be changed with `configureDateHelpers`. `epoch-milliseconds` needs a whole number as its starting value; a numeric string leaves the field empty. `epoch-seconds` also accepts a numeric string.
 
 Use `default` to give a field a starting value when its value is missing or `undefined`. `null` and an empty string stay as supplied. A default may be a plain value, ref, or computed value, and is read when the form's starting data is ready. Defaulted values count as unchanged when the form checks for unsaved changes, including when `initialData` arrives later or a new `recordId` reloads the form. When the form starts from `modelValue` and fills a default, it sends the completed value back through `update:modelValue` once.
 
@@ -177,6 +185,14 @@ Use `rules` for an array of validation rules that applies while the field is mou
 	:fields="{ age: { default: 18, valueType: 'nullable-number' }, colour: { options: colours } }"
 >
 	<form-field name="colour" type="radio-group">Colour</form-field>
+</form-wrapper>
+```
+
+For a stored date in epoch milliseconds, declare its type on the field:
+
+```html
+<form-wrapper :fields="{ startDate: { type: 'date', valueType: 'epoch-milliseconds' } }">
+	<form-field name="startDate">Start date</form-field>
 </form-wrapper>
 ```
 

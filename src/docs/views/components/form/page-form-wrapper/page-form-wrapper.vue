@@ -414,14 +414,53 @@
 				<p>
 					Use
 					<code>valueType</code>
-					for
-					<code>nullable-number</code>
-					or
-					<code>nullable-string</code>
-					conversion on initial and submitted values. For example,
-					<code>{ age: { valueType: 'nullable-number' } }</code>
-					stores the age answer as a number, or null when it is empty.
+					to convert initial and submitted values:
 				</p>
+
+				<ul>
+					<li>
+						<code>nullable-number</code>
+						: an empty value becomes null; other values become numbers, or null when they are not
+						numeric.
+					</li>
+					<li>
+						<code>nullable-string</code>
+						: an empty string becomes null; other values stay as supplied.
+					</li>
+					<li>
+						<code>epoch-milliseconds</code>
+						: a date stored as a whole number of milliseconds since the epoch.
+					</li>
+					<li>
+						<code>epoch-seconds</code>
+						: a date stored as a whole number of seconds since the epoch.
+					</li>
+					<li>
+						<code>iso-date</code>
+						: a date stored as a
+						<code>YYYY-MM-DD</code>
+						string.
+					</li>
+				</ul>
+
+				<p>
+					The three date types turn a stored date into day, month and year parts for
+					<code>form-date</code>
+					. Missing or invalid dates start with empty parts. Empty, incomplete or invalid parts
+					submit as
+					<code>null</code>
+					. An unchanged date submits its original stored value, including any time of day. A
+					changed date submits the new date: epoch values represent midnight in the date helpers'
+					app-wide timezone, which defaults to Europe/London and can be changed with
+					<code>configureDateHelpers</code>
+					.
+					<code>epoch-milliseconds</code>
+					needs a whole number as its starting value; a numeric string leaves the field empty.
+					<code>epoch-seconds</code>
+					also accepts a numeric string.
+				</p>
+
+				<code-block v-bind="{ code: dateValueTypeExample }" />
 
 				<p>
 					Use
@@ -967,6 +1006,11 @@ const fields = {
 <form-wrapper :fields="fields">
 	<form-field name="startTime">Start time</form-field>
 	<form-field name="endTime" :input-attributes="{ step: 1800 }">End time</form-field>
+</form-wrapper>`;
+
+// Shows a date field whose stored value is in epoch milliseconds.
+const dateValueTypeExample = `<form-wrapper :fields="{ startDate: { type: 'date', valueType: 'epoch-milliseconds' } }">
+	<form-field name="startDate">Start date</form-field>
 </form-wrapper>`;
 
 // Shows how to declare fields that can hold null.

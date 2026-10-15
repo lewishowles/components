@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Features
+
+- `form-wrapper` and `form-flow` can load and submit dates stored as epoch milliseconds, epoch seconds or `YYYY-MM-DD` strings. Set `fields[name].valueType` to `epoch-milliseconds`, `epoch-seconds` or `iso-date`, and the date field shows the stored date and submits it in the same format.
+
 ### Fixes
 
 - Calling `setValue` on `form-wrapper` or `form-flow` straight after a field mounts no longer reverts to the value the field started with.

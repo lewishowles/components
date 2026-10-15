@@ -110,8 +110,17 @@
 								<code>undefined</code>
 								to
 								<code>""</code>
-								and otherwise keeps the value as-is. Fields without a listed type pass through
-								unchanged.
+								and otherwise keeps the value as-is.
+								<code>epoch-milliseconds</code>
+								,
+								<code>epoch-seconds</code>
+								, and
+								<code>iso-date</code>
+								turn a stored date into day, month and year parts when the data is set up.
+								<code>useFormData</code>
+								does not convert values on submit; that happens in
+								<code>useForm</code>
+								. Fields without a listed type pass through unchanged.
 							</td>
 						</tr>
 					</tbody>
