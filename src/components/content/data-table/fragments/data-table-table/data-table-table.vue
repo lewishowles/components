@@ -6,6 +6,25 @@
 		data-part="scroll-indicators"
 		data-test="data-table-scroll-indicators"
 	>
+		<define-template v-slot="{ row, rowIndex, link }">
+			<component
+				:is="link.component"
+				v-bind="link.attributes"
+				class="after:absolute after:inset-0 after:content-[''] focus-visible:shadow-none"
+				data-part="row-link"
+				data-test="data-table-row-link"
+			>
+				<span class="sr-only">
+					<slot name="row-link-label" v-bind="{ row: getRawRow(row), rowNumber: rowIndex + 1 }">
+						<template v-if="primaryColumnKey">
+							{{ getRowContent(row, primaryColumnKey) }}
+						</template>
+						<template v-else>View row {{ rowIndex + 1 }}</template>
+					</slot>
+				</span>
+			</component>
+		</define-template>
+
 		<data-table-card-controls>
 			<template #sort-by-label>
 				<slot name="sort-by-label">Sort by</slot>
@@ -206,7 +225,7 @@
 						<tr
 							v-for="(row, rowIndex) in paginatedRows"
 							:key="row.configuration.id"
-							class="border-border hover:bg-surface-subtle border-b transition-colors last:border-b-0 @max-xl/data-table:block @max-xl/data-table:rounded-lg @max-xl/data-table:border @max-xl/data-table:p-3"
+							class="border-border hover:bg-surface-subtle @max-xl/data-table:has-[[data-part=row-link]:focus-visible]:ring-primary-800 dark:@max-xl/data-table:has-[[data-part=row-link]:focus-visible]:ring-primary-400 border-b transition-colors last:border-b-0 @max-xl/data-table:relative @max-xl/data-table:block @max-xl/data-table:rounded-lg @max-xl/data-table:border @max-xl/data-table:p-3 @max-xl/data-table:has-[[data-part=row-link]:focus-visible]:ring-2"
 							role="row"
 							data-test="data-table-row"
 						>
@@ -233,9 +252,7 @@
 									</slot>
 								</form-checkbox>
 							</td>
-							<!-- The card cell spans every data column, so the
-							row covers the same columns as the header row when
-							the card is shown. -->
+							<!-- The custom card spans every data column. -->
 							<td
 								v-if="hasRowCard"
 								:colspan="Object.keys(visibleColumnDefinitions).length"
@@ -244,8 +261,15 @@
 								data-test="data-table-row-card"
 							>
 								<slot name="row-card" v-bind="{ row: getRawRow(row), rowNumber: rowIndex + 1 }" />
+								<reuse-template
+									v-if="hasRowLink(row)"
+									v-bind="{ row, rowIndex, link: rowLinks.get(row.configuration.id) }"
+								/>
 							</td>
 
+							<!-- Narrow cells stay static, even when a cell
+							class positions them, so the link covers the whole
+							card. -->
 							<component
 								:is="column.primary ? 'th' : 'td'"
 								v-for="(column, columnKey) in visibleColumnDefinitions"
@@ -261,7 +285,7 @@
 										'text-end': column.align === 'right',
 										'tabular-nums': column.tabularNums,
 										'@max-xl/data-table:hidden': hasRowCard,
-										'@max-xl/data-table:block @max-xl/data-table:w-auto @max-xl/data-table:min-w-0 @max-xl/data-table:px-0 @max-xl/data-table:py-1 @max-xl/data-table:text-start @max-xl/data-table:break-words':
+										'@max-xl/data-table:static @max-xl/data-table:block @max-xl/data-table:w-auto @max-xl/data-table:min-w-0 @max-xl/data-table:px-0 @max-xl/data-table:py-1 @max-xl/data-table:text-start @max-xl/data-table:break-words':
 											!hasRowCard,
 									},
 									getCellClasses(column),
@@ -285,6 +309,12 @@
 										{{ getRowContent(row, columnKey) }}
 									</slot>
 								</div>
+
+								<reuse-template
+									v-if="!hasRowCard && columnKey === rowLinkCellKey && hasRowLink(row)"
+									v-bind="{ row, rowIndex, link: rowLinks.get(row.configuration.id) }"
+									class="hidden @max-xl/data-table:inline"
+								/>
 							</component>
 						</tr>
 					</template>
@@ -298,8 +328,8 @@
 /**
  * Render table rows with sorting, selection, and overflow controls.
  */
-import { computed, inject, ref, useId, useSlots, watchEffect } from "vue";
-import { useResizeObserver, useScroll } from "@vueuse/core";
+import { computed, inject, ref, resolveComponent, useId, useSlots, watchEffect } from "vue";
+import { createReusableTemplate, useResizeObserver, useScroll } from "@vueuse/core";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 import {
@@ -317,6 +347,7 @@ const {
 	enableSort,
 	enableSelection,
 	narrowLayout,
+	rowLink,
 	sortedColumn,
 	isAscending,
 	isLoading,
@@ -344,6 +375,47 @@ const slots = useSlots();
 // exists, so an empty row card still hides the default cells. Checking its
 // content would mean calling it, and it needs a row to render.
 const hasRowCard = computed(() => Boolean(slots["row-card"]));
+
+// The key of the primary column, whose value names each row link by default.
+const primaryColumnKey = computed(() =>
+	Object.keys(visibleColumnDefinitions.value).find(
+		(key) => visibleColumnDefinitions.value[key].primary,
+	),
+);
+
+// The column whose cell holds the row link on a default card. The actions
+// column comes first, since that's where a row's own link sits at wide widths.
+// Otherwise the link goes in the first column that isn't the row header, so the
+// row header's accessible name stays just its value. The row header holds it
+// only when it's the only visible column.
+const rowLinkCellKey = computed(() => {
+	// The keys of the columns currently shown.
+	const columnKeys = Object.keys(visibleColumnDefinitions.value);
+
+	if (columnKeys.includes("actions")) {
+		return "actions";
+	}
+
+	return columnKeys.find((key) => key !== primaryColumnKey.value) ?? primaryColumnKey.value;
+});
+
+// The row link, written once so a custom card and a default card give the same
+// link and accessible name.
+const [DefineTemplate, ReuseTemplate] = createReusableTemplate({
+	props: { row: Object, rowIndex: Number, link: Object },
+});
+
+// The link for each row on the current page, keyed by row ID. Unlinked rows
+// map to null. Read this only from the template, because looking up RouterLink
+// fails outside the component's setup and render.
+const rowLinks = computed(() => {
+	if (!rowLink.value) {
+		return new Map();
+	}
+
+	return new Map(paginatedRows.value.map((row) => [row.configuration.id, getRowLink(row)]));
+});
+
 // Whether an explicit label is available for an overflowing table.
 const haveOverflowLabel = computed(() => isNonEmptyString(overflowLabel.value));
 // A reference to the horizontal scroll region.
@@ -392,6 +464,52 @@ watchEffect(() => {
  */
 function hasCaption() {
 	return isNonEmptySlot(slots.caption);
+}
+
+/**
+ * Return the link for a row. A string becomes a plain link and a router
+ * location becomes the app's RouterLink. The row stays unlinked when it has no
+ * destination, or when it has a router location and the app has no RouterLink.
+ * Vue logs a warning about the missing RouterLink during development.
+ *
+ * @param  {object}  row
+ *     The table row with its raw value and display content.
+ *
+ * @returns  {object|null}
+ *     The link component and its destination attributes, or null.
+ */
+function getRowLink(row) {
+	// Where the user's function says this row goes.
+	const destination = rowLink.value(getRawRow(row));
+
+	if (!destination) {
+		return null;
+	}
+
+	if (isNonEmptyString(destination)) {
+		return { component: "a", attributes: { href: destination } };
+	}
+
+	// The app's RouterLink, or just its name when vue-router is not installed.
+	const routerLink = resolveComponent("RouterLink");
+
+	return isNonEmptyString(routerLink)
+		? null
+		: { component: routerLink, attributes: { to: destination } };
+}
+
+/**
+ * Check whether a row's narrow card opens a link, which is when getRowLink
+ * found one for that row.
+ *
+ * @param  {object}  row
+ *     The table row to check.
+ *
+ * @returns  {boolean}
+ *     True when the row's card should show the row link.
+ */
+function hasRowLink(row) {
+	return Boolean(rowLinks.value.get(row.configuration.id));
 }
 
 /**

@@ -3,6 +3,7 @@ import { createMount } from "@lewishowles/testing/playwright";
 
 import DataTable from "./data-table.vue";
 import CardWidthStateFixture from "./fixtures/card-width-state.fixture.vue";
+import DataTableRowLinkFixture from "./fixtures/data-table-row-link.fixture.vue";
 import SearchCallbackFixture from "./fixtures/search-callback.fixture.vue";
 import SearchableContentFixture from "./fixtures/searchable-content.fixture.vue";
 import ServerFixture from "./fixtures/server.fixture.vue";
@@ -126,6 +127,8 @@ const extendedData = [
 const mountDataTable = createMount(DataTable, { props: { data, columns } });
 // Mount without merged defaults to check the configured column order.
 const mountDataTableRaw = createMount(DataTable);
+// A linked card whose destination function runs inside the browser.
+const mountRowLinkFixture = createMount(DataTableRowLinkFixture);
 // A toolbar mount with its default controls.
 const mountDataTableToolbar = createMount(ToolbarFixture);
 // A toolbar mount with search controls after its content.
@@ -139,6 +142,101 @@ test.describe("data-table", () => {
 	});
 
 	test.describe("cards", () => {
+		test("opens a row when the card is tapped", async ({ mount, page }) => {
+			await page.route("**/films/123", (route) => route.fulfill({ body: "Film opened" }));
+			await mountRowLinkFixture(mount);
+			await setTableWidth(page, "30rem");
+
+			// Tap the card content rather than the link's hidden text.
+			const card = page.getByTestId("data-table-row-card");
+			// The card's position on screen, so the tap lands on its text.
+			const bounds = await card.boundingBox();
+
+			await page.mouse.click(bounds.x + 10, bounds.y + 10);
+			await expect(page).toHaveURL(/\/films\/123$/);
+		});
+
+		test("opens a row when a default card is tapped", async ({ mount, page }) => {
+			await page.route("**/films/123", (route) => route.fulfill({ body: "Film opened" }));
+			await mountRowLinkFixture(mount, { props: { showRowCard: false } });
+			await setTableWidth(page, "30rem");
+			await expect(page.getByTestId("data-table-row").getByRole("rowheader")).toHaveAccessibleName(
+				"Toy Story",
+			);
+
+			// The release year value, away from the link's hidden text.
+			const value = page.getByTestId("data-table-field-value").filter({ hasText: "1995" });
+			// The value's position on screen, so the tap lands on its text.
+			const bounds = await value.boundingBox();
+
+			await page.mouse.click(bounds.x + 10, bounds.y + 10);
+			await expect(page).toHaveURL(/\/films\/123$/);
+		});
+
+		test("tabs to one row link and opens it with Enter", async ({ mount, page }) => {
+			await page.route("**/films/123", (route) => route.fulfill({ body: "Film opened" }));
+			await mountRowLinkFixture(mount);
+			await setTableWidth(page, "30rem");
+
+			// The single card link in the tab order.
+			const link = page.getByTestId("data-table-row-link");
+
+			await expect(link).toHaveCount(1);
+			await expect(link).toHaveAccessibleName("Toy Story");
+			await rowCheckbox(page, 0).focus();
+			await page.keyboard.press("Tab");
+			await expect(page.getByTestId("row-link-nested-button")).toBeFocused();
+			await page.keyboard.press("Tab");
+			await expect(link).toBeFocused();
+			await expect(page.getByTestId("data-table-row")).not.toHaveCSS("box-shadow", "none");
+			await test.info().attach("data-table-focused-row-link", {
+				body: await page.getByTestId("data-table-row").screenshot(),
+				contentType: "image/png",
+			});
+			await page.keyboard.press("Enter");
+			await expect(page).toHaveURL(/\/films\/123$/);
+		});
+
+		test("keeps the checkbox and card button independent of the row link", async ({
+			mount,
+			page,
+		}) => {
+			await mountRowLinkFixture(mount);
+			await setTableWidth(page, "30rem");
+
+			await rowCheckbox(page, 0).click();
+			await expect(rowCheckbox(page, 0)).toBeChecked();
+			await page.getByTestId("row-link-nested-button").click();
+			await expect(page.getByTestId("row-link-button-clicks")).toHaveText("1");
+			await expect(page).not.toHaveURL(/\/films\/123$/);
+		});
+
+		test("hides the custom card row link at wide widths", async ({ mount, page }) => {
+			await mountRowLinkFixture(mount);
+			await setTableWidth(page, "40rem");
+
+			// The card link, still in the DOM but hidden at wide widths.
+			const link = page.getByTestId("data-table-row-link");
+
+			await expect(link).toBeHidden();
+			await rowCheckbox(page, 0).focus();
+			await page.keyboard.press("Tab");
+			await expect(link).not.toBeFocused();
+		});
+
+		test("hides the default card row link at wide widths", async ({ mount, page }) => {
+			await mountRowLinkFixture(mount, { props: { showRowCard: false } });
+			await setTableWidth(page, "40rem");
+
+			// The default card link remains in the DOM at wide widths.
+			const link = page.getByTestId("data-table-row-link");
+
+			await expect(link).toBeHidden();
+			await rowCheckbox(page, 0).focus();
+			await page.keyboard.press("Tab");
+			await expect(link).not.toBeFocused();
+		});
+
 		test("shows cards at narrow component widths while keeping table headers", async ({
 			mount,
 			page,

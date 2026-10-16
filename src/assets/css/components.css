@@ -58,6 +58,23 @@
 		margin-block-end: calc(var(--spacing) * 8);
 	}
 
+	/**
+	 * Controls inside a linked narrow card sit above the link that covers the card,
+	 * so tapping a control does not open the row. The 36rem width matches the
+	 * @max-xl/data-table classes that switch to cards. This rule stays in the
+	 * components layer so a user's utility classes on those controls still win.
+	 */
+	@container data-table (width < 36rem) {
+		[data-component="data-table"]
+			tr:has([data-part="row-link"])
+			:is(a, button, input, select, textarea, label, summary, [tabindex]):not(
+				[data-part="row-link"]
+			) {
+			position: relative;
+			z-index: 1;
+		}
+	}
+
 	:where([data-component="modal-dialog-actions"]) {
 		display: flex;
 		flex-wrap: wrap;

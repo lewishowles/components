@@ -127,6 +127,13 @@ export const dataTableMetadata = {
 			default: undefined,
 			summary: "Show a server loading error when mode is server.",
 		},
+		{
+			name: "rowLink",
+			type: "function",
+			default: null,
+			summary:
+				"Make each narrow card open a link. Receives the raw row and returns a URL string, a router location, or nothing to leave that row unlinked.",
+		},
 	],
 	slots: [
 		{ name: "table-title", summary: "Table title content." },

@@ -185,6 +185,16 @@ const props = defineProps({
 	},
 
 	/**
+	 * A function that receives each row and returns where its narrow card
+	 * links: a URL string or a Vue Router location. Return nothing to leave
+	 * that row unlinked. The link only appears in the narrow cards layout.
+	 */
+	rowLink: {
+		type: Function,
+		default: null,
+	},
+
+	/**
 	 * A unique name for this table. This will be used to store the user's
 	 * preferences for how dense the table is, for example. Without a name, this
 	 * option will not be available. The name will be used directly in
@@ -502,6 +512,7 @@ function getTableSlotNames() {
 		"select-all-rows-label",
 		"select-row-label",
 		"row-card",
+		"row-link-label",
 	];
 
 	// The keys of the visible columns, including any injected actions column.
@@ -564,6 +575,8 @@ provide("data-table", {
 	enableSelection: toRef(props, "enableSelection"),
 	// The layout to use when the table is narrow.
 	narrowLayout: toRef(props, "narrowLayout"),
+	// The function that chooses where each narrow card links.
+	rowLink: toRef(props, "rowLink"),
 	// The key of the active sort column.
 	sortedColumn,
 	// Whether the active sort is ascending.

@@ -169,6 +169,46 @@ describe("data-table", () => {
 			expect(wrapper.get('[data-test="data-table-row-card"]').text()).toBe("1. Toy Story");
 		});
 
+		test("forwards rowLink and the row-link-label slot to narrow cards", () => {
+			const rowLink = vi.fn((row) => `/films/${row.id}`);
+
+			const wrapper = deepMount({
+				props: {
+					columns: { title: { label: "Title", primary: true } },
+					enableSearch: false,
+					rowLink,
+				},
+				slots: {
+					"row-link-label": ({ row, rowNumber }) => `Open ${row.title}, row ${rowNumber}`,
+				},
+			});
+
+			expect(rowLink).toHaveBeenCalledWith(sampleRow);
+
+			expect(wrapper.get('[data-test="data-table-row-link"]').attributes("href")).toBe(
+				"/films/123",
+			);
+
+			expect(wrapper.get('[data-test="data-table-row-link"]').text()).toBe("Open Toy Story, row 1");
+		});
+
+		test("puts a row link in the actions column added for its slot", () => {
+			const wrapper = deepMount({
+				props: {
+					columns: { title: { label: "Title", primary: true } },
+					enableSearch: false,
+					rowLink: (row) => `/films/${row.id}`,
+				},
+				slots: { actions: "Open" },
+			});
+
+			const cells = wrapper.findAll('[data-test="data-table-cell"]');
+			const link = wrapper.get('[data-test="data-table-row-link"]');
+
+			expect(cells.at(-1).element.contains(link.element)).toBe(true);
+			expect(wrapper.get('[role="rowheader"]').element.contains(link.element)).toBe(false);
+		});
+
 		test("hides the configured actions column and sort buttons", () => {
 			const wrapper = deepMount({
 				props: {

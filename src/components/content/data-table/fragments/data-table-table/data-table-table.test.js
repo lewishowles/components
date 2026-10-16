@@ -58,6 +58,7 @@ function mountTable(options = {}) {
 		enableSort: ref(true),
 		enableSelection: ref(false),
 		narrowLayout: ref("cards"),
+		rowLink: ref(null),
 		sortedColumn: ref(null),
 		isAscending: ref(true),
 		isLoading: ref(false),
@@ -117,7 +118,7 @@ function mountTable(options = {}) {
 		},
 	});
 
-	const wrapper = createDeepMount(host)().getComponent(DataTableTable);
+	const wrapper = createDeepMount(host)({ global: options.global }).getComponent(DataTableTable);
 
 	return { context, wrapper };
 }
@@ -127,6 +128,140 @@ describe("data-table-table", () => {
 
 	describe("Render", () => {
 		describe("Cards", () => {
+			test("puts the link in an actions cell before other columns when configured there", () => {
+				const { wrapper } = mountTable({
+					context: {
+						rowLink: ref(() => "/films/123"),
+						visibleColumnDefinitions: ref({
+							actions: makeColumn("Actions", { last: false }),
+							title: makeColumn("Title", { first: false, last: false, primary: true }),
+							year: makeColumn("Year", { first: false }),
+						}),
+					},
+				});
+
+				const cells = wrapper.findAll('[data-test="data-table-cell"]');
+				const link = wrapper.get('[data-test="data-table-row-link"]');
+
+				expect(cells[0].element.contains(link.element)).toBe(true);
+				expect(wrapper.get('[role="rowheader"]').element.contains(link.element)).toBe(false);
+			});
+
+			test("puts the link in a non-primary cell and leaves another row unlinked", () => {
+				const rows = [sampleRow, { id: "456", title: "Aladdin" }];
+
+				const { wrapper } = mountTable({
+					context: {
+						paginatedRows: ref(rows.map((row) => makeRow(row, { ...row, year: "1995" }))),
+						rowLink: ref((row) => (row.id === "123" ? `/films/${row.id}` : null)),
+						visibleColumnDefinitions: ref({
+							title: makeColumn("Title", { primary: true, last: false }),
+							year: makeColumn("Year", { first: false }),
+						}),
+					},
+				});
+
+				const cards = wrapper.findAll('[data-test="data-table-row"]');
+				const link = cards[0].get('[data-test="data-table-row-link"]');
+
+				expect(link.element.tagName).toBe("A");
+				expect(link.attributes("href")).toBe("/films/123");
+				expect(link.text()).toBe("Toy Story");
+				expect(link.get("span").classes()).toContain("sr-only");
+				expect(link.classes()).toContain("hidden");
+				expect(link.classes()).toContain("@max-xl/data-table:inline");
+				expect(link.attributes("row")).toBeUndefined();
+				expect(link.attributes("rowindex")).toBeUndefined();
+				expect(cards[0].get('[role="rowheader"]').element.contains(link.element)).toBe(false);
+
+				expect(
+					cards[0].findAll('[data-test="data-table-cell"]')[1].element.contains(link.element),
+				).toBe(true);
+
+				expect(cards[0].findAll(":scope > th, :scope > td")).toHaveLength(
+					cards[1].findAll(":scope > th, :scope > td").length,
+				);
+
+				expect(cards[1].find('[data-test="data-table-row-link"]').exists()).toBe(false);
+			});
+
+			test("puts the link in the row header when it is the only visible column", () => {
+				const { wrapper } = mountTable({
+					context: {
+						rowLink: ref(() => "/films/123"),
+						visibleColumnDefinitions: ref({ title: makeColumn("Title", { primary: true }) }),
+					},
+				});
+
+				const rowHeader = wrapper.get('[role="rowheader"]');
+				const link = wrapper.get('[data-test="data-table-row-link"]');
+
+				expect(rowHeader.element.contains(link.element)).toBe(true);
+				expect(link.text()).toBe("Toy Story");
+			});
+
+			test("uses a row number when no primary column is configured", () => {
+				const { wrapper } = mountTable({ context: { rowLink: ref(() => "/films/123") } });
+
+				expect(wrapper.get('[data-test="data-table-row-link"]').text()).toBe("View row 1");
+			});
+
+			test("uses the row-link-label slot for custom card content", () => {
+				const { wrapper } = mountTable({
+					context: { rowLink: ref(() => "/films/123") },
+					slots: {
+						"row-card": "Custom card",
+						"row-link-label": ({ row, rowNumber }) => `Open ${row.title}, row ${rowNumber}`,
+					},
+				});
+
+				expect(wrapper.get('[data-test="data-table-row-card"]').text()).toContain("Custom card");
+
+				expect(
+					wrapper
+						.get('[data-test="data-table-row-card"]')
+						.element.contains(wrapper.get('[data-test="data-table-row-link"]').element),
+				).toBe(true);
+
+				expect(wrapper.get('[data-test="data-table-row-link"]').text()).toBe(
+					"Open Toy Story, row 1",
+				);
+			});
+
+			test("uses a registered RouterLink for a router location", () => {
+				const { wrapper } = mountTable({
+					context: { rowLink: ref(() => ({ name: "film", params: { id: "123" } })) },
+					global: {
+						components: {
+							RouterLink: {
+								name: "RouterLink",
+								props: ["to"],
+								template: '<a><span data-test="router-link-stub"><slot /></span></a>',
+							},
+						},
+					},
+				});
+
+				expect(wrapper.get('[data-test="router-link-stub"]').text()).toBe("View row 1");
+
+				expect(wrapper.getComponent({ name: "RouterLink" }).props("to")).toEqual({
+					name: "film",
+					params: { id: "123" },
+				});
+			});
+
+			test("warns and leaves a router location unlinked without RouterLink", () => {
+				const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+				const { wrapper } = mountTable({
+					context: { rowLink: ref(() => ({ name: "film" })) },
+					global: { components: { RouterLink: null } },
+				});
+
+				expect(wrapper.find('[data-test="data-table-row-link"]').exists()).toBe(false);
+				expect(warning.mock.calls.flat()).toContainEqual(expect.stringContaining("RouterLink"));
+			});
+
 			test("only enables the card container for the cards layout", async () => {
 				const { context, wrapper } = mountTable();
 				const indicators = wrapper.get('[data-test="data-table-scroll-indicators"]');
@@ -209,6 +344,9 @@ describe("data-table-table", () => {
 				expect(wrapper.find('[data-test="data-table-row-card"]').exists()).toBe(false);
 				expect(wrapper.get('[data-test="data-table-cell"]').classes()).toContain(
 					"@max-xl/data-table:block",
+				);
+				expect(wrapper.get('[data-test="data-table-cell"]').classes()).toContain(
+					"@max-xl/data-table:static",
 				);
 			});
 
