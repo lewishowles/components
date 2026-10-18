@@ -145,6 +145,56 @@ describe("data-table", () => {
 			expect(wrapper.find('[data-test="data-table-toolbar"]').exists()).toBe(false);
 		});
 
+		test("puts card controls last in the toolbar after the search", () => {
+			// Render search and card controls together so the order matters.
+			const wrapper = deepMount({ props: { enableSearch: true, enableSelection: true } });
+
+			// The toolbar's last child, which should be the card controls.
+			const lastToolbarChild = wrapper.get('[data-test="data-table-toolbar"]').element
+				.lastElementChild;
+
+			expect(lastToolbarChild.dataset.test).toBe("data-table-card-controls");
+		});
+
+		test("moves card controls from the table to the toolbar when rows can be selected", () => {
+			const wrapper = deepMount({
+				props: { enableSearch: false, enableSelection: true },
+				slots: { "select-all-rows-label": "Select every film" },
+			});
+
+			const toolbar = wrapper.get('[data-test="data-table-toolbar"]');
+
+			expect(toolbar.get('[data-test="data-table-card-controls"]').text()).toContain(
+				"Select every film",
+			);
+			expect(toolbar.classes()).toContain("@xl/data-table:hidden");
+			expect(wrapper.get('[data-test="data-table-layout"]').classes()).toContain(
+				"@container/data-table",
+			);
+			expect(
+				wrapper
+					.find('[data-test="data-table-table"] [data-test="data-table-card-controls"]')
+					.exists(),
+			).toBe(false);
+		});
+
+		test("hides card controls when rows are absent or the table keeps its scroll layout", async () => {
+			const wrapper = deepMount({
+				props: { enableSearch: false, enableSelection: true, narrowLayout: "cards" },
+			});
+
+			await wrapper.setProps({ data: [] });
+
+			expect(wrapper.find('[data-test="data-table-toolbar"]').exists()).toBe(false);
+
+			await wrapper.setProps({ data: [sampleRow], narrowLayout: "scroll" });
+
+			expect(wrapper.find('[data-test="data-table-toolbar"]').exists()).toBe(false);
+			expect(wrapper.get('[data-test="data-table-layout"]').classes()).not.toContain(
+				"@container/data-table",
+			);
+		});
+
 		test("forwards column content and heading slots to the table", () => {
 			const wrapper = deepMount({
 				props: { columns: { title: { label: "Title" } }, enableSearch: false },
@@ -292,10 +342,6 @@ describe("data-table", () => {
 			["caption", {}],
 			["sorted-hint", { state: { sort: { column: "title", direction: "ascending" } } }],
 			["sort-instruction", {}],
-			["sort-by-label", {}],
-			["sort-ascending-label", { state: { sort: { column: "title", direction: "ascending" } } }],
-			["sort-descending-label", { state: { sort: { column: "title", direction: "descending" } } }],
-			["sort-direction-label", { state: { sort: { column: "title", direction: "ascending" } } }],
 			["loading-label", { mode: "server", loading: true, error: null, totalRows: 1 }],
 			["error", { mode: "server", loading: false, error: "Unavailable", totalRows: 1 }],
 			["select-all-rows-label", { enableSelection: true }],
@@ -306,7 +352,29 @@ describe("data-table", () => {
 				slots: { [slotName]: "Forwarded table copy" },
 			});
 
-			expect(wrapper.text()).toContain("Forwarded table copy");
+			expect(wrapper.get('[data-test="data-table-table"]').text()).toContain(
+				"Forwarded table copy",
+			);
+		});
+
+		test.each([
+			["sort-by-label", {}],
+			["sort-ascending-label", { state: { sort: { column: "title", direction: "ascending" } } }],
+			["sort-descending-label", { state: { sort: { column: "title", direction: "descending" } } }],
+			["sort-direction-label", { state: { sort: { column: "title", direction: "ascending" } } }],
+			["select-all-rows-label", { enableSelection: true }],
+		])("forwards the %s slot to the toolbar card controls", (slotName, props) => {
+			// Render the card controls with the label supplied by the table.
+			const wrapper = deepMount({
+				props: { columns: { title: { label: "Title" } }, enableSearch: false, ...props },
+				slots: { [slotName]: "Forwarded card copy" },
+			});
+
+			expect(
+				wrapper
+					.get('[data-test="data-table-toolbar"] [data-test="data-table-card-controls"]')
+					.text(),
+			).toContain("Forwarded card copy");
 		});
 
 		test("should expose the component styling hook", () => {

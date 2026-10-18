@@ -48,7 +48,7 @@ function makeColumn(label, options = {}) {
  *     State overrides and user slots for the test.
  *
  * @returns  {object}
- *     The table state and mounted fragment.
+ *     The table state, the mounted test host, and the fragment inside it.
  */
 function mountTable(options = {}) {
 	const context = {
@@ -118,13 +118,20 @@ function mountTable(options = {}) {
 		},
 	});
 
-	const wrapper = createDeepMount(host)({ global: options.global }).getComponent(DataTableTable);
+	// The test host that provides table state to the fragment. Unmount it to
+	// clean up.
+	const hostWrapper = createDeepMount(host)({ global: options.global });
+	// The table fragment whose rendered output the tests inspect.
+	const wrapper = hostWrapper.getComponent(DataTableTable);
 
-	return { context, wrapper };
+	return { context, hostWrapper, wrapper };
 }
 
 describe("data-table-table", () => {
-	afterEach(() => vi.restoreAllMocks());
+	afterEach(() => {
+		vi.restoreAllMocks();
+		vi.unstubAllGlobals();
+	});
 
 	describe("Render", () => {
 		describe("Cards", () => {
@@ -260,18 +267,6 @@ describe("data-table-table", () => {
 
 				expect(wrapper.find('[data-test="data-table-row-link"]').exists()).toBe(false);
 				expect(warning.mock.calls.flat()).toContainEqual(expect.stringContaining("RouterLink"));
-			});
-
-			test("only enables the card container for the cards layout", async () => {
-				const { context, wrapper } = mountTable();
-				const indicators = wrapper.get('[data-test="data-table-scroll-indicators"]');
-
-				expect(indicators.classes()).toContain("@container/data-table");
-
-				context.narrowLayout.value = "scroll";
-				await nextTick();
-
-				expect(indicators.classes()).not.toContain("@container/data-table");
 			});
 
 			test("gives every table part an explicit role so the card layout keeps table semantics", () => {
@@ -620,6 +615,89 @@ describe("data-table-table", () => {
 
 			expect(scrollIndicators.classes()).not.toContain("overflow-x-auto");
 			expect(scrollRegion.classes()).toContain("overflow-x-auto");
+		});
+
+		test("counts overflow only when the region can scroll", async () => {
+			// Every callback given to the stand-in observer, so the test can
+			// simulate a resize.
+			const resizeCallbacks = [];
+
+			vi.stubGlobal(
+				"ResizeObserver",
+				// A stand-in observer that lets the test run the overflow check
+				// on demand.
+				class {
+					/**
+					 * Save each observer callback for a simulated resize.
+					 *
+					 * @param  {Function}  callback
+					 *     The callback to invoke when the region resizes.
+					 */
+					constructor(callback) {
+						resizeCallbacks.push(callback);
+					}
+
+					/**
+					 * Does nothing, because the test calls the saved callbacks
+					 * itself.
+					 */
+					observe() {}
+
+					/**
+					 * Does nothing, because there is no real observer to stop.
+					 */
+					disconnect() {}
+				},
+			);
+
+			// The fragment to inspect, and the host to unmount at the end.
+			const { hostWrapper, wrapper } = mountTable({
+				context: { overflowLabel: ref("Film cards") },
+			});
+
+			// The scroll region, whose widths the test fakes.
+			const region = wrapper.get('[data-part="scroll-region"]');
+
+			// A stand-in for the region's computed style, so the test can turn
+			// scrolling on and off.
+			const computedStyle = vi
+				.spyOn(globalThis, "getComputedStyle")
+				.mockReturnValue({ overflowX: "visible" });
+
+			Object.defineProperties(region.element, {
+				clientWidth: { configurable: true, value: 100 },
+				scrollWidth: { configurable: true, value: 200 },
+			});
+
+			await nextTick();
+
+			expect(resizeCallbacks.length).toBeGreaterThan(0);
+
+			for (const callback of resizeCallbacks) {
+				callback([{ target: region.element }]);
+			}
+
+			await nextTick();
+
+			expect(wrapper.vm.isOverflowing).toBe(false);
+			expect(computedStyle).toHaveBeenCalledWith(region.element);
+			expect(region.attributes("tabindex")).toBe("-1");
+			expect(region.attributes("role")).toBeUndefined();
+			expect(wrapper.get('[data-part="scroll-indicators"]').classes()).not.toContain("show-right");
+
+			computedStyle.mockReturnValue({ overflowX: "auto" });
+
+			for (const callback of resizeCallbacks) {
+				callback([{ target: region.element }]);
+			}
+
+			await nextTick();
+
+			expect(wrapper.vm.isOverflowing).toBe(true);
+			expect(region.attributes("tabindex")).toBe("0");
+			expect(region.attributes("role")).toBe("region");
+
+			hostWrapper.unmount();
 		});
 
 		test("should label an overflowing wrapper with overflowLabel", async () => {

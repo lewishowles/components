@@ -34,10 +34,14 @@
 		</data-table-header>
 
 		<div class="text-sm">
-			<div class="flex flex-col gap-6">
+			<div
+				class="flex flex-col gap-2"
+				:class="{ '@container/data-table': narrowLayout === 'cards' }"
+				data-test="data-table-layout"
+			>
 				<data-table-toolbar
 					ref="dataTableToolbar"
-					v-bind="{ enableSearch, tableDensityOptions }"
+					v-bind="{ enableSearch, haveData, tableDensityOptions }"
 					v-model:search-query="searchQuery"
 					v-model:density="tableDensity"
 					v-model:column-visibility="columnVisibility"
@@ -71,6 +75,21 @@
 					</template>
 					<template #column-visibility-label>
 						<slot name="column-visibility-label" />
+					</template>
+					<template #sort-by-label>
+						<slot name="sort-by-label">Sort by</slot>
+					</template>
+					<template #sort-direction-label>
+						<slot name="sort-direction-label">Sort direction:</slot>
+					</template>
+					<template #sort-ascending-label>
+						<slot name="sort-ascending-label">Ascending</slot>
+					</template>
+					<template #sort-descending-label>
+						<slot name="sort-descending-label">Descending</slot>
+					</template>
+					<template #select-all-rows-label>
+						<slot name="select-all-rows-label">Select all rows</slot>
 					</template>
 				</data-table-toolbar>
 
@@ -503,10 +522,6 @@ function getTableSlotNames() {
 		"caption",
 		"sorted-hint",
 		"sort-instruction",
-		"sort-by-label",
-		"sort-direction-label",
-		"sort-ascending-label",
-		"sort-descending-label",
 		"loading-label",
 		"error",
 		"select-all-rows-label",

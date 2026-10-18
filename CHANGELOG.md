@@ -4,10 +4,12 @@
 
 ### Features
 
+- `data-table` can replace narrow card content with the `row-card` slot and link each card to its row view with `rowLink`, with a `row-link-label` slot for the link name.
 - `form-wrapper` and `form-flow` can load and submit dates stored as epoch milliseconds, epoch seconds or `YYYY-MM-DD` strings. Set `fields[name].valueType` to `epoch-milliseconds`, `epoch-seconds` or `iso-date`, and the date field shows the stored date and submits it in the same format.
 
 ### Fixes
 
+- `data-table` cards keep their last border and place the row checkbox in its own column beside the content. The card link's focus ring is no longer clipped at the table's edge. The sort and select-all controls sit last in the toolbar, directly above the first card.
 - Calling `setValue` on `form-wrapper` or `form-flow` straight after a field mounts no longer reverts to the value the field started with.
 
 ## 3.6.1 - 2026-10-07

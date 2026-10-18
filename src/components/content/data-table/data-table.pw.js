@@ -260,7 +260,7 @@ test.describe("data-table", () => {
 			const titleHeading = heading(page, 0);
 
 			await expect(table).toHaveCSS("display", "block");
-			await expect(row).toHaveCSS("display", "block");
+			await expect(row).toHaveCSS("display", "grid");
 			await expect(rowCell(page, 0, 1)).toHaveCSS("display", "block");
 			await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toHaveText("Title");
 			await expect(rowCell(page, 0, 1).getByTestId("data-table-field-label")).toHaveText(
@@ -276,6 +276,9 @@ test.describe("data-table", () => {
 			await expect(titleHeading.getByTestId("data-table-sort")).toBeHidden();
 			await expect(selectAll(page)).toBeHidden();
 			await expect(page.getByTestId("data-table-card-controls")).toBeVisible();
+			await expect(
+				page.getByTestId("data-table-toolbar").getByTestId("data-table-card-controls"),
+			).toBeVisible();
 			await expect(page.getByRole("combobox", { name: "Sort by" })).toBeVisible();
 			await expect(page.getByTestId("data-table-card-select-all-rows")).toBeVisible();
 
@@ -286,6 +289,7 @@ test.describe("data-table", () => {
 			await expect(titleHeading.getByTestId("data-table-sort")).toBeVisible();
 			await expect(selectAll(page)).toBeVisible();
 			await expect(page.getByTestId("data-table-card-controls")).toBeHidden();
+			await expect(page.getByTestId("data-table-layout")).toHaveClass(/@container\/data-table/);
 		});
 
 		test("shows custom card content with the table card styling and selection", async ({
@@ -303,11 +307,41 @@ test.describe("data-table", () => {
 			const row = page.getByTestId("data-table-row");
 			// The user's content lives in one table cell.
 			const card = page.getByTestId("data-table-row-card");
+			// The region that scrolls a wide table, which must not clip a
+			// card's focus ring.
+			const scrollRegion = page.getByTestId("data-table-scroll-region");
+			// The cell holding the row checkbox, in its own column beside the
+			// card content.
+			const selectionCell = row.getByRole("cell").first();
 
-			await expect(row).toHaveCSS("display", "block");
+			// The row checkbox's option, which keeps its control centred in the
+			// selection column at every width.
+			const checkboxOption = page
+				.getByTestId("data-table-select-row")
+				.locator('[data-part="option"]');
+
+			await expect(row).toHaveCSS("display", "grid");
 			await expect(row).toHaveCSS("border-top-style", "solid");
+			await expect(row).toHaveCSS("border-bottom-width", "1px");
 			await expect(row).toHaveCSS("padding-top", "12px");
+			await expect(scrollRegion).toHaveCSS("overflow-x", "visible");
+			await expect(scrollRegion).toHaveAttribute("tabindex", "-1");
+			await expect(scrollRegion).not.toHaveAttribute("role");
+
+			await expect(page.getByTestId("data-table-scroll-indicators")).not.toHaveClass(
+				/show-(left|right)/,
+			);
+
+			await expect(checkboxOption).toHaveCSS("justify-content", "center");
 			await expect(card).toBeVisible();
+
+			// Where the checkbox cell sits on screen.
+			const selectionBounds = await selectionCell.boundingBox();
+			// Where the custom card content sits on screen.
+			const cardBounds = await card.boundingBox();
+
+			expect(selectionBounds.x + selectionBounds.width).toBeLessThanOrEqual(cardBounds.x);
+			expect(selectionBounds.y).toBe(cardBounds.y);
 			await expect(card.getByTestId("custom-card-content")).toHaveText("Film details");
 			await expect(page.getByTestId("data-table-cell").first()).toBeHidden();
 			await expect(page.getByTestId("data-table-select-row")).toBeVisible();
@@ -315,7 +349,35 @@ test.describe("data-table", () => {
 			await setTableWidth(page, "40rem");
 
 			await expect(card).toBeHidden();
+			await expect(row).toHaveCSS("border-bottom-width", "0px");
+			await expect(checkboxOption).toHaveCSS("justify-content", "center");
 			await expect(page.getByTestId("data-table-cell").first()).toBeVisible();
+		});
+
+		test("selection sits left of the values in a default narrow card", async ({ mount, page }) => {
+			await mountDataTableRaw(mount, {
+				props: { data: [data[0]], columns, enableSelection: true },
+			});
+
+			await setTableWidth(page, "30rem");
+
+			// The only row, shown as a default narrow card.
+			const row = page.getByTestId("data-table-row");
+			// The cell holding the row checkbox, in its own column beside the
+			// card content.
+			const selectionCell = row.getByRole("cell").first();
+			// The card's column values, stacked down the second column.
+			const dataCells = row.getByTestId("data-table-cell");
+
+			await expect(row).toHaveCSS("display", "grid");
+
+			// Where the checkbox cell sits on screen.
+			const selectionBounds = await selectionCell.boundingBox();
+			// Where the first column value sits on screen.
+			const firstCellBounds = await dataCells.first().boundingBox();
+
+			expect(selectionBounds.x + selectionBounds.width).toBeLessThanOrEqual(firstCellBounds.x);
+			expect(selectionBounds.y).toBe(firstCellBounds.y);
 		});
 
 		test("card controls sort and select the same rows as the table header", async ({
@@ -412,6 +474,7 @@ test.describe("data-table", () => {
 			await expect(page.getByTestId("data-table-sort").first()).toBeVisible();
 			await expect(page.getByTestId("data-table-field-label").first()).toBeHidden();
 			await expect(page.getByTestId("data-table-card-controls")).toBeHidden();
+			await expect(page.getByTestId("data-table-layout")).not.toHaveClass(/@container\/data-table/);
 
 			// The measured widths of the region and table.
 			const widths = await scrollRegion.evaluate((element) => ({

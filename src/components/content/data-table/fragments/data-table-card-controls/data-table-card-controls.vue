@@ -1,7 +1,6 @@
 <template>
 	<div
-		v-if="(enableSort && sortableColumns.length) || enableSelection"
-		class="hidden flex-col gap-3 @max-xl/data-table:mbe-3 @max-xl/data-table:flex"
+		class="hidden flex-col gap-3 @max-xl/data-table:mbe-4 @max-xl/data-table:flex"
 		data-part="card-controls"
 		data-test="data-table-card-controls"
 	>

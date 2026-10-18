@@ -12,6 +12,16 @@ Set `enableSelection` and bind `v-model` to control the selected raw rows. Initi
 
 Set `mode="server"` and bind `v-model:state` when the data comes from a server. The consumer owns fetching and adapting the raw response into the current page of table rows. The state model contains `page`, `itemsPerPage`, `sort`, and `filters`, while `totalRows`, `loading`, and `error` describe the current request. The table does not fetch, filter, sort, or slice server data locally. When selection is enabled, each raw row needs a stable value at the `rowKey` path so selected rows can be restored across page windows.
 
+## Narrow cards
+
+Use the `row-card` slot to replace the contents of each narrow card with an app-style row. The table keeps the card container, padding, border, and selection checkbox. When selection is enabled, the checkbox sits in its own column at the start of the card, beside the content. The slot receives `row` (the raw row) and `rowNumber` (its 1-based position). At wide widths, the table shows its usual column cells instead, so provide a column link if wide rows also need a way to open their view.
+
+Set `rowLink` to a function that receives the raw row and returns a URL string or a Vue Router location. A string renders an anchor; a router location renders `RouterLink`. Register `RouterLink` in the app before returning router locations. Without it, Vue gives its standard unresolved-component warning and the row stays unlinked. Return a falsy value to leave an individual row unlinked. The link covers the whole narrow card, on both default and custom cards, but does not appear at wide widths. Other links, buttons, and the table's selection checkbox remain separate controls. With the `row-card` slot or a last actions column, the row link comes after the card's content and controls in keyboard order. Otherwise, controls in cells after the link's cell come after it; see Actions column for where the link goes.
+
+The link's accessible name is the primary column's content, or `View row N` when there is no primary column. Use `row-link-label` to provide a more useful name. It receives the same `row` and `rowNumber` props as `row-card`.
+
+The row link stretches an invisible layer over the whole card, and the table lifts buttons, links and other controls above that layer so they stay clickable. A wrapper with its own stacking context, such as one with `isolation`, a transform, opacity below 1, or a `z-index` of 0 or less, keeps its controls under the layer, so tapping them opens the row instead. Keep controls in a linked card outside such wrappers. Card-variant checkbox and radio options create that kind of wrapper themselves, so they can't be used inside a linked card.
+
 ## Slots
 
 ### `table-title`
@@ -91,6 +101,8 @@ Use `#actions_heading` to replace the injected heading with different text or an
 
 Adding an `actions` key to `columns` opts out of automatic injection. The configured column behaves like any other column and its fallback heading is visible. To hide the heading, provide an `#actions_heading` slot containing `<span class="sr-only">Actions</span>`, matching the injected column's default. To place the actions column anywhere other than last, configure `columns.actions` explicitly.
 
+With `rowLink`, keep the actions column last. The narrow card link sits in its actions cell, and the wide row's view action belongs in the last column. If there is no actions cell, the link sits in the first non-primary cell, or the row header when that is the only visible column. A custom `row-card` uses its own cell instead.
+
 ### `<columnName>_heading`
 
 - default: The heading provided within `configuration`, or the column key.
@@ -128,6 +140,24 @@ The hidden label for each "select" checkbox, used when `enableSelection` is true
 | Slot prop   | Type   | Description                                  |
 | ----------- | ------ | -------------------------------------------- |
 | `row`       | object | The data for the current row.                |
+| `rowNumber` | number | The 1-based position of the row in the list. |
+
+### `row-card`
+
+Replace each narrow card's content. The table still provides the card container, and the row checkbox sits in its own column at the start of the card. Wide rows keep their usual column cells.
+
+| Slot prop   | Type   | Description                                  |
+| ----------- | ------ | -------------------------------------------- |
+| `row`       | object | The raw data for the current row.            |
+| `rowNumber` | number | The 1-based position of the row in the list. |
+
+### `row-link-label`
+
+Override the narrow card link's accessible name. By default, the link uses the primary column's content, or `View row N` when there is no primary column.
+
+| Slot prop   | Type   | Description                                  |
+| ----------- | ------ | -------------------------------------------- |
+| `row`       | object | The raw data for the current row.            |
 | `rowNumber` | number | The 1-based position of the row in the list. |
 
 ### `configure-label`
@@ -349,6 +379,13 @@ Whether server data is loading. Required in server mode.
 
 The current server loading error, or `null` when there is no error. Required in server mode.
 
+### `rowLink`
+
+- type: `function`
+- default: `null`
+
+Return a URL string, a Vue Router location, or a falsy value for each raw row. Links cover narrow cards only. See [Narrow cards](#narrow-cards) for link naming, keyboard order, and nested-control guidance.
+
 ### `rowKey`
 
 - type: `string`
@@ -437,10 +474,11 @@ Set the table's current search query, overriding any current search. This could 
 | ------------------------------- | ---------------- | ------------------------------------------------------------------------------- |
 | `data-component="data-table"`   | Root             | Scope styles to this component                                                  |
 | `data-part="scroll-indicators"` | Indicator shell  | Hosts the shading for columns outside view                                      |
-| `data-part="card-controls"`     | Card controls    | Contains the sort and select-all controls in card layout                        |
+| `data-part="card-controls"`     | Card controls    | Contains the sort and select-all controls last in the toolbar on narrow cards   |
 | `data-part="scroll-region"`     | Scroll container | Contains the table and owns horizontal scrolling                                |
 | `data-part="field-label"`       | Card field label | Shows the column label above a value in card layout; hidden from screen readers |
 | `data-part="field-value"`       | Field value      | Contains the cell value or custom cell content                                  |
+| `data-part="row-link"`          | Narrow card link | The link stretched across a linked narrow card                                  |
 
 ## Examples
 

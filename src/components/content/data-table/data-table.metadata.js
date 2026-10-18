@@ -132,7 +132,7 @@ export const dataTableMetadata = {
 			type: "function",
 			default: null,
 			summary:
-				"Make each narrow card open a link. Receives the raw row and returns a URL string, a router location, or nothing to leave that row unlinked.",
+				"Link a narrow card to a row view. Receives the raw row; return a URL string for an anchor, a router location for a registered RouterLink, or nothing to leave the row unlinked. With row-card or a last actions column, the link follows card controls in tab order; use row-link-label to name it.",
 		},
 	],
 	slots: [
@@ -161,6 +161,16 @@ export const dataTableMetadata = {
 		{ name: "<columnName>", summary: "Custom cell renderer for a column." },
 		{ name: "select-all-rows-label", summary: "Label for selecting all rows." },
 		{ name: "select-row-label", summary: "Label for selecting one row." },
+		{
+			name: "row-card",
+			summary:
+				"Replace narrow card content. The table still provides the card container, and the row checkbox sits in its own column at the start of the card. Receives the raw row and its 1-based rowNumber; wide rows keep their cells. In linked cards, controls cannot sit in their own stacking-context wrapper; card-variant checkbox and radio options are unsupported.",
+		},
+		{
+			name: "row-link-label",
+			summary:
+				"Name the narrow card link using the raw row and 1-based rowNumber. Without this slot, the primary column content names the link, or View row N when there is no primary column.",
+		},
 		{ name: "configure-label", summary: "Label for configuration controls." },
 		{ name: "display-options-label", summary: "Label for density options." },
 		{ name: "display-option-compact-label", summary: "Label for compact density." },
@@ -203,7 +213,7 @@ export const dataTableMetadata = {
 		},
 		{
 			name: "card-controls",
-			summary: "Container for sort and select-all controls in card layout.",
+			summary: "Sort and select-all controls last in the toolbar on narrow cards.",
 		},
 		{
 			name: "scroll-region",
@@ -216,6 +226,10 @@ export const dataTableMetadata = {
 		{
 			name: "field-value",
 			summary: "Cell value or custom cell content, shown below its label in card layout.",
+		},
+		{
+			name: "row-link",
+			summary: "Link stretched across a linked narrow card.",
 		},
 	],
 	methods: [

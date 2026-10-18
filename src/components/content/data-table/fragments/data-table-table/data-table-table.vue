@@ -1,8 +1,6 @@
 <template>
-	<!-- Every card style depends on this named container, so leaving it off in
-	the scroll layout keeps the ordinary table at every width. -->
 	<div
-		:class="[scrollIndicatorClasses, { '@container/data-table': narrowLayout === 'cards' }]"
+		:class="scrollIndicatorClasses"
 		data-part="scroll-indicators"
 		data-test="data-table-scroll-indicators"
 	>
@@ -25,27 +23,9 @@
 			</component>
 		</define-template>
 
-		<data-table-card-controls>
-			<template #sort-by-label>
-				<slot name="sort-by-label">Sort by</slot>
-			</template>
-			<template #sort-direction-label>
-				<slot name="sort-direction-label">Sort direction:</slot>
-			</template>
-			<template #sort-ascending-label>
-				<slot name="sort-ascending-label">Ascending</slot>
-			</template>
-			<template #sort-descending-label>
-				<slot name="sort-descending-label">Descending</slot>
-			</template>
-			<template #select-all-rows-label>
-				<slot name="select-all-rows-label">Select all rows</slot>
-			</template>
-		</data-table-card-controls>
-
 		<div
 			ref="tableScrollWrapper"
-			class="relative overflow-x-auto"
+			class="relative overflow-x-auto @max-xl/data-table:overflow-x-visible"
 			data-part="scroll-region"
 			data-test="data-table-scroll-region"
 			v-bind="getScrollRegionAttributes()"
@@ -222,16 +202,27 @@
 					</tr>
 
 					<template v-else>
+						<!--
+							Narrow cards each keep their full border, so only a table layout drops the last
+							row's bottom border: always at wide widths, and at narrow widths too when the
+							narrow layout scrolls instead of showing cards.
+						-->
 						<tr
 							v-for="(row, rowIndex) in paginatedRows"
 							:key="row.configuration.id"
-							class="border-border hover:bg-surface-subtle @max-xl/data-table:has-[[data-part=row-link]:focus-visible]:ring-primary-800 dark:@max-xl/data-table:has-[[data-part=row-link]:focus-visible]:ring-primary-400 border-b transition-colors last:border-b-0 @max-xl/data-table:relative @max-xl/data-table:block @max-xl/data-table:rounded-lg @max-xl/data-table:border @max-xl/data-table:p-3 @max-xl/data-table:has-[[data-part=row-link]:focus-visible]:ring-2"
+							class="border-border hover:bg-surface-subtle @max-xl/data-table:has-[[data-part=row-link]:focus-visible]:ring-primary-800 dark:@max-xl/data-table:has-[[data-part=row-link]:focus-visible]:ring-primary-400 border-b transition-colors @max-xl/data-table:relative @max-xl/data-table:rounded-lg @max-xl/data-table:border @max-xl/data-table:p-3 @max-xl/data-table:has-[[data-part=row-link]:focus-visible]:ring-2 @xl/data-table:last:border-b-0"
+							:class="{
+								'last:border-b-0': narrowLayout !== 'cards',
+								'@max-xl/data-table:grid @max-xl/data-table:grid-cols-[auto_minmax(0,1fr)]':
+									enableSelection,
+								'@max-xl/data-table:block': !enableSelection,
+							}"
 							role="row"
 							data-test="data-table-row"
 						>
 							<td
 								v-if="enableSelection"
-								class="px-4 @max-xl/data-table:block @max-xl/data-table:px-0"
+								class="px-4 @max-xl/data-table:col-start-1 @max-xl/data-table:block @max-xl/data-table:ps-0 @max-xl/data-table:pe-3"
 								role="cell"
 							>
 								<form-checkbox
@@ -257,6 +248,7 @@
 								v-if="hasRowCard"
 								:colspan="Object.keys(visibleColumnDefinitions).length"
 								class="hidden @max-xl/data-table:block @max-xl/data-table:w-full @max-xl/data-table:min-w-0 @max-xl/data-table:break-words"
+								:class="{ '@max-xl/data-table:col-start-2': enableSelection }"
 								role="cell"
 								data-test="data-table-row-card"
 							>
@@ -287,6 +279,7 @@
 										'@max-xl/data-table:hidden': hasRowCard,
 										'@max-xl/data-table:static @max-xl/data-table:block @max-xl/data-table:w-auto @max-xl/data-table:min-w-0 @max-xl/data-table:px-0 @max-xl/data-table:py-1 @max-xl/data-table:text-start @max-xl/data-table:break-words':
 											!hasRowCard,
+										'@max-xl/data-table:col-start-2': enableSelection,
 									},
 									getCellClasses(column),
 								]"
@@ -434,10 +427,14 @@ const scrollIndicatorClasses = computed(() => ({
 }));
 
 // Recheck overflow when the scroll region resizes, since column content and
-// the viewport both change whether the table fits.
+// the viewport both change whether the table fits. Narrow cards leave the
+// region's overflow visible so a card's focus ring isn't clipped, and a region
+// with visible overflow has nothing to scroll, so it never counts as
+// overflowing.
 useResizeObserver(tableScrollWrapper, () => {
 	isOverflowing.value =
-		tableScrollWrapper.value?.scrollWidth > tableScrollWrapper.value?.clientWidth;
+		getComputedStyle(tableScrollWrapper.value).overflowX !== "visible" &&
+		tableScrollWrapper.value.scrollWidth > tableScrollWrapper.value.clientWidth;
 
 	measure();
 });

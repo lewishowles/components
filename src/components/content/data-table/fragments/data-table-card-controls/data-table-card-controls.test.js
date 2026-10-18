@@ -128,20 +128,6 @@ describe("data-table-card-controls", () => {
 		});
 	});
 
-	test("omits controls when sorting and selection are disabled", () => {
-		const { wrapper } = mountControls({ enableSort: ref(false) });
-
-		expect(wrapper.find('[data-test="data-table-card-controls"]').exists()).toBe(false);
-	});
-
-	test("omits an empty controls container when no visible column is sortable", () => {
-		const { wrapper } = mountControls({
-			visibleColumnDefinitions: ref({ year: { label: "Release year", sortable: false } }),
-		});
-
-		expect(wrapper.find('[data-test="data-table-card-controls"]').exists()).toBe(false);
-	});
-
 	test("omits sorting when only selection is enabled", () => {
 		const { wrapper } = mountControls({
 			enableSelection: ref(true),

@@ -1,7 +1,7 @@
 <template>
 	<div
 		v-if="haveTitle || haveIntroduction"
-		class="border-border mb-6 border-b pb-6"
+		class="border-border mbe-6 border-b pbe-6"
 		data-test="data-table-header"
 	>
 		<component :is="headingLevel" v-if="haveTitle" class="heading-1">

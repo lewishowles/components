@@ -298,6 +298,44 @@
 				</p>
 			</component-prop>
 
+			<component-prop id="prop-row-link">
+				<template #name>rowLink</template>
+
+				<template #type>Function</template>
+
+				<template #default-value>null</template>
+
+				<p>
+					Receives the raw row and returns where its narrow card links to. Return a string to render
+					a normal link, a Vue Router location to render a
+					<code>RouterLink</code>
+					link, or return nothing (any falsy value) to leave that row unlinked. The link covers the
+					narrow card only, so provide a separate link in a column for wide widths. Register
+					<code>RouterLink</code>
+					before returning a router location, or Vue warns about an unresolved component and the row
+					stays unlinked.
+				</p>
+
+				<p>
+					With the
+					<code>row-card</code>
+					slot or a last actions column, the row link comes after the card's content and controls in
+					tab order. Otherwise, the link sits in the actions cell, or in the first cell that isn't
+					the primary column when there is no actions column, so controls in later cells come after
+					it. Keep the actions column last when using row links.
+				</p>
+
+				<p>
+					The row link stretches an invisible layer over the whole card, and the table lifts
+					buttons, links and other controls above that layer so they stay clickable. A wrapper with
+					its own stacking context, such as one with isolation, a transform, opacity below 1, or a
+					z-index of 0 or less, keeps its controls under the layer, so tapping them opens the row
+					instead. Keep controls in a linked card outside such wrappers. Card-variant checkbox and
+					radio options create that kind of wrapper themselves, so they can't be used inside a
+					linked card.
+				</p>
+			</component-prop>
+
 			<component-prop id="prop-row-key">
 				<template #name>rowKey</template>
 
@@ -684,6 +722,33 @@
 						</tr>
 					</tbody>
 				</table>
+			</component-slot>
+
+			<component-slot id="slot-row-card">
+				<template #name>row-card</template>
+
+				<p>
+					Replace each narrow card's content with your own row layout. The table still provides the
+					card container, and the row checkbox sits in its own column at the start of the card. The
+					slot receives
+					<code>row</code>
+					(the raw row) and
+					<code>rowNumber</code>
+					(the 1-based row position). Wide rows keep their usual column cells.
+				</p>
+			</component-slot>
+
+			<component-slot id="slot-row-link-label">
+				<template #name>row-link-label</template>
+
+				<p>
+					Override the narrow card link's accessible name. The slot receives the raw
+					<code>row</code>
+					and its 1-based
+					<code>rowNumber</code>
+					position. Without this slot, the link uses the primary column's content, or View row N
+					when there is no primary column.
+				</p>
 			</component-slot>
 
 			<component-slot id="slot-configure-label">
@@ -1085,7 +1150,7 @@
 			<component-styling-hook id="hook-data-part-card-controls">
 				<template #attribute>data-part="card-controls"</template>
 
-				<p>Contains the sort and select-all controls in card layout.</p>
+				<p>Contains the sort and select-all controls last in the toolbar on narrow cards.</p>
 			</component-styling-hook>
 
 			<component-styling-hook id="hook-data-part-scroll-region">
@@ -1108,6 +1173,12 @@
 
 				<p>Contains the cell value or custom cell content.</p>
 			</component-styling-hook>
+
+			<component-styling-hook id="hook-data-part-row-link">
+				<template #attribute>data-part="row-link"</template>
+
+				<p>The link stretched across a linked narrow card.</p>
+			</component-styling-hook>
 		</component-styling-hooks>
 
 		<component-tab v-bind="{ id: 'tab-examples', icon: 'icon-code' }">
@@ -1119,12 +1190,29 @@
 				The application fetches each page of raw resource rows. Use
 				<code>source</code>
 				to display a nested field or combination of fields directly, with no need to modify the data
-				first. The table reports search, sort, and pagination changes through
+				first. The table reports search, sort, and pagination changes through the
 				<code>state</code>
-				.
+				model.
 			</p>
 
 			<code-block v-bind="{ code: serverDataTableSource }" />
+
+			<h3 class="heading-4 mt-8 mb-4">App-style order list</h3>
+
+			<p class="mb-4">
+				Use the
+				<code>row-card</code>
+				slot to give narrow cards an app-style layout, and
+				<code>rowLink</code>
+				to make each whole card open that row's view. Name each link with the
+				<code>row-link-label</code>
+				slot. Row links only cover narrow cards, so keep a link in the actions column for wide
+				widths.
+			</p>
+
+			<app-list-data-table />
+
+			<code-block v-bind="{ code: appListDataTableSource }" />
 		</component-tab>
 
 		<component-playgrounds>
@@ -1139,7 +1227,9 @@
 /**
  * Documents table columns, sorting, filtering and row display.
  */
+import appListDataTableSource from "./examples/app-list-data-table.vue?raw";
 import serverDataTableSource from "./examples/server-data-table.vue?raw";
+import AppListDataTable from "./examples/app-list-data-table.vue";
 import PlaygroundDataTable from "./fragments/playground-data-table.vue";
 import PlaygroundDataTableScrollLayout from "./fragments/playground-data-table-scroll-layout.vue";
 import PlaygroundDataTableEmptyResults from "./fragments/playground-data-table-empty-results.vue";
