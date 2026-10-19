@@ -261,7 +261,7 @@ test.describe("data-table", () => {
 
 			await expect(table).toHaveCSS("display", "block");
 			await expect(row).toHaveCSS("display", "grid");
-			await expect(rowCell(page, 0, 1)).toHaveCSS("display", "block");
+			await expect(rowCell(page, 0, 1)).toHaveCSS("display", "flex");
 			await expect(rowCell(page, 0, 0).getByTestId("data-table-field-label")).toHaveText("Title");
 			await expect(rowCell(page, 0, 1).getByTestId("data-table-field-label")).toHaveText(
 				"Release year",
@@ -291,6 +291,89 @@ test.describe("data-table", () => {
 			await expect(page.getByTestId("data-table-card-controls")).toBeHidden();
 			await expect(page.getByTestId("data-table-layout")).toHaveClass(/@container\/data-table/);
 		});
+
+		// The optional checkbox changes the width available to each card field.
+		for (const enableSelection of [false, true]) {
+			test(`keeps card labels beside values with selection ${enableSelection ? "on" : "off"}`, async ({
+				mount,
+				page,
+			}) => {
+				await mountDataTableRaw(mount, {
+					props: {
+						columns,
+						data: [
+							{
+								...data[0],
+								title: "AnUnbrokenFilmTitleThatKeepsGoingUntilItMustWrapInsideTheCard",
+							},
+						],
+						enableSelection,
+					},
+				});
+
+				await setTableWidth(page, "30rem");
+
+				// The release year field, short enough for its label and value
+				// to share a line.
+				const shortCell = rowCell(page, 0, 1);
+				// The visible column label at the left of the field.
+				const label = shortCell.getByTestId("data-table-field-label");
+				// The release year at the right edge of the field.
+				const value = shortCell.getByTestId("data-table-field-value");
+				// The long primary value must wrap within its cell.
+				const longValue = rowCell(page, 0, 0).getByTestId("data-table-field-value");
+				// The bounds of the whole field, to check the value reaches its
+				// right edge.
+				const cellBounds = await shortCell.boundingBox();
+				// The bounds of the visible label.
+				const labelBounds = await label.boundingBox();
+				// The bounds of the field value.
+				const valueBounds = await value.boundingBox();
+
+				expect(labelBounds.x + labelBounds.width).toBeLessThanOrEqual(valueBounds.x);
+				expect(Math.abs(labelBounds.y - valueBounds.y)).toBeLessThanOrEqual(4);
+				expect(
+					Math.abs(valueBounds.x + valueBounds.width - cellBounds.x - cellBounds.width),
+				).toBeLessThanOrEqual(1);
+
+				// The guide line drawn after the label.
+				const guideLine = await label.evaluate((element) => {
+					// The line's width and its spacing from the label and
+					// value.
+					const { marginInlineEnd, marginInlineStart, width } = getComputedStyle(
+						element,
+						"::after",
+					);
+
+					return { marginInlineEnd, marginInlineStart, width: Number.parseFloat(width) };
+				});
+
+				expect(guideLine.width).toBeGreaterThan(0);
+				expect(guideLine.marginInlineStart).toBe("8px");
+				expect(guideLine.marginInlineEnd).toBe("8px");
+
+				// The guide line beside the wrapped value, which keeps a
+				// minimum
+				// width so the pair stays visibly joined.
+				const wrappedGuideLineWidth = await rowCell(page, 0, 0)
+					.getByTestId("data-table-field-label")
+					.evaluate((element) => Number.parseFloat(getComputedStyle(element, "::after").width));
+
+				expect(wrappedGuideLineWidth).toBeGreaterThanOrEqual(24);
+				expect(
+					await longValue.evaluate(
+						(element) =>
+							element.scrollWidth <= element.clientWidth &&
+							element.clientHeight > Number.parseFloat(getComputedStyle(element).lineHeight),
+					),
+				).toBe(true);
+
+				await test.info().attach(`data-table-card-fields-selection-${enableSelection}`, {
+					body: await page.getByTestId("data-table-row").screenshot(),
+					contentType: "image/png",
+				});
+			});
+		}
 
 		test("shows custom card content with the table card styling and selection", async ({
 			mount,

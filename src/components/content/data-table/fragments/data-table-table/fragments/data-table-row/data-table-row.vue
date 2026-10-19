@@ -83,7 +83,7 @@
 					'text-end': column.align === 'right',
 					'tabular-nums': column.tabularNums,
 					'@max-xl/data-table:hidden': hasRowCard,
-					'@max-xl/data-table:static @max-xl/data-table:block @max-xl/data-table:w-auto @max-xl/data-table:min-w-0 @max-xl/data-table:px-0 @max-xl/data-table:py-1 @max-xl/data-table:text-start @max-xl/data-table:break-words':
+					'@max-xl/data-table:static @max-xl/data-table:flex @max-xl/data-table:w-auto @max-xl/data-table:min-w-0 @max-xl/data-table:items-baseline @max-xl/data-table:px-0 @max-xl/data-table:py-1 @max-xl/data-table:text-start @max-xl/data-table:break-words':
 						!hasRowCard,
 					'@max-xl/data-table:col-start-2': enableSelection,
 				},
@@ -91,16 +91,29 @@
 			]"
 			data-test="data-table-cell"
 		>
+			<!--
+				In a card, a line runs from the label to its value so each pair is easy
+				to follow. The line never shrinks below a short minimum, even when the
+				label and value both wrap. A labelled value takes at most half the
+				field, and gives up more room when a word in the label would
+				otherwise be split.
+			-->
 			<span
-				class="text-content-strong hidden text-sm font-semibold @max-xl/data-table:block"
+				v-if="column.label"
+				class="text-content-strong @max-xl/data-table:after:border-border hidden text-sm font-semibold @max-xl/data-table:flex @max-xl/data-table:flex-1 @max-xl/data-table:after:mx-2 @max-xl/data-table:after:mt-[calc(0.5lh-0.5px)] @max-xl/data-table:after:min-w-6 @max-xl/data-table:after:flex-1 @max-xl/data-table:after:border-t @max-xl/data-table:after:content-['']"
 				aria-hidden="true"
 				data-part="field-label"
 				data-test="data-table-field-label"
 			>
-				{{ column.label }}
+				<span class="break-words">{{ column.label }}</span>
 			</span>
 
-			<div data-part="field-value" data-test="data-table-field-value">
+			<div
+				class="@max-xl/data-table:min-w-0 @max-xl/data-table:text-end @max-xl/data-table:break-words"
+				:class="column.label ? '@max-xl/data-table:max-w-1/2' : '@max-xl/data-table:w-full'"
+				data-part="field-value"
+				data-test="data-table-field-value"
+			>
 				<slot
 					:name="columnKey"
 					v-bind="{ cell: getRowContent(row, columnKey), row: getRawRow(row) }"

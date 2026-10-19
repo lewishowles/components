@@ -1163,15 +1163,15 @@
 				<template #attribute>data-part="field-label"</template>
 
 				<p>
-					Shows the column label above each value in card layout. Screen readers skip it because the
-					column header already gives them the label.
+					Shows the column label beside each value in card layout, with a line across the gap.
+					Screen readers skip it because the column header already gives them the label.
 				</p>
 			</component-styling-hook>
 
 			<component-styling-hook id="hook-data-part-field-value">
 				<template #attribute>data-part="field-value"</template>
 
-				<p>Contains the cell value or custom cell content.</p>
+				<p>Contains the cell value or custom cell content, aligned to the card's right edge.</p>
 			</component-styling-hook>
 
 			<component-styling-hook id="hook-data-part-row-link">

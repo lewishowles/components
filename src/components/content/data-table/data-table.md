@@ -470,15 +470,15 @@ Set the table's current search query, overriding any current search. This could 
 
 ## Styling hooks
 
-| Attribute                       | Element          | Notes                                                                           |
-| ------------------------------- | ---------------- | ------------------------------------------------------------------------------- |
-| `data-component="data-table"`   | Root             | Scope styles to this component                                                  |
-| `data-part="scroll-indicators"` | Indicator shell  | Hosts the shading for columns outside view                                      |
-| `data-part="card-controls"`     | Card controls    | Contains the sort and select-all controls last in the toolbar on narrow cards   |
-| `data-part="scroll-region"`     | Scroll container | Contains the table and owns horizontal scrolling                                |
-| `data-part="field-label"`       | Card field label | Shows the column label above a value in card layout; hidden from screen readers |
-| `data-part="field-value"`       | Field value      | Contains the cell value or custom cell content                                  |
-| `data-part="row-link"`          | Narrow card link | The link stretched across a linked narrow card                                  |
+| Attribute                       | Element          | Notes                                                                                 |
+| ------------------------------- | ---------------- | ------------------------------------------------------------------------------------- |
+| `data-component="data-table"`   | Root             | Scope styles to this component                                                        |
+| `data-part="scroll-indicators"` | Indicator shell  | Hosts the shading for columns outside view                                            |
+| `data-part="card-controls"`     | Card controls    | Contains the sort and select-all controls last in the toolbar on narrow cards         |
+| `data-part="scroll-region"`     | Scroll container | Contains the table and owns horizontal scrolling                                      |
+| `data-part="field-label"`       | Card field label | Shows the column label beside the value with a guide line; hidden from screen readers |
+| `data-part="field-value"`       | Field value      | Contains the cell value or custom cell content, aligned to the card's right edge      |
+| `data-part="row-link"`          | Narrow card link | The link stretched across a linked narrow card                                        |
 
 ## Examples
 

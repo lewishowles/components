@@ -333,12 +333,30 @@ describe("data-table-table", () => {
 				expect(labels.every((label) => label.attributes("aria-hidden") === "true")).toBe(true);
 			});
 
+			test("omits an empty card label while keeping its value", () => {
+				const { wrapper } = mountTable({
+					context: {
+						visibleColumnDefinitions: ref({
+							title: makeColumn("", { primary: true }),
+						}),
+					},
+				});
+
+				const cell = wrapper.get('[data-test="data-table-cell"]');
+
+				expect(cell.find('[data-test="data-table-field-label"]').exists()).toBe(false);
+				expect(cell.get('[data-test="data-table-field-value"]').text()).toBe("Toy Story");
+				expect(cell.get('[data-test="data-table-field-value"]').classes()).toContain(
+					"@max-xl/data-table:w-full",
+				);
+			});
+
 			test("keeps default card cells when no row-card slot is given", () => {
 				const { wrapper } = mountTable();
 
 				expect(wrapper.find('[data-test="data-table-row-card"]').exists()).toBe(false);
 				expect(wrapper.get('[data-test="data-table-cell"]').classes()).toContain(
-					"@max-xl/data-table:block",
+					"@max-xl/data-table:flex",
 				);
 				expect(wrapper.get('[data-test="data-table-cell"]').classes()).toContain(
 					"@max-xl/data-table:static",

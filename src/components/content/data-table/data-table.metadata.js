@@ -221,11 +221,13 @@ export const dataTableMetadata = {
 		},
 		{
 			name: "field-label",
-			summary: "Column label above a cell value in card layout, hidden from screen readers.",
+			summary:
+				"Column label beside a cell value in card layout, hidden from screen readers, with a guide line across the gap.",
 		},
 		{
 			name: "field-value",
-			summary: "Cell value or custom cell content, shown below its label in card layout.",
+			summary:
+				"Cell value or custom cell content, aligned to the right of its label in card layout.",
 		},
 		{
 			name: "row-link",
