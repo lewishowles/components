@@ -32,6 +32,36 @@ test.describe("pill-badge", () => {
 		await expect(page.getByTestId("pill-badge")).toBeVisible();
 	});
 
+	for (const { className, fontSize, name } of [
+		{ name: "default", className: undefined, fontSize: 12 },
+		{ name: "text-base", className: "text-base", fontSize: 16 },
+	]) {
+		test(`scales the ${name} badge spacing with its text`, async ({ mount, page }) => {
+			await mountPillBadge(mount, { props: { class: className } });
+
+			// The badge whose spacing is measured.
+			const badge = page.getByTestId("pill-badge");
+
+			// The badge's rendered text size, padding and gap in pixels.
+			const spacing = await badge.evaluate((element) => {
+				// The browser's resolved styles for the badge.
+				const style = getComputedStyle(element);
+
+				return {
+					fontSize: Number.parseFloat(style.fontSize),
+					paddingInline: Number.parseFloat(style.paddingInlineStart),
+					paddingBlock: Number.parseFloat(style.paddingBlockStart),
+					gap: Number.parseFloat(style.columnGap),
+				};
+			});
+
+			expect(spacing.fontSize).toBe(fontSize);
+			expect(spacing.paddingInline).toBeCloseTo(fontSize * 0.65, 1);
+			expect(spacing.paddingBlock).toBeCloseTo(fontSize * 0.15, 1);
+			expect(spacing.gap).toBeCloseTo(fontSize * 0.35, 1);
+		});
+	}
+
 	for (const colour of colours) {
 		test(`supports colour: ${colour.name}`, async ({ mount, page }) => {
 			await mountPillBadge(mount, { colour: colour.name });

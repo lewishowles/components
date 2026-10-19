@@ -12,5 +12,13 @@ describe("pill-badge", () => {
 
 			expect(wrapper.vm).toBeTypeOf("object");
 		});
+
+		test("uses a caller's text size instead of the default", () => {
+			const wrapper = mount({ attrs: { class: "text-base" } });
+			const classes = wrapper.find('[data-test="pill-badge"]').classes();
+
+			expect(classes).toContain("text-base");
+			expect(classes).not.toContain("text-xs");
+		});
 	});
 });

@@ -2,7 +2,7 @@
 	<span
 		:class="
 			cn(
-				'inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset',
+				'inline-flex items-center gap-[0.35em] rounded-md px-[0.65em] py-[0.15em] text-xs font-medium ring-1 ring-inset',
 				themeClasses,
 				attributes.class,
 			)
