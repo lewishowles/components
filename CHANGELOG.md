@@ -4,6 +4,7 @@
 
 ### Features
 
+- `expandable-text` shows a preview of long plain text that ends at a whole word, with a button to reveal or collapse the full text and slots to replace the button labels.
 - `data-table` can replace narrow card content with the `row-card` slot and link each card to its row view with `rowLink`, with a `row-link-label` slot for the link name.
 - `form-wrapper` and `form-flow` can load and submit dates stored as epoch milliseconds, epoch seconds or `YYYY-MM-DD` strings. Set `fields[name].valueType` to `epoch-milliseconds`, `epoch-seconds` or `iso-date`, and the date field shows the stored date and submits it in the same format.
 

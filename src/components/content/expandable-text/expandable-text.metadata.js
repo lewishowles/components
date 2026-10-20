@@ -3,20 +3,23 @@
 export const expandableTextMetadata = {
 	name: "expandable-text",
 	category: "content",
-	summary: "[Describe what this component does.]",
+	summary: "A plain-text preview that expands to reveal the full text.",
 	props: [
+		{ name: "text", type: "string", default: "", summary: "The plain text to display." },
 		{
-			name: "example",
-			type: "string",
-			default: null,
-			summary: "[Describe what this prop controls.]",
+			name: "maxLength",
+			type: "number",
+			default: 160,
+			summary: "Target number of visible characters in the collapsed preview.",
 		},
 	],
 	slots: [
-		{
-			name: "default",
-			summary: "[Describe the default content.]",
-		},
+		{ name: "show-more-label", summary: "Replace the Show more button label." },
+		{ name: "show-less-label", summary: "Replace the Show less button label." },
+	],
+	parts: [
+		{ name: "text", summary: "The currently visible text." },
+		{ name: "toggle", summary: "The button that expands or collapses the text." },
 	],
 	examples: [],
 };

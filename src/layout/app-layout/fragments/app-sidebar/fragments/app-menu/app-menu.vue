@@ -57,6 +57,7 @@
 					<app-menu-link to="/content/content-separator">content-separator</app-menu-link>
 					<app-menu-link to="/content/data-table">data-table</app-menu-link>
 					<app-menu-link to="/content/display-date">display-date</app-menu-link>
+					<app-menu-link to="/content/expandable-text">expandable-text</app-menu-link>
 					<app-menu-link to="/content/flash-messages">flash-messages</app-menu-link>
 					<app-menu-link to="/content/floating-details">floating-details</app-menu-link>
 					<app-menu-link to="/content/loading-indicator">loading-indicator</app-menu-link>

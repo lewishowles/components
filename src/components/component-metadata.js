@@ -26,6 +26,7 @@ import { dropdownMenuDividerMetadata } from "./interaction/dropdown-menu-divider
 import { dropdownMenuLinkMetadata } from "./interaction/dropdown-menu-link/dropdown-menu-link.metadata.js";
 import { dropdownMenuTitleMetadata } from "./interaction/dropdown-menu-title/dropdown-menu-title.metadata.js";
 import { dropdownMenuMetadata } from "./interaction/dropdown-menu/dropdown-menu.metadata.js";
+import { expandableTextMetadata } from "./content/expandable-text/expandable-text.metadata.js";
 import { flashMessagesMetadata } from "./content/flash-messages/flash-messages.metadata.js";
 import { floatingDetailsMetadata } from "./content/floating-details/floating-details.metadata.js";
 import { formActionsMetadata } from "./form/form-actions/form-actions.metadata.js";
@@ -107,6 +108,7 @@ const componentMetadataRecords = [
 	dropdownMenuLinkMetadata,
 	dropdownMenuMetadata,
 	dropdownMenuTitleMetadata,
+	expandableTextMetadata,
 	flashMessagesMetadata,
 	floatingDetailsMetadata,
 	formActionsMetadata,
