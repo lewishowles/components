@@ -57,7 +57,7 @@
 		<td
 			v-if="hasRowCard"
 			:colspan="Object.keys(visibleColumnDefinitions).length"
-			class="hidden @max-xl/data-table:block @max-xl/data-table:w-full @max-xl/data-table:min-w-0 @max-xl/data-table:break-words"
+			class="hidden @max-xl/data-table:block @max-xl/data-table:w-full @max-xl/data-table:min-w-0 @max-xl/data-table:wrap-break-word"
 			:class="{ '@max-xl/data-table:col-start-2': enableSelection }"
 			role="cell"
 			data-test="data-table-row-card"
@@ -109,7 +109,7 @@
 			</span>
 
 			<div
-				class="@max-xl/data-table:min-w-0 @max-xl/data-table:text-end @max-xl/data-table:break-words"
+				class="@max-xl/data-table:min-w-0 @max-xl/data-table:text-end @max-xl/data-table:wrap-break-word"
 				:class="column.label ? '@max-xl/data-table:max-w-1/2' : '@max-xl/data-table:w-full'"
 				data-part="field-value"
 				data-test="data-table-field-value"
