@@ -1,4 +1,4 @@
-import { divider, style, table } from "@lewishowles/cli-style";
+import { divider, errorBlock, style, table } from "@lewishowles/cli-style";
 import { PACKAGE_NAME } from "../utils/constants.js";
 import { cancel, intro, isCancel, select } from "@clack/prompts";
 import { groupBy } from "@lewishowles/helpers/array";
@@ -178,7 +178,10 @@ export async function runPattern(rawArguments, ui) {
 	}
 
 	if (!process.stdin.isTTY) {
-		console.error(`Usage: npx ${PACKAGE_NAME} pattern <name>\n`);
+		console.error(
+			`\n${errorBlock("Name a pattern to print.", [`Usage: npx ${PACKAGE_NAME} pattern <name>`], ui.options)}`,
+		);
+
 		process.exit(1);
 	}
 

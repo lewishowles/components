@@ -185,5 +185,5 @@ export function runForm(rawArguments, ui, input = {}) {
  *     Optional lines with a way to correct the error.
  */
 function printFormError(message, ui, writeError, details = []) {
-	writeError(`\n${errorBlock(message, details, { ...ui.options, panelWidth: ui.options.width })}`);
+	writeError(`\n${errorBlock(message, details, ui.options)}`);
 }

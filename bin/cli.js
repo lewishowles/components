@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { createCliStyle } from "@lewishowles/cli-style";
+import { createCliStyle, errorBlock } from "@lewishowles/cli-style";
 import { PACKAGE_NAME } from "../src/cli/utils/constants.js";
 import { getHelpSection as getStylesheetsHelpSection } from "../src/cli/stylesheets/index.js";
 import { getHelpSections } from "../src/cli/registry.js";
@@ -35,7 +35,10 @@ if (command === "stylesheet") {
 	} else if (subcommand === "--help" || subcommand === "-h") {
 		printHelp([getStylesheetsHelpSection()], ui);
 	} else {
-		console.error(`Usage: npx ${PACKAGE_NAME} stylesheet <copy|diff> [options]\n`);
+		console.error(
+			`\n${errorBlock("Choose a stylesheet command: copy or diff.", [`Usage: npx ${PACKAGE_NAME} stylesheet <copy|diff> [options]`], ui.options)}`,
+		);
+
 		process.exit(1);
 	}
 } else if (command === "info") {
@@ -49,9 +52,9 @@ if (command === "stylesheet") {
 } else if (command === "snippet") {
 	await runSnippet(rest, ui);
 } else if (command === undefined) {
-	printHelp(getHelpSections(), ui);
+	printHelp(getHelpSections(ui), ui);
 } else {
 	printUnknownItemError("command", command, ui);
-	printHelp(getHelpSections(), ui);
+	printHelp(getHelpSections(ui), ui);
 	process.exit(1);
 }

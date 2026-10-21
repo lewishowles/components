@@ -1,3 +1,4 @@
+import { errorBlock } from "@lewishowles/cli-style";
 import { PACKAGE_NAME } from "../utils/constants.js";
 import { cancel, intro, isCancel, select } from "@clack/prompts";
 import { highlight } from "cli-highlight";
@@ -94,7 +95,10 @@ export function generateSnippet(component, exampleName, ui) {
 	}
 
 	if (!example.snippet) {
-		console.error(`Example "${exampleName}" has no snippet data.`);
+		console.error(
+			`\n${errorBlock(`Example "${exampleName}" has no snippet data.`, [], ui.options)}`,
+		);
+
 		process.exit(1);
 	}
 
@@ -102,7 +106,7 @@ export function generateSnippet(component, exampleName, ui) {
 	const { snippet } = example;
 
 	if (snippet.source) {
-		return `\n${highlight(readSourceSnippet(component, snippet.source), {
+		return `\n${highlight(readSourceSnippet(component, snippet.source, ui), {
 			language: "html",
 			ignoreIllegals: true,
 		})}`;
@@ -133,12 +137,18 @@ export function generateSnippet(component, exampleName, ui) {
  *     Component metadata record.
  * @param  {string}  source
  *     Source path relative to the component metadata base.
+ * @param  {object}  ui
+ *     The cli-style instance used to print an error if the source can't be
+ *     resolved.
  *
  * @returns  {string}
  */
-function readSourceSnippet(component, source) {
+function readSourceSnippet(component, source, ui) {
 	if (!component._sourceBaseUrl) {
-		console.error(`Component "${component.name}" cannot resolve source snippets.`);
+		console.error(
+			`\n${errorBlock(`Component "${component.name}" cannot resolve source snippets.`, [], ui.options)}`,
+		);
+
 		process.exit(1);
 	}
 
@@ -222,7 +232,10 @@ export async function runSnippet(rawArguments, ui) {
 		}
 
 		if (!process.stdin.isTTY) {
-			console.error(`Usage: npx ${PACKAGE_NAME} snippet ${name} [example]\n`);
+			console.error(
+				`\n${errorBlock(`Name an example for ${name}.`, [`Usage: npx ${PACKAGE_NAME} snippet ${name} [example]`], ui.options)}`,
+			);
+
 			process.exit(1);
 		}
 
@@ -235,7 +248,10 @@ export async function runSnippet(rawArguments, ui) {
 	}
 
 	if (!process.stdin.isTTY) {
-		console.error(`Usage: npx ${PACKAGE_NAME} snippet [component] [example]\n`);
+		console.error(
+			`\n${errorBlock("Name a component to print a snippet for.", [`Usage: npx ${PACKAGE_NAME} snippet [component] [example]`], ui.options)}`,
+		);
+
 		process.exit(1);
 	}
 

@@ -1,3 +1,4 @@
+import { errorBlock, hint } from "@lewishowles/cli-style";
 import { CSS_DIR, DEFAULT_DEST, PACKAGE_NAME, VERSION } from "../utils/constants.js";
 import { existsSync, readdirSync } from "node:fs";
 import { printHelp } from "../help.js";
@@ -7,12 +8,21 @@ import { printUnknownItemError } from "../utils/unknown-item-error.js";
  * Returns the list of available stylesheet names (without extension), sorted
  * alphabetically. Exits early if the CSS directory doesn't exist.
  *
+ * @param  {object}  ui
+ *     The cli-style instance used to print an error if the CSS directory is
+ *     missing.
+ *
  * @returns  {string[]}
  */
-export function getSheets() {
+export function getSheets(ui) {
 	if (!existsSync(CSS_DIR)) {
-		console.error(`CSS directory not found: ${CSS_DIR}`);
-		console.error("Run `bun run build` first.");
+		// The error naming the missing CSS directory.
+		const missingDirectory = errorBlock(`CSS directory not found: ${CSS_DIR}`, [], ui.options);
+		// The advice to build the package, which creates the directory.
+		const buildAdvice = hint("Run `bun run build` first.", ui.options);
+
+		console.error(`\n${missingDirectory}\n${buildAdvice}`);
+
 		process.exit(1);
 	}
 
@@ -105,18 +115,22 @@ export function validateSheetNames(names, sheets, ui) {
 	}
 
 	printUnknownItemError("sheet(s)", invalid.join(", "), ui);
-	printHelp([getHelpSection()], ui);
+	printHelp([getHelpSection(ui)], ui);
 	process.exit(1);
 }
 
 /**
  * Returns the help section for the stylesheet commands.
  *
+ * @param  {object}  ui
+ *     The cli-style instance used to print an error if the CSS directory is
+ *     missing.
+ *
  * @returns  {{ footer: string, commands: { description: string, name: string }[], group: string }}
  */
-export function getHelpSection() {
+export function getHelpSection(ui) {
 	// The stylesheets to list in the help text.
-	const sheets = getSheets();
+	const sheets = getSheets(ui);
 
 	return {
 		commands: [

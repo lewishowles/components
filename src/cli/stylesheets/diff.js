@@ -1,4 +1,4 @@
-import { resultTypes, status } from "@lewishowles/cli-style";
+import { errorBlock, resultTypes, status } from "@lewishowles/cli-style";
 import { CSS_DIR, DEFAULT_DEST, PACKAGE_NAME, VERSION } from "../utils/constants.js";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,19 +27,19 @@ export function runDiff(rawArguments, ui) {
 	// The sheet names and flags from the arguments.
 	const { flags, names: argumentNames } = parseSheetArguments(rawArguments);
 	// Every stylesheet the package publishes.
-	const sheets = getSheets();
+	const sheets = getSheets(ui);
 	// --all compares every sheet; otherwise only the named ones.
 	const names = flags.all ? sheets : argumentNames;
 
 	if (flags.help) {
-		printHelp([getHelpSection()], ui);
+		printHelp([getHelpSection(ui)], ui);
 
 		return;
 	}
 
 	if (!names.length) {
 		console.error(
-			`Usage: npx ${PACKAGE_NAME} stylesheet diff <name...> [--all] [--dest ${DEFAULT_DEST}]\n`,
+			`\n${errorBlock("Name a stylesheet to compare, or use --all.", [`Usage: npx ${PACKAGE_NAME} stylesheet diff <name...> [--all] [--dest ${DEFAULT_DEST}]`], ui.options)}`,
 		);
 
 		process.exit(1);

@@ -9,11 +9,15 @@ import { getHelpSection as getStylesheetsHelpSection } from "./stylesheets/index
  * Returns help sections from every registered command group, in display order.
  * Add a new entry here when a command group is introduced.
  *
+ * @param  {object}  ui
+ *     The cli-style instance used to print an error if the CSS directory is
+ *     missing.
+ *
  * @returns  {object[]}
  */
-export function getHelpSections() {
+export function getHelpSections(ui) {
 	// The stylesheet commands' help section.
-	const stylesheets = getStylesheetsHelpSection();
+	const stylesheets = getStylesheetsHelpSection(ui);
 
 	// Every component command, listed under one Components heading.
 	const components = {

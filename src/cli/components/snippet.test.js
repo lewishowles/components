@@ -85,7 +85,7 @@ describe("source-backed snippets", () => {
 			_sourceBaseUrl: new URL("src/components/form/form-wrapper/", pathToFileURL(`${cwd()}/`)),
 		};
 
-		const output = generateSnippet(component, "basic-form");
+		const output = generateSnippet(component, "basic-form", { options: { colour: false } });
 
 		expect(output).toContain("\n<template>");
 		expect(output).toContain(
@@ -127,7 +127,7 @@ describe("generateSnippet", () => {
 	};
 
 	test("Generates a component with slot content, props, and events", () => {
-		const output = generateSnippet(component, "with-slot");
+		const output = generateSnippet(component, "with-slot", { options: { colour: false } });
 
 		expect(output).toBe(
 			'\n<test-component class="btn--primary" @click="handleClick">\n  Click me\n</test-component>',
@@ -135,13 +135,13 @@ describe("generateSnippet", () => {
 	});
 
 	test("Generates a self-closing tag when there is no default slot", () => {
-		const output = generateSnippet(component, "self-closing");
+		const output = generateSnippet(component, "self-closing", { options: { colour: false } });
 
 		expect(output).toBe('\n<test-component class="spinner" />');
 	});
 
 	test("Generates a tag with no attributes when the snippet has none", () => {
-		const output = generateSnippet(component, "no-attrs");
+		const output = generateSnippet(component, "no-attrs", { options: { colour: false } });
 
 		expect(output).toBe("\n<test-component>\n  Label\n</test-component>");
 	});

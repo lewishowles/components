@@ -1,4 +1,4 @@
-import { resultTypes, status } from "@lewishowles/cli-style";
+import { errorBlock, hint, resultTypes, status } from "@lewishowles/cli-style";
 import { CSS_DIR } from "../utils/constants.js";
 import { createInterface } from "node:readline";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -27,12 +27,12 @@ export async function runCopy(rawArgs, ui) {
 	// The sheet names and flags from the arguments.
 	const { flags, names: argNames } = parseSheetArguments(rawArgs);
 	// Every stylesheet the package publishes.
-	const sheets = getSheets();
+	const sheets = getSheets(ui);
 	// --all copies every sheet; otherwise only the named ones.
 	const names = flags.all ? sheets : argNames;
 
 	if (flags.help || !names.length) {
-		printHelp([getHelpSection()], ui);
+		printHelp([getHelpSection(ui)], ui);
 
 		return;
 	}
@@ -56,9 +56,17 @@ export async function runCopy(rawArgs, ui) {
 
 		if (existsSync(destPath) && !flags.force) {
 			if (!process.stdin.isTTY) {
-				console.error(
-					`${flags.dest}/${filename} already exists. Re-run with --force to overwrite.`,
+				// The error naming the file that already exists.
+				const existingFile = errorBlock(
+					`${flags.dest}/${filename} already exists.`,
+					[],
+					ui.options,
 				);
+
+				// How to overwrite the file instead.
+				const forceAdvice = hint("Re-run with --force to overwrite.", ui.options);
+
+				console.error(`\n${existingFile}\n${forceAdvice}`);
 
 				process.exit(1);
 			}

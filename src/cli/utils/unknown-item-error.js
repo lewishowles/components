@@ -17,10 +17,7 @@ import { errorBlock } from "@lewishowles/cli-style";
  */
 export function printUnknownItemError(kind, name, ui) {
 	// The boxed error banner naming the unknown item.
-	const banner = errorBlock(`Unknown ${kind}: ${name}`, [], {
-		...ui.options,
-		panelWidth: ui.options.width,
-	});
+	const banner = errorBlock(`Unknown ${kind}: ${name}`, [], ui.options);
 
 	ui.print(`\n${banner}`);
 }

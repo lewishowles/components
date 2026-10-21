@@ -1,5 +1,56 @@
-import { describe, expect, test } from "vite-plus/test";
-import { buildCopiedFileHeader, parseSheetArguments, stripCopiedFileHeader } from "./index.js";
+import { describe, expect, test, vi } from "vite-plus/test";
+import { existsSync } from "node:fs";
+import { CSS_DIR } from "../utils/constants.js";
+import {
+	buildCopiedFileHeader,
+	getSheets,
+	parseSheetArguments,
+	stripCopiedFileHeader,
+} from "./index.js";
+
+vi.mock("node:fs", async (importOriginal) => {
+	// The real file operations, with only the directory check replaceable in
+	// this test.
+	const actual = await importOriginal();
+
+	return { ...actual, existsSync: vi.fn(actual.existsSync) };
+});
+
+describe("getSheets", () => {
+	test("Prints build advice and exits when the CSS directory is missing", () => {
+		// The plain output options, wide enough to keep the directory path on
+		// one line.
+		const ui = { options: { colour: false, unicode: true, width: 160 } };
+		// A sentinel thrown by the stubbed process exit.
+		const exitError = new Error("Process exited");
+		// The stubbed console.error, which keeps the error out of the test
+		// output.
+		const writeError = vi.spyOn(console, "error").mockImplementation(() => {});
+
+		// The stubbed process.exit, which throws instead of ending the test
+		// run.
+		const exit = vi.spyOn(process, "exit").mockImplementation(() => {
+			throw exitError;
+		});
+
+		vi.mocked(existsSync).mockReturnValueOnce(false);
+
+		try {
+			expect(() => getSheets(ui)).toThrow(exitError);
+
+			// The rendered missing-directory error and next step.
+			const output = writeError.mock.calls[0][0];
+
+			expect(output).toContain(`CSS directory not found: ${CSS_DIR}`);
+			expect(output).toContain("Hint: Run `bun run build` first.");
+			expect(exit).toHaveBeenCalledWith(1);
+		} finally {
+			vi.mocked(existsSync).mockClear();
+			exit.mockRestore();
+			writeError.mockRestore();
+		}
+	});
+});
 
 describe("parseSheetArguments", () => {
 	describe("Defaults", () => {
