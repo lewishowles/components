@@ -82,5 +82,5 @@ Each icon in the library is created using strokes, and can be coloured using the
 ## Example
 
 ```html
-<icon-user class="text-purple-600 stroke-current" />
+<icon-user class="stroke-current text-purple-600" />
 ```

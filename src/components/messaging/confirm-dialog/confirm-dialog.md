@@ -74,7 +74,6 @@ Called after this dialog finishes closing, for any reason. The exit animation de
 			type: Function,
 			default: null,
 		},
-
 		/**
 		 * Called after this dialog finishes closing, for any reason.
 		 */
