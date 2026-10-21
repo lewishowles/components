@@ -2,6 +2,8 @@
 
 `form-combo-box` is a single-choice form field that filters known options by their labels. The input shows the selected label, while `v-model` contains the selected option's value.
 
+Search ignores case and any spaces at the start or end of the query. The closest matches come first: shorter labels before longer ones, then labels where the match starts earlier. Options that tie keep the order you supplied them in. An empty or spaces-only query shows every option in its original order.
+
 ## Model
 
 The model contains the selected option's value, or `null` when no option is selected. It does not contain the input text. For example, the input can display `Quarterly review` while the model contains `record-42`.

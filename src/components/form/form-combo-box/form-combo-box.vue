@@ -166,7 +166,7 @@
  * The `no-results` slot replaces the no-results message.
  * The `loading` slot replaces the loading message.
  */
-import { arrayLength } from "@lewishowles/helpers/array";
+import { arrayLength, rankByMatch } from "@lewishowles/helpers/array";
 import { callComponentMethod } from "@lewishowles/helpers/vue";
 import { cn } from "@/utilities/cn.js";
 import { computed, ref, toRef, useAttrs, useSlots, watch } from "vue";
@@ -376,18 +376,16 @@ const internalItems = computed(() =>
 	})),
 );
 
-// The options that match the current query.
+// The options that match the current query, with the closest matches first.
 const filteredItems = computed(() => {
 	// Treat the selected label as display text until the user edits it.
-	const filter = query.value === displayedLabel.value ? "" : query.value.toLowerCase();
+	const filter = query.value === displayedLabel.value ? "" : query.value.trim();
 
 	if (!filter) {
 		return internalItems.value;
 	}
 
-	return internalItems.value.filter((entry) =>
-		String(entry.option.label).toLowerCase().includes(filter),
-	);
+	return rankByMatch(internalItems.value, filter, (entry) => String(entry.option.label));
 });
 
 // The filtered option IDs used for keyboard navigation.

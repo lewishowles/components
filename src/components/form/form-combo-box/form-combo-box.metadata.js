@@ -10,7 +10,7 @@ export const formComboBoxMetadata = {
 			type: "array | object",
 			default: "[]",
 			summary:
-				"Options to filter and render. Strings, numbers, label/value objects, and value/label maps are supported.",
+				"Options to filter and render. Strings, numbers, label/value objects, and value/label maps are supported. Search ignores case and outer spaces. Matching options are listed closest first: shorter labels, then earlier matches, with ties in the order supplied. An empty query shows every option in its original order.",
 		},
 		{
 			name: "labelKey",

@@ -22,8 +22,10 @@
 
 				<p>Options can be strings, numbers, label/value objects, or objects using custom keys.</p>
 				<p>
-					Filtering is case-insensitive and keeps the order supplied by the caller. Option values
-					must be unique, but labels may repeat.
+					Search ignores case and any spaces at the start or end of the query. The closest matches
+					come first: shorter labels before longer ones, then labels where the match starts earlier.
+					Options that tie keep the order you supplied them in, and an empty query shows every
+					option in its original order. Option values must be unique, but labels may repeat.
 				</p>
 			</component-prop>
 

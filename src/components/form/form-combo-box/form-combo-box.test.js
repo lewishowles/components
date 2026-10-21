@@ -286,30 +286,74 @@ describe("form-combo-box", () => {
 	});
 
 	describe("Filtering", () => {
-		test("filters labels case-insensitively while preserving caller order", async () => {
+		test("ranks all matching labels by length, match position, then caller order", async () => {
 			const wrapper = mount({
 				options: [
-					{ id: "person-7", name: "Basil Morgan" },
-					{ id: "person-42", name: "Avery Lane" },
-					{ id: "person-9", name: "Skyler Brooks" },
+					{ id: "late", name: "xxAB" },
+					{ id: "middle", name: "xab" },
+					{ id: "tie-first", name: "abc" },
+					{ id: "other", name: "xyz" },
+					{ id: "tie-second", name: "abd" },
+					{ id: "short", name: "ab" },
 				],
 				labelKey: "name",
 				valueKey: "id",
 			});
 
 			expect(wrapper.vm.filteredItems.map(({ option }) => option.value)).toEqual([
-				"person-7",
-				"person-42",
-				"person-9",
+				"late",
+				"middle",
+				"tie-first",
+				"other",
+				"tie-second",
+				"short",
 			]);
 
-			wrapper.vm.query = "S";
+			wrapper.vm.query = "AB";
 			await nextTick();
 
 			expect(wrapper.vm.filteredItems.map(({ option }) => option.value)).toEqual([
-				"person-7",
-				"person-9",
+				"short",
+				"tie-first",
+				"tie-second",
+				"middle",
+				"late",
 			]);
+		});
+
+		test("ignores surrounding spaces in the query", async () => {
+			const wrapper = mount({ options: ["Blueberry", "Berry", "Blackberry"] });
+
+			wrapper.vm.query = "  BERRY  ";
+			await nextTick();
+
+			expect(wrapper.vm.filteredItems.map(({ option }) => option.value)).toEqual([
+				"Berry",
+				"Blueberry",
+				"Blackberry",
+			]);
+		});
+
+		test("keeps the original order for a spaces-only query", async () => {
+			const wrapper = mount({ options: ["Blueberry", "Berry", "Blackberry"] });
+
+			wrapper.vm.query = "   ";
+			await nextTick();
+
+			expect(wrapper.vm.filteredItems.map(({ option }) => option.value)).toEqual([
+				"Blueberry",
+				"Berry",
+				"Blackberry",
+			]);
+		});
+
+		test("keeps numeric labels searchable", async () => {
+			const wrapper = mount({ options: [142, 42, 7] });
+
+			wrapper.vm.query = "42";
+			await nextTick();
+
+			expect(wrapper.vm.filteredItems.map(({ option }) => option.value)).toEqual([42, 142]);
 		});
 
 		test("shows every option when opening the input with a selection", async () => {
