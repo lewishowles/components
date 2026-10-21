@@ -15,8 +15,10 @@
 				<code>date</code>
 				,
 				<code>dateTime</code>
-				, and
+				,
 				<code>shortDate</code>
+				, and
+				<code>time</code>
 				.
 				<router-link to="/content/display-date">
 					<code>display-date</code>
@@ -124,23 +126,17 @@
 					map is
 					<code>
 						{ date: { dateStyle: "medium" }, dateTime: { dateStyle: "medium", timeStyle: "short" },
-						shortDate: "DD/MM/YYYY" }
+						shortDate: "DD/MM/YYYY", time: { timeStyle: "short" } }
 					</code>
 					.
 				</p>
 
 				<p>
-					<code>formats.date</code>
-					,
-					<code>formats.dateTime</code>
-					, and
-					<code>formats.shortDate</code>
-					follow the same shape as any other entry in
+					The built-in formats follow the same shape as any other entry in
 					<code>formats</code>
 					: either a Day.js-style token string or an
 					<code>Intl.DateTimeFormatOptions</code>
-					object. Projects can override these three built-in formats, or add named formats of their
-					own.
+					object. Projects can override them or add named formats of their own.
 				</p>
 			</component-parameter>
 		</component-parameters>

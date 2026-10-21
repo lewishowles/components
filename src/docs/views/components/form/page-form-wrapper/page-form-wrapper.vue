@@ -139,9 +139,29 @@
 					Requires a value to be set. Adds the
 					<code>required</code>
 					attribute to the field automatically.
+					<code>false</code>
+					counts as a value, so an unticked checkbox passes; use
+					<code>accepted</code>
+					when a checkbox must be ticked.
+					<code>required_if</code>
+					treats
+					<code>false</code>
+					the same way.
 				</p>
 
 				<code-block v-bind="{ code: ruleRequired }" />
+
+				<h4 id="rule-accepted">accepted</h4>
+
+				<p>
+					Requires a checkbox to be ticked. Adds the
+					<code>required</code>
+					attribute to the field automatically. Only
+					<code>true</code>
+					passes, so an unticked or missing checkbox fails validation.
+				</p>
+
+				<code-block v-bind="{ code: ruleAccepted }" />
 
 				<h4 id="rule-email">email</h4>
 
@@ -1057,6 +1077,8 @@ const schema = z.object({
 
 // Shows a required-field rule with a custom message.
 const ruleRequired = `[{ rule: "required", message: "Enter your name so we know what to call you" }]`;
+// Shows a must-tick checkbox rule with a custom message.
+const ruleAccepted = `[{ rule: "accepted", message: "Accept the terms to continue" }]`;
 // Shows an email-format rule with a custom message.
 const ruleEmail = `[{ rule: "email", message: "We need an email address to set up your account" }]`;
 // Shows an exact-length rule with a custom message.

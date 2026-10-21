@@ -27,7 +27,7 @@ export const formWrapperMetadata = {
 			type: "object",
 			default: "{}",
 			summary:
-				"Form-level validation rules, keyed by field name. Each array is checked against full form data on submit for mounted fields. Keep rules that compare fields here. When both sources name a mounted field, the rules prop's rules run before its mapped rules. Errors map to the named field and the error summary.",
+				"Form-level validation rules, keyed by field name. Each array is checked against full form data on submit for mounted fields. Keep rules that compare fields here. Required and required_if accept false as a value; use accepted when a checkbox must be ticked. Accepted marks the field as required, and only true passes. When both sources name a mounted field, the rules prop's rules run before its mapped rules. Errors map to the named field and the error summary.",
 		},
 		{
 			name: "schema",

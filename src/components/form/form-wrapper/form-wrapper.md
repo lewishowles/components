@@ -276,7 +276,13 @@ Each entry in a field's rules array can be either an object `{ rule, message?, .
 
 `[{ rule: "required", message: "Enter your name so we know what to call you" }]`
 
-Requires a value to be set. Adds the `required` attribute to the field automatically.
+Requires a value to be set. Adds the `required` attribute to the field automatically. `false` counts as a value, so an unticked checkbox passes; use `accepted` when a checkbox must be ticked. `required_if` treats `false` the same way.
+
+#### `accepted`
+
+`[{ rule: "accepted", message: "Accept the terms to continue" }]`
+
+Requires a checkbox to be ticked. Adds the `required` attribute to the field automatically. Only `true` passes, so an unticked or missing checkbox fails validation.
 
 #### `email`
 

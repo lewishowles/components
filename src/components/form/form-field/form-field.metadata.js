@@ -44,7 +44,7 @@ export const formFieldMetadata = {
 			type: "boolean",
 			default: false,
 			summary:
-				"Whether this field is required. Also set automatically when a required rule for this field is present in the parent form-wrapper's rules, but the prop allows explicit control.",
+				"Whether this field is required. Also set automatically when the parent form-wrapper's rules contain required, accepted, or a matching required_if rule for this field, but the prop allows explicit control.",
 		},
 		{
 			name: "displayLabel",

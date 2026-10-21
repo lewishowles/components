@@ -427,7 +427,8 @@ const fieldComponent = computed(() => {
 });
 
 // Whether this field should be marked required, from the tag, the fields map,
-// or a `required` rule cascaded from the parent form.
+// or a `required`, `accepted`, or matching `required_if` rule from the parent
+// form.
 const isRequired = computed(() => {
 	if (fieldSettings.value.required) {
 		return true;

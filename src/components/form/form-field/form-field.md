@@ -81,7 +81,7 @@ Within `form-wrapper`, a field is registered while it is mounted. If you rename 
 - type: `boolean`
 - default: `false`
 
-Whether this field is required. When `true`, the `required` attribute is added to the underlying input. This is also set automatically when a `required` rule for this field is present in the parent [form-wrapper](/src/components/form/form-wrapper/form-wrapper.md)'s `rules`, but the prop allows explicit control.
+Whether this field is required. When `true`, the `required` attribute is added to the underlying input. This is also set automatically when the parent [form-wrapper](/src/components/form/form-wrapper/form-wrapper.md)'s `rules` contain `required`, `accepted`, or a matching `required_if` rule for this field, but the prop allows explicit control.
 
 Validation rules are not set on `form-field` directly. Define them on the parent `form-wrapper`'s `rules` prop instead; see the [form-wrapper docs](/src/components/form/form-wrapper/form-wrapper.md) for the available rules.
 

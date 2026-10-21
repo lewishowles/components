@@ -717,6 +717,14 @@ describe("useForm", () => {
 			expect(isFieldRequired("email")).toBe(true);
 		});
 
+		test("returns true when the field has an accepted rule", () => {
+			const { isFieldRequired } = createForm({
+				props: { rules: { terms: [{ rule: "accepted" }] } },
+			});
+
+			expect(isFieldRequired("terms")).toBe(true);
+		});
+
 		test("returns false when the field has no required rule", () => {
 			const { isFieldRequired } = createForm({
 				props: { rules: { email: [{ rule: "email" }] } },

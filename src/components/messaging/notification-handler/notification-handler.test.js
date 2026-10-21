@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { createMount } from "@lewishowles/testing/vue";
+import { nextTick } from "vue";
 import { useNotifications } from "@/composables/use-notifications/use-notifications.js";
 import NotificationDanger from "./fragments/notification-danger/notification-danger.vue";
 import NotificationInfo from "./fragments/notification-info/notification-info.vue";
@@ -58,6 +59,33 @@ describe("notification-handler", () => {
 			const wrapper = mount();
 
 			expect(wrapper.vm).toBeTypeOf("object");
+		});
+	});
+
+	describe("Announcements", () => {
+		test("announces one and two unread notifications", async () => {
+			vi.useFakeTimers();
+
+			try {
+				const wrapper = mount();
+				const liveRegion = wrapper.find('[data-test="notification-handler-live-region"]');
+
+				add({ id: "notification-1", message: "First" });
+				await nextTick();
+				vi.advanceTimersByTime(100);
+				await nextTick();
+
+				expect(liveRegion.text()).toBe("1 unread notification");
+
+				add({ id: "notification-2", message: "Second" });
+				await nextTick();
+				vi.advanceTimersByTime(100);
+				await nextTick();
+
+				expect(liveRegion.text()).toBe("2 unread notifications");
+			} finally {
+				vi.useRealTimers();
+			}
 		});
 	});
 

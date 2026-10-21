@@ -205,10 +205,10 @@ export function useForm({
 	// Whether child fields should be readonly, derived from the readonly prop.
 	const isReadonly = computed(() => toValue(readonly));
 
-	// Field names that are required, either via a static `required` rule or a
+	// Field names that are required via `required`, `accepted`, or a
 	// `required_if` rule whose condition matches the current form data.
 	const requiredFieldNames = computed(() => {
-		// The names of fields whose required rule currently applies.
+		// The fields whose required or accepted rule applies right now.
 		const names = new Set();
 		// The current values used by conditional required rules.
 		const data = formData.value;
@@ -228,7 +228,7 @@ export function useForm({
 			}
 
 			for (const rule of fieldRules) {
-				if (rule?.rule === "required") {
+				if (rule?.rule === "required" || rule?.rule === "accepted") {
 					names.add(fieldName);
 
 					break;
@@ -468,7 +468,8 @@ export function useForm({
 	}
 
 	/**
-	 * Check whether a field name has a required rule in the form-level rules.
+	 * Check whether a required, accepted, or matching required_if rule applies
+	 * to a field.
 	 *
 	 * @param  {string}  fieldName
 	 *     The name of the field to check.

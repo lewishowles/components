@@ -78,7 +78,7 @@
 	"dependencies": {
 		"@clack/prompts": "^1.8.1",
 		"@lewishowles/cli-style": "^0.18.0",
-		"@lewishowles/helpers": "1.7.1",
+		"@lewishowles/helpers": "3.0.0",
 		"@vueuse/core": "^15.0.0",
 		"cli-highlight": "^2.1.11",
 		"clsx": "^2.1.1",
@@ -125,7 +125,7 @@
 		"temporal-polyfill": "^1.0.6"
 	},
 	"engines": {
-		"node": ">=20"
+		"node": ">=24"
 	},
 	"packageManager": "bun@1.4.3"
 }

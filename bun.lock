@@ -7,7 +7,7 @@
       "dependencies": {
         "@clack/prompts": "^1.8.1",
         "@lewishowles/cli-style": "^0.18.0",
-        "@lewishowles/helpers": "1.7.1",
+        "@lewishowles/helpers": "3.0.0",
         "@vueuse/core": "^15.0.0",
         "cli-highlight": "^2.1.11",
         "clsx": "^2.1.1",
@@ -172,7 +172,7 @@
 
     "@lewishowles/cli-style": ["@lewishowles/cli-style@0.18.0", "", { "dependencies": { "get-east-asian-width": "^1.7.0" }, "bin": { "cli-style": "bin/cli-style.js" } }, "sha512-jDshEvcpVcAtQ2zWzWRwxI9GFY0vRE6Wx5FvTe6W1kG1pE3+UssBD6ZysA7CSPGy8/XQVXyaccRg9XIZ9rEO5w=="],
 
-    "@lewishowles/helpers": ["@lewishowles/helpers@1.7.1", "", { "dependencies": { "dayjs": "^1.11.21", "temporal-polyfill": "^1.0.1" }, "peerDependencies": { "vue": "^3.5.39" }, "optionalPeers": ["vue"] }, "sha512-qo1c3EhG0qiNwRdsW+10iGXEy4BtzuhpCbFqJQLtHpKP+hctOPcUXLbD6CdMkUj8eo+7HyE9PZqGXfwbEcyXnQ=="],
+    "@lewishowles/helpers": ["@lewishowles/helpers@3.0.0", "", { "dependencies": { "dayjs": "^1.11.23", "temporal-polyfill": "^1.0.5" }, "peerDependencies": { "vue": "^3.5.39" }, "optionalPeers": ["vue"] }, "sha512-9SfhEUZt/ZTv/72+nRvBvEC1vnaDhHgRy89LGSs0+DqRYrrKtu/nyHd9u0T930o8QXdGD0qFZS74iOh8gDbG/A=="],
 
     "@lewishowles/lint-config": ["@lewishowles/lint-config@0.9.1", "", { "peerDependencies": { "@stylistic/eslint-plugin": "*", "vite-plus": "^1.0.0" } }, "sha512-d1wHHgWKIY3XEozHDTXTah95+Cx1Ul0OczDuL4+zNcZX7qx13LwSED67pV3w6VrgNZC/wtDLDv3LHSBIBi+c2Q=="],
 

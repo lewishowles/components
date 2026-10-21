@@ -133,6 +133,7 @@ import { computed, ref, watch } from "vue";
 import { createReusableTemplate } from "@vueuse/core";
 import { getPathValue } from "@lewishowles/helpers/object";
 import { isNumber } from "@lewishowles/helpers/number";
+import { pluralise } from "@lewishowles/helpers/string";
 import { useNotifications } from "@/composables/use-notifications/use-notifications.js";
 
 // The notification panel's date, alignment, display, and action options.
@@ -319,7 +320,7 @@ const haveUnpinnedNotifications = computed(() => isNonEmptyArray(unpinnedNotific
 // Announce new unread notifications to screen readers when the count increases.
 watch(unreadNotificationCount, (newCount, oldCount) => {
 	if (newCount > oldCount) {
-		announce(`${newCount} unread notification${newCount === 1 ? "" : "s"}`);
+		announce(`${newCount} unread ${pluralise(newCount, "notification")}`);
 	}
 });
 
