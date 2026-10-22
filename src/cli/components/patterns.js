@@ -73,7 +73,7 @@ async function fetchUsers(currentState, signal) {
       page: String(currentState.page),
       itemsPerPage: String(currentState.itemsPerPage),
       search: String(currentState.filters.search ?? ""),
-      sortColumn: currentState.sort?.column ?? "",
+      sortField: currentState.sort?.field ?? "",
       sortDirection: currentState.sort?.direction ?? "",
     });
     const response = await fetch(\`/api/users?\${params}\`, { signal });

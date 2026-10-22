@@ -12,6 +12,8 @@ Set `enableSelection` and bind `v-model` to control the selected raw rows. Initi
 
 Set `mode="server"` and bind `v-model:state` when the data comes from a server. The consumer owns fetching and adapting the raw response into the current page of table rows. The state model contains `page`, `itemsPerPage`, `sort`, and `filters`, while `totalRows`, `loading`, and `error` describe the current request. The table does not fetch, filter, sort, or slice server data locally. When selection is enabled, each raw row needs a stable value at the `rowKey` path so selected rows can be restored across page windows.
 
+Server sort state is `{ column, direction, field }`. `column` is the key of the displayed column, which its heading, cells, slots and sort controls use. `field` is the value to send to the server: the column's `sortSource` string path, or the column key when `sortSource` is missing or a callback. For example, a `team` column with `sortSource: "team.name"` keeps its `team` slots and sends `team.name` as the sort field. External state only needs `column` and `direction`, and the table fills in or corrects `field` from the column. While `enableSort` is on, a table whose initial sort has no `field`, or an outdated one, emits `update:state` once on mount to correct it, so an app that fetches on every state change makes one extra request. With sorting disabled, the table doesn't write sort state, and it fills in `field` when sorting is turned on.
+
 ## Narrow cards
 
 Use the `row-card` slot to replace the contents of each narrow card with an app-style row. The table keeps the card container, padding, border, and selection checkbox. When selection is enabled, the checkbox sits in its own column at the start of the card, beside the content. The slot receives `row` (the raw row) and `rowNumber` (its 1-based position). At wide widths, the table shows its usual column cells instead, so provide a column link if wide rows also need a way to open their view.
@@ -320,24 +322,24 @@ Any additional configuration for columns. **Note:** Any column without configura
 
 #### Available configuration keys
 
-| Key                         | Type                 | Default | Description                                                                                                                                                                                  |
-| --------------------------- | -------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`                     | `string`             | `""`    | The label to display in the column header.                                                                                                                                                   |
-| `source`                    | `string \| function` | `null`  | A property path or callback that receives the raw row and returns the cell content. Defaults to the column key.                                                                              |
-| `hidden`                    | `boolean`            | `false` | Whether this column is hidden, allowing hidden columns to be more explicitly defined where helpful.                                                                                          |
-| `searchable`                | `boolean`            | `true`  | Whether this column is included in searches. If false, search will ignore this column entirely.                                                                                              |
-| `searchSource`              | `string \| function` | `null`  | A property path or callback that receives the raw row and returns client-search content. Defaults to `source`. Ignored in server mode.                                                       |
-| `searchCallback`            | `function`           | `null`  | A custom search matcher to apply when searching this column. Given the `searchQuery`, `columnKey`, `cell` and `row`, returns `true` for a matching search.                                   |
-| `searchableContentCallback` | `function`           | `null`  | Provides custom searchable content for this column. Given the `columnKey` and `rowData`, returns a string to use instead of the cell content. It remains supported alongside `searchSource`. |
-| `sortable`                  | `boolean`            | `true`  | Whether this column can be sorted.                                                                                                                                                           |
-| `sortSource`                | `string \| function` | `null`  | A property path or callback that receives the raw row and returns client-sort content. Defaults to `source`. Ignored in server mode.                                                         |
-| `sortableContentCallback`   | `function`           | `null`  | Provides custom sortable content for this column. Given the `columnKey` and `rowData`, returns a string to use instead of the cell content. It remains supported alongside `sortSource`.     |
-| `align`                     | `string`             | `left`  | The alignment of the column. Anything but "right" will be treated as "left".                                                                                                                 |
-| `primary`                   | `boolean`            | `false` | Whether this is the primary column. Primary cells render as `<th scope="row">` rather than `<td>`, which helps screen readers associate row headers with their data.                         |
-| `headingClasses`            | `Vue class binding`  | `""`    | Classes to apply only to this column's heading.                                                                                                                                              |
-| `cellClasses`               | `Vue class binding`  | `""`    | Classes to apply only to this column's cells. Cell content sits inside the `field-value` wrapper, so flex or grid classes on the cell lay out that wrapper rather than the content directly. |
-| `columnClasses`             | `Vue class binding`  | `""`    | Classes to apply to both this column's heading and cells.                                                                                                                                    |
-| `tabularNums`               | `boolean`            | `false` | Whether to apply tabular number formatting (`tabular-nums`) to cells in this column. Useful for numeric columns to ensure digits align vertically.                                           |
+| Key                         | Type                 | Default | Description                                                                                                                                                                                                                   |
+| --------------------------- | -------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`                     | `string`             | `""`    | The label to display in the column header.                                                                                                                                                                                    |
+| `source`                    | `string \| function` | `null`  | A property path or callback that receives the raw row and returns the cell content. Defaults to the column key.                                                                                                               |
+| `hidden`                    | `boolean`            | `false` | Whether this column is hidden, allowing hidden columns to be more explicitly defined where helpful.                                                                                                                           |
+| `searchable`                | `boolean`            | `true`  | Whether this column is included in searches. If false, search will ignore this column entirely.                                                                                                                               |
+| `searchSource`              | `string \| function` | `null`  | A property path or callback that receives the raw row and returns client-search content. Defaults to `source`. Ignored in server mode.                                                                                        |
+| `searchCallback`            | `function`           | `null`  | A custom search matcher to apply when searching this column. Given the `searchQuery`, `columnKey`, `cell` and `row`, returns `true` for a matching search.                                                                    |
+| `searchableContentCallback` | `function`           | `null`  | Provides custom searchable content for this column. Given the `columnKey` and `rowData`, returns a string to use instead of the cell content. It remains supported alongside `searchSource`.                                  |
+| `sortable`                  | `boolean`            | `true`  | Whether this column can be sorted.                                                                                                                                                                                            |
+| `sortSource`                | `string \| function` | `null`  | A property path, or a callback that receives the raw row and returns client-sort content. Defaults to `source` in client mode. In server mode, a string sets the sort field; a callback or missing value uses the column key. |
+| `sortableContentCallback`   | `function`           | `null`  | Provides custom sortable content for this column. Given the `columnKey` and `rowData`, returns a string to use instead of the cell content. It remains supported alongside `sortSource`.                                      |
+| `align`                     | `string`             | `left`  | The alignment of the column. Anything but "right" will be treated as "left".                                                                                                                                                  |
+| `primary`                   | `boolean`            | `false` | Whether this is the primary column. Primary cells render as `<th scope="row">` rather than `<td>`, which helps screen readers associate row headers with their data.                                                          |
+| `headingClasses`            | `Vue class binding`  | `""`    | Classes to apply only to this column's heading.                                                                                                                                                                               |
+| `cellClasses`               | `Vue class binding`  | `""`    | Classes to apply only to this column's cells. Cell content sits inside the `field-value` wrapper, so flex or grid classes on the cell lay out that wrapper rather than the content directly.                                  |
+| `columnClasses`             | `Vue class binding`  | `""`    | Classes to apply to both this column's heading and cells.                                                                                                                                                                     |
+| `tabularNums`               | `boolean`            | `false` | Whether to apply tabular number formatting (`tabular-nums`) to cells in this column. Useful for numeric columns to ensure digits align vertically.                                                                            |
 
 Each heading and cell has a default `min-w-32`, preventing cells from getting too small and allowing a narrow table to scroll. This can be overridden with `columnClasses` (the heading and cells), `headingClasses`, or `cellClasses`.
 
@@ -359,7 +361,7 @@ Rows appear as cards when the table itself is narrow. Set `narrowLayout="scroll"
 
 - type: `object`
 
-The controlled server state, required in server mode. It contains `page`, `itemsPerPage`, `sort` (`{ column, direction }` or `null`), and a `filters` object. `itemsPerPage` controls pagination counts and range labels. Fetching remains the consumer's responsibility.
+The controlled server state, required in server mode. It contains `page`, `itemsPerPage`, `sort` (`{ column, direction, field }` or `null`), and a `filters` object. `column` identifies the displayed column, while `field` identifies the server sort field. External sort state only needs `column` and `direction`; the table derives `field`. `itemsPerPage` controls pagination counts and range labels. Fetching remains the consumer's responsibility.
 
 ### `totalRows`
 
@@ -514,6 +516,11 @@ import { ref, watch } from "vue";
 const columns = {
 	name: { label: "Name", primary: true },
 	email: { label: "Email" },
+	team: {
+		label: "Team",
+		source: "team.name",
+		sortSource: "team.name",
+	},
 };
 
 const data = ref([]);
@@ -537,7 +544,7 @@ async function fetchUsers(currentState, signal) {
 			page: String(currentState.page),
 			itemsPerPage: String(currentState.itemsPerPage),
 			search: String(currentState.filters.search ?? ""),
-			sortColumn: currentState.sort?.column ?? "",
+			sortField: currentState.sort?.field ?? "",
 			sortDirection: currentState.sort?.direction ?? "",
 		});
 
@@ -553,10 +560,11 @@ async function fetchUsers(currentState, signal) {
 			throw new Error("The server returned invalid user data.");
 		}
 
-		data.value = result.items.map(({ id, name, email }) => ({
+		data.value = result.items.map(({ id, name, email, team }) => ({
 			id,
 			name,
 			email,
+			team,
 		}));
 
 		totalRows.value = result.total;

@@ -18,6 +18,11 @@ import { ref, watch } from "vue";
 const columns = {
 	name: { label: "Name", primary: true, source: "profile.name" },
 	email: { label: "Email", source: "profile.email" },
+	team: {
+		label: "Team",
+		source: "team.name",
+		sortSource: "team.name",
+	},
 };
 
 // Provide sample rows for this example.
@@ -58,7 +63,7 @@ async function fetchUsers(currentState, signal) {
 			page: String(currentState.page),
 			itemsPerPage: String(currentState.itemsPerPage),
 			search: String(currentState.filters.search ?? ""),
-			sortColumn: currentState.sort?.column ?? "",
+			sortField: currentState.sort?.field ?? "",
 			sortDirection: currentState.sort?.direction ?? "",
 		});
 

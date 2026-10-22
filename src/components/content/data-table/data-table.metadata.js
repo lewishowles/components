@@ -37,7 +37,7 @@ export const dataTableMetadata = {
 			type: "object",
 			default: undefined,
 			summary:
-				"The controlled server state containing page, itemsPerPage, sort, and filters when mode is server.",
+				"The controlled server state containing page, itemsPerPage, filters, and sort ({ column, direction, field } or null) when mode is server. The table derives field from the displayed column.",
 		},
 		{
 			name: "name",

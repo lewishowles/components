@@ -1192,7 +1192,15 @@
 				to display a nested field or combination of fields directly, with no need to modify the data
 				first. The table reports search, sort, and pagination changes through the
 				<code>state</code>
-				model.
+				model. The Team column keeps its
+				<code>team</code>
+				key and slots but sends its
+				<code>sortSource</code>
+				path as the server sort field, so sorting by Team sets
+				<code>state.sort.field</code>
+				to
+				<code>team.name</code>
+				rather than the column key.
 			</p>
 
 			<code-block v-bind="{ code: serverDataTableSource }" />
