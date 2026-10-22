@@ -297,7 +297,7 @@ describe("data-table", () => {
 
 		test("fills the server field from the displayed column on an external update", async () => {
 			const wrapper = mount({
-				columns: { aircraft: { label: "Aircraft", sortSource: "aircraft.registration" } },
+				columns: { team: { label: "Team", sortSource: "team.name" } },
 				error: null,
 				loading: false,
 				mode: "server",
@@ -306,7 +306,7 @@ describe("data-table", () => {
 			});
 
 			await wrapper.setProps({
-				state: { page: 3, sort: { column: "aircraft", direction: "descending" } },
+				state: { page: 3, sort: { column: "team", direction: "descending" } },
 			});
 			await nextTick();
 
@@ -315,9 +315,9 @@ describe("data-table", () => {
 					{
 						page: 3,
 						sort: {
-							column: "aircraft",
+							column: "team",
 							direction: "descending",
-							field: "aircraft.registration",
+							field: "team.name",
 						},
 					},
 				],

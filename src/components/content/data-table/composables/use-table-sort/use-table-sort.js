@@ -209,17 +209,18 @@ export default function useTableSort(filteredRows, columnDefinitions, options = 
 	}
 
 	/**
-	 * The sort icon for a column, shown only on the currently sorted column.
+	 * The icon for a sortable column's heading: a two-way arrow until the
+	 * column is sorted, then an arrow for the sort direction.
 	 *
 	 * @param  {string}  columnKey
 	 *     The key of the column to check.
 	 *
-	 * @returns  {string|null}
-	 *     The matching sort icon name, or null for another column.
+	 * @returns  {string}
+	 *     The name of the icon to show in the heading.
 	 */
 	function getSortIcon(columnKey) {
 		if (activeSortedColumn.value !== columnKey) {
-			return null;
+			return "icon-arrow-up-down";
 		}
 
 		return isAscending.value ? "icon-arrow-down" : "icon-arrow-up";

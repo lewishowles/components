@@ -2,6 +2,7 @@ import { createDeepMount } from "@lewishowles/testing/vue";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { defineComponent, h, nextTick, provide, ref } from "vue";
 
+import UiButton from "@/components/interaction/ui-button/ui-button.vue";
 import DataTableTable from "./data-table-table.vue";
 
 // A row as the user passes it to data-table.
@@ -85,7 +86,11 @@ function mountTable(options = {}) {
 
 	context.getHeadingClasses = options.context?.getHeadingClasses ?? (() => "");
 	context.getCellClasses = options.context?.getCellClasses ?? (() => "");
-	context.getSortIcon = () => null;
+
+	// Gives each sortable test column a different icon, so tests can check
+	// that each heading's button shows its own icon.
+	context.getSortIcon = (key) => ({ title: "icon-arrow-down", team: "icon-arrow-up" })[key];
+
 	context.sortColumn = vi.fn((key) => {
 		if (context.sortedColumn.value === key) {
 			context.isAscending.value = !context.isAscending.value;
@@ -514,6 +519,31 @@ describe("data-table-table", () => {
 
 			expect(wrapper.text()).not.toContain("Sort this column");
 			expect(wrapper.text()).not.toContain("Sorted by");
+		});
+
+		test("passes each sortable heading's icon to its button", () => {
+			// The table has two sortable headings and one static heading.
+			const { wrapper } = mountTable({
+				context: {
+					visibleColumnDefinitions: ref({
+						title: makeColumn("Title"),
+						team: makeColumn("Team"),
+						actions: makeColumn("Actions", { sortable: false }),
+					}),
+				},
+			});
+
+			// The sort button in each sortable heading, in column order.
+			const sortButtons = wrapper.findAll('[data-test="data-table-sort"]');
+			// The heading for the static actions column.
+			const staticHeading = wrapper.findAll('[data-test="data-table-heading"]')[2];
+
+			expect(sortButtons).toHaveLength(2);
+			expect(sortButtons[0].getComponent(UiButton).props("iconEnd")).toBe("icon-arrow-down");
+			expect(sortButtons[1].getComponent(UiButton).props("iconEnd")).toBe("icon-arrow-up");
+			expect(wrapper.findAll('[data-test="ui-button-icon-end"]')).toHaveLength(2);
+			expect(staticHeading.find('[data-test="data-table-sort"]').exists()).toBe(false);
+			expect(staticHeading.find('[data-test="ui-button-icon-end"]').exists()).toBe(false);
 		});
 
 		test("hides a controlled server sort while sorting is disabled", () => {

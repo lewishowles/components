@@ -8,6 +8,7 @@ Each icon in the library is created using strokes, and can be coloured using the
 - icon-arrow-left
 - icon-arrow-right
 - icon-arrow-up
+- icon-arrow-up-down
 - icon-bell
 - icon-bin
 - icon-car

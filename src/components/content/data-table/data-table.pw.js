@@ -1320,6 +1320,80 @@ test.describe("data-table", () => {
 	});
 
 	test.describe("sort", () => {
+		test("keeps icons visible on sortable headings as their sort state changes", async ({
+			mount,
+			page,
+		}) => {
+			await mountDataTable(mount, {
+				props: {
+					columns: {
+						...columns,
+						release_year: { label: "Release year", sortable: false },
+					},
+				},
+			});
+
+			// The sort button in the Title heading.
+			const titleSort = heading(page, 0).getByTestId("data-table-sort");
+			// The sort button in the Box office heading.
+			const boxOfficeSort = heading(page, 2).getByTestId("data-table-sort");
+
+			await expect(titleSort.getByTestId("ui-button-icon-end")).toBeVisible();
+			await expect(boxOfficeSort.getByTestId("ui-button-icon-end")).toBeVisible();
+			await expect(heading(page, 1).getByTestId("data-table-sort")).toHaveCount(0);
+			await expect(heading(page, 1).getByTestId("ui-button-icon-end")).toHaveCount(0);
+			await expect(heading(page, 0)).not.toHaveAttribute("aria-sort");
+			await expect(heading(page, 2)).not.toHaveAttribute("aria-sort");
+
+			await titleSort.click();
+
+			await expect(heading(page, 0)).toHaveAttribute("aria-sort", "ascending");
+			await expect(titleSort.getByTestId("ui-button-icon-end")).toBeVisible();
+			await expect(boxOfficeSort.getByTestId("ui-button-icon-end")).toBeVisible();
+
+			await titleSort.click();
+
+			await expect(heading(page, 0)).toHaveAttribute("aria-sort", "descending");
+			await expect(titleSort.getByTestId("ui-button-icon-end")).toBeVisible();
+
+			await boxOfficeSort.click();
+
+			await expect(heading(page, 0)).not.toHaveAttribute("aria-sort");
+			await expect(heading(page, 2)).toHaveAttribute("aria-sort", "ascending");
+			await expect(titleSort.getByTestId("ui-button-icon-end")).toBeVisible();
+			await expect(boxOfficeSort.getByTestId("ui-button-icon-end")).toBeVisible();
+		});
+
+		test("keeps the sort icon inside its heading button in a narrow scrolling table", async ({
+			mount,
+			page,
+		}) => {
+			await page.setViewportSize({ width: 390, height: 800 });
+			await mountDataTable(mount, { props: { narrowLayout: "scroll" } });
+
+			// The sort button in the Title heading.
+			const titleSort = heading(page, 0).getByTestId("data-table-sort");
+			// The text inside the sortable heading.
+			const label = titleSort.getByTestId("ui-button-label");
+			// The icon inside the sortable heading.
+			const icon = titleSort.getByTestId("ui-button-icon-end");
+
+			await expect(label).toBeVisible();
+			await expect(icon).toBeVisible();
+
+			// The bounds of the sort button that contains the text and icon.
+			const buttonBounds = await titleSort.boundingBox();
+			// The bounds of the arrow beside the heading text.
+			const iconBounds = await icon.boundingBox();
+
+			expect(buttonBounds).not.toBeNull();
+			expect(iconBounds).not.toBeNull();
+			expect(iconBounds.x).toBeGreaterThan(buttonBounds.x);
+			expect(iconBounds.x + iconBounds.width).toBeLessThanOrEqual(
+				buttonBounds.x + buttonBounds.width,
+			);
+		});
+
 		test("keeps rows in order when a heading is clicked with sorting disabled", async ({
 			mount,
 			page,
