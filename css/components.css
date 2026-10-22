@@ -58,6 +58,34 @@
 		margin-block-end: calc(var(--spacing) * 8);
 	}
 
+	/**
+	 * Styles for linked narrow cards, where a row link covers the whole card. The
+	 * 36rem width matches the @max-xl/data-table classes that switch to cards.
+	 */
+	@container data-table (width < 36rem) {
+		/**
+		 * Controls inside the card sit above the link, so tapping a control does
+		 * not open the row. This rule stays in the components layer so a user's
+		 * utility classes on those controls still win.
+		 */
+		[data-component="data-table"]
+			tr:has([data-part="row-link"])
+			:is(a, button, input, select, textarea, label, summary, [tabindex]):not(
+				[data-part="row-link"]
+			) {
+			position: relative;
+			z-index: 1;
+		}
+
+		/**
+		 * The row link covers the whole card, so the card itself shows the focus
+		 * ring while the link has keyboard focus.
+		 */
+		[data-component="data-table"] tr:has([data-part="row-link"]:focus-visible) {
+			box-shadow: 0 0 0 2px var(--primary-fill);
+		}
+	}
+
 	:where([data-component="modal-dialog-actions"]) {
 		display: flex;
 		flex-wrap: wrap;

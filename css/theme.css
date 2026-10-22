@@ -233,13 +233,13 @@
 	--warning-border-subtle: color-mix(in oklab, var(--warning-subtle), var(--warning-500) 35%);
 	--warning-foreground: var(--color-grey-950);
 
-	--success-fill: var(--success-600);
+	--success-fill: var(--success-700);
 	--success-text: var(--success-800);
 	--success-subtle: var(--success-50);
 	--success-border-subtle: color-mix(in oklab, var(--success-subtle), var(--success-500) 35%);
 	--success-foreground: var(--color-white);
 
-	--info-fill: var(--info-600);
+	--info-fill: var(--info-700);
 	--info-text: var(--info-800);
 	--info-subtle: var(--info-50);
 	--info-border-subtle: color-mix(in oklab, var(--info-subtle), var(--info-500) 35%);
@@ -276,18 +276,28 @@
 	--danger-subtle: color-mix(in oklab, var(--surface), var(--danger-500) 10%);
 	--danger-border-subtle: color-mix(in oklab, var(--danger-subtle), var(--danger-500) 35%);
 
-	--warning-fill: color-mix(in oklab, var(--warning-500) 80%, var(--surface-subtle));
+	/**
+	 * The dark warning fill moves yellow 500 41% of the way towards yellow 800
+	 * before the usual mix with the surface. 41% is the lightest whole
+	 * percentage at which white text on the finished fill reaches 4.5:1.
+	 * Yellow 700 also passes, but looks duller and less yellow.
+	 */
+	--warning-fill: color-mix(
+		in oklab,
+		color-mix(in oklab, var(--warning-500) 59%, var(--warning-800) 41%) 80%,
+		var(--surface-subtle)
+	);
 	--warning-text: var(--warning-200);
 	--warning-subtle: color-mix(in oklab, var(--surface), var(--warning-500) 10%);
 	--warning-border-subtle: color-mix(in oklab, var(--warning-subtle), var(--warning-500) 35%);
 	--warning-foreground: var(--color-white);
 
-	--success-fill: color-mix(in oklab, var(--success-500) 80%, var(--surface-subtle));
+	--success-fill: color-mix(in oklab, var(--success-600) 80%, var(--surface-subtle));
 	--success-text: var(--success-200);
 	--success-subtle: color-mix(in oklab, var(--surface), var(--success-500) 10%);
 	--success-border-subtle: color-mix(in oklab, var(--success-subtle), var(--success-500) 35%);
 
-	--info-fill: color-mix(in oklab, var(--info-500) 80%, var(--surface-subtle));
+	--info-fill: color-mix(in oklab, var(--info-600) 80%, var(--surface-subtle));
 	--info-text: var(--info-200);
 	--info-subtle: color-mix(in oklab, var(--surface), var(--info-500) 10%);
 	--info-border-subtle: color-mix(in oklab, var(--info-subtle), var(--info-500) 35%);
@@ -332,11 +342,14 @@
 
 	--control-surface-active: color-mix(in oklab, var(--surface), var(--content-strong) 4%);
 
-	--control-border: var(--border-strong);
+	/**
+	 * The lightest colour that reaches 3:1 against the page surface.
+	 */
+	--control-border: color-mix(in oklab, var(--color-grey-400), var(--color-grey-500) 25%);
 
-	--control-border-hover: color-mix(in oklab, var(--border-strong), var(--content-strong) 20%);
+	--control-border-hover: color-mix(in oklab, var(--control-border), var(--content-strong) 20%);
 
-	--control-border-active: color-mix(in oklab, var(--border-strong), var(--content-strong) 45%);
+	--control-border-active: color-mix(in oklab, var(--control-border), var(--content-strong) 45%);
 
 	--control-ring: var(--control-border);
 	--control-ring-hover: var(--control-border-active);
@@ -365,8 +378,12 @@
 :where(.dark, .dark *) {
 	--control-surface-hover: color-mix(in oklab, var(--surface-subtle), var(--color-white) 6%);
 	--control-surface-active: color-mix(in oklab, var(--surface-subtle), var(--color-white) 8%);
-	--control-border-hover: color-mix(in oklab, var(--surface-subtle), var(--color-white) 28%);
-	--control-border-active: color-mix(in oklab, var(--surface-subtle), var(--color-white) 24%);
+	/**
+	 * The faintest edge that reaches 3:1 against the dark page surface.
+	 */
+	--control-border: color-mix(in oklab, var(--surface-subtle), var(--color-white) 40%);
+	--control-border-hover: color-mix(in oklab, var(--surface-subtle), var(--color-white) 46%);
+	--control-border-active: color-mix(in oklab, var(--surface-subtle), var(--color-white) 52%);
 	--control-ring-hover: var(--control-border-hover);
 	--control-overlay: color-mix(in oklab, var(--surface-subtle), var(--color-white) 8%);
 	--control-overlay-hover: color-mix(in oklab, var(--surface-subtle), var(--color-white) 12%);
