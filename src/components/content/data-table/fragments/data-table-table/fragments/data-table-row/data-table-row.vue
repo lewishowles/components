@@ -5,7 +5,7 @@
 		widths too when the narrow layout scrolls instead of showing cards.
 	-->
 	<tr
-		class="border-border hover:bg-surface-subtle @max-xl/data-table:has-[[data-part=row-link]:focus-visible]:ring-primary-800 dark:@max-xl/data-table:has-[[data-part=row-link]:focus-visible]:ring-primary-400 border-b transition-colors @max-xl/data-table:relative @max-xl/data-table:rounded-lg @max-xl/data-table:border @max-xl/data-table:p-3 @max-xl/data-table:has-[[data-part=row-link]:focus-visible]:ring-2 @xl/data-table:last:border-b-0"
+		class="border-border hover:bg-surface-subtle border-b transition-colors @max-xl/data-table:relative @max-xl/data-table:rounded-lg @max-xl/data-table:border @max-xl/data-table:p-3 @xl/data-table:last:border-b-0"
 		:class="{
 			'last:border-b-0': narrowLayout !== 'cards',
 			'@max-xl/data-table:grid @max-xl/data-table:grid-cols-[auto_minmax(0,1fr)]': enableSelection,
