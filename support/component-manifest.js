@@ -3,31 +3,33 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { toPascalCase } from "@lewishowles/helpers/string";
 
-// The folder of public component source files.
+// The folder of component source files, including internal fragments.
 const componentsRoot = fileURLToPath(new URL("../src/components", import.meta.url));
 
 /**
- * Walk `src/components`, collecting every public `.vue` file. Test fixtures are
- * excluded.
+ * Walk `src/components`, collecting every `.vue` file except test fixtures.
  *
  * Each entry pairs the registered tag, its PascalCase export name, and an
- * absolute path to the source file. Both the named-export plugin and the
- * `unplugin-vue-components` resolver derive their mappings from this scan.
+ * absolute path to the source file. Components under a `fragments/` folder are
+ * marked internal so public exports can exclude them while the build resolver
+ * can still import them.
  *
- * @returns  {Array<{ tag: string, name: string, path: string }>}
+ * @returns  {Array<{ tag: string, name: string, path: string, internal: boolean }>}
  */
 export function getComponentManifest() {
-	// The public components found so far, sorted by export name before
+	// The components found so far, sorted by export name before
 	// returning.
 	const manifest = [];
 
 	/**
-	 * Walk component directories and add public Vue files to the manifest.
+	 * Walk component directories and add Vue files to the manifest.
 	 *
 	 * @param  {string}  directory
 	 *     The directory to scan.
+	 * @param  {boolean}  internal
+	 *     Whether the directory sits inside a fragments folder.
 	 */
-	function walk(directory) {
+	function walk(directory, internal) {
 		for (const entry of readdirSync(directory, { withFileTypes: true })) {
 			// The full path of the current directory entry.
 			const entryPath = path.join(directory, entry.name);
@@ -39,7 +41,7 @@ export function getComponentManifest() {
 					continue;
 				}
 
-				walk(entryPath);
+				walk(entryPath, internal || entry.name === "fragments");
 
 				continue;
 			}
@@ -51,11 +53,11 @@ export function getComponentManifest() {
 			// The component's kebab-case tag, taken from its filename.
 			const tag = entry.name.replace(/\.vue$/, "");
 
-			manifest.push({ tag, name: toPascalCase(tag), path: entryPath });
+			manifest.push({ tag, name: toPascalCase(tag), path: entryPath, internal });
 		}
 	}
 
-	walk(componentsRoot);
+	walk(componentsRoot, false);
 
 	return manifest.sort((a, b) => a.name.localeCompare(b.name));
 }

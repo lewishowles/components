@@ -71,6 +71,7 @@ export function createNamedExports() {
 		load(id) {
 			if (id === resolved(NAMED_ID)) {
 				return getComponentManifest()
+					.filter(({ internal }) => !internal)
 					.map(({ name, path }) => `export { default as ${name} } from ${JSON.stringify(path)};`)
 					.join("\n");
 			}
@@ -78,14 +79,19 @@ export function createNamedExports() {
 			if (id === resolved(MANIFEST_ID)) {
 				// Each component's tag and export name, for the public
 				// resolver.
-				const manifest = getComponentManifest().map(({ tag, name }) => ({ tag, name }));
+				const manifest = getComponentManifest()
+					.filter(({ internal }) => !internal)
+					.map(({ tag, name }) => ({ tag, name }));
 
 				return `export const componentManifest = ${JSON.stringify(manifest)};`;
 			}
 
 			if (id === resolved(ICONS_ID)) {
 				// The icon components, which make up the runtime icon registry.
-				const icons = getComponentManifest().filter(({ tag }) => tag.startsWith("icon-"));
+				const icons = getComponentManifest().filter(
+					({ tag, internal }) => !internal && tag.startsWith("icon-"),
+				);
+
 				// One `tag: Component` line per icon in the registry object.
 				const entries = icons.map(({ tag, name }) => `${JSON.stringify(tag)}: ${name}`).join(",\n");
 

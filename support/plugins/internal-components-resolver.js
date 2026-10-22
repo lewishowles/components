@@ -13,8 +13,10 @@ import { getComponentManifest } from "../component-manifest.js";
  * while the library is being built. Each component then imports the children it
  * actually uses, so it works on its own and can still be tree-shaken.
  *
- * The component list comes from `getComponentManifest()`, which also feeds the
- * library exports and the public resolver, keeping all three in step.
+ * The component list comes from `getComponentManifest()` and includes internal
+ * fragments. The package exports and the public resolver leave fragments out,
+ * but this resolver must keep them, because parent components use fragment tags
+ * without importing them.
  *
  * @returns  {object}
  *     The internal component resolver.

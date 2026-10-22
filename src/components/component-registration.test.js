@@ -28,8 +28,8 @@ const metadataFileNames = readdirSync(componentsDirectory, {
 	.map((entry) => entry.name.replace(/\.metadata\.js$/, ""))
 	.sort();
 
-// getComponentManifest() also lists private fragments and icons. A metadata
-// sidecar identifies the public components this test checks.
+// getComponentManifest() also lists internal fragments and public icons. A
+// metadata sidecar identifies the public components this test checks.
 const componentManifest = getComponentManifest();
 
 // Public components checked for a matching metadata entry.
@@ -37,9 +37,13 @@ const publicComponentNames = new Set(
 	componentManifest.filter(({ tag }) => metadataFileNames.includes(tag)).map(({ tag }) => tag),
 );
 
-// Manifest names checked against metadata sidecars and registered entries to
-// catch metadata with no matching component source file.
-const manifestComponentNames = new Set(componentManifest.map(({ tag }) => tag));
+// The names of public components in the manifest, leaving out internal
+// fragments. Metadata sidecars and registered entries are checked against this
+// list to catch metadata with no matching public component.
+const manifestComponentNames = new Set(
+	componentManifest.filter(({ internal }) => !internal).map(({ tag }) => tag),
+);
+
 // Metadata entries are matched to components by their name field, not by
 // their file name.
 const registeredMetadataNames = new Set(componentMetadata.map(({ name }) => name));
