@@ -57,6 +57,28 @@ test.describe("form-date", () => {
 	});
 
 	test.describe("Supplementary information", () => {
+		test("leaves the date group undescribed without supplementary text", async ({
+			mount,
+			page,
+		}) => {
+			await mountFormDate(mount);
+
+			await expect(page.getByTestId("form-date")).not.toHaveAttribute("aria-describedby");
+			await expect(page.locator("#id-abc-introduction")).toHaveCount(0);
+			await expect(page.getByTestId("form-help")).toHaveCount(0);
+			await expect(page.getByTestId("form-error")).toHaveCount(0);
+		});
+
+		test("links the introduction to the date group", async ({ mount, page }) => {
+			await mountFormDate(mount, { slots: { introduction: "Introduction text" } });
+
+			await expect(page.locator("#id-abc-introduction")).toHaveText("Introduction text");
+			await expect(page.getByTestId("form-date")).toHaveAttribute(
+				"aria-describedby",
+				"id-abc-introduction",
+			);
+		});
+
 		test("help can be supplied", async ({ mount, page }) => {
 			await mountFormDate(mount, { slots: { help: "Help text" } });
 
@@ -66,6 +88,10 @@ test.describe("form-date", () => {
 			await expect(helpElement).toBeVisible();
 			await expect(helpElement).toHaveText("Help text");
 			await expect(helpElement).toHaveAttribute("id", "id-abc-help");
+			await expect(page.getByTestId("form-date")).toHaveAttribute(
+				"aria-describedby",
+				"id-abc-help",
+			);
 		});
 
 		test("an error can be supplied", async ({ mount, page }) => {
@@ -77,6 +103,10 @@ test.describe("form-date", () => {
 			await expect(errorElement).toBeVisible();
 			await expect(errorElement).toHaveText("Error text");
 			await expect(errorElement).toHaveAttribute("id", "id-abc-error");
+			await expect(page.getByTestId("form-date")).toHaveAttribute(
+				"aria-describedby",
+				"id-abc-error",
+			);
 		});
 
 		test("both help and an error can be supplied", async ({ mount, page }) => {
@@ -84,6 +114,28 @@ test.describe("form-date", () => {
 
 			await expect(page.getByTestId("form-help")).toBeVisible();
 			await expect(page.getByTestId("form-error")).toBeVisible();
+			await expect(page.getByTestId("form-date")).toHaveAttribute(
+				"aria-describedby",
+				"id-abc-help id-abc-error",
+			);
+		});
+
+		test("links every rendered description to the date group", async ({ mount, page }) => {
+			await mountFormDate(mount, {
+				slots: {
+					introduction: "Introduction text",
+					help: "Help text",
+					error: "Error text",
+				},
+			});
+
+			await expect(page.locator("#id-abc-introduction")).toBeVisible();
+			await expect(page.getByTestId("form-help")).toBeVisible();
+			await expect(page.getByTestId("form-error")).toBeVisible();
+			await expect(page.getByTestId("form-date")).toHaveAttribute(
+				"aria-describedby",
+				"id-abc-introduction id-abc-help id-abc-error",
+			);
 		});
 	});
 

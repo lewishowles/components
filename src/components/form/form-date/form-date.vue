@@ -3,6 +3,7 @@
 		v-bind="{
 			tag: 'fieldset',
 			haveError,
+			'aria-describedby': describedBy,
 			'aria-invalid': haveError ? 'true' : undefined,
 			'data-invalid': haveError || null,
 		}"
@@ -18,7 +19,7 @@
 				</template>
 			</form-label>
 
-			<conditional-wrapper v-bind="{ wrap: haveIntroduction, tag: 'p' }">
+			<conditional-wrapper v-bind="{ id: introductionId, wrap: haveIntroduction, tag: 'p' }">
 				<slot name="introduction" />
 			</conditional-wrapper>
 		</div>
@@ -148,7 +149,9 @@ const props = defineProps({
 });
 
 // The shared field IDs and supplementary content state.
-const { inputId, haveIntroduction, haveError } = useFormField({ id: props.id });
+const { describedBy, haveError, haveIntroduction, inputId, introductionId } = useFormField({
+	id: props.id,
+});
 
 // The external model, used for initialisation and updated when our internal
 // model changes.

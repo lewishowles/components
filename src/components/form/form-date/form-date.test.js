@@ -1,7 +1,7 @@
 import { createDeepMount, createMount } from "@lewishowles/testing/vue";
 import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { Temporal } from "temporal-polyfill";
-import { nextTick } from "vue";
+import { nextTick, ref } from "vue";
 import FormDate from "./form-date.vue";
 
 // Mount the date field with child components stubbed.
@@ -470,6 +470,56 @@ describe("form-date", () => {
 	});
 
 	describe("Slots", () => {
+		describe("supplementary information", () => {
+			test.for([
+				["no slots", {}, undefined],
+				["introduction", { introduction: "Introduction text" }, "date-introduction"],
+				["help", { help: "Help text" }, "date-help"],
+				["error", { error: "Error text" }, "date-error"],
+				[
+					"all slots",
+					{ introduction: "Introduction text", help: "Help text", error: "Error text" },
+					"date-introduction date-help date-error",
+				],
+			])("lists only the rendered descriptions (%s)", ([, slots, expected]) => {
+				const wrapper = deepMount({ props: { id: "date" }, slots });
+				const fieldset = wrapper.find("fieldset");
+
+				expect(fieldset.attributes("aria-describedby")).toBe(expected);
+
+				for (const id of expected?.split(" ") ?? []) {
+					expect(wrapper.find(`#${id}`).exists()).toBe(true);
+				}
+			});
+
+			test("adds and removes the error description as validation changes", async () => {
+				const error = ref("");
+
+				const wrapper = deepMount({
+					props: { id: "date" },
+					slots: { help: "Help text", error: () => error.value },
+				});
+
+				const fieldset = wrapper.find("fieldset");
+
+				expect(fieldset.attributes("aria-describedby")).toBe("date-help");
+				expect(wrapper.find("#date-help").exists()).toBe(true);
+				expect(wrapper.find("#date-error").exists()).toBe(false);
+
+				error.value = "Error text";
+				await nextTick();
+
+				expect(fieldset.attributes("aria-describedby")).toBe("date-help date-error");
+				expect(wrapper.find("#date-error").exists()).toBe(true);
+
+				error.value = "";
+				await nextTick();
+
+				expect(fieldset.attributes("aria-describedby")).toBe("date-help");
+				expect(wrapper.find("#date-error").exists()).toBe(false);
+			});
+		});
+
 		describe("date-helper-status", () => {
 			test("exposes the announced date as a scoped slot prop", async () => {
 				mockToday();
