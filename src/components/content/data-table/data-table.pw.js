@@ -720,11 +720,52 @@ test.describe("data-table", () => {
 
 			await sortByColumn(page, "Title");
 			await expect(heading(page, 0)).toHaveAttribute("aria-sort", "ascending");
+			await expect(page.getByTestId("data-table-server-state")).toContainText('"field":"title"');
 			await expect(rowCell(page, 0, 0).getByTestId("data-table-field-value")).toHaveText("Zulu");
+
+			await sortByColumn(page, "Title");
+			await expect(heading(page, 0)).toHaveAttribute("aria-sort", "descending");
+			await expect(page.getByTestId("data-table-server-state")).toContainText('"field":"title"');
 
 			await searchInput(page).fill("Alpha");
 			await expect(page.getByTestId("data-table-row")).toHaveCount(2);
 			await expect(page.getByTestId("data-table-server-state")).toContainText('"search":"Alpha"');
+		});
+
+		test("keeps server sort controls on the displayed column when sortSource names another field", async ({
+			mount,
+			page,
+		}) => {
+			await mountDataTableRaw(mount, {
+				props: {
+					columns: { title: { label: "Title", sortSource: "title_sort" } },
+					data,
+					error: null,
+					loading: false,
+					mode: "server",
+					state: {
+						page: 1,
+						sort: { column: "title", direction: "ascending", field: "title_sort" },
+					},
+					totalRows: data.length,
+				},
+			});
+
+			await expect(heading(page, 0)).toHaveAttribute("aria-sort", "ascending");
+			await sortByColumn(page, "Title");
+			await expect(heading(page, 0)).toHaveAttribute("aria-sort", "descending");
+
+			await setTableWidth(page, "30rem");
+
+			// The card sort menu, showing the displayed column.
+			const cardSort = page.getByTestId("data-table-card-sort-column").locator("select");
+			// The card button that switches the sort direction.
+			const direction = page.getByTestId("data-table-card-sort-direction");
+
+			await expect(cardSort).toHaveValue("title");
+			await expect(direction).toHaveAccessibleName(/Descending/);
+			await direction.click();
+			await expect(direction).toHaveAccessibleName(/Ascending/);
 		});
 
 		test("keeps server search controls available when no rows match", async ({ mount, page }) => {

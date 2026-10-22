@@ -17,8 +17,8 @@ export const sortDirections = { ASCENDING: "ascending", DESCENDING: "descending"
  * @param  {object}  options
  *     Optional settings for the sort.
  * @param  {object}  options.enabled
- *     A ref indicating whether sorting is on. While off, no column is sorted,
- *     rows keep their given order, and the table never writes a sort to state.
+ *     A ref indicating whether sorting is on. While off, no column is sorted
+ *     and rows keep their given order; the table never writes a sort to state.
  *     Defaults to on.
  * @param  {object}  options.isServerMode
  *     A ref indicating whether the server sorts rows. If so, rows stay in their
@@ -131,24 +131,68 @@ export default function useTableSort(filteredRows, columnDefinitions, options = 
 		const nextSort =
 			sortedColumn.value === null
 				? null
-				: { column: sortedColumn.value, direction: sortDirection.value };
+				: {
+						column: sortedColumn.value,
+						direction: sortDirection.value,
+						field: getSortField(sortedColumn.value),
+					};
 
 		state.value = { ...currentState, page: 1, sort: nextSort };
 	}
 
-	// Match local sort refs to externally controlled server changes.
+	// Match local sort refs to externally controlled server changes. When the
+	// server sort has no field or a different one, including after the sorted
+	// column's sortSource changes, write that column's field back to state when
+	// sorting is on.
 	watch(
-		() => state.value?.sort,
-		(sort) => {
+		[
+			() => state.value?.sort,
+			() => {
+				// The key of the column the server sort names.
+				const columnKey = state.value?.sort?.column;
+
+				return columnKey ? getSortField(columnKey) : null;
+			},
+			() => enabled.value,
+		],
+		([sort, field]) => {
 			if (!isServerMode.value) {
 				return;
 			}
 
 			selectedColumn.value = sort?.column ?? null;
 			sortDirection.value = sort?.direction ?? sortDirections.ASCENDING;
+
+			if (!enabled.value || !sort?.column || sort.field === field) {
+				return;
+			}
+
+			state.value = {
+				...state.value,
+				sort: { ...sort, field },
+			};
 		},
-		{ deep: true },
+		{ deep: true, immediate: true },
 	);
+
+	/**
+	 * Get the field the server should sort by for a column: the column's
+	 * `sortSource` path when it is a string, or the column key otherwise. A
+	 * `sortSource` callback only supplies values for client sorting, so it also
+	 * falls back to the column key.
+	 *
+	 * @param  {string}  columnKey
+	 *     The key of the column being sorted.
+	 *
+	 * @returns  {string}
+	 *     The field to send to the server.
+	 */
+	function getSortField(columnKey) {
+		// The column's sort source, which may be a path or a callback.
+		const sortSource = columnDefinitions.value[columnKey]?.sortSource;
+
+		return isNonEmptyString(sortSource) ? sortSource : columnKey;
+	}
 
 	/**
 	 * The `aria-sort` value for a column: its sort direction when it is the

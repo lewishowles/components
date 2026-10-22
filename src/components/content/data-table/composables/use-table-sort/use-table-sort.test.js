@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vite-plus/test";
-import { nextTick, ref } from "vue";
+import { nextTick, ref, toRaw } from "vue";
 import useTableSort, { sortDirections } from "./use-table-sort.js";
 
 /**
@@ -178,7 +178,7 @@ describe("useTableSort", () => {
 
 			expect(state.value).toEqual({
 				page: 3,
-				sort: { column: "name", direction: sortDirections.DESCENDING },
+				sort: { column: "name", direction: sortDirections.DESCENDING, field: "name" },
 			});
 		});
 
@@ -192,11 +192,114 @@ describe("useTableSort", () => {
 
 			expect(state.value).toEqual({
 				page: 1,
-				sort: { column: "name", direction: sortDirections.ASCENDING },
+				sort: { column: "name", direction: sortDirections.ASCENDING, field: "name" },
 			});
 		});
 
-		test("Ignores server sort state and leaves it unchanged while sorting is disabled", async () => {
+		test("Uses a string sort source for both server directions", () => {
+			const { sortColumn, state } = createComposable({
+				columns: { aircraft: { sortSource: "aircraft.registration" } },
+				serverMode: true,
+				stateValue: { page: 3, sort: null },
+			});
+
+			sortColumn("aircraft");
+			expect(state.value.sort).toEqual({
+				column: "aircraft",
+				direction: sortDirections.ASCENDING,
+				field: "aircraft.registration",
+			});
+
+			sortColumn("aircraft");
+			expect(state.value.sort).toEqual({
+				column: "aircraft",
+				direction: sortDirections.DESCENDING,
+				field: "aircraft.registration",
+			});
+		});
+
+		test("Falls back to the column key for callback sort sources", () => {
+			const { sortColumn, state } = createComposable({
+				columns: { aircraft: { sortSource: (row) => row.aircraft.registration } },
+				serverMode: true,
+			});
+
+			sortColumn("aircraft");
+
+			expect(state.value.sort.field).toBe("aircraft");
+		});
+
+		test("Corrects an initial server field without resetting the page", async () => {
+			const { state } = createComposable({
+				columns: { aircraft: { sortSource: "aircraft.registration" } },
+				serverMode: true,
+				stateValue: {
+					page: 4,
+					sort: { column: "aircraft", direction: sortDirections.DESCENDING, field: "wrong" },
+				},
+			});
+
+			await nextTick();
+
+			expect(state.value).toEqual({
+				page: 4,
+				sort: {
+					column: "aircraft",
+					direction: sortDirections.DESCENDING,
+					field: "aircraft.registration",
+				},
+			});
+		});
+
+		test("Leaves an already matching external field unchanged", async () => {
+			const initialState = {
+				page: 4,
+				sort: {
+					column: "aircraft",
+					direction: sortDirections.ASCENDING,
+					field: "aircraft.registration",
+				},
+			};
+
+			const { state } = createComposable({
+				columns: { aircraft: { sortSource: "aircraft.registration" } },
+				serverMode: true,
+				stateValue: initialState,
+			});
+
+			await nextTick();
+
+			expect(toRaw(state.value)).toBe(initialState);
+		});
+
+		test("Updates the server field when the sorted column's sort source changes", async () => {
+			const { columnDefinitions, state } = createComposable({
+				columns: { aircraft: { sortSource: "aircraft.registration" } },
+				serverMode: true,
+				stateValue: {
+					page: 4,
+					sort: {
+						column: "aircraft",
+						direction: sortDirections.DESCENDING,
+						field: "aircraft.registration",
+					},
+				},
+			});
+
+			columnDefinitions.value = { aircraft: { sortSource: "aircraft.model" } };
+			await nextTick();
+
+			expect(state.value).toEqual({
+				page: 4,
+				sort: {
+					column: "aircraft",
+					direction: sortDirections.DESCENDING,
+					field: "aircraft.model",
+				},
+			});
+		});
+
+		test("Ignores server sort state and controls while sorting is disabled", async () => {
 			const initialState = {
 				page: 3,
 				sort: { column: "name", direction: sortDirections.DESCENDING },
@@ -209,16 +312,45 @@ describe("useTableSort", () => {
 			});
 
 			sortColumn("name");
-			expect(state.value).toEqual(initialState);
+			await nextTick();
 
-			state.value = { ...initialState, sort: { column: "name", direction: "ascending" } };
+			expect(toRaw(state.value)).toBe(initialState);
+
+			// The external state supplied while sorting stays disabled.
+			const nextState = {
+				...initialState,
+				sort: { column: "name", direction: sortDirections.ASCENDING },
+			};
+
+			state.value = nextState;
 			await nextTick();
 
 			expect(sortedColumn.value).toBeNull();
 			expect(getColumnSortDirection("name")).toBeNull();
+			expect(toRaw(state.value)).toBe(nextState);
+		});
+
+		test("Adds the server field when sorting is enabled again", async () => {
+			const { sortingEnabled, state } = createComposable({
+				columns: { aircraft: { sortSource: "aircraft.registration" } },
+				enabled: false,
+				serverMode: true,
+				stateValue: {
+					page: 3,
+					sort: { column: "aircraft", direction: sortDirections.DESCENDING },
+				},
+			});
+
+			sortingEnabled.value = true;
+			await nextTick();
+
 			expect(state.value).toEqual({
 				page: 3,
-				sort: { column: "name", direction: "ascending" },
+				sort: {
+					column: "aircraft",
+					direction: sortDirections.DESCENDING,
+					field: "aircraft.registration",
+				},
 			});
 		});
 	});

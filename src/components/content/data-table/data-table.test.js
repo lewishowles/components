@@ -282,7 +282,9 @@ describe("data-table", () => {
 					error: null,
 					loading: false,
 					mode: "server",
-					state: { sort: { column: "release_year", direction: "descending" } },
+					state: {
+						sort: { column: "release_year", direction: "descending", field: "release_year" },
+					},
 					totalRows: 1,
 				},
 			});
@@ -291,6 +293,35 @@ describe("data-table", () => {
 
 			expect(select.element.value).toBe("release_year");
 			expect(wrapper.emitted("update:state")).toBeUndefined();
+		});
+
+		test("fills the server field from the displayed column on an external update", async () => {
+			const wrapper = mount({
+				columns: { aircraft: { label: "Aircraft", sortSource: "aircraft.registration" } },
+				error: null,
+				loading: false,
+				mode: "server",
+				state: { page: 3, sort: null },
+				totalRows: 1,
+			});
+
+			await wrapper.setProps({
+				state: { page: 3, sort: { column: "aircraft", direction: "descending" } },
+			});
+			await nextTick();
+
+			expect(wrapper.emitted("update:state")).toEqual([
+				[
+					{
+						page: 3,
+						sort: {
+							column: "aircraft",
+							direction: "descending",
+							field: "aircraft.registration",
+						},
+					},
+				],
+			]);
 		});
 
 		test("forwards a caption slot added after mount and removes it again", async () => {
@@ -456,7 +487,9 @@ describe("data-table", () => {
 			expect(stateUpdates).toEqual(
 				expect.arrayContaining([
 					expect.objectContaining({ filters: { search: "Alpha" }, page: 1 }),
-					expect.objectContaining({ sort: { column: "title", direction: "ascending" } }),
+					expect.objectContaining({
+						sort: { column: "title", direction: "ascending", field: "title" },
+					}),
 				]),
 			);
 		});
