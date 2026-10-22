@@ -51,7 +51,7 @@
  * Coordinates tab selection, keyboard focus, and the visible tab list.
  */
 import { clamp } from "@lewishowles/helpers/number";
-import { computed, nextTick, provide, ref, useId, useSlots, watch } from "vue";
+import { computed, nextTick, onMounted, provide, ref, useId, useSlots, watch } from "vue";
 import { getNextIndex, isNonEmptyArray } from "@lewishowles/helpers/array";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { onKeyStroke, useFocusWithin, useResizeObserver, useScroll } from "@vueuse/core";
@@ -90,11 +90,12 @@ const props = defineProps({
 	},
 });
 
-// The slots provide an optional accessible label for the tab list.
+// The tab group's slots, used to check whether a label was provided.
 const slots = useSlots();
-// Whether a label slot has been provided.
+// Whether the label slot has non-empty content. An empty label counts as
+// missing.
 const haveLabel = computed(() => isNonEmptySlot(slots.label));
-// A stable group ID links the tab list to its optional label.
+// A stable group ID links the tab list to its label.
 const tabGroupId = useId();
 // Stable ID for the label slot content, used for aria-labelledby.
 const labelId = computed(() => (haveLabel.value ? `tab-group-label-${tabGroupId}` : undefined));
@@ -129,6 +130,14 @@ const { focused: tabHasFocus } = useFocusWithin(tabBarReference);
 const { arrivedState, measure } = useScroll(tabListReference, { observe: true });
 
 useResizeObserver(tabListReference, () => measure());
+
+// In development, warn when the label is missing or empty, because the tab
+// list then has no accessible name.
+onMounted(() => {
+	if (import.meta.env.DEV && !haveLabel.value) {
+		console.warn("[tab-group] No accessible label found. Provide a `label` slot.");
+	}
+});
 
 // Classes that expose the current hidden-content indicators.
 const scrollIndicatorClasses = computed(() => ({

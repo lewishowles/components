@@ -1,23 +1,29 @@
 import { createDeepMount, createMount } from "@lewishowles/testing/vue";
 import { nextTick } from "vue";
-import { describe, expect, test } from "vite-plus/test";
+import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import UiButton from "@/components/interaction/ui-button/ui-button.vue";
 import TabItem from "@/components/content/tab-item/tab-item.vue";
 import TabGroup from "./tab-group.vue";
 
-// Mounts the tab group with the shared test defaults.
-const mount = createMount(TabGroup);
+// Mounts the tab group with a label, so tests that are not about labelling
+// do not trigger the missing-label warning.
+const mount = createMount(TabGroup, { slots: { label: "Example tabs" } });
 
 // Mounts the tab group with two real tab items, so tests can check the
 // rendered tabs and the panels they control.
 const deepMount = createDeepMount(TabGroup, {
 	global: { components: { TabItem, UiButton } },
 	slots: {
+		label: "Example tabs",
 		default: `
 			<tab-item id="first-tab"><template #label>First tab</template>First panel</tab-item>
 			<tab-item id="second-tab"><template #label>Second tab</template>Second panel</tab-item>
 		`,
 	},
+});
+
+afterEach(() => {
+	vi.restoreAllMocks();
 });
 
 describe("tab-group", () => {
@@ -29,6 +35,40 @@ describe("tab-group", () => {
 			const wrapper = mount();
 
 			expect(wrapper.vm).toBeTypeOf("object");
+		});
+	});
+
+	describe("Accessibility", () => {
+		test("names the tab list from the label slot", () => {
+			const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+			const wrapper = mount({ slots: { label: "Account settings tabs" } });
+			const tablist = wrapper.find('[data-part="tab-list"]');
+			const labelId = tablist.attributes("aria-labelledby");
+
+			expect(labelId).toBeTruthy();
+			expect(wrapper.find(`#${labelId}`).text()).toBe("Account settings tabs");
+			expect(warning).not.toHaveBeenCalled();
+		});
+
+		test("warns when the label slot is missing", () => {
+			const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+			const wrapper = mount({ slots: { label: null } });
+
+			expect(warning).toHaveBeenCalledWith(
+				"[tab-group] No accessible label found. Provide a `label` slot.",
+			);
+
+			expect(wrapper.find('[data-part="tab-list"]').attributes("aria-labelledby")).toBeUndefined();
+		});
+
+		test("warns when the label slot is empty", () => {
+			const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+			mount({ slots: { label: "" } });
+
+			expect(warning).toHaveBeenCalledWith(
+				"[tab-group] No accessible label found. Provide a `label` slot.",
+			);
 		});
 	});
 

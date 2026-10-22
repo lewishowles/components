@@ -27,7 +27,7 @@ export const tabGroupMetadata = {
 	],
 	slots: [
 		{ name: "default", summary: "Tab item panels." },
-		{ name: "label", summary: "Accessible label for the tab group." },
+		{ name: "label", summary: "Required. Visually hidden label that names the tab list." },
 	],
 	parts: [
 		{ name: "nav", summary: "Navigation wrapper containing the tab list." },

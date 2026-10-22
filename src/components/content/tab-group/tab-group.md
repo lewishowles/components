@@ -22,7 +22,7 @@ The `default` slot contains the `tab-item` components that represent the tabs.
 
 ### `label`
 
-An optional, strongly recommended, accessible label for the tab list.
+Required. A visually hidden label that screen readers announce as the name of the tab list. In development, the tab group logs a console warning when the label is missing or empty.
 
 ## Slots (`tab-item`)
 
