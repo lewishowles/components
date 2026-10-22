@@ -17,7 +17,8 @@
 		"src/cli",
 		"src/components/component-metadata.js",
 		"src/components/**/*.metadata.js",
-		"src/components/**/examples/**"
+		"src/components/**/examples/**",
+		"!**/*.test.js"
 	],
 	"type": "module",
 	"sideEffects": [
@@ -72,7 +73,7 @@
 		"lint:fix": "vp check --fix",
 		"check:declarations": "node scripts/check-declarations.js",
 		"check:exports": "pkg-checks exports . --config quality.config.json",
-		"attw": "attw --pack --profile esm-only --exclude-entrypoints '.' './source' './styles' './styles/animation' './styles/buttons' './styles/components' './styles/form' './styles/main' './styles/theme'",
+		"attw": "attw --pack --profile esm-only --exclude-entrypoints '.' './source' './styles' './styles/animation' './styles/buttons' './styles/components' './styles/form' './styles/main' './styles/theme' './styles/typography'",
 		"prepare": "vp config --no-agent"
 	},
 	"dependencies": {
