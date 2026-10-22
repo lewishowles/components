@@ -1,9 +1,24 @@
-import { createMount } from "@lewishowles/testing/vue";
+import { createDeepMount, createMount } from "@lewishowles/testing/vue";
+import { nextTick } from "vue";
 import { describe, expect, test } from "vite-plus/test";
+import UiButton from "@/components/interaction/ui-button/ui-button.vue";
+import TabItem from "@/components/content/tab-item/tab-item.vue";
 import TabGroup from "./tab-group.vue";
 
 // Mounts the tab group with the shared test defaults.
 const mount = createMount(TabGroup);
+
+// Mounts the tab group with two real tab items, so tests can check the
+// rendered tabs and the panels they control.
+const deepMount = createDeepMount(TabGroup, {
+	global: { components: { TabItem, UiButton } },
+	slots: {
+		default: `
+			<tab-item id="first-tab"><template #label>First tab</template>First panel</tab-item>
+			<tab-item id="second-tab"><template #label>Second tab</template>Second panel</tab-item>
+		`,
+	},
+});
 
 describe("tab-group", () => {
 	const basicTab = { tabId: "id-123" };
@@ -14,6 +29,73 @@ describe("tab-group", () => {
 			const wrapper = mount();
 
 			expect(wrapper.vm).toBeTypeOf("object");
+		});
+	});
+
+	describe("Tabs", () => {
+		test("renders button tabs directly inside the tablist and connects them to their panels", async () => {
+			const wrapper = deepMount();
+
+			await nextTick();
+
+			const tablist = wrapper.find('[data-part="tab-list"]');
+			const tabs = tablist.findAll('[data-test="tab-group-tab"]');
+
+			expect(tablist.attributes("role")).toBe("tablist");
+			expect(tabs).toHaveLength(2);
+			expect([...tablist.element.children]).toEqual(tabs.map((tab) => tab.element));
+
+			for (const tab of tabs) {
+				expect(tab.element.tagName).toBe("BUTTON");
+				expect(tab.attributes("type")).toBe("button");
+				expect(tab.attributes("role")).toBe("tab");
+				expect(tab.attributes("data-part")).toBe("tab");
+
+				expect(wrapper.find(`#${tab.attributes("aria-controls")}`).attributes("role")).toBe(
+					"tabpanel",
+				);
+			}
+		});
+
+		test("keeps only the selected tab in the tab order", async () => {
+			const wrapper = deepMount();
+
+			await nextTick();
+
+			const tabs = wrapper.findAll('[data-test="tab-group-tab"]');
+
+			expect(tabs.map((tab) => tab.attributes("tabindex"))).toEqual(["0", "-1"]);
+			expect(tabs.map((tab) => tab.attributes("aria-selected"))).toEqual(["true", "false"]);
+
+			await tabs[1].trigger("click");
+
+			expect(tabs.map((tab) => tab.attributes("tabindex"))).toEqual(["-1", "0"]);
+			expect(tabs.map((tab) => tab.attributes("aria-selected"))).toEqual(["false", "true"]);
+		});
+
+		test("moves focus with arrow keys without selecting another tab in manual mode", async () => {
+			const wrapper = deepMount({ props: { activation: "manual" }, attachTo: document.body });
+
+			try {
+				await nextTick();
+
+				const tabs = wrapper.findAll('[data-test="tab-group-tab"]');
+
+				tabs[0].element.focus();
+
+				await nextTick();
+
+				tabs[0].element.dispatchEvent(
+					new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+				);
+
+				await nextTick();
+
+				expect(document.activeElement).toBe(tabs[1].element);
+				expect(tabs.map((tab) => tab.attributes("aria-selected"))).toEqual(["true", "false"]);
+			} finally {
+				wrapper.unmount();
+			}
 		});
 	});
 

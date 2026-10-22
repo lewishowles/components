@@ -5,7 +5,7 @@
 		</span>
 
 		<div ref="tabBarReference" :class="tabBarClasses" data-part="nav">
-			<ol
+			<div
 				ref="tabListReference"
 				class="-mb-px flex items-end"
 				v-bind="{
@@ -15,33 +15,31 @@
 				role="tablist"
 				data-part="tab-list"
 			>
-				<li v-for="tab in tabs" :key="tab.tabId">
-					<link-tag
-						v-bind="{
-							id: tab.tabId,
-							href: `#${tab.panelId}`,
-							role: 'tab',
-							'aria-controls': tab.panelId,
-							'aria-selected': tab.active,
-							tabindex: tab.active ? 0 : -1,
-							'icon-start': tab.icon,
-						}"
-						ref="tabAnchors"
-						class="border-b-2 px-[0.875em] py-[0.4em] whitespace-nowrap no-underline"
-						:class="{
-							'border-primary text-primary dark:border-content-strong dark:text-content-strong':
-								tab.active,
-							'hocus:border-border-strong hocus:text-content-strong dark:hocus:border-content-muted border-transparent text-current':
-								!tab.active,
-						}"
-						data-part="tab"
-						data-test="tab-group-tab"
-						@click.prevent="setActiveTabById(tab.tabId)"
-					>
-						<component :is="tab.label" v-bind="{ isActive: tab.active }" />
-					</link-tag>
-				</li>
-			</ol>
+				<ui-button
+					v-for="tab in tabs"
+					:key="tab.tabId"
+					v-bind="{
+						id: tab.tabId,
+						role: 'tab',
+						'aria-controls': tab.panelId,
+						'aria-selected': tab.active,
+						tabindex: tab.active ? 0 : -1,
+						'icon-start': tab.icon,
+					}"
+					class="border-b-2 px-[0.875em] py-[0.4em] whitespace-nowrap"
+					:class="{
+						'border-primary text-primary dark:border-content-strong dark:text-content-strong':
+							tab.active,
+						'hocus:border-border-strong hocus:text-content-strong dark:hocus:border-content-muted border-transparent text-current':
+							!tab.active,
+					}"
+					data-part="tab"
+					data-test="tab-group-tab"
+					@click="setActiveTabById(tab.tabId)"
+				>
+					<component :is="tab.label" v-bind="{ isActive: tab.active }" />
+				</ui-button>
+			</div>
 		</div>
 
 		<slot />
@@ -57,7 +55,7 @@ import { computed, nextTick, provide, ref, useId, useSlots, watch } from "vue";
 import { getNextIndex, isNonEmptyArray } from "@lewishowles/helpers/array";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { onKeyStroke, useFocusWithin, useResizeObserver, useScroll } from "@vueuse/core";
-import { callComponentMethod, isNonEmptySlot } from "@lewishowles/helpers/vue";
+import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 
 // The props control tab activation, selection memory, and wrapping.
 const props = defineProps({
@@ -118,9 +116,8 @@ const tabs = computed(() => {
 	});
 });
 
-// The list of available tabs, as registered by `tab-item` components.
-const tabAnchors = ref([]);
-// A reference to the scrolling tab list used to calculate the indicators.
+// A reference to the scrolling tab list, used to calculate the indicators and
+// to focus a tab button by its position.
 const tabListReference = ref(null);
 // A reference to our tab bar, containing the tabs within it. This allows us to
 // check if any of those tabs currently have focus.
@@ -331,7 +328,7 @@ function setActiveTabById(tabId, { rememberSelection = true } = {}) {
 /**
  * Select the tab before the currently active one, wrapping if necessary.
  *
- * When selecting a tab, we focus the relevant anchor.
+ * When selecting a tab, we focus the relevant button.
  */
 function selectPreviousTab() {
 	// Selection wraps from the first tab to the last.
@@ -347,7 +344,7 @@ function selectPreviousTab() {
 /**
  * Select the tab after the currently active one, wrapping if necessary.
  *
- * When selecting a tab, we focus the relevant anchor.
+ * When selecting a tab, we focus the relevant button.
  */
 function selectNextTab() {
 	// Selection wraps from the last tab to the first.
@@ -358,19 +355,20 @@ function selectNextTab() {
 }
 
 /**
- * Focus a given tab to provide visual feedback to keyboard users.
+ * Move keyboard focus to the tab at the given position once the tabs have
+ * updated. Does nothing when no tab is at that position.
  *
  * @param  {number}  tabIndex
  *     The index of the tab to focus.
  */
 async function focusTabByIndex(tabIndex) {
-	if (tabIndex < 0 || tabIndex >= tabAnchors.value.length) {
+	if (tabIndex < 0 || tabIndex >= tabs.value.length) {
 		return;
 	}
 
 	await nextTick();
 
-	callComponentMethod(tabAnchors.value[tabIndex], "triggerFocus");
+	tabListReference.value?.children[tabIndex]?.focus();
 }
 
 /**
