@@ -1,17 +1,43 @@
 # Changelog
 
-## Unreleased
+## 3.7.0 - 2026-10-22
 
 ### Features
 
 - `expandable-text` shows a preview of long plain text that ends at a whole word, with a button to reveal or collapse the full text and slots to replace the button labels.
 - `data-table` can replace narrow card content with the `row-card` slot and link each card to its row view with `rowLink`, with a `row-link-label` slot for the link name.
-- `form-wrapper` and `form-flow` can load and submit dates stored as epoch milliseconds, epoch seconds or `YYYY-MM-DD` strings. Set `fields[name].valueType` to `epoch-milliseconds`, `epoch-seconds` or `iso-date`, and the date field shows the stored date and submits it in the same format.
+- `data-table` shows each column's label beside its value in narrow cards.
+- `data-table` sortable headings show a two-way arrow before a sort is chosen
+- `data-table` server sort state includes `field`, taken from a string `sortSource` or the column key.
+- `form-wrapper` and `form-flow` can load and submit dates stored as epoch milliseconds, epoch seconds or `YYYY-MM-DD` strings. Set `fields[name].valueType` to `epoch-milliseconds`, `epoch-seconds` or `iso-date`, and the date field shows the stored date and submits it in the same format. If the date is unchanged, the original stored value, including its time of day, is kept.
+- `form-field` accepts `time` as a field type and renders a native time input.
+- `form-field` can take props from the parent form's `fields` map. Props written on the field take priority.
+- `form-combo-box` shows matching options in order of closeness by default.
+- `pill-badge` scales its spacing with the badge's text size.
+- `heading-1` to `heading-5` utility classes are available through `styles/typography`, the main stylesheet and the full `styles` entry.
+- `form-wrapper` has an `accepted` validation rule for checkboxes that must be ticked. It marks the field as required, and only `true` passes.
+- The date helpers have a built-in `time` format (`{ timeStyle: "short" }`) that `display-date` and `form-date` can use.
+- `components form [file] [--fields]` generates a complete Vue form from a field list in a file or piped input. `--fields` outputs only the fields in content cards.
+
+### Changed
+
+- The package now requires Node.js 24 or later.
+- `form-wrapper` treats `false` as a value for `required` and `required_if` validation, so an unticked checkbox marked `required` no longer blocks submission. Use the new `accepted` rule when a checkbox must be ticked.
+- The package now uses `@lewishowles/helpers` 3. Apps that call `configureDateHelpers` should upgrade their own `@lewishowles/helpers` to version 3, or `display-date` and `form-date` won't pick up their date settings.
 
 ### Fixes
 
 - `data-table` cards keep their last border and place the row checkbox in its own column beside the content. The card link's focus ring is no longer clipped at the table's edge. The sort and select-all controls sit last in the toolbar, directly above the first card.
 - Calling `setValue` on `form-wrapper` or `form-flow` straight after a field mounts no longer reverts to the value the field started with.
+- `data-table` lets `headingClasses`, `cellClasses` and `columnClasses` replace conflicting built-in classes, including minimum widths. Its search field no longer shrinks, and long words wrap in narrow cards.
+- `tab-group` expects a `label` slot to name the tab list, and warns in development when it is missing or empty. Tab buttons sit directly inside the tab list for keyboard and screen reader use.
+- `form-date` links its error, introduction and help text to the date group for screen readers.
+- `accordion-panel` lets titles fill the available width. Disabled accordion show/hide-all links have the correct background colour.
+- `form-radio-group` accepts boolean option values.
+- `form-fieldset` has corrected spacing around its introduction.
+- `form` controls have stronger border contrast. Success, info and dark-mode warning fills have stronger text contrast.
+- The CLI shows a clear error with a usage hint when a stylesheet or snippet command is unknown or missing.
+- The published package no longer includes test files.
 
 ## 3.6.1 - 2026-10-07
 
