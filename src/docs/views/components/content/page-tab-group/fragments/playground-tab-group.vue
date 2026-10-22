@@ -3,6 +3,8 @@
 		<template #title>Tab group</template>
 
 		<tab-group v-bind="componentProps">
+			<template #label>Tab group example sections</template>
+
 			<tab-item icon="icon-object">
 				<template #label>Props</template>
 
@@ -97,5 +99,9 @@ const additionalContent = [
 ];
 
 // Generate the example code shown beside this playground.
-const template = useTemplateGenerator("tab-group", { props, additionalContent });
+const template = useTemplateGenerator("tab-group", {
+	props,
+	slots: { label: { value: "Tab group example sections" } },
+	additionalContent,
+});
 </script>

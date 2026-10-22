@@ -1,5 +1,7 @@
 <template>
 	<tab-group>
+		<template #label>Tab slot props example</template>
+
 		<tab-item>
 			<template #label="{ isActive }">
 				<span data-test="tab-label" :data-active="String(isActive)">First tab</span>

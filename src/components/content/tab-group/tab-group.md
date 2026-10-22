@@ -118,6 +118,8 @@ Activate this tab programmatically. Useful when external code needs to change wh
 
 ```html
 <tab-group>
+	<template #label>Account options</template>
+
 	<tab-item>
 		<template #label>Log in</template>
 
@@ -133,6 +135,5 @@ Activate this tab programmatically. Useful when external code needs to change wh
 
 ## To do
 
-- Generate an `id` for each tab
 - `v-model` to bind the currently selected tab
 - Allow the default tab to be defined via the `v-model`

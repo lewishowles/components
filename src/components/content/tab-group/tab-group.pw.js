@@ -17,19 +17,16 @@ test.describe("tab-group", () => {
 		await expect(page.getByTestId("tab-group-tab")).toHaveCount(3);
 	});
 
-	test("renders aria-labelledby when label slot is provided", async ({ mount, page }) => {
+	test("uses the label slot as the tablist name", async ({ mount, page }) => {
 		await mountTabGroup(mount, { slots: { label: "Browse documentation sections" } });
 
-		await expect(page.locator('[role="tablist"]')).toHaveAttribute("aria-labelledby");
+		await expect(page.getByRole("tablist")).toHaveAccessibleName("Browse documentation sections");
 	});
 
-	test("does not render aria-labelledby when label slot is not provided", async ({
-		mount,
-		page,
-	}) => {
+	test("has no tablist name without a label slot", async ({ mount, page }) => {
 		await mountTabGroup(mount);
 
-		await expect(page.locator('[role="tablist"]')).not.toHaveAttribute("aria-labelledby");
+		await expect(page.getByRole("tablist")).toHaveAccessibleName("");
 	});
 
 	test("panel root is focusable with tabindex=0", async ({ mount, page }) => {
@@ -38,6 +35,15 @@ test.describe("tab-group", () => {
 		await expect(
 			page.getByTestId("tab-group").locator('[role="tabpanel"]').first(),
 		).toHaveAttribute("tabindex", "0");
+	});
+
+	test("Tab moves focus from the active tab to its panel", async ({ mount, page }) => {
+		await mountTabGroup(mount);
+
+		await page.getByRole("tab", { name: "Second tab" }).click();
+		await page.keyboard.press("Tab");
+
+		await expect(page.getByRole("tabpanel", { name: "Second tab" })).toBeFocused();
 	});
 
 	test.describe("manual activation", () => {

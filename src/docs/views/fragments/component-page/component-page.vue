@@ -8,6 +8,8 @@
 	</div>
 
 	<tab-group class="mt-10">
+		<template #label>Component documentation sections</template>
+
 		<slot />
 	</tab-group>
 </template>
