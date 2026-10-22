@@ -245,6 +245,73 @@ describe("useTableColumns", () => {
 			expect(classes).toContain("text-lg");
 		});
 
+		test("keeps table-level heading overrides unless a column replaces them", () => {
+			const { getHeadingClasses } = createComposable({
+				headingClasses: "text-end text-content ps-1 pe-1",
+			});
+
+			const tableClasses = getHeadingClasses({});
+
+			const columnClasses = getHeadingClasses({
+				headingClasses: "text-start text-content-muted ps-2 pe-2",
+			});
+
+			expect(tableClasses).toContain("text-end text-content ps-1 pe-1");
+			expect(columnClasses).toContain("text-start text-content-muted ps-2 pe-2");
+
+			for (const className of ["text-end", "text-content", "ps-1", "pe-1"]) {
+				expect(columnClasses.split(" ")).not.toContain(className);
+			}
+		});
+
+		test("keeps table-level cell overrides unless a column replaces them", () => {
+			const { getCellClasses } = createComposable({
+				cellClasses: "text-end text-content ps-1 pe-1",
+			});
+
+			const tableClasses = getCellClasses({});
+
+			const columnClasses = getCellClasses({
+				cellClasses: "text-start text-content-muted ps-2 pe-2",
+			});
+
+			expect(tableClasses).toContain("text-end text-content ps-1 pe-1");
+			expect(columnClasses).toContain("text-start text-content-muted ps-2 pe-2");
+
+			for (const className of ["text-end", "text-content", "ps-1", "pe-1"]) {
+				expect(columnClasses.split(" ")).not.toContain(className);
+			}
+		});
+
+		test("keeps primary cell emphasis over the default table cell colour", () => {
+			const { getCellClasses } = createComposable({ cellClasses: "text-content-muted" });
+			const classes = getCellClasses({ primary: true }).split(" ");
+
+			expect(classes).toEqual(expect.arrayContaining(["text-content-strong", "font-semibold"]));
+			expect(classes).not.toContain("text-content-muted");
+		});
+
+		test("keeps primary cell emphasis over a custom table cell colour", () => {
+			const { getCellClasses } = createComposable({ cellClasses: "text-content" });
+			const classes = getCellClasses({ primary: true }).split(" ");
+
+			expect(classes).toContain("text-content-strong");
+			expect(classes).not.toContain("text-content");
+		});
+
+		test("lets a primary column's cell colour replace its emphasis", () => {
+			const { getCellClasses } = createComposable({ cellClasses: "text-content-muted" });
+
+			const classes = getCellClasses({
+				primary: true,
+				cellClasses: "text-content",
+			}).split(" ");
+
+			expect(classes).toEqual(expect.arrayContaining(["text-content", "font-semibold"]));
+			expect(classes).not.toContain("text-content-strong");
+			expect(classes).not.toContain("text-content-muted");
+		});
+
 		test("getCellClasses reflects the table density", () => {
 			const { getCellClasses, tableDensity } = createComposable();
 

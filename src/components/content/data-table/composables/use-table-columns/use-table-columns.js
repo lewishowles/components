@@ -210,8 +210,9 @@ export default function useTableColumns({
 	}
 
 	/**
-	 * Merge the table and column cell classes, with column classes taking
-	 * precedence.
+	 * Merge the table cell classes, primary cell emphasis, and column classes
+	 * in that order. A primary cell keeps its emphasis over table-level
+	 * classes, while its own column classes can replace it.
 	 *
 	 * @param  {object}  column
 	 *     The column definition.
@@ -223,6 +224,7 @@ export default function useTableColumns({
 		return cn(
 			tableSpacingClasses.value,
 			baseCellClasses.value,
+			column.primary ? "text-content-strong font-semibold" : null,
 			column.columnClasses,
 			column.cellClasses,
 		);

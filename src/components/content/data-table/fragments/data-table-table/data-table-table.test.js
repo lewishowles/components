@@ -83,8 +83,8 @@ function mountTable(options = {}) {
 		return context.isAscending.value ? "ascending" : "descending";
 	};
 
-	context.getHeadingClasses = () => "";
-	context.getCellClasses = () => "";
+	context.getHeadingClasses = options.context?.getHeadingClasses ?? (() => "");
+	context.getCellClasses = options.context?.getCellClasses ?? (() => "");
 	context.getSortIcon = () => null;
 	context.sortColumn = vi.fn((key) => {
 		if (context.sortedColumn.value === key) {
@@ -134,6 +134,63 @@ describe("data-table-table", () => {
 	});
 
 	describe("Render", () => {
+		test("lets cell classes replace alignment and side padding", () => {
+			const { wrapper } = mountTable({
+				context: {
+					visibleColumnDefinitions: ref({
+						title: makeColumn("Title", { first: false, last: false }),
+					}),
+					getCellClasses: () => "text-end ps-1 pe-1",
+				},
+			});
+
+			const classes = wrapper.get('[data-test="data-table-cell"]').classes();
+
+			expect(classes).toEqual(expect.arrayContaining(["text-end", "ps-1", "pe-1"]));
+
+			for (const className of ["text-start", "ps-3", "pe-3"]) {
+				expect(classes).not.toContain(className);
+			}
+		});
+
+		test("lets non-sortable heading classes replace alignment and side padding", () => {
+			const { wrapper } = mountTable({
+				context: {
+					visibleColumnDefinitions: ref({
+						title: makeColumn("Title", { first: false, last: false, sortable: false }),
+					}),
+					getHeadingClasses: () => "text-end ps-1 pe-1 py-2",
+				},
+			});
+
+			const classes = wrapper.get('[data-test="data-table-heading"]').classes();
+
+			expect(classes).toEqual(expect.arrayContaining(["text-end", "ps-1", "pe-1", "py-2"]));
+
+			for (const className of ["text-start", "ps-3", "pe-3", "py-4"]) {
+				expect(classes).not.toContain(className);
+			}
+		});
+
+		test("lets sortable heading classes replace button alignment and side padding", () => {
+			const { wrapper } = mountTable({
+				context: {
+					visibleColumnDefinitions: ref({
+						title: makeColumn("Title", { first: false, last: false }),
+					}),
+					getHeadingClasses: () => "justify-end ps-1 pe-1 py-2",
+				},
+			});
+
+			const classes = wrapper.get('[data-test="data-table-sort"]').classes();
+
+			expect(classes).toEqual(expect.arrayContaining(["justify-end", "ps-1", "pe-1", "py-2"]));
+
+			for (const className of ["justify-start", "ps-3", "pe-3", "py-4"]) {
+				expect(classes).not.toContain(className);
+			}
+		});
+
 		describe("Cards", () => {
 			test("puts the link in an actions cell before other columns when configured there", () => {
 				const { wrapper } = mountTable({

@@ -71,16 +71,18 @@
 							v-bind="{ 'aria-sort': getColumnSortDirection(columnKey) }"
 							scope="col"
 							role="columnheader"
-							class="py-4"
-							:class="[
-								{
-									'ps-3': !isColumnSortable(column) && !column.first,
-									'pe-3': !isColumnSortable(column) && !column.last,
-									'text-start': column.align !== 'right',
-									'text-end': column.align === 'right',
-								},
-								!isColumnSortable(column) ? getHeadingClasses(column) : null,
-							]"
+							:class="
+								cn(
+									'py-4',
+									{
+										'ps-3': !isColumnSortable(column) && !column.first,
+										'pe-3': !isColumnSortable(column) && !column.last,
+										'text-start': column.align !== 'right',
+										'text-end': column.align === 'right',
+									},
+									!isColumnSortable(column) ? getHeadingClasses(column) : null,
+								)
+							"
 							data-test="data-table-heading"
 						>
 							<!-- The card layout hides the sort button, so this
@@ -208,6 +210,7 @@ import { useResizeObserver, useScroll } from "@vueuse/core";
 import { isNonEmptySlot } from "@lewishowles/helpers/vue";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
 import { sortDirections } from "@/components/content/data-table/composables/use-table-sort/use-table-sort.js";
+import { cn } from "@/utilities/cn.js";
 import DataTableRow from "./fragments/data-table-row/data-table-row.vue";
 
 // The table's state and actions, shared by its parent with the other fragments.

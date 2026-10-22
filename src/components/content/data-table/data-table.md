@@ -341,7 +341,7 @@ Any additional configuration for columns. **Note:** Any column without configura
 | `columnClasses`             | `Vue class binding`  | `""`    | Classes to apply to both this column's heading and cells.                                                                                                                                                                     |
 | `tabularNums`               | `boolean`            | `false` | Whether to apply tabular number formatting (`tabular-nums`) to cells in this column. Useful for numeric columns to ensure digits align vertically.                                                                            |
 
-Each heading and cell has a default `min-w-32`, preventing cells from getting too small and allowing a narrow table to scroll. This can be overridden with `columnClasses` (the heading and cells), `headingClasses`, or `cellClasses`.
+Each heading and cell has a default `min-w-32`, preventing cells from getting too small and allowing a narrow table to scroll. Conflicting column classes replace the heading or cell defaults. Use `columnClasses` for both, or `headingClasses` and `cellClasses` for one part. Primary cells keep their stronger colour and weight over the table-level `cellClasses`; a column's own `columnClasses` or `cellClasses` can replace them.
 
 ### `mode`
 
@@ -451,14 +451,14 @@ The heading level to use for any introduction to this table. Choose it based on 
 - type: `string`
 - default: `font-bold text-content-strong`
 
-Additional classes to apply to all headings in the table, merged with any column-level `headingClasses`. Cell padding will always apply.
+Classes to apply to all headings in the table, merged with any column-level `headingClasses`. Conflicting classes replace the heading defaults.
 
 ### `cellClasses`
 
 - type: `string`
 - default: `text-content-muted`
 
-Additional classes to apply to all standard cells in the table, merged with any column-level `cellClasses`. Cell padding will always apply. Cell content sits inside the `field-value` wrapper, so flex or grid classes on the cell lay out that wrapper rather than the content directly.
+Classes to apply to all standard cells in the table, merged with any column-level `cellClasses`. Conflicting classes replace the cell defaults. Primary cells keep their stronger colour and weight unless their column classes replace them. Cell content sits inside the `field-value` wrapper, so flex or grid classes on the cell lay out that wrapper rather than the content directly.
 
 ## Methods
 

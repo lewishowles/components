@@ -88,14 +88,15 @@ export const dataTableMetadata = {
 			name: "headingClasses",
 			type: "string",
 			default: "font-bold text-content-strong",
-			summary: "Classes applied to heading cells.",
+			summary:
+				"Classes applied to heading cells. Conflicting classes replace the heading defaults.",
 		},
 		{
 			name: "cellClasses",
 			type: "string",
 			default: "text-content-muted",
 			summary:
-				"Classes applied to body cells. Cell content sits inside the `field-value` wrapper, so flex or grid classes on the cell lay out that wrapper rather than the content directly.",
+				"Classes applied to body cells. Conflicting classes replace the cell defaults. Primary cells keep their stronger colour and weight unless their column classes replace them. Cell content sits inside the `field-value` wrapper, so flex or grid classes on the cell lay out that wrapper rather than the content directly.",
 		},
 		{
 			name: "headingLevel",

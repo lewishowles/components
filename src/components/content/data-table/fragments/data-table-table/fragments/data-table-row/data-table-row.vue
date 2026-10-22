@@ -74,21 +74,22 @@
 			:key="columnKey"
 			:scope="column.primary ? 'row' : null"
 			:role="column.primary ? 'rowheader' : 'cell'"
-			:class="[
-				{
-					'ps-3': !column.first,
-					'pe-3': !column.last,
-					'text-content-strong font-semibold': column.primary,
-					'text-start': column.align !== 'right',
-					'text-end': column.align === 'right',
-					'tabular-nums': column.tabularNums,
-					'@max-xl/data-table:hidden': hasRowCard,
-					'@max-xl/data-table:static @max-xl/data-table:flex @max-xl/data-table:w-auto @max-xl/data-table:min-w-0 @max-xl/data-table:items-baseline @max-xl/data-table:px-0 @max-xl/data-table:py-1 @max-xl/data-table:text-start @max-xl/data-table:break-words':
-						!hasRowCard,
-					'@max-xl/data-table:col-start-2': enableSelection,
-				},
-				getCellClasses(column),
-			]"
+			:class="
+				cn(
+					{
+						'ps-3': !column.first,
+						'pe-3': !column.last,
+						'text-start': column.align !== 'right',
+						'text-end': column.align === 'right',
+						'tabular-nums': column.tabularNums,
+						'@max-xl/data-table:hidden': hasRowCard,
+						'@max-xl/data-table:static @max-xl/data-table:flex @max-xl/data-table:w-auto @max-xl/data-table:min-w-0 @max-xl/data-table:items-baseline @max-xl/data-table:px-0 @max-xl/data-table:py-1 @max-xl/data-table:text-start @max-xl/data-table:break-words':
+							!hasRowCard,
+						'@max-xl/data-table:col-start-2': enableSelection,
+					},
+					getCellClasses(column),
+				)
+			"
 			data-test="data-table-cell"
 		>
 			<!--
@@ -138,6 +139,7 @@
 import { computed, inject, resolveComponent, useSlots } from "vue";
 import { createReusableTemplate } from "@vueuse/core";
 import { isNonEmptyString } from "@lewishowles/helpers/string";
+import { cn } from "@/utilities/cn.js";
 import {
 	getRawRow,
 	getRowContent,
