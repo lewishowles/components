@@ -343,9 +343,9 @@
 	--control-surface-active: color-mix(in oklab, var(--surface), var(--content-strong) 4%);
 
 	/**
-	 * The lightest colour that reaches 3:1 against the page surface.
+	 * The lightest colour that reaches 3:1 against the page, subtle and raised surfaces.
 	 */
-	--control-border: color-mix(in oklab, var(--color-grey-400), var(--color-grey-500) 25%);
+	--control-border: color-mix(in oklab, var(--color-grey-400), var(--color-grey-500) 33%);
 
 	--control-border-hover: color-mix(in oklab, var(--control-border), var(--content-strong) 20%);
 
@@ -379,11 +379,11 @@
 	--control-surface-hover: color-mix(in oklab, var(--surface-subtle), var(--color-white) 6%);
 	--control-surface-active: color-mix(in oklab, var(--surface-subtle), var(--color-white) 8%);
 	/**
-	 * The faintest edge that reaches 3:1 against the dark page surface.
+	 * The faintest edge that reaches 3:1 against the dark page, subtle and raised surfaces.
 	 */
-	--control-border: color-mix(in oklab, var(--surface-subtle), var(--color-white) 40%);
-	--control-border-hover: color-mix(in oklab, var(--surface-subtle), var(--color-white) 46%);
-	--control-border-active: color-mix(in oklab, var(--surface-subtle), var(--color-white) 52%);
+	--control-border: color-mix(in oklab, var(--surface-subtle), var(--color-white) 46%);
+	--control-border-hover: color-mix(in oklab, var(--surface-subtle), var(--color-white) 52%);
+	--control-border-active: color-mix(in oklab, var(--surface-subtle), var(--color-white) 58%);
 	--control-ring-hover: var(--control-border-hover);
 	--control-overlay: color-mix(in oklab, var(--surface-subtle), var(--color-white) 8%);
 	--control-overlay-hover: color-mix(in oklab, var(--surface-subtle), var(--color-white) 12%);
