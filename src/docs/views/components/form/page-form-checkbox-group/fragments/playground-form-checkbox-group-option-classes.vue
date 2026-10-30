@@ -23,7 +23,7 @@
 						<span class="text-content-muted block">{{ option.description }}</span>
 					</span>
 
-					<span class="shrink-0 font-medium">{{ option.price }}</span>
+					<span class="shrink-0 font-medium">{{ option.originalOption.price }}</span>
 				</span>
 			</template>
 		</form-checkbox-group>
@@ -87,10 +87,10 @@ const optionTemplate = [
 	'\t<template #option="{ option }">',
 	'\t\t<span class="flex flex-1 items-center justify-between gap-3">',
 	'\t\t\t<span class="flex w-full flex-col">',
-	'\t\t\t\t<span class="block font-medium">{{ option.label }}</span>',
+	'\t\t\t\t<span class="text-content-strong font-bold">{{ option.label }}</span>',
 	'\t\t\t\t<span class="text-content-muted block">{{ option.description }}</span>',
 	"\t\t\t</span>",
-	'\t\t\t<span class="shrink-0 font-medium">{{ option.price }}</span>',
+	'\t\t\t<span class="shrink-0 font-medium">{{ option.originalOption.price }}</span>',
 	"\t\t</span>",
 	"\t</template>",
 ].join("\n");

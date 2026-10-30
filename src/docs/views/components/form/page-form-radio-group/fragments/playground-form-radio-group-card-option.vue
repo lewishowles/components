@@ -16,13 +16,15 @@
 			Choose a plan
 
 			<template #option="{ option }">
-				<span class="flex min-w-0 flex-1 items-start justify-between gap-3">
+				<span class="flex min-w-0 flex-1 items-center justify-between gap-3">
 					<span class="min-w-0">
-						<span class="block font-medium">{{ option.label }}</span>
+						<span class="text-content-strong block font-bold">
+							{{ option.label }}
+							·
+							<span class="text-content-muted font-normal">{{ option.originalOption.price }}</span>
+						</span>
 						<span class="text-content-muted block">{{ option.description }}</span>
 					</span>
-
-					<span class="shrink-0 font-medium">{{ option.price }}</span>
 				</span>
 			</template>
 		</form-radio-group>
@@ -82,10 +84,15 @@ const componentProps = computed(() => {
 // The custom option slot included in the copied template.
 const optionTemplate = [
 	'\t<template #option="{ option }">',
-	"\t\t<span>",
-	"\t\t\t<span>{{ option.label }}</span>",
-	"\t\t\t<span>{{ option.description }}</span>",
-	"\t\t\t<span>{{ option.price }}</span>",
+	'\t\t<span class="flex min-w-0 flex-1 items-center justify-between gap-3">',
+	'\t\t\t<span class="min-w-0">',
+	'\t\t\t\t<span class="text-content-strong block font-bold">',
+	"\t\t\t\t\t{{ option.label }}",
+	"\t\t\t\t\t·",
+	'\t\t\t\t\t<span class="text-content-muted font-normal">{{ option.originalOption.price }}</span>',
+	"\t\t\t\t</span>",
+	'\t\t\t\t<span class="text-content-muted block">{{ option.description }}</span>',
+	"\t\t\t</span>",
 	"\t\t</span>",
 	"\t</template>",
 ].join("\n");
