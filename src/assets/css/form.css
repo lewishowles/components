@@ -188,7 +188,7 @@
 	:where([data-part="option"][data-variant="card"]) {
 		align-items: center;
 		background-color: var(--surface-elevated);
-		border: 1px solid var(--border);
+		border: 1px solid var(--control-border);
 		gap: 0.75em;
 		padding: 0.75em;
 		position: relative;
@@ -214,7 +214,6 @@
 
 		&:where(.dark, .dark *) {
 			background-color: var(--control-surface);
-			border-color: var(--control-border);
 
 			&:is(:hover, :focus-within) {
 				background-color: var(--control-surface-elevated);

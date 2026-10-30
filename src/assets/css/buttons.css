@@ -232,7 +232,7 @@
 		&:not([aria-pressed="true"]) {
 			--background-colour: rgb(255 255 255 / 20%);
 			--colour: currentColor;
-			--border-colour: var(--border);
+			--border-colour: var(--control-border);
 
 			background-color: var(--background-colour);
 			color: var(--colour);
