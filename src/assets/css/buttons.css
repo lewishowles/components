@@ -128,7 +128,7 @@
 @utility button--muted {
 	--background-colour: var(--control-muted-surface);
 	--colour: currentColor;
-	--border-colour: var(--control-border);
+	--border-colour: var(--border);
 
 	background-color: var(--background-colour);
 	border-radius: var(--radius-md);
@@ -189,7 +189,7 @@
 	&:not([aria-pressed="true"]) {
 		--background-colour: var(--surface);
 		--colour: currentColor;
-		--border-colour: var(--control-border);
+		--border-colour: var(--border);
 
 		background-color: var(--background-colour);
 		color: var(--colour);
@@ -232,7 +232,7 @@
 		&:not([aria-pressed="true"]) {
 			--background-colour: rgb(255 255 255 / 20%);
 			--colour: currentColor;
-			--border-colour: var(--control-border);
+			--border-colour: var(--border);
 
 			background-color: var(--background-colour);
 			color: var(--colour);
@@ -240,12 +240,13 @@
 			&:is(:hover, :focus) {
 				--background-colour: rgb(255 255 255 / 30%);
 				--colour: var(--color-grey-100);
+				--border-colour: var(--control-border-hover);
 			}
 
 			&:active {
 				--background-colour: rgb(255 255 255 / 40%);
 				--colour: var(--color-grey-50);
-				--border-colour: transparent;
+				--border-colour: var(--control-border-active);
 			}
 		}
 

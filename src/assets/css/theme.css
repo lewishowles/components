@@ -343,9 +343,10 @@
 	--control-surface-active: color-mix(in oklab, var(--surface), var(--content-strong) 4%);
 
 	/**
-	 * The lightest colour that reaches 3:1 against the page, subtle and raised surfaces.
+	 * The edge colour for form controls, kept to the lightest grey that reaches 3:1 against the
+	 * page, subtle and raised surfaces so people can find fields, checkboxes and radios.
 	 */
-	--control-border: color-mix(in oklab, var(--color-grey-400), var(--color-grey-500) 33%);
+	--control-border: color-mix(in oklab, var(--color-grey-400), var(--color-grey-500) 36%);
 
 	--control-border-hover: color-mix(in oklab, var(--control-border), var(--content-strong) 20%);
 
