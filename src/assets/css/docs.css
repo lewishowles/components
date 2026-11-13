@@ -2,6 +2,29 @@
 
 @plugin "@tailwindcss/typography";
 
+/**
+ * Long-form docs text takes its colours from the library's theme tokens, so it
+ * matches the components in both themes without a dark-mode prose variant.
+ * Code blocks keep the typography plugin's own colours.
+ */
+.prose {
+	--tw-prose-body: var(--content);
+	--tw-prose-headings: var(--content-strong);
+	--tw-prose-lead: var(--content-muted);
+	--tw-prose-links: var(--content-strong);
+	--tw-prose-bold: var(--content-strong);
+	--tw-prose-counters: var(--content-muted);
+	--tw-prose-bullets: var(--border-strong);
+	--tw-prose-hr: var(--border);
+	--tw-prose-quotes: var(--content-strong);
+	--tw-prose-quote-borders: var(--border);
+	--tw-prose-captions: var(--content-muted);
+	--tw-prose-kbd: var(--content-strong);
+	--tw-prose-code: var(--content-strong);
+	--tw-prose-th-borders: var(--border-strong);
+	--tw-prose-td-borders: var(--border);
+}
+
 :where(code:not(pre code)) {
 	font-weight: 600;
 

@@ -1,5 +1,5 @@
 <template>
-	<div class="prose prose-stone dark:prose-invert *:animate-fade-in *:stagger">
+	<div class="prose *:animate-fade-in *:stagger">
 		<h1>Stylesheet utilities</h1>
 
 		<p>

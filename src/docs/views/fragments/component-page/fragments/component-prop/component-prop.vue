@@ -12,7 +12,7 @@
 			<slot name="default-value" />
 		</template>
 
-		<div class="prose prose-stone dark:prose-invert prose-pre:mb-10">
+		<div class="prose prose-pre:mb-10">
 			<slot />
 		</div>
 	</component-tab-section>
