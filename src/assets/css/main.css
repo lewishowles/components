@@ -27,6 +27,26 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
+	:root {
+		accent-color: var(--primary-fill);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	::selection {
+		background-color: var(--primary-200);
+		color: var(--primary-800);
+	}
+
+	/**
+	 * Dark mode uses a deeper purple for selected text, because the pale
+	 * purple tints sit too close to the dark page to show a highlight.
+	 */
+	:where(.dark, .dark *)::selection {
+		background-color: var(--primary-600);
+		color: var(--color-white);
+	}
+
 	svg {
 		height: 1em;
 		width: 1em;
