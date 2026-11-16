@@ -33,6 +33,19 @@
 	--color-neon-pink: #e61980;
 	--color-neon-blue: #19cbe6;
 
+	/**
+	 * The timings for movement. Use quick for hover and focus, standard for things
+	 * appearing, and exit for things leaving. Tailwind's transition classes use quick
+	 * and the ease-out curve by default, so they follow the theme.
+	 */
+	--duration-quick: 150ms;
+	--duration-standard: 250ms;
+	--duration-exit: 150ms;
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--default-transition-duration: var(--duration-quick);
+	--default-transition-timing-function: var(--ease-out);
+
 	--font-sans:
 		"Funnel Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
 		"Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
@@ -353,9 +366,9 @@
 	 */
 	--control-border: color-mix(in oklab, var(--color-grey-400), var(--color-grey-500) 40%);
 
-	--control-border-hover: color-mix(in oklab, var(--control-border), var(--content-strong) 20%);
+	--control-border-hover: color-mix(in oklab, var(--control-border), var(--content-strong) 40%);
 
-	--control-border-active: color-mix(in oklab, var(--control-border), var(--content-strong) 45%);
+	--control-border-active: color-mix(in oklab, var(--control-border), var(--content-strong) 55%);
 
 	--control-ring: var(--control-border);
 	--control-ring-hover: var(--control-border-active);
@@ -388,8 +401,8 @@
 	 * The faintest edge that reaches 3:1 against the dark page, subtle and raised surfaces.
 	 */
 	--control-border: color-mix(in oklab, var(--surface-subtle), var(--color-white) 46%);
-	--control-border-hover: color-mix(in oklab, var(--surface-subtle), var(--color-white) 52%);
-	--control-border-active: color-mix(in oklab, var(--surface-subtle), var(--color-white) 58%);
+	--control-border-hover: color-mix(in oklab, var(--surface-subtle), var(--color-white) 65%);
+	--control-border-active: color-mix(in oklab, var(--surface-subtle), var(--color-white) 72%);
 	--control-ring-hover: var(--control-border-hover);
 	--control-overlay: color-mix(in oklab, var(--surface-subtle), var(--color-white) 8%);
 	--control-overlay-hover: color-mix(in oklab, var(--surface-subtle), var(--color-white) 12%);

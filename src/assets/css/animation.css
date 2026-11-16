@@ -1,7 +1,7 @@
 @utility animate-fast {
 	@media (prefers-reduced-motion: no-preference) {
-		--animation-duration: 150ms;
-		--reveal-duration: 150ms;
+		--animation-duration: var(--duration-quick);
+		--reveal-duration: var(--duration-quick);
 		--reveal-exit-duration: 90ms;
 	}
 }
@@ -22,8 +22,8 @@
 		opacity: 1;
 		filter: none;
 		transition-property: opacity, filter, display, overlay;
-		transition-duration: var(--reveal-duration, 250ms);
-		transition-timing-function: ease-out;
+		transition-duration: var(--reveal-duration, var(--duration-standard));
+		transition-timing-function: var(--ease-out);
 		transition-behavior: allow-discrete;
 
 		@starting-style {
@@ -34,7 +34,7 @@
 		&:is(dialog:not([open])) {
 			opacity: 0;
 			filter: blur(2px);
-			transition-duration: var(--reveal-exit-duration, 150ms);
+			transition-duration: var(--reveal-exit-duration, var(--duration-exit));
 		}
 
 		/* A closed details keeps its content in the page, so @starting-style
@@ -86,8 +86,8 @@
 @utility animate-fade-in {
 	@media (prefers-reduced-motion: no-preference) {
 		opacity: 0;
-		animation-duration: var(--animation-duration, 250ms);
-		animation-timing-function: ease-in-out;
+		animation-duration: var(--animation-duration, var(--duration-standard));
+		animation-timing-function: var(--ease-in-out);
 		animation-fill-mode: forwards;
 		animation-name: fadeIn;
 	}
@@ -96,8 +96,8 @@
 @utility animate-fade-in-up {
 	@media (prefers-reduced-motion: no-preference) {
 		opacity: 0;
-		animation-duration: var(--animation-duration, 250ms);
-		animation-timing-function: ease-in-out;
+		animation-duration: var(--animation-duration, var(--duration-standard));
+		animation-timing-function: var(--ease-in-out);
 		animation-fill-mode: forwards;
 		animation-name: fadeInUp;
 	}
@@ -106,8 +106,8 @@
 @utility animate-fade-in-right {
 	@media (prefers-reduced-motion: no-preference) {
 		opacity: 0;
-		animation-duration: var(--animation-duration, 250ms);
-		animation-timing-function: ease-in-out;
+		animation-duration: var(--animation-duration, var(--duration-standard));
+		animation-timing-function: var(--ease-in-out);
 		animation-fill-mode: forwards;
 		animation-name: fadeInRight;
 	}
@@ -116,8 +116,8 @@
 @utility animate-fade-in-down {
 	@media (prefers-reduced-motion: no-preference) {
 		opacity: 0;
-		animation-duration: var(--animation-duration, 250ms);
-		animation-timing-function: ease-in-out;
+		animation-duration: var(--animation-duration, var(--duration-standard));
+		animation-timing-function: var(--ease-in-out);
 		animation-fill-mode: forwards;
 		animation-name: fadeInDown;
 	}
@@ -126,8 +126,8 @@
 @utility animate-fade-in-left {
 	@media (prefers-reduced-motion: no-preference) {
 		opacity: 0;
-		animation-duration: var(--animation-duration, 250ms);
-		animation-timing-function: ease-in-out;
+		animation-duration: var(--animation-duration, var(--duration-standard));
+		animation-timing-function: var(--ease-in-out);
 		animation-fill-mode: forwards;
 		animation-name: fadeInLeft;
 	}

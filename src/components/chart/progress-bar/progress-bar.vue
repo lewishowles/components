@@ -47,7 +47,7 @@
 
 			<div
 				v-else
-				:class="cn('transition-all ease-out', resolvedBarClasses)"
+				:class="cn('transition-[width] ease-out', resolvedBarClasses)"
 				:style="{ width: `${percentageValue}%` }"
 				data-part="bar"
 				data-test="progress-bar-fill"
@@ -162,7 +162,7 @@ const isIndeterminate = computed(() => props.current === null);
 // indeterminate positioning requirement and any user overrides.
 const resolvedTrackClasses = computed(() =>
 	cn(
-		"p-1 rounded-full bg-border",
+		"h-2 rounded-full bg-border",
 		{ "relative overflow-hidden": isIndeterminate.value },
 		props.trackClasses,
 	),

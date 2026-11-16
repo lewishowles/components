@@ -37,7 +37,7 @@ Additional classes to apply to the track, merged on top of the base styles. `gro
 - type: `Vue class binding`
 - default: `undefined`
 
-Additional classes to apply to the bar, merged on top of the base styles. `transition-all ease-out` is always applied. Any provided classes that conflict with base classes will override as necessary.
+Additional classes to apply to the bar, merged on top of the base styles. `transition-[width] ease-out` is always applied. Any provided classes that conflict with base classes will override as necessary.
 
 ### `valueClasses`
 

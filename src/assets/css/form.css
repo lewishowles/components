@@ -61,29 +61,29 @@
 		padding: 0;
 
 		&::file-selector-button {
-			background-color: var(--control-surface);
-			border: 1px solid var(--control-border);
+			background-color: var(--control-muted-surface);
+			border: 1px solid var(--border);
 			border-radius: inherit;
-			color: var(--control-content);
+			color: currentColor;
 			cursor: pointer;
 			margin-inline-end: 0.75em;
 			padding-block: calc(0.375em - 1px);
 			padding-inline: 1em;
-			transition-duration: var(--default-transition-duration);
+			transition-duration: var(--duration-quick);
 			transition-property: background-color, border-color, color;
-			transition-timing-function: var(--default-transition-timing-function);
+			transition-timing-function: var(--ease-out);
 		}
 
-		&:hover::file-selector-button,
+		&:is(:hover, :focus)::file-selector-button,
 		&::file-selector-button:hover {
-			background-color: var(--control-surface-hover);
+			background-color: var(--control-muted-surface-hover);
 			border-color: var(--control-border-hover);
 			color: var(--control-content-hover);
 		}
 
 		&:active::file-selector-button,
 		&::file-selector-button:active {
-			background-color: var(--control-surface-active);
+			background-color: var(--control-muted-surface-active);
 			border-color: var(--control-border-active);
 			color: var(--control-content-active);
 		}
@@ -109,9 +109,17 @@
 		height: 1em;
 		margin-block-start: 0.25em;
 		outline: 0;
-		transition-duration: var(--default-transition-duration);
-		transition-property: all;
-		transition-timing-function: var(--default-transition-timing-function);
+		transition-duration: var(--duration-quick);
+		/**
+		 * Tailwind's default transition list, which leaves out layout properties
+		 * such as width and height. The same list is in main.css.
+		 */
+		transition-property:
+			color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+			--tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform,
+			translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display,
+			content-visibility, overlay, pointer-events;
+		transition-timing-function: var(--ease-out);
 		width: 1em;
 
 		&:hover {
@@ -469,9 +477,9 @@
 				padding-block: calc(0.375em - 1px);
 				padding-inline: 1em;
 				position: relative;
-				transition-duration: var(--default-transition-duration);
+				transition-duration: var(--duration-quick);
 				transition-property: background-color, border-color, color;
-				transition-timing-function: var(--default-transition-timing-function);
+				transition-timing-function: var(--ease-out);
 				z-index: 0;
 
 				&:is(:hover, :active) {

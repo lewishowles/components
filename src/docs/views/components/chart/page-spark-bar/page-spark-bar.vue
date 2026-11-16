@@ -64,7 +64,7 @@
 
 				<p>
 					Additional classes to apply to the bar, merged on top of the base styles.
-					<code>transition-all ease-out</code>
+					<code>transition-[width] ease-out</code>
 					is always applied. Classes provided will override default classes.
 				</p>
 			</component-prop>

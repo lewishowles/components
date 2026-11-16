@@ -156,9 +156,9 @@ body:has(dialog[data-part="sheet"]:modal) {
 			@media (prefers-reduced-motion: no-preference) {
 				opacity: 1;
 				transition:
-					opacity var(--reveal-duration, 250ms) ease-out,
-					display var(--reveal-duration, 250ms) allow-discrete,
-					overlay var(--reveal-duration, 250ms) allow-discrete;
+					opacity var(--reveal-duration, var(--duration-standard)) var(--ease-out),
+					display var(--reveal-duration, var(--duration-standard)) allow-discrete,
+					overlay var(--reveal-duration, var(--duration-standard)) allow-discrete;
 
 				@starting-style {
 					opacity: 0;
@@ -169,7 +169,7 @@ body:has(dialog[data-part="sheet"]:modal) {
 		&:not([open])::backdrop {
 			@media (prefers-reduced-motion: no-preference) {
 				opacity: 0;
-				transition-duration: var(--reveal-exit-duration, 150ms);
+				transition-duration: var(--reveal-exit-duration, var(--duration-exit));
 			}
 		}
 

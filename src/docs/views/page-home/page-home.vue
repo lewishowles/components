@@ -57,7 +57,7 @@
 						{{ item.label }}
 
 						<icon-arrow-right
-							class="group-hocus:opacity-100 group-hocus:translate-x-0 size-3 -translate-x-1 opacity-0 transition-all"
+							class="group-hocus:opacity-100 group-hocus:translate-x-0 size-3 -translate-x-1 opacity-0 transition"
 						/>
 					</router-link>
 				</li>

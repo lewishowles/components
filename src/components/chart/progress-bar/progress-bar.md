@@ -58,7 +58,7 @@ Show the value to the user, formatted as a percentage.
 - type: `Vue class binding`
 - default: `null`
 
-Additional classes to apply to the track, merged on top of the base styles (`p-1 rounded-full bg-grey-200 dark:bg-white/20`). Any provided classes that conflict with base classes will override as necessary.
+Additional classes to apply to the track, merged on top of the base styles (`h-2 rounded-full bg-border`). Any provided classes that conflict with base classes will override as necessary.
 
 ### `barClasses`
 

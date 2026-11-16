@@ -42,9 +42,17 @@
 	[contenteditable],
 	[tabindex] {
 		outline: 0;
-		transition-duration: var(--default-transition-duration);
-		transition-property: all;
-		transition-timing-function: var(--default-transition-timing-function);
+		transition-duration: var(--duration-quick);
+		/**
+		 * Tailwind's default transition list, which leaves out layout properties
+		 * such as width and height. The same list is in form.css.
+		 */
+		transition-property:
+			color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+			--tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform,
+			translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display,
+			content-visibility, overlay, pointer-events;
+		transition-timing-function: var(--ease-out);
 
 		&:focus-visible {
 			outline: 0;

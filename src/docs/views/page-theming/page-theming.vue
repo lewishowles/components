@@ -89,6 +89,27 @@
 			the first entry is usually enough.
 		</p>
 
+		<h3>Motion</h3>
+
+		<p>
+			Use
+			<code>--duration-quick</code>
+			for interactive states,
+			<code>--duration-standard</code>
+			for entrances and reveals, and
+			<code>--duration-exit</code>
+			for exits. The defaults are 150ms, 250ms, and 150ms respectively.
+		</p>
+
+		<p>
+			<code>--ease-out</code>
+			controls transitions, and
+			<code>--ease-in-out</code>
+			controls fade animations. Override them in your own
+			<code>@theme</code>
+			block after importing the library styles.
+		</p>
+
 		<h3>Fork a stylesheet</h3>
 
 		<p>
