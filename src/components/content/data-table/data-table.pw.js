@@ -1198,15 +1198,15 @@ test.describe("data-table", () => {
 			await expect(cell(page, 2)).not.toHaveClass(/text-purple-800/);
 		});
 
-		test("a tabularNums column applies tabular-nums to its cells", async ({ mount, page }) => {
+		test("columns use tabular numbers by default and allow an opt-out", async ({ mount, page }) => {
 			await mountDataTable(mount, {
 				props: {
-					columns: { ...columns, box_office: { label: "Box office ($m)", tabularNums: true } },
+					columns: { ...columns, box_office: { label: "Box office ($m)", tabularNums: false } },
 				},
 			});
 
-			await expect(cell(page, 2)).toHaveClass(/tabular-nums/);
-			await expect(cell(page, 0)).not.toHaveClass(/tabular-nums/);
+			await expect(cell(page, 0)).toHaveClass(/tabular-nums/);
+			await expect(cell(page, 2)).not.toHaveClass(/tabular-nums/);
 		});
 
 		test("column order is determined by configuration", async ({ mount, page }) => {

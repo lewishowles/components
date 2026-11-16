@@ -33,7 +33,7 @@
 			<code>heading-5</code>
 			on the heading level that fits your content. The class controls appearance; choose the HTML
 			heading level from the page structure. All five use the strong text colour, which follows the
-			active theme.
+			active theme, and balanced line wrapping. The larger sizes use tighter letter spacing.
 		</p>
 
 		<div class="not-prose border-border space-y-6 rounded-lg border p-6">

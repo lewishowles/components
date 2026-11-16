@@ -36,7 +36,7 @@
 					v-bind="{ performingSearch, resultCount, itemCount, query: searchQuery }"
 					name="results-count"
 				>
-					<pill-badge>
+					<pill-badge class="tabular-nums">
 						<template v-if="performingSearch">
 							Showing {{ resultCount }} of {{ itemCount }}
 						</template>

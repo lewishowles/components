@@ -101,7 +101,7 @@ export default function useTableColumns({
 				first: false,
 				last: false,
 				sortable: true,
-				tabularNums: false,
+				tabularNums: true,
 				visible: !hiddenByPreference,
 				...userConfiguration,
 			};
@@ -122,7 +122,7 @@ export default function useTableColumns({
 				first: false,
 				last: false,
 				sortable: false,
-				tabularNums: false,
+				tabularNums: true,
 				visible: true,
 				configurable: false,
 				columnClasses: "w-px min-w-0",

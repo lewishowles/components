@@ -3,6 +3,33 @@
 @plugin "@tailwindcss/typography";
 
 /**
+ * Headings in long-form docs text use the library heading styles, so articles
+ * and component pages share one type scale. The plugin keeps its margins, and
+ * headings inside not-prose blocks keep their own styles.
+ */
+.prose {
+	h1:not(:where(.not-prose, .not-prose *)) {
+		@apply heading-1;
+	}
+
+	h2:not(:where(.not-prose, .not-prose *)) {
+		@apply heading-2;
+	}
+
+	h3:not(:where(.not-prose, .not-prose *)) {
+		@apply heading-3;
+	}
+
+	h4:not(:where(.not-prose, .not-prose *)) {
+		@apply heading-4;
+	}
+
+	h5:not(:where(.not-prose, .not-prose *)) {
+		@apply heading-5;
+	}
+}
+
+/**
  * Long-form docs text takes its colours from the library's theme tokens, so it
  * matches the components in both themes without a dark-mode prose variant.
  * Code blocks keep the typography plugin's own colours.

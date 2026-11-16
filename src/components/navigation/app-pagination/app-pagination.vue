@@ -93,7 +93,7 @@
 		<span
 			role="status"
 			aria-live="polite"
-			class="order-last w-full text-start lg:ms-auto lg:w-auto"
+			class="order-last w-full text-start tabular-nums lg:ms-auto lg:w-auto"
 			data-test="app-pagination-showing-items-label"
 		>
 			<slot name="showing-items-label" v-bind="{ first: firstItem, last: lastItem, total: count }">

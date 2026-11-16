@@ -6,7 +6,7 @@
  * the pixel grid.
  */
 @utility heading-1 {
-	@apply text-content-strong text-3xl leading-9 font-bold tracking-tight;
+	@apply text-content-strong text-3xl leading-9 font-bold tracking-tight text-balance;
 
 	@media (width >= theme(--breakpoint-lg)) {
 		@apply text-4xl leading-tight;
@@ -17,26 +17,26 @@
  * The heading for a main page section, such as a page subtitle.
  */
 @utility heading-2 {
-	@apply text-content-strong text-2xl font-bold;
+	@apply text-content-strong text-2xl font-bold tracking-[-0.02em] text-balance;
 }
 
 /**
  * The heading for a section inside a card or form.
  */
 @utility heading-3 {
-	@apply text-content-strong text-xl font-bold;
+	@apply text-content-strong text-xl font-bold tracking-[-0.01em] text-balance;
 }
 
 /**
  * The heading for a small group inside a section.
  */
 @utility heading-4 {
-	@apply text-content-strong text-lg font-semibold;
+	@apply text-content-strong text-lg font-bold text-balance;
 }
 
 /**
  * The smallest heading, at body size with a heavier weight.
  */
 @utility heading-5 {
-	@apply text-content-strong text-base font-semibold;
+	@apply text-content-strong text-base font-bold text-balance;
 }

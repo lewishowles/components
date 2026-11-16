@@ -1,7 +1,7 @@
 <template>
 	<div
 		v-if="enableSelection"
-		class="px-3 @xl/data-table:px-0"
+		class="px-3 tabular-nums @xl/data-table:px-0"
 		data-test="data-table-footer-selection"
 	>
 		<slot name="selected-row-count-label" v-bind="{ selectedCount }">

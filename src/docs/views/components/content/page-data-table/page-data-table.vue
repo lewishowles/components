@@ -204,10 +204,12 @@
 						<tr>
 							<td><code>tabularNums</code></td>
 							<td><code>boolean</code></td>
-							<td><code>false</code></td>
+							<td><code>true</code></td>
 							<td>
-								Whether to apply tabular number formatting to cells in this column. Useful for
-								numeric columns to ensure digits align vertically.
+								Applies tabular number formatting to cells in this column so digits align
+								vertically. Set to
+								<code>false</code>
+								to let digits keep their natural widths.
 							</td>
 						</tr>
 					</tbody>

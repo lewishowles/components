@@ -18,7 +18,7 @@
 			<div
 				v-if="haveUnreadNotifications"
 				aria-hidden="true"
-				class="bg-primary text-primary-foreground absolute inset-e-0 top-0 -me-2 -mt-2 flex h-5 min-w-5 items-center justify-center rounded-full p-1 text-xs leading-none"
+				class="bg-primary text-primary-foreground absolute inset-e-0 top-0 -me-2 -mt-2 flex h-5 min-w-5 items-center justify-center rounded-full p-1 text-xs leading-none tabular-nums"
 				data-test="notification-handler-badge"
 			>
 				{{ unreadNotificationCount }}

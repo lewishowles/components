@@ -32,7 +32,7 @@
 		</li>
 		<li v-if="haveOverflowUsers" :class="[shapeClasses, overlapClasses]" data-part="overflow">
 			<div
-				class="flex items-center justify-center text-sm font-bold"
+				class="flex items-center justify-center text-sm font-bold tabular-nums"
 				:class="[size, shapeClasses, initialsColourClasses]"
 			>
 				+{{ overflowUserCount }}

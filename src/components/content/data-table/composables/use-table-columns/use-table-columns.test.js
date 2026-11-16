@@ -50,10 +50,18 @@ describe("useTableColumns", () => {
 				expect.objectContaining({
 					label: "year",
 					sortable: true,
-					tabularNums: false,
+					tabularNums: true,
 					visible: true,
 				}),
 			);
+		});
+
+		test("Allows a column to turn off tabular numbers", () => {
+			const { columnDefinitions } = createComposable({
+				columns: { year: { tabularNums: false } },
+			});
+
+			expect(columnDefinitions.value.year.tabularNums).toBe(false);
 		});
 
 		test("Appends a non-sortable actions column when its slot is present", () => {
@@ -69,7 +77,7 @@ describe("useTableColumns", () => {
 				first: false,
 				last: true,
 				sortable: false,
-				tabularNums: false,
+				tabularNums: true,
 				visible: true,
 				configurable: false,
 				columnClasses: "w-px min-w-0",
@@ -86,7 +94,7 @@ describe("useTableColumns", () => {
 					first: true,
 					last: true,
 					sortable: false,
-					tabularNums: false,
+					tabularNums: true,
 					visible: true,
 					configurable: false,
 					columnClasses: "w-px min-w-0",

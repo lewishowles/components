@@ -32,6 +32,10 @@
 		width: 1em;
 	}
 
+	p {
+		text-wrap: pretty;
+	}
+
 	a,
 	button,
 	summary,
