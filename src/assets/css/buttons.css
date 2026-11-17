@@ -163,6 +163,10 @@
 		--colour: var(--control-content-active);
 		--border-colour: var(--control-border-active);
 	}
+
+	&:where(.dark, .dark *) {
+		--border-colour: var(--border-strong);
+	}
 }
 
 @utility button--toggle {
