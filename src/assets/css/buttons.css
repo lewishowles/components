@@ -251,23 +251,21 @@
 		}
 
 		&[aria-pressed="true"] {
-			--background-colour: rgb(from var(--primary-400) r g b / 10%);
-			--colour: var(--primary-300);
-			--border-colour: var(--primary-400);
+			--background-colour: var(--primary-200);
+			--colour: var(--color-grey-950);
+			--border-colour: var(--primary-200);
 
 			background-color: var(--background-colour);
 			color: var(--colour);
 
 			&:is(:hover, :focus) {
-				--background-colour: rgb(from var(--primary-400) r g b / 20%);
-				--colour: var(--primary-200);
-				--border-colour: var(--primary-300);
+				--background-colour: var(--primary-100);
+				--border-colour: var(--primary-100);
 			}
 
 			&:active {
-				--background-colour: rgb(from var(--primary-400) r g b / 30%);
-				--colour: var(--primary-100);
-				--border-colour: var(--primary-200);
+				--background-colour: var(--primary-50);
+				--border-colour: var(--primary-50);
 			}
 		}
 	}

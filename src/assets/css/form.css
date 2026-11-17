@@ -181,7 +181,7 @@
 				--ring-colour: var(--control-selected-border);
 				--ring-size: 1px;
 
-				background-color: var(--primary-500);
+				background-color: var(--control-selected-surface);
 				color: var(--control-content);
 			}
 		}
@@ -202,6 +202,11 @@
 		background-position: center;
 		background-repeat: no-repeat;
 		background-size: 100%;
+
+		/* Data URIs can't read theme variables, so the dark tick and radio dot are drawn in zinc-950 by hand to match --color-grey-950. */
+		&:where(.dark, .dark *) {
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2309090b' d='m12.796 6.086-5.533 5.706a.675.675 0 0 1-.975 0l-3.086-3.2a.727.727 0 0 1 0-1.005l.861-.889a.675.675 0 0 1 .974 0l1.756 1.757 4.17-4.248a.675.675 0 0 1 .973 0l.86.869c.13.133.204.315.204.505s-.073.371-.204.505'/%3E%3C/svg%3E");
+		}
 	}
 
 	[type="radio"]:checked {
@@ -209,6 +214,10 @@
 		background-position: center;
 		background-repeat: no-repeat;
 		background-size: 100%;
+
+		&:where(.dark, .dark *) {
+			background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%2309090b' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+		}
 	}
 
 	.form-field--error {
@@ -483,7 +492,7 @@
 
 				&:where(.dark, .dark *) {
 					&:checked ~ [data-part="label"] {
-						color: var(--control-content);
+						color: var(--color-grey-950);
 						position: relative;
 						z-index: 2;
 					}

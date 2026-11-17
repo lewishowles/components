@@ -406,10 +406,10 @@
 	--control-overlay: color-mix(in oklab, var(--surface-subtle), var(--color-white) 8%);
 	--control-overlay-hover: color-mix(in oklab, var(--surface-subtle), var(--color-white) 12%);
 	--control-overlay-active: color-mix(in oklab, var(--surface-subtle), var(--color-white) 16%);
-	--control-selected-surface: var(--primary-subtle);
-	--control-selected-surface-focus: var(--primary-subtle);
-	--control-selected-border: color-mix(in oklab, var(--primary-text), var(--control-surface) 65%);
-	--control-selected-border-focus: var(--control-selected-border);
+	--control-selected-surface: var(--primary-200);
+	--control-selected-surface-focus: var(--primary-200);
+	--control-selected-border: var(--primary-200);
+	--control-selected-border-focus: var(--primary-200);
 	--control-focus: var(--primary-400);
 	--control-invalid: var(--danger-300);
 }
