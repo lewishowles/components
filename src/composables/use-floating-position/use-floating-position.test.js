@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
-import { defineComponent, h, nextTick, ref } from "vue";
-import { mount } from "@vue/test-utils";
+import { nextTick, ref } from "vue";
+import { mountComposable } from "@lewishowles/testing/vue";
 import { useFloatingPosition } from "./use-floating-position.js";
 
 describe("useFloatingPosition", () => {
@@ -337,26 +337,11 @@ function createComposable({ placement = "below", align = "start", trigger = {}, 
 		initialAlign: ref(align),
 	};
 
-	let composableInstance;
-
-	const component = defineComponent({
-		/**
-		 * Create the positioning state within the mounted component.
-		 *
-		 * @returns  {Function}
-		 *     A minimal render function for the test component.
-		 */
-		setup() {
-			composableInstance = useFloatingPosition(props);
-
-			return () => h("div");
-		},
-	});
-
-	const wrapper = mount(component);
+	// The positioning state and the component that holds it.
+	const { result: instance, wrapper } = mountComposable(() => useFloatingPosition(props));
 
 	return {
-		instance: composableInstance,
+		instance,
 		wrapper,
 	};
 }

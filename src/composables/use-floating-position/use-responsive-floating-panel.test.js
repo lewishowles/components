@@ -1,5 +1,6 @@
-import { flushPromises, mount } from "@vue/test-utils";
-import { defineComponent, h, nextTick, ref } from "vue";
+import { flushPromises } from "@vue/test-utils";
+import { mountComposable } from "@lewishowles/testing/vue";
+import { nextTick, ref } from "vue";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { useResponsiveFloatingPanel } from "./use-responsive-floating-panel.js";
 
@@ -18,8 +19,6 @@ vi.mock("@vueuse/core", async (importOriginal) => ({
 }));
 
 describe("useResponsiveFloatingPanel", () => {
-	let wrapper;
-
 	beforeEach(() => {
 		isNarrow.value = false;
 		vi.spyOn(window, "addEventListener");
@@ -29,8 +28,6 @@ describe("useResponsiveFloatingPanel", () => {
 	});
 
 	afterEach(() => {
-		wrapper?.unmount();
-		wrapper = undefined;
 		vi.restoreAllMocks();
 	});
 
@@ -46,27 +43,14 @@ describe("useResponsiveFloatingPanel", () => {
 	function mountPanel(open = false) {
 		const isOpen = ref(open);
 
-		let panel;
-
-		wrapper = mount(
-			defineComponent({
-				/**
-				 * Create responsive panel state within the mounted component.
-				 *
-				 * @returns  {Function}
-				 *     A minimal render function for the test component.
-				 */
-				setup() {
-					panel = useResponsiveFloatingPanel({
-						isOpen,
-						triggerElement: ref(null),
-						panelElement: ref(null),
-						initialPlacement: ref("above"),
-						initialAlign: ref("end"),
-					});
-
-					return () => h("div");
-				},
+		// The panel state, made in a component so its watcher runs.
+		const { result: panel } = mountComposable(() =>
+			useResponsiveFloatingPanel({
+				isOpen,
+				triggerElement: ref(null),
+				panelElement: ref(null),
+				initialPlacement: ref("above"),
+				initialAlign: ref("end"),
 			}),
 		);
 

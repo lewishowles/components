@@ -1,8 +1,8 @@
-import { defineComponent, h, nextTick, ref, toRaw } from "vue";
+import { nextTick, ref, toRaw } from "vue";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { consoleSpies } from "#test/unit/setup.js";
 import { hasDirtyForms } from "./dirty-forms-registry.js";
-import { mount } from "@vue/test-utils";
+import { mountComposable } from "@lewishowles/testing/vue";
 import { normaliseForSubmit, useForm } from "./use-form.js";
 
 /**
@@ -44,11 +44,6 @@ function createForm(overrides = {}) {
 	return { ...form };
 }
 
-// Wrappers created via mountForm, unmounted after each unsavedChangesGuard
-// test so a form left dirty doesn't leak into the shared dirty-form registry
-// for later tests.
-const mountedWrappers = [];
-
 /**
  * Mount a form in a component so its unmount cleanup can be tested.
  *
@@ -63,31 +58,16 @@ const mountedWrappers = [];
  *     The mounted wrapper and form instance.
  */
 function mountForm({ initialData = {}, props = {} } = {}) {
-	let instance;
-
-	const component = defineComponent({
-		/**
-		 * Create form state within the mounted component.
-		 *
-		 * @returns  {Function}
-		 *     A minimal render function for the test component.
-		 */
-		setup() {
-			instance = useForm({
-				initialData,
-				errorSummaryElement: ref(null),
-				generalErrorsElement: ref(null),
-				submitButtonRef: ref(null),
-				...props,
-			});
-
-			return () => h("div");
-		},
-	});
-
-	const wrapper = mount(component);
-
-	mountedWrappers.push(wrapper);
+	// The form state and the component that holds it.
+	const { result: instance, wrapper } = mountComposable(() =>
+		useForm({
+			initialData,
+			errorSummaryElement: ref(null),
+			generalErrorsElement: ref(null),
+			submitButtonRef: ref(null),
+			...props,
+		}),
+	);
 
 	return { instance, wrapper };
 }
@@ -340,10 +320,6 @@ describe("useForm", () => {
 
 		afterEach(() => {
 			vi.restoreAllMocks();
-
-			for (const wrapper of mountedWrappers.splice(0)) {
-				wrapper.unmount();
-			}
 		});
 
 		test("registers a beforeunload listener when enabled", () => {
