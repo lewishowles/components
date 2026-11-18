@@ -81,7 +81,7 @@ describe("printHelp", () => {
 
 		printHelp(sections, ui);
 
-		expect(printedLines(ui)).not.toMatch(/\[/);
+		expect(printedLines(ui)).not.toContain("\u001b[");
 	});
 
 	test("applies ANSI codes when colour is true", () => {
@@ -93,6 +93,6 @@ describe("printHelp", () => {
 
 		printHelp(sections, ui);
 
-		expect(printedLines(ui)).toMatch(/\[/);
+		expect(printedLines(ui)).toContain("\u001b[");
 	});
 });
