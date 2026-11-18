@@ -9,6 +9,7 @@ import { runCopy } from "./copy.js";
  */
 function createUi() {
 	return {
+		help: vi.fn((data) => data),
 		options: { colour: false, unicode: true, width: 80 },
 		print: vi.fn(),
 	};
@@ -20,7 +21,8 @@ describe("runCopy", () => {
 
 		await runCopy(["--help"], ui);
 
-		expect(ui.print).toHaveBeenCalled();
+		expect(ui.help).toHaveBeenCalledOnce();
+		expect(ui.print).toHaveBeenCalledWith(ui.help.mock.results[0].value);
 	});
 
 	test("prints help when no sheet names are given", async () => {
@@ -28,6 +30,7 @@ describe("runCopy", () => {
 
 		await runCopy([], ui);
 
-		expect(ui.print).toHaveBeenCalled();
+		expect(ui.help).toHaveBeenCalledOnce();
+		expect(ui.print).toHaveBeenCalledWith(ui.help.mock.results[0].value);
 	});
 });

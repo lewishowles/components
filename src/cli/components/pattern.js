@@ -1,4 +1,4 @@
-import { divider, errorBlock, style, table } from "@lewishowles/cli-style";
+import { divider, errorBlock, table } from "@lewishowles/cli-style";
 import { PACKAGE_NAME } from "../utils/constants.js";
 import { cancel, intro, isCancel, select } from "@clack/prompts";
 import { groupBy } from "@lewishowles/helpers/array";
@@ -113,7 +113,7 @@ export function printPatterns(ui) {
 	const items = getPatternItems();
 
 	if (!items.length) {
-		ui.print(`\n${style("No patterns available.", "dim", ui.options)}\n`);
+		ui.print(`\n${ui.text("secondary", "No patterns available.")}\n`);
 
 		return;
 	}
@@ -121,7 +121,7 @@ export function printPatterns(ui) {
 	// Patterns keyed by category.
 	const grouped = groupBy(items, "category");
 	// The printed listing, starting with its heading.
-	const lines = ["", style("Available patterns", "bold", ui.options)];
+	const lines = ["", ui.text("title", "Available patterns")];
 
 	for (const [category, categoryItems] of Object.entries(grouped)) {
 		lines.push(
@@ -140,11 +140,11 @@ export function printPatterns(ui) {
 
 	lines.push(
 		"",
-		style("All patterns are illustrative, adapt to your requirements.", "dim", ui.options),
+		ui.text("secondary", "All patterns are illustrative, adapt to your requirements."),
 		"",
 		divider({ label: "Usage", ...ui.options }),
 		"",
-		`  npx ${PACKAGE_NAME} pattern <name>`,
+		`  ${ui.text("command", `npx ${PACKAGE_NAME} pattern`)} ${ui.text("placeholder", "<name>")}`,
 		"",
 	);
 

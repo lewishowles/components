@@ -1,4 +1,4 @@
-import { divider, errorBlock, style } from "@lewishowles/cli-style";
+import { errorBlock } from "@lewishowles/cli-style";
 import { readFileSync } from "node:fs";
 import { PACKAGE_NAME } from "../utils/constants.js";
 import { generateForm } from "./form-generator.js";
@@ -58,7 +58,8 @@ export function parseFormArguments(argv) {
 }
 
 /**
- * Prints the field-list grammar and the values accepted by the parser.
+ * Prints help for the form command: its usage and options, the field-list
+ * grammar, and the values the parser accepts.
  *
  * @param  {object}  ui
  *     A cli-style instance from createCliStyle().
@@ -68,41 +69,83 @@ export function printFormHelp(ui) {
 	const typeSymbols = Object.entries(types).map(([symbol, name]) => `/${symbol} ${name}`);
 	// The parser knows custom only to reject it, so the help leaves it out.
 	const ruleMarkers = [...ruleNames].filter((name) => name !== "custom").map((name) => `!${name}`);
-	// Where each list breaks, so it fills two lines of about the same length.
-	const typeMidpoint = Math.ceil(typeSymbols.length / 2);
-	// The same break point for the rule list.
-	const ruleMidpoint = Math.ceil(ruleMarkers.length / 2);
 
 	ui.print(
-		[
-			"",
-			style(`Usage: npx ${PACKAGE_NAME} form [file] [--fields]`, "bold", ui.options),
-			"  Read one field per line from a file or piped input. Full Vue form by default.",
-			"  --fields prints the card layout and fields without the form-wrapper or submit handling.",
-			"",
-			divider({ label: "Field list", ...ui.options }),
-			"  Label@name/type!rule?help|placeholder~introduction<prefix>suffix#id",
-			"  @name field name; omit it for a section heading (? adds its description)",
-			"  /type field type; use a symbol or full type name; omitted means text",
-			"  !rule validation rule; repeat for more rules; :value adds a rule value",
-			'  !rule:value "message" adds a custom validation message',
-			"  ? help text; | placeholder; ~ introduction; < prefix; > suffix; # id",
-			"  [A, B] options list; =value default; \\ escapes a marker",
-			"",
-			divider({ label: "Types and rules", ...ui.options }),
-			`  ${typeSymbols.slice(0, typeMidpoint).join(", ")}`,
-			`  ${typeSymbols.slice(typeMidpoint).join(", ")}`,
-			`  ${ruleMarkers.slice(0, ruleMidpoint).join(", ")}`,
-			`  ${ruleMarkers.slice(ruleMidpoint).join(", ")}`,
-			"  Values: !min:8, !between:1,10, !in:a,b, !same:password, !different:email.",
-			"  !regexp:^\\d{4}$ matches a pattern; put \\ before a marker to escape it. Custom rules need code.",
-			"",
-			divider({ label: "Example", ...ui.options }),
-			"  Account?Who will use this form",
-			"  Role@role/s[Admin, Editor]=Editor!r",
-			"  Email@email/e!r!email?We will send updates here",
-			"",
-		].join("\n"),
+		ui.help({
+			examples: [`npx ${PACKAGE_NAME} form fields.txt`],
+			sections: [
+				{
+					heading: "Syntax",
+					rows: [
+						{
+							term: "",
+							description: "Label@name/type!rule?help|placeholder~introduction<prefix>suffix#id",
+						},
+					],
+				},
+				{
+					heading: "Field list",
+					rows: [
+						{
+							term: "@name",
+							description: "Field name; omit it for a section heading (? adds its description)",
+						},
+						{
+							term: "/type",
+							description: "Field type; use a symbol or full type name; omitted means text",
+						},
+						{
+							term: "!rule",
+							description: "Validation rule; repeat for more rules; :value adds a rule value",
+						},
+						{ term: '!rule:value "message"', description: "Adds a custom validation message" },
+						{
+							term: "? | ~ < > #",
+							description: "Help text, placeholder, introduction, prefix, suffix, and id",
+						},
+						{ term: "[A, B]", description: "Options list" },
+						{ term: "=value", description: "Default value" },
+						{ term: "\\", description: "Escapes a marker" },
+					],
+				},
+				{
+					heading: "Options",
+					rows: [
+						{
+							term: "--fields",
+							description:
+								"Print the card layout and fields without the form-wrapper or submit handling",
+						},
+					],
+				},
+				{
+					heading: "Types and rules",
+					rows: [
+						{ term: "Types", description: typeSymbols.join(", ") },
+						{ term: "Rules", description: ruleMarkers.join(", ") },
+						{
+							term: "Values",
+							description: "!min:8, !between:1,10, !in:a,b, !same:password, !different:email",
+						},
+						{
+							term: "Pattern",
+							description: "!regexp:^\\d{4}$ matches a pattern. Custom rules need code.",
+						},
+					],
+				},
+				{
+					heading: "Example fields.txt",
+					rows: [
+						{ term: "", description: "Account?Who will use this form" },
+						{ term: "", description: "Role@role/s[Admin, Editor]=Editor!r" },
+						{ term: "", description: "Email@email/e!r!email?We will send updates here" },
+					],
+				},
+			],
+			tagline: "Read one field per line from a file or piped input. Full Vue form by default.",
+			title: `${PACKAGE_NAME} form`,
+			usage: `npx ${PACKAGE_NAME} form [file] [--fields]`,
+		}),
 	);
 }
 

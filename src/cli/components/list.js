@@ -1,4 +1,4 @@
-import { divider, style, table } from "@lewishowles/cli-style";
+import { divider, table } from "@lewishowles/cli-style";
 import { PACKAGE_NAME } from "../utils/constants.js";
 import { groupBy } from "@lewishowles/helpers/array";
 import { componentMetadata } from "../../components/component-metadata.js";
@@ -41,7 +41,7 @@ export function printAllComponents(components, ui) {
 	// Components grouped by category, in print order.
 	const groups = groupByCategory(components);
 	// The printed listing, starting with its heading.
-	const lines = ["", style("Available components", "bold", ui.options)];
+	const lines = ["", ui.text("title", "Available components")];
 
 	for (const [category, items] of groups) {
 		lines.push(
@@ -62,8 +62,8 @@ export function printAllComponents(components, ui) {
 		"",
 		divider({ label: "Usage", ...ui.options }),
 		"",
-		`  npx ${PACKAGE_NAME} info <component>`,
-		`  npx ${PACKAGE_NAME} snippet <component>`,
+		`  ${ui.text("command", `npx ${PACKAGE_NAME} info`)} ${ui.text("placeholder", "<component>")}`,
+		`  ${ui.text("command", `npx ${PACKAGE_NAME} snippet`)} ${ui.text("placeholder", "<component>")}`,
 		"",
 	);
 

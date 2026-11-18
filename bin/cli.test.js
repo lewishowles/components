@@ -65,19 +65,36 @@ function runCliWithOutput(args) {
 
 describe("bin/cli.js", () => {
 	test("prints top-level help without a command", () => {
-		expect(runCli([])).toContain("Usage:");
+		const output = runCli([]);
+
+		expect(output).toContain("@lewishowles/components");
+		expect(output).toContain("Usage");
+		expect(output).toContain("Stylesheets");
+		expect(output).toContain("Components");
+	});
+
+	test("prints top-level help for --help and exits successfully", () => {
+		const result = runCliWithOutput(["--help"]);
+
+		expect(result.status).toBe(0);
+		expect(result.stderr).toBe("");
+		expect(result.stdout).toContain("@lewishowles/components");
+		expect(result.stdout).toContain("Usage");
 	});
 
 	test("prints help for stylesheet copy", () => {
-		expect(runCli(["stylesheet", "copy", "--help"])).toContain("Usage:");
+		const output = runCli(["stylesheet", "copy", "--help"]);
+
+		expect(output).toContain("Usage");
+		expect(output).toContain("Available:");
 	});
 
 	test("prints help for stylesheet diff", () => {
-		expect(runCli(["stylesheet", "diff", "--help"])).toContain("Usage:");
+		expect(runCli(["stylesheet", "diff", "--help"])).toContain("Usage");
 	});
 
 	test("prints help for the stylesheet group itself", () => {
-		expect(runCli(["stylesheet", "--help"])).toContain("Usage:");
+		expect(runCli(["stylesheet", "--help"])).toContain("Usage");
 	});
 
 	test("prints info for a real component", () => {
@@ -117,7 +134,7 @@ describe("bin/cli.js", () => {
 		const output = runCliExpectingFailure(["frobnicate"]);
 
 		expect(output).toContain("Unknown command: frobnicate");
-		expect(output).toContain("Usage:");
+		expect(output).toContain("Usage");
 	});
 
 	test("prints plain help with no error banner when no command is given", () => {

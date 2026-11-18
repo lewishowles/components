@@ -12,26 +12,14 @@ import { printHelp } from "./help.js";
  */
 function createUi(options = {}) {
 	return {
+		help: vi.fn((data) => data),
 		options: { colour: false, unicode: true, width: 80, ...options },
 		print: vi.fn(),
 	};
 }
 
-/**
- * Joins the lines printed by the fake UI.
- *
- * @param  {object}  ui
- *     The fake UI with a print spy.
- *
- * @returns  {string}
- *     All printed lines as one string.
- */
-function printedLines(ui) {
-	return ui.print.mock.calls.map(([line]) => line).join("\n");
-}
-
 describe("printHelp", () => {
-	test("prints the usage line and each command", () => {
+	test("passes the package title, usage, and command sections to cli-style", () => {
 		const ui = createUi();
 
 		const sections = [
@@ -46,53 +34,37 @@ describe("printHelp", () => {
 
 		printHelp(sections, ui);
 
-		const output = printedLines(ui);
-
-		expect(output).toContain("Usage:");
-		expect(output).toContain("Components");
-		expect(output).toContain("info");
-		expect(output).toContain("Show component info");
-		expect(output).toContain("list");
-		expect(output).toContain("List components");
+		expect(ui.help).toHaveBeenCalledWith({
+			hint: "Run a command with --help for details.",
+			sections: [
+				{
+					heading: "Components",
+					rows: [
+						{ annotation: undefined, description: "Show component info", term: "info" },
+						{ annotation: undefined, description: "List components", term: "list" },
+					],
+				},
+			],
+			title: "@lewishowles/components",
+			usage: "@lewishowles/components <command>",
+		});
+		expect(ui.print).toHaveBeenCalledWith(ui.help.mock.results[0].value);
 	});
 
-	test("prints a section footer when present", () => {
+	test("passes a command's annotation through to its row", () => {
 		const ui = createUi();
 
 		const sections = [
 			{
-				commands: [{ description: "Copy files", name: "copy" }],
-				footer: "See docs for details",
+				commands: [{ annotation: "Available: theme", description: "Copy files", name: "copy" }],
 				group: "Stylesheets",
 			},
 		];
 
 		printHelp(sections, ui);
 
-		expect(printedLines(ui)).toContain("See docs for details");
-	});
-
-	test("does not apply ANSI codes when colour is false", () => {
-		const ui = createUi({ colour: false });
-
-		const sections = [
-			{ commands: [{ description: "Show info", name: "info" }], group: "Components" },
-		];
-
-		printHelp(sections, ui);
-
-		expect(printedLines(ui)).not.toContain("\u001b[");
-	});
-
-	test("applies ANSI codes when colour is true", () => {
-		const ui = createUi({ colour: true });
-
-		const sections = [
-			{ commands: [{ description: "Show info", name: "info" }], group: "Components" },
-		];
-
-		printHelp(sections, ui);
-
-		expect(printedLines(ui)).toContain("\u001b[");
+		expect(ui.help.mock.calls[0][0].sections[0].rows).toEqual([
+			{ annotation: "Available: theme", description: "Copy files", term: "copy" },
+		]);
 	});
 });

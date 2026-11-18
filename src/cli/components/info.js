@@ -1,4 +1,4 @@
-import { chip, divider, foreground, style, table } from "@lewishowles/cli-style";
+import { chip, divider, table } from "@lewishowles/cli-style";
 import { PACKAGE_NAME } from "../utils/constants.js";
 import { componentMetadata, lookupComponent } from "./index.js";
 import { printAllComponents } from "./list.js";
@@ -85,7 +85,7 @@ export function printInfo(component, ui) {
 	// The printed reference, built up one section at a time.
 	const lines = [
 		"",
-		`${style(component.name, "bold", ui.options)}  ${foreground(component.category, "muted", ui.options)}`,
+		`${ui.text("title", component.name)}  ${ui.text("secondary", component.category)}`,
 		`${component.summary}`,
 	];
 
@@ -129,7 +129,7 @@ export function printInfo(component, ui) {
 		"",
 		divider({ label: "Usage", ...ui.options }),
 		"",
-		`  npx ${PACKAGE_NAME} snippet ${component.name}`,
+		`  ${ui.text("command", `npx ${PACKAGE_NAME} snippet`)} ${ui.text("placeholder", component.name)}`,
 		"",
 	);
 

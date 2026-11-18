@@ -51,7 +51,7 @@ if (command === "stylesheet") {
 	process.exitCode = runForm(rest, ui);
 } else if (command === "snippet") {
 	await runSnippet(rest, ui);
-} else if (command === undefined) {
+} else if (command === undefined || command === "--help" || command === "-h") {
 	printHelp(getHelpSections(ui), ui);
 } else {
 	printUnknownItemError("command", command, ui);

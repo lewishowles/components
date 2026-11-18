@@ -126,7 +126,9 @@ export function validateSheetNames(names, sheets, ui) {
  *     The cli-style instance used to print an error if the CSS directory is
  *     missing.
  *
- * @returns  {{ footer: string, commands: { description: string, name: string }[], group: string }}
+ * @returns  {{ commands: { annotation?: string, description: string, name: string }[], group: string }}
+ *     The stylesheet commands, with the names of the available stylesheets
+ *     noted beside the copy command.
  */
 export function getHelpSection(ui) {
 	// The stylesheets to list in the help text.
@@ -134,13 +136,16 @@ export function getHelpSection(ui) {
 
 	return {
 		commands: [
-			{ description: "Copy stylesheets into your project", name: "stylesheet copy" },
+			{
+				annotation: `Available: ${sheets.join(", ")}`,
+				description: "Copy stylesheets into your project",
+				name: "stylesheet copy",
+			},
 			{
 				description: "Compare local copies against the installed version",
 				name: "stylesheet diff",
 			},
 		],
-		footer: `Available: ${sheets.join(", ")}`,
 		group: "Stylesheets",
 	};
 }

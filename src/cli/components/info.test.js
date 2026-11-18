@@ -18,6 +18,7 @@ function createUi(options = {}) {
 	return {
 		options: { colour: false, unicode: true, width: 80, ...options },
 		print: vi.fn(),
+		text: vi.fn((_role, value) => value),
 	};
 }
 

@@ -10,6 +10,7 @@ import { ruleNames, types } from "./form-parser.js";
  */
 function createUi() {
 	return {
+		help: vi.fn((data) => data),
 		options: { colour: false, unicode: true, width: 80 },
 		print: vi.fn(),
 	};
@@ -45,26 +46,56 @@ describe("Form command help", () => {
 
 		printFormHelp(ui);
 
-		const output = ui.print.mock.calls[0][0];
+		const help = ui.help.mock.calls[0][0];
+		const syntaxRows = help.sections.find((section) => section.heading === "Syntax").rows;
+		const fieldRows = help.sections.find((section) => section.heading === "Field list").rows;
+		const ruleRows = help.sections.find((section) => section.heading === "Types and rules").rows;
+		const optionRows = help.sections.find((section) => section.heading === "Options").rows;
+
+		const exampleRows = help.sections.find(
+			(section) => section.heading === "Example fields.txt",
+		).rows;
 
 		for (const [symbol, name] of Object.entries(types)) {
-			expect(output).toContain(`/${symbol} ${name}`);
+			expect(ruleRows.find((row) => row.term === "Types").description).toContain(
+				`/${symbol} ${name}`,
+			);
 		}
 
 		for (const name of ruleNames) {
 			if (name !== "custom") {
-				expect(output).toContain(`!${name}`);
+				expect(ruleRows.find((row) => row.term === "Rules").description).toContain(`!${name}`);
 			}
 		}
 
-		expect(output).toContain("Label@name/type!rule?help|placeholder~introduction<prefix>suffix#id");
-		expect(output).toContain("[A, B] options list; =value default; \\ escapes a marker");
-		expect(output).toContain("Role@role/s[Admin, Editor]=Editor!r");
-		expect(output).toContain("Usage: npx @lewishowles/components form [file] [--fields]");
-		expect(output).toContain("use a symbol or full type name");
-		expect(output).toContain("!same:password");
-		expect(output).toContain("!different:email");
-		expect(output).toContain("!regexp:^\\d{4}$");
+		expect(syntaxRows.find((row) => row.term === "").description).toBe(
+			"Label@name/type!rule?help|placeholder~introduction<prefix>suffix#id",
+		);
+		expect(fieldRows.find((row) => row.term === "/type").description).toContain(
+			"use a symbol or full type name",
+		);
+		expect(fieldRows.find((row) => row.term === "[A, B]").description).toBe("Options list");
+		expect(fieldRows.find((row) => row.term === "=value").description).toBe("Default value");
+		expect(fieldRows.find((row) => row.term === "\\").description).toBe("Escapes a marker");
+		expect(ruleRows.find((row) => row.term === "Values").description).toContain("!same:password");
+		expect(ruleRows.find((row) => row.term === "Values").description).toContain("!different:email");
+		expect(ruleRows.find((row) => row.term === "Pattern").description).toContain(
+			"!regexp:^\\d{4}$",
+		);
+		expect(ruleRows.find((row) => row.term === "Pattern").description).not.toContain("escape");
+		expect(optionRows.find((row) => row.term === "--fields").description).toContain(
+			"without the form-wrapper or submit handling",
+		);
+		expect(exampleRows.map((row) => row.description)).toEqual([
+			"Account?Who will use this form",
+			"Role@role/s[Admin, Editor]=Editor!r",
+			"Email@email/e!r!email?We will send updates here",
+		]);
+		expect(help.examples).toEqual(["npx @lewishowles/components form fields.txt"]);
+		expect(help.tagline).toBe(
+			"Read one field per line from a file or piped input. Full Vue form by default.",
+		);
+		expect(help.usage).toBe("npx @lewishowles/components form [file] [--fields]");
 	});
 });
 
@@ -99,7 +130,8 @@ describe("Form command output", () => {
 
 		expect(code).toBe(0);
 		expect(readFile).not.toHaveBeenCalled();
-		expect(ui.print.mock.calls[0][0]).toContain("Usage:");
+		expect(ui.help).toHaveBeenCalledOnce();
+		expect(ui.print).toHaveBeenCalledWith(ui.help.mock.results[0].value);
 	});
 });
 
