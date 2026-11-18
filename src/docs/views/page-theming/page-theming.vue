@@ -130,6 +130,19 @@
 			block after importing the library styles.
 		</p>
 
+		<h3>Shadow</h3>
+
+		<p>
+			A soft shadow sits alongside the border on elements that need a little depth, such as form
+			fields. Add
+			<code>shadow-elevation</code>
+			for the resting shadow and
+			<code>shadow-elevation-hover</code>
+			for a slightly stronger one on hover. In your own CSS, use
+			<code>var(--elevation-shadow)</code>
+			instead of the class. Dark mode has no shadow, because the border already gives the edge.
+		</p>
+
 		<h3>Fork a stylesheet</h3>
 
 		<p>
