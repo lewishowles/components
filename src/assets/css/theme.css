@@ -216,6 +216,7 @@
 
 	--shadow-elevation: var(--elevation-shadow);
 	--shadow-elevation-hover: var(--elevation-shadow-hover);
+	--shadow-elevation-raised: var(--elevation-shadow-raised);
 }
 
 /**
@@ -280,8 +281,38 @@
 	--border: var(--color-grey-200);
 	--border-strong: var(--color-grey-300);
 
-	--elevation-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-	--elevation-shadow-hover: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+	/**
+	 * The default elevation shadow colour matches Tailwind's shadow colour.
+	 */
+	--elevation-shadow-colour: rgb(0 0 0 / 0.1);
+
+	/**
+	 * The default shadows use Tailwind's shadow-sm, shadow-md and shadow-lg sizes.
+	 */
+	--elevation-shadow:
+		0 1px 3px 0 var(--elevation-shadow-colour), 0 1px 2px -1px var(--elevation-shadow-colour);
+	--elevation-shadow-hover:
+		0 4px 6px -1px var(--elevation-shadow-colour), 0 2px 4px -2px var(--elevation-shadow-colour);
+	--elevation-shadow-raised:
+		0 10px 15px -3px var(--elevation-shadow-colour), 0 4px 6px -4px var(--elevation-shadow-colour);
+
+	/**
+	 * Primary and danger buttons tint their shadows with their own fill colour, starting one size
+	 * above the default resting shadow.
+	 */
+	--elevation-shadow-primary:
+		0 4px 6px -1px --alpha(var(--primary-fill) / 30%),
+		0 2px 4px -2px --alpha(var(--primary-fill) / 30%);
+	--elevation-shadow-primary-raised:
+		0 10px 15px -3px --alpha(var(--primary-fill) / 30%),
+		0 4px 6px -4px --alpha(var(--primary-fill) / 30%);
+
+	--elevation-shadow-danger:
+		0 4px 6px -1px --alpha(var(--danger-fill) / 30%),
+		0 2px 4px -2px --alpha(var(--danger-fill) / 30%);
+	--elevation-shadow-danger-raised:
+		0 10px 15px -3px --alpha(var(--danger-fill) / 30%),
+		0 4px 6px -4px --alpha(var(--danger-fill) / 30%);
 }
 
 /**
@@ -292,6 +323,13 @@
 
 	--elevation-shadow: 0 0 #0000;
 	--elevation-shadow-hover: 0 0 #0000;
+	--elevation-shadow-raised: 0 0 #0000;
+
+	--elevation-shadow-primary: 0 0 #0000;
+	--elevation-shadow-primary-raised: 0 0 #0000;
+
+	--elevation-shadow-danger: 0 0 #0000;
+	--elevation-shadow-danger-raised: 0 0 #0000;
 
 	--primary-fill: color-mix(in oklab, var(--primary-500) 80%, var(--surface-subtle));
 	--primary-text: var(--primary-200);

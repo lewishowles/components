@@ -134,13 +134,46 @@
 
 		<p>
 			A soft shadow sits alongside the border on elements that need a little depth, such as form
-			fields. Add
+			fields and buttons. Add
 			<code>shadow-elevation</code>
-			for the resting shadow and
+			for the resting shadow,
 			<code>shadow-elevation-hover</code>
-			for a slightly stronger one on hover. In your own CSS, use
+			for a slightly stronger one on hover, and
+			<code>shadow-elevation-raised</code>
+			for elements that should stand out further. In light mode these match the sizes of Tailwind's
+			<code>shadow-sm</code>
+			,
+			<code>shadow-md</code>
+			and
+			<code>shadow-lg</code>
+			. Primary and danger buttons tint their shadows with their own colour, set by
+			<code>--elevation-shadow-primary</code>
+			and
+			<code>--elevation-shadow-danger</code>
+			and their
+			<code>-raised</code>
+			versions for hover. In hand-written CSS, use
 			<code>var(--elevation-shadow)</code>
-			instead of the class. Dark mode has no shadow, because the border already gives the edge.
+			instead of the class. Dark mode has no shadow because the border already marks the edge.
+		</p>
+
+		<p>
+			To switch off every shadow, set all seven shadow tokens to
+			<code>0 0 #0000</code>
+			in your own
+			<code>:root</code>
+			, after the library import:
+		</p>
+
+		<code-block :code="shadowOffExample" />
+
+		<p>
+			Use that value rather than
+			<code>none</code>
+			, because the tokens also sit inside longer shadow lists, such as the focus ring on muted
+			buttons, and
+			<code>none</code>
+			would remove the whole list.
 		</p>
 
 		<h3>Fork a stylesheet</h3>
@@ -543,6 +576,17 @@ const fontExample = `@theme {
 // An example for overriding a token.
 const overrideExample = `:root {
 	--primary-500: oklch(0.6 0.2 250);
+}`;
+
+// An example for switching off every elevation shadow.
+const shadowOffExample = `:root {
+	--elevation-shadow: 0 0 #0000;
+	--elevation-shadow-hover: 0 0 #0000;
+	--elevation-shadow-raised: 0 0 #0000;
+	--elevation-shadow-primary: 0 0 #0000;
+	--elevation-shadow-primary-raised: 0 0 #0000;
+	--elevation-shadow-danger: 0 0 #0000;
+	--elevation-shadow-danger-raised: 0 0 #0000;
 }`;
 
 // The example code to add Components styles and source scanning.

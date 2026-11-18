@@ -76,6 +76,7 @@
 	background-color: var(--background-colour);
 	border-radius: var(--radius-md);
 	border: 1px solid color-mix(in oklab, var(--background-colour), var(--primary-700) 40%);
+	box-shadow: var(--elevation-shadow-primary);
 	color: var(--primary-foreground);
 	font-weight: 500;
 	outline: 0;
@@ -99,6 +100,13 @@
 	&:is(:hover, :focus) {
 		--background-colour: var(--primary-900);
 		--outline-colour: var(--primary-900);
+	}
+
+	/**
+	 * Primary and danger buttons sit one shadow step higher than the muted and toggle buttons.
+	 */
+	&:hover {
+		box-shadow: var(--elevation-shadow-primary-raised);
 	}
 
 	&:focus-visible {
@@ -133,6 +141,7 @@
 	background-color: var(--background-colour);
 	border-radius: var(--radius-md);
 	border: 1px solid var(--border-colour);
+	box-shadow: var(--elevation-shadow);
 	color: var(--colour);
 	padding-block: calc(0.375em - 1px);
 	padding-inline: 1em;
@@ -156,6 +165,20 @@
 		--background-colour: var(--control-muted-surface-hover);
 		--colour: var(--control-content-hover);
 		--border-colour: var(--control-border-hover);
+	}
+
+	&:hover {
+		box-shadow: var(--elevation-shadow-hover);
+	}
+
+	&:focus-visible {
+		/**
+		 * The same focus ring as the base button in main.css, with the elevation shadow kept underneath it.
+		 */
+		box-shadow:
+			0 0 0 2px var(--primary-fill),
+			0 0 0 4px --alpha(var(--primary-fill) / 10%),
+			var(--elevation-shadow);
 	}
 
 	&:active {
@@ -192,12 +215,27 @@
 		--border-colour: var(--border);
 
 		background-color: var(--background-colour);
+		box-shadow: var(--elevation-shadow);
 		color: var(--colour);
 
 		&:is(:hover, :focus) {
 			--background-colour: var(--control-muted-surface-hover);
 			--colour: var(--control-content-hover);
 			--border-colour: var(--control-border-hover);
+		}
+
+		&:hover {
+			box-shadow: var(--elevation-shadow-hover);
+		}
+
+		&:focus-visible {
+			/**
+			 * The same focus ring as the base button in main.css, with the elevation shadow kept underneath it.
+			 */
+			box-shadow:
+				0 0 0 2px var(--primary-fill),
+				0 0 0 4px --alpha(var(--primary-fill) / 10%),
+				var(--elevation-shadow);
 		}
 
 		&:active {
@@ -318,6 +356,7 @@
 	background-color: var(--background-colour);
 	border-radius: var(--radius-md);
 	border: 1px solid color-mix(in oklab, var(--background-colour), var(--danger-700) 40%);
+	box-shadow: var(--elevation-shadow-danger);
 	color: var(--danger-foreground);
 	font-weight: 500;
 	outline: 0;
@@ -341,6 +380,10 @@
 	&:is(:hover, :focus) {
 		--background-colour: var(--danger-800);
 		--outline-colour: var(--danger-800);
+	}
+
+	&:hover {
+		box-shadow: var(--elevation-shadow-danger-raised);
 	}
 
 	&:focus-visible {
@@ -368,6 +411,13 @@
 	color: var(--content-muted);
 	cursor: not-allowed;
 	font-weight: normal;
+
+	/**
+	 * Disabled buttons stay flat, but a focused one keeps its focus ring.
+	 */
+	&:not(:focus-visible) {
+		box-shadow: none;
+	}
 
 	&.link {
 		background-color: transparent;
