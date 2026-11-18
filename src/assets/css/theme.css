@@ -213,6 +213,9 @@
 
 	--color-border: var(--border);
 	--color-border-strong: var(--border-strong);
+
+	--shadow-elevation: var(--elevation-shadow);
+	--shadow-elevation-hover: var(--elevation-shadow-hover);
 }
 
 /**
@@ -276,6 +279,9 @@
 
 	--border: var(--color-grey-200);
 	--border-strong: var(--color-grey-300);
+
+	--elevation-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	--elevation-shadow-hover: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
 }
 
 /**
@@ -283,6 +289,10 @@
  */
 :where(.dark, .dark *) {
 	color-scheme: dark;
+
+	--elevation-shadow: 0 0 #0000;
+	--elevation-shadow-hover: 0 0 #0000;
+
 	--primary-fill: color-mix(in oklab, var(--primary-500) 80%, var(--surface-subtle));
 	--primary-text: var(--primary-200);
 	--primary-subtle: color-mix(in oklab, var(--surface), var(--primary-500) 10%);
