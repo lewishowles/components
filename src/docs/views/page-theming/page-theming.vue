@@ -89,6 +89,26 @@
 			the first entry is usually enough.
 		</p>
 
+		<p>
+			Headings use a sharper version of Allo than body text: they set its
+			<code>ROND</code>
+			roundness axis to 20 instead of the default 50.
+		</p>
+
+		<p>
+			To use the default fonts in your app, install the
+			<code>allo-font</code>
+			and
+			<code>@fontsource-variable/geist-mono</code>
+			packages. Import
+			<code>allo-font</code>
+			for Allo, and
+			<code>@fontsource-variable/geist-mono/wght.css</code>
+			and
+			<code>@fontsource-variable/geist-mono/wght-italic.css</code>
+			for Geist Mono.
+		</p>
+
 		<h3>Motion</h3>
 
 		<p>
@@ -503,8 +523,8 @@ const stylesheets = [
 
 // An example for overriding font stacks.
 const fontExample = `@theme {
-	--font-sans: "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
-	--font-mono: "IBM Plex Mono", ui-monospace, monospace;
+	--font-sans: "Allo", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "Geist Mono Variable", ui-monospace, monospace;
 }`;
 
 // An example for overriding a token.

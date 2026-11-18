@@ -1,39 +1,12 @@
+/**
+ * Loads Allo and Geist Mono for the docs site only. The package does not
+ * publish this file, so users load the fonts themselves. The font tokens in
+ * theme.css apply them.
+ */
+@import "allo-font";
+@import "@fontsource-variable/geist-mono/wght.css";
+@import "@fontsource-variable/geist-mono/wght-italic.css";
+
 :root {
-	font-family: "Funnel Sans", sans-serif;
-	/**
-	 * font-feature-settings: "liga" 1, "dlig" 1, "calt" 1, "tnum" 1, "ss01" 1, "ss04" 1;
-	 */
 	font-optical-sizing: auto;
-}
-
-@font-face {
-	font-family: "Funnel Sans";
-	font-style: normal;
-	font-weight: 100 900;
-	font-display: swap;
-	src: url("../fonts/FunnelSansVariable.woff2") format("woff2");
-}
-
-@font-face {
-	font-family: "Funnel Sans";
-	font-style: italic;
-	font-weight: 100 900;
-	font-display: swap;
-	src: url("../fonts/FunnelSansVariable-Italic.woff2") format("woff2");
-}
-
-@font-face {
-	font-family: "IBM Plex Mono";
-	font-style: normal;
-	font-weight: 400;
-	font-display: swap;
-	src: url("../fonts/IBMPlexMono-Regular.woff2") format("woff2");
-}
-
-@font-face {
-	font-family: "IBM Plex Mono";
-	font-style: normal;
-	font-weight: 600;
-	font-display: swap;
-	src: url("../fonts/IBMPlexMono-Bold.woff2") format("woff2");
 }
