@@ -8,6 +8,7 @@
 			'aria-valuetext': isIndeterminate ? null : valueText,
 			'aria-labelledby': internalId,
 		}"
+		class="[--progress-bar-fill:var(--primary-fill)] dark:[--progress-bar-fill:var(--primary-200)]"
 		data-component="progress-bar"
 		data-test="progress-bar"
 		:data-indeterminate="isIndeterminate || null"
@@ -169,7 +170,9 @@ const resolvedTrackClasses = computed(() =>
 );
 
 // Merge the bar's base styles with user classes.
-const resolvedBarClasses = computed(() => cn("h-full rounded-full bg-primary", props.barClasses));
+const resolvedBarClasses = computed(() =>
+	cn("h-full rounded-full bg-(--progress-bar-fill)", props.barClasses),
+);
 
 // The internal current value, clamped between min and max.
 const internalValue = computed(() => {

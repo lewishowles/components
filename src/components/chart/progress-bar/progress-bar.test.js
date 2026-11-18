@@ -15,6 +15,15 @@ describe("progress-bar", () => {
 	});
 
 	describe("Computed", () => {
+		describe("resolvedBarClasses", () => {
+			test("should let a custom background replace the default fill", () => {
+				const wrapper = mount({ barClasses: "bg-red-500" });
+
+				expect(wrapper.vm.resolvedBarClasses).toContain("bg-red-500");
+				expect(wrapper.vm.resolvedBarClasses).not.toContain("bg-(--progress-bar-fill)");
+			});
+		});
+
 		describe("isIndeterminate", () => {
 			test("should be false when current is a number", () => {
 				const wrapper = mount({ current: 50 });
