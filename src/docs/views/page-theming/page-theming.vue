@@ -393,7 +393,7 @@
 					</td>
 					<td>Default border and divider colour</td>
 					<td><code>grey-200</code></td>
-					<td><code>surface-subtle + white/12%</code></td>
+					<td><code>surface-subtle + white/20%</code></td>
 				</tr>
 				<tr>
 					<td>
@@ -403,7 +403,7 @@
 					</td>
 					<td>A stronger border and divider colour</td>
 					<td><code>grey-300</code></td>
-					<td><code>surface-subtle + white/22%</code></td>
+					<td><code>surface-subtle + white/24.65%</code></td>
 				</tr>
 				<tr>
 					<td><code>--control-content-muted</code></td>

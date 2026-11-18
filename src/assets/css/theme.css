@@ -333,8 +333,8 @@
 	--content-strong: var(--color-white);
 	--content-muted: var(--color-grey-400);
 
-	--border: color-mix(in oklab, var(--surface-subtle), var(--color-white) 12%);
-	--border-strong: color-mix(in oklab, var(--surface-subtle), var(--color-white) 22%);
+	--border: color-mix(in oklab, var(--surface-subtle), var(--color-white) 20%);
+	--border-strong: color-mix(in oklab, var(--surface-subtle), var(--color-white) 24.65%);
 
 	--color-chart-1: #ffb733;
 	--color-chart-2: #7dcbf5;
