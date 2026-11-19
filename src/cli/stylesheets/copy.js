@@ -56,17 +56,13 @@ export async function runCopy(rawArgs, ui) {
 
 		if (existsSync(destPath) && !flags.force) {
 			if (!process.stdin.isTTY) {
-				// The error naming the file that already exists.
-				const existingFile = errorBlock(
-					`${flags.dest}/${filename} already exists.`,
-					[],
-					ui.options,
-				);
-
+				// The error saying the file already exists.
+				const existingFile = errorBlock(`${filename} already exists.`, [], ui.options);
 				// How to overwrite the file instead.
 				const forceAdvice = hint("Re-run with --force to overwrite.", ui.options);
 
-				console.error(`\n${existingFile}\n${forceAdvice}`);
+				// The path goes below the panel so it copies whole.
+				console.error(`\n${existingFile}\n${destPath}\n${forceAdvice}`);
 
 				process.exit(1);
 			}

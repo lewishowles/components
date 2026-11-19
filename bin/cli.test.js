@@ -171,12 +171,13 @@ describe("bin/cli.js", () => {
 
 			// The result of copying a sheet into a folder that already has it.
 			const result = runCliWithOutput(["stylesheet", "copy", "theme", "--dest", destination]);
-			// The error text without panel borders or line wrapping.
+			// The error text with spaces and panel borders removed.
 			const compactError = result.stderr.replace(/[\s▌]/g, "");
 
 			expect(result.status).toBe(1);
 			expect(result.stdout).toBe("");
-			expect(compactError).toContain(`Error:${destination}/theme.cssalreadyexists.`);
+			expect(compactError).toContain("Error:theme.cssalreadyexists.");
+			expect(result.stderr.split("\n")).toContain(existingFile);
 			expect(result.stderr).toContain("Hint: Re-run with --force to overwrite.");
 			expect(readFileSync(existingFile, "utf8")).toBe(existingContent);
 		} finally {

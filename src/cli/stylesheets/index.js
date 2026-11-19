@@ -16,12 +16,13 @@ import { printUnknownItemError } from "../utils/unknown-item-error.js";
  */
 export function getSheets(ui) {
 	if (!existsSync(CSS_DIR)) {
-		// The error naming the missing CSS directory.
-		const missingDirectory = errorBlock(`CSS directory not found: ${CSS_DIR}`, [], ui.options);
+		// The error saying the CSS directory is missing.
+		const missingDirectory = errorBlock("CSS directory not found.", [], ui.options);
 		// The advice to build the package, which creates the directory.
 		const buildAdvice = hint("Run `bun run build` first.", ui.options);
 
-		console.error(`\n${missingDirectory}\n${buildAdvice}`);
+		// The path goes below the panel so it copies whole.
+		console.error(`\n${missingDirectory}\n${CSS_DIR}\n${buildAdvice}`);
 
 		process.exit(1);
 	}
