@@ -496,15 +496,14 @@
 
 		<p>
 			To change button shapes, form control sizes, border radii, or other structural styles, copy
-			<code>main.css</code>
-			and the stylesheet you want to change into your project. The CLI copies the version that
-			matches your installed library:
+			the stylesheet you want to change into your project. The CLI copies the version that matches
+			your installed library:
 		</p>
 
 		<code-block :code="copyCliExample" />
 
 		<p>
-			By default, these commands copy
+			By default, this command copies
 			<code>dist/css/&lt;name&gt;.css</code>
 			to
 			<code>src/assets/css/&lt;name&gt;.css</code>
@@ -519,30 +518,25 @@
 		</p>
 
 		<p>
-			In the copied
-			<code>src/assets/css/main.css</code>
-			, replace its six local imports, from
-			<code>./theme.css</code>
-			to
-			<code>./components.css</code>
-			, with these. Keep the rest of the copied file, including its
-			<code>@layer base</code>
-			block. The library source import lets Tailwind find the component classes:
-		</p>
-
-		<code-block :code="forkImportExample" />
-
-		<p>
-			Then, in your app's Tailwind entry stylesheet, such as
+			In your app's Tailwind entry stylesheet, such as
 			<code>src/main.css</code>
-			, replace the library import and any
+			, replace the library import, and any
 			<code>@import "tailwindcss"</code>
-			line with this one. Your copied
-			<code>main.css</code>
-			already imports Tailwind:
+			line, with the imports below. The library source import lets Tailwind find the component
+			classes. Import your copied stylesheet in place of the library version:
 		</p>
 
 		<code-block :code="forkEntryExample" />
+
+		<p>
+			The base import adds the library's default element styles, such as link colours and the
+			keyboard focus ring. It also turns on the dark-mode variant and the tailwindcss-hocus plugin,
+			so library components keep their
+			<code>dark:</code>
+			and
+			<code>hocus:</code>
+			(hover or focus) styles after you fork a stylesheet.
+		</p>
 
 		<p>You can import each library stylesheet on its own:</p>
 
@@ -618,22 +612,20 @@ const shadowOffExample = `:root {
 	--elevation-shadow-danger-raised: 0 0 #0000;
 }`;
 
-// The commands that copy the main and button stylesheets for editing.
-const copyCliExample = `npx @lewishowles/components stylesheet copy main
-npx @lewishowles/components stylesheet copy buttons`;
+// The command that copies the button stylesheet for editing.
+const copyCliExample = `npx @lewishowles/components stylesheet copy buttons`;
 
-// The replacement imports for the copied main.css stylesheet.
-const forkImportExample = `@import "@lewishowles/components/source";
+// The app's entry stylesheet after forking the button stylesheet, with every
+// other library stylesheet imported from the package.
+const forkEntryExample = `@import "tailwindcss";
+@import "@lewishowles/components/source";
 @import "@lewishowles/components/styles/theme";
-@import "./buttons.css";
+@import "@lewishowles/components/styles/base";
+@import "./assets/css/buttons.css";
 @import "@lewishowles/components/styles/typography";
 @import "@lewishowles/components/styles/form";
 @import "@lewishowles/components/styles/animation";
 @import "@lewishowles/components/styles/components";`;
-
-// The import that loads the copied main stylesheet from the app's entry
-// stylesheet.
-const forkEntryExample = `@import "./assets/css/main.css";`;
 
 // The library's stylesheets, so you can fork one sheet and keep the rest.
 const stylesheets = [
@@ -646,6 +638,12 @@ const stylesheets = [
 		file: "theme.css",
 		importPath: "@lewishowles/components/styles/theme",
 		description: "Colour scales and semantic tokens.",
+	},
+	{
+		file: "base.css",
+		importPath: "@lewishowles/components/styles/base",
+		description:
+			"Default element styles, the dark-mode variant, and the tailwindcss-hocus plugin. Included in main.css.",
 	},
 	{
 		file: "buttons.css",
