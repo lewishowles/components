@@ -3,219 +3,85 @@
 		<h1>Theming</h1>
 
 		<p>
-			The library is themed with CSS variables, allowing you to re-colour everything from your own
-			stylesheet. There are two layers to the system, and most of the time you'll only need to touch
-			the first.
-		</p>
-
-		<h2>The two layers</h2>
-
-		<p>
-			The first layer is a set of named colour scales. The five scales; primary, danger, warning,
-			success, and info; each run from
-			<code>50</code>
-			(the lightest shade) to
-			<code>950</code>
-			(the darkest). This is where colour actually lives, and it's the layer you override if you
-			need to.
-		</p>
-
-		<p>
-			The second layer is the semantic tokens. Rather than asking for "purple 800", components ask
-			for "the primary fill" or "normal body text". Each token picks a sensible shade from the
-			scales, and it picks the right shade for light or dark mode.
+			The components library is themeable with CSS variables in your own stylesheet. The theme has
+			two layers, and you'll usually only need to change the first one.
 		</p>
 
 		<h2>Using the stylesheets</h2>
 
 		<p>
-			The styles are built with Tailwind, so your project needs Tailwind (version 4) as well. Import
-			the library styles so component CSS and generated utility classes are available in your
-			Tailwind entry stylesheet.
-			<strong>At its simplest, with no custom CSS, this is all you need</strong>
+			The library styles use Tailwind, so your project needs Tailwind version 4. Import the library
+			styles in your Tailwind entry stylesheet to get the component CSS and generated utility
+			classes.
+			<strong>With no custom CSS, this is all you need</strong>
 			:
 		</p>
 
 		<code-block :code="sourceExample" />
 
-		<h2>Customisation layers</h2>
+		<p>
+			You can change colours, fonts, motion, shadows and component classes, or fork a whole
+			stylesheet for more control.
+		</p>
 
-		<p>When using the stylesheets, there are three levels of customisation available.</p>
-
-		<h3>Colour</h3>
+		<h2>How the theme works</h2>
 
 		<p>
-			Set the scale variables you care about in your own
+			The first layer holds five colour scales: primary, danger, warning, success, and info. Each
+			runs from
+			<code>50</code>
+			(the lightest shade) to
+			<code>950</code>
+			(the darkest). These scales hold the base colours, and they're what you override if you want
+			to make different choices. This is particularly useful for changing primary to match your
+			brand.
+		</p>
+
+		<p>
+			The second layer holds semantic tokens. A component asks for "the primary fill" or "normal
+			body text" instead of "purple 800". Each token is based on the colour scales, with one value
+			for light mode and one for dark mode.
+		</p>
+
+		<h2>Colour</h2>
+
+		<p>
+			Set the colour scale variables you want to change in your own
 			<code>:root</code>
-			, after the library import. Your values will override the defaults:
+			, after the library import. Any values set here replace the defaults from the library.
 		</p>
 
 		<code-block :code="overrideExample" />
 
 		<p>
-			That re-points everything built on
+			This changes everything that uses
 			<code>--primary-500</code>
-			. To shift the whole palette, override the shades your brand relies on; the colour scales
-			section below lists every variable.
+			. To change more of the palette, override the shades your brand uses. The colour scales table
+			below lists every variable.
 		</p>
 
-		<h3>Component classes</h3>
+		<h3>Colour scales</h3>
 
 		<p>
-			Some components expose
-			<code>*Classes</code>
-			props that are merged into their own base styles. Set them as global defaults with
-			<code>extendComponent</code>
-			and the entire app re-styles without touching CSS.
-		</p>
-
-		<h3>Typography</h3>
-
-		<p>
-			Components use two font stacks, both set as Tailwind theme variables in
-			<code>theme.css</code>
-			. Override either in your own
-			<code>@theme</code>
-			block after importing the library styles:
-		</p>
-
-		<code-block :code="fontExample" />
-
-		<p>
-			<code>--font-sans</code>
-			drives body text and UI elements;
-			<code>--font-mono</code>
-			drives code and monospace contexts. Both fall back through system fonts, so overriding just
-			the first entry is usually enough.
-		</p>
-
-		<p>
-			Headings use a sharper version of Allo than body text: they set its
-			<code>ROND</code>
-			roundness axis to 20 instead of the default 50.
-		</p>
-
-		<p>
-			To use the default fonts in your app, install the
-			<code>allo-font</code>
-			and
-			<code>@fontsource-variable/geist-mono</code>
-			packages. Import
-			<code>allo-font</code>
-			for Allo, and
-			<code>@fontsource-variable/geist-mono/wght.css</code>
-			and
-			<code>@fontsource-variable/geist-mono/wght-italic.css</code>
-			for Geist Mono.
-		</p>
-
-		<h3>Motion</h3>
-
-		<p>
-			Use
-			<code>--duration-quick</code>
-			for interactive states,
-			<code>--duration-standard</code>
-			for entrances and reveals, and
-			<code>--duration-exit</code>
-			for exits. The defaults are 150ms, 250ms, and 150ms respectively.
-		</p>
-
-		<p>
-			<code>--ease-out</code>
-			controls transitions, and
-			<code>--ease-in-out</code>
-			controls fade animations. Override them in your own
-			<code>@theme</code>
-			block after importing the library styles.
-		</p>
-
-		<h3>Shadow</h3>
-
-		<p>
-			A soft shadow sits alongside the border on elements that need a little depth, such as form
-			fields and buttons. Add
-			<code>shadow-elevation</code>
-			for the resting shadow,
-			<code>shadow-elevation-hover</code>
-			for a slightly stronger one on hover, and
-			<code>shadow-elevation-raised</code>
-			for elements that should stand out further. In light mode these match the sizes of Tailwind's
-			<code>shadow-sm</code>
-			,
-			<code>shadow-md</code>
-			and
-			<code>shadow-lg</code>
-			. Primary and danger buttons tint their shadows with their own colour, set by
-			<code>--elevation-shadow-primary</code>
-			and
-			<code>--elevation-shadow-danger</code>
-			and their
-			<code>-raised</code>
-			versions for hover. In hand-written CSS, use
-			<code>var(--elevation-shadow)</code>
-			instead of the class. Dark mode has no shadow because the border already marks the edge.
-		</p>
-
-		<p>
-			To switch off every shadow, set all seven shadow tokens to
-			<code>0 0 #0000</code>
-			in your own
-			<code>:root</code>
-			, after the library import:
-		</p>
-
-		<code-block :code="shadowOffExample" />
-
-		<p>
-			Use that value rather than
-			<code>none</code>
-			, because the tokens also sit inside longer shadow lists, such as the focus ring on muted
-			buttons, and
-			<code>none</code>
-			would remove the whole list.
-		</p>
-
-		<h3>Fork a stylesheet</h3>
-
-		<p>
-			For deep structural changes, such as button shapes, form control sizing, or border radii, copy
-			the relevant stylesheet into your project and edit it. Import your copy instead of (or after)
-			the library's version. Each stylesheet is independently importable:
-		</p>
-
-		<dl>
-			<div v-for="stylesheet in stylesheets" :key="stylesheet.file">
-				<dt>{{ stylesheet.importPath }}</dt>
-				<dd>{{ stylesheet.description }}</dd>
-			</div>
-		</dl>
-
-		<p>To copy a stylesheet into your project at the correct version, use the CLI:</p>
-
-		<code-block :code="copyCliExample" />
-
-		<h2>Colour scales</h2>
-
-		<p>
-			Every family follows the same pattern:
+			Each colour family has variables from
 			<code>--{name}-50</code>
 			through
 			<code>--{name}-950</code>
-			. The defaults map to a Tailwind palette.
+			. The default colours come from Tailwind palettes.
 		</p>
 
 		<table>
+			<caption class="sr-only">Colour scale variables and default palettes</caption>
 			<thead>
 				<tr>
-					<th>Family</th>
-					<th>Variables</th>
-					<th>Default palette</th>
+					<th scope="col">Family</th>
+					<th scope="col">Variables</th>
+					<th scope="col">Default palette</th>
 				</tr>
 			</thead>
 			<tbody>
 				<tr>
-					<td>Primary</td>
+					<th scope="row">Primary</th>
 					<td>
 						<code>--primary-50</code>
 						…
@@ -224,7 +90,7 @@
 					<td>Purple</td>
 				</tr>
 				<tr>
-					<td>Danger</td>
+					<th scope="row">Danger</th>
 					<td>
 						<code>--danger-50</code>
 						…
@@ -233,7 +99,7 @@
 					<td>Red</td>
 				</tr>
 				<tr>
-					<td>Warning</td>
+					<th scope="row">Warning</th>
 					<td>
 						<code>--warning-50</code>
 						…
@@ -242,7 +108,7 @@
 					<td>Yellow</td>
 				</tr>
 				<tr>
-					<td>Success</td>
+					<th scope="row">Success</th>
 					<td>
 						<code>--success-50</code>
 						…
@@ -251,7 +117,7 @@
 					<td>Green</td>
 				</tr>
 				<tr>
-					<td>Info</td>
+					<th scope="row">Info</th>
 					<td>
 						<code>--info-50</code>
 						…
@@ -265,254 +131,438 @@
 		<h2>Semantic tokens</h2>
 
 		<p>
-			Each intent (primary, danger, warning, success, info) gives you five roles. Reach for the
-			utility rather than a raw shade wherever you can, because the utility keeps light and dark
-			mode correct without any extra work from you.
+			Each intent (primary, danger, warning, success, info) has five roles. Use a role's utility
+			instead of a numbered shade when you can. It picks the right shade for light and dark mode.
 		</p>
 
 		<table>
+			<caption class="sr-only">Semantic colour roles and utilities</caption>
 			<thead>
 				<tr>
-					<th>Role</th>
-					<th>Utility</th>
-					<th>What it's for</th>
+					<th scope="col">Role</th>
+					<th scope="col">Utility</th>
+					<th scope="col">What it's for</th>
 				</tr>
 			</thead>
 			<tbody>
 				<tr>
-					<td>Fill</td>
+					<th scope="row">Fill</th>
 					<td><code>bg-primary</code></td>
 					<td>A solid background, such as a primary button or a danger banner</td>
 				</tr>
 				<tr>
-					<td>Text</td>
+					<th scope="row">Foreground</th>
+					<td><code>text-primary-foreground</code></td>
+					<td>Text that sits on top of a fill, kept readable</td>
+				</tr>
+				<tr>
+					<th scope="row">Text</th>
 					<td><code>text-primary</code></td>
 					<td>Coloured text and icons</td>
 				</tr>
 				<tr>
-					<td>Border</td>
+					<th scope="row">Border</th>
 					<td><code>border-primary</code></td>
 					<td>A border that matches the text shade</td>
 				</tr>
 				<tr>
-					<td>Subtle</td>
+					<th scope="row">Subtle</th>
 					<td><code>bg-primary-subtle</code></td>
 					<td>A soft tint behind content, like a quiet alert</td>
 				</tr>
-				<tr>
-					<td>Foreground</td>
-					<td><code>text-primary-foreground</code></td>
-					<td>Text that sits on top of a fill, kept readable</td>
-				</tr>
 			</tbody>
 		</table>
 
 		<p>
-			Swap
+			Replace
 			<code>primary</code>
-			for any intent to get the same five utilities. Behind each one is a meaningful shade, which
-			changes between light and dark mode:
-		</p>
-
-		<table>
-			<thead>
-				<tr>
-					<th>Intent</th>
-					<th>Fill (light → dark)</th>
-					<th>Text (light → dark)</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr>
-					<td>Primary</td>
-					<td>800 → 500 dimmed towards the surface</td>
-					<td>800 → 200</td>
-				</tr>
-				<tr>
-					<td>Danger</td>
-					<td>700 → 500 dimmed towards the surface</td>
-					<td>800 → 200</td>
-				</tr>
-				<tr>
-					<td>Warning</td>
-					<td>300 → 500 dimmed towards the surface</td>
-					<td>800 → 200</td>
-				</tr>
-				<tr>
-					<td>Success</td>
-					<td>600 → 500 dimmed towards the surface</td>
-					<td>800 → 200</td>
-				</tr>
-				<tr>
-					<td>Info</td>
-					<td>600 → 500 dimmed towards the surface</td>
-					<td>800 → 200</td>
-				</tr>
-			</tbody>
-		</table>
-
-		<p>
-			The subtle wash uses the
-			<code>50</code>
-			shade in light mode and a 10% tint of the
-			<code>500</code>
-			shade mixed into the surface in dark mode. The matching subtle border utility, such as
-			<code>border-primary-subtle</code>
-			, derives from that background and mixes in the intent's
-			<code>500</code>
-			shade at 35%. The foreground is white, except on the light warning fill, where it's near-black
-			so the text stays legible.
+			with any other intent to get the same five utilities.
 		</p>
 
 		<h2>Neutral tokens</h2>
 
 		<p>
-			Surfaces, body text, borders, and control states that aren't tied to an intent have their own
-			colour tokens. Surface, text, and border utilities are available anywhere Tailwind expects a
-			colour, including backgrounds, text, borders, dividers, rings, and outlines. Control tokens
-			provide matching values for component states. In the dark column,
-			<code>a + b/N%</code>
-			means
-			<code>a</code>
-			mixed towards
-			<code>b</code>
-			by N% in oklab:
+			Surfaces, body text, borders, and control states also have colour tokens. You can use the
+			surface, text, and border utilities wherever Tailwind expects a colour: backgrounds, text,
+			borders, dividers, rings, and outlines. Control tokens hold the matching colours for component
+			states.
 		</p>
 
 		<table>
+			<caption class="sr-only">Neutral colour utilities and control tokens</caption>
 			<thead>
 				<tr>
-					<th>Utility or token</th>
-					<th>Role</th>
-					<th>Light</th>
-					<th>Dark</th>
+					<th scope="col">Utility or token</th>
+					<th scope="col">Role</th>
 				</tr>
 			</thead>
 			<tbody>
 				<tr>
-					<td><code>bg-surface</code></td>
+					<th scope="row"><code>bg-surface</code></th>
 					<td>Page and card background</td>
-					<td><code>white</code></td>
-					<td><code>surface-subtle + white/4%</code></td>
 				</tr>
 				<tr>
-					<td><code>bg-surface-subtle</code></td>
+					<th scope="row"><code>bg-surface-subtle</code></th>
 					<td>A slightly raised panel</td>
-					<td><code>grey-50</code></td>
-					<td><code>grey-950 + primary-500/10%</code></td>
 				</tr>
 				<tr>
-					<td><code>bg-surface-sunken</code></td>
+					<th scope="row"><code>bg-surface-sunken</code></th>
 					<td>A recessed well</td>
-					<td><code>grey-100</code></td>
-					<td><code>surface-subtle + grey-950/24%</code></td>
 				</tr>
 				<tr>
-					<td><code>bg-surface-elevated</code></td>
+					<th scope="row"><code>bg-surface-elevated</code></th>
 					<td>A raised panel above the page surface</td>
-					<td><code>white</code></td>
-					<td><code>surface-subtle + white/12%</code></td>
 				</tr>
 				<tr>
-					<td><code>text-content</code></td>
+					<th scope="row"><code>text-content</code></th>
 					<td>Body text</td>
-					<td><code>grey-600</code></td>
-					<td><code>grey-300</code></td>
 				</tr>
 				<tr>
-					<td><code>text-content-strong</code></td>
+					<th scope="row"><code>text-content-strong</code></th>
 					<td>Headings and emphasis</td>
-					<td><code>grey-950</code></td>
-					<td><code>white</code></td>
 				</tr>
 				<tr>
-					<td><code>text-content-muted</code></td>
+					<th scope="row"><code>text-content-muted</code></th>
 					<td>Secondary text</td>
-					<td><code>grey-500</code></td>
-					<td><code>grey-400</code></td>
 				</tr>
 				<tr>
-					<td>
+					<th scope="row">
 						<code>border-border</code>
 						,
 						<code>divide-border</code>
-					</td>
+					</th>
 					<td>Default border and divider colour</td>
-					<td><code>grey-200</code></td>
-					<td><code>surface-subtle + white/20%</code></td>
 				</tr>
 				<tr>
-					<td>
+					<th scope="row">
 						<code>border-border-strong</code>
 						,
 						<code>divide-border-strong</code>
-					</td>
+					</th>
 					<td>A stronger border and divider colour</td>
-					<td><code>grey-300</code></td>
-					<td><code>surface-subtle + white/24.65%</code></td>
 				</tr>
 				<tr>
-					<td><code>--control-content-muted</code></td>
-					<td>The muted content step for component states</td>
-					<td><code>content-muted</code></td>
-					<td><code>content-muted</code></td>
+					<th scope="row"><code>--control-content-muted</code></th>
+					<td>Muted text for component states</td>
 				</tr>
 				<tr>
-					<td><code>--control-surface-elevated</code></td>
-					<td>The elevated surface step for component states</td>
-					<td><code>surface-elevated</code></td>
-					<td><code>surface-elevated</code></td>
+					<th scope="row"><code>--control-surface-elevated</code></th>
+					<td>Raised background for component states</td>
 				</tr>
 				<tr>
-					<td><code>--control-surface-subtle</code></td>
-					<td>The subtle surface step for component states</td>
-					<td><code>surface-subtle</code></td>
-					<td><code>surface-subtle</code></td>
+					<th scope="row"><code>--control-surface-subtle</code></th>
+					<td>Subtle background for component states</td>
 				</tr>
 				<tr>
-					<td><code>--control-surface-sunken</code></td>
-					<td>The sunken surface step for component states</td>
-					<td><code>surface-sunken</code></td>
-					<td><code>surface-sunken</code></td>
+					<th scope="row"><code>--control-surface-sunken</code></th>
+					<td>Sunken background for component states</td>
 				</tr>
 			</tbody>
 		</table>
 
 		<h2>Numbered shades and roles are different things</h2>
 
-		<p>Two utilities look alike but aren't the same thing:</p>
+		<p>These two utilities look alike but do different jobs:</p>
 
 		<p>
 			<code>bg-primary-500</code>
-			is one specific step on the scale. The scale steps are available wherever Tailwind expects a
-			colour: backgrounds, text, borders, dividers, rings, and outlines. Reach for these when you
-			need an exact shade.
+			is a specific shade on the scale. You can use numbered shades for backgrounds, text, borders,
+			dividers, rings, and outlines. Choose one when you need an exact shade.
 		</p>
 
 		<p>
 			<code>bg-primary</code>
-			is a role. It already holds the right shade for the job and swaps itself between light and
-			dark mode. Use roles for almost everything, and drop down to a numbered shade only when a role
-			doesn't cover what you need.
+			is a role. It already has the right shade for the job, and changes shade between light and
+			dark mode. Use roles for most styling, and choose a numbered shade when a role doesn't cover
+			what you need.
 		</p>
 
 		<h2>Dark mode</h2>
 
 		<p>
-			Dark mode is class-based, and it works the way it always has. Add the
+			To turn on dark mode, add the
 			<code>dark</code>
-			class to a parent element (usually
+			class to a parent element, usually
 			<code>&lt;html&gt;</code>
-			) and every semantic token flips to its dark value. There's nothing to restyle. The tokens
-			carry the dark appearance themselves.
+			. Every semantic token then uses its dark value, so you don't need to restyle the components.
 		</p>
 
 		<code-block :code="darkModeExample" />
 
 		<p>
-			If you re-theme a scale, dark mode keeps working. The dark values read from the same scales
-			you override, so your brand colour follows through into both modes.
+			If you change a colour scale, your colours carry through to both modes. Dark mode uses the
+			same scales you override.
 		</p>
+
+		<h2>Typography</h2>
+
+		<p>
+			To use the library's default fonts in your app, install
+			<code>allo-font</code>
+			and
+			<code>@fontsource-variable/geist-mono</code>
+			:
+		</p>
+
+		<code-block :code="fontInstallExample" />
+
+		<p>
+			Import
+			<code>allo-font</code>
+			for Allo, and
+			<code>@fontsource-variable/geist-mono/wght.css</code>
+			and
+			<code>@fontsource-variable/geist-mono/wght-italic.css</code>
+			for Geist Mono:
+		</p>
+
+		<code-block :code="fontImportExample" />
+
+		<p>
+			Components use two font stacks, set as Tailwind theme variables in
+			<code>theme.css</code>
+			.
+			<code>--font-sans</code>
+			sets the font for body text and UI elements.
+			<code>--font-mono</code>
+			sets the font for code and other monospace text. Both stacks fall back to system fonts, so you
+			can usually change just the first font. To change either stack, add your own
+			<code>@theme</code>
+			block after the library styles:
+		</p>
+
+		<code-block :code="fontExample" />
+
+		<p>
+			Headings use a sharper version of Allo than body text. Their
+			<code>ROND</code>
+			roundness axis is 20, instead of the default 50.
+		</p>
+
+		<h2>Motion</h2>
+
+		<p>You can change the timing of transitions and animations with these theme variables.</p>
+
+		<table>
+			<caption class="sr-only">Motion timing and easing defaults</caption>
+			<thead>
+				<tr>
+					<th scope="col">Token</th>
+					<th scope="col">Use</th>
+					<th scope="col">Default</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row"><code>--duration-quick</code></th>
+					<td>Interactive states</td>
+					<td>150ms</td>
+				</tr>
+				<tr>
+					<th scope="row"><code>--duration-standard</code></th>
+					<td>Entrances and reveals</td>
+					<td>250ms</td>
+				</tr>
+				<tr>
+					<th scope="row"><code>--duration-exit</code></th>
+					<td>Exits</td>
+					<td>150ms</td>
+				</tr>
+				<tr>
+					<th scope="row"><code>--ease-out</code></th>
+					<td>Transitions</td>
+					<td><code>cubic-bezier(0.22, 1, 0.36, 1)</code></td>
+				</tr>
+				<tr>
+					<th scope="row"><code>--ease-in-out</code></th>
+					<td>Fade animations</td>
+					<td><code>cubic-bezier(0.65, 0, 0.35, 1)</code></td>
+				</tr>
+			</tbody>
+		</table>
+
+		<p>
+			Override the values in your own
+			<code>@theme</code>
+			block after the library styles:
+		</p>
+
+		<code-block :code="motionExample" />
+
+		<h2>Shadow</h2>
+
+		<p>
+			Soft shadows add depth alongside borders. Buttons and form fields already have a resting
+			shadow, and buttons switch to a stronger one on hover. Use these classes on your own elements:
+		</p>
+
+		<table>
+			<caption class="sr-only">Shadow classes and tokens</caption>
+			<thead>
+				<tr>
+					<th scope="col">Class or token</th>
+					<th scope="col">Use</th>
+					<th scope="col">Light-mode size</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row">
+						<code>shadow-elevation</code>
+						/
+						<code>--elevation-shadow</code>
+					</th>
+					<td>Resting shadow</td>
+					<td><code>shadow-sm</code></td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<code>shadow-elevation-hover</code>
+						/
+						<code>--elevation-shadow-hover</code>
+					</th>
+					<td>Stronger shadow on hover</td>
+					<td><code>shadow-md</code></td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<code>shadow-elevation-raised</code>
+						/
+						<code>--elevation-shadow-raised</code>
+					</th>
+					<td>More depth</td>
+					<td><code>shadow-lg</code></td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<code>--elevation-shadow-primary</code>
+						/
+						<code>--elevation-shadow-primary-raised</code>
+					</th>
+					<td>Primary button colour; raised on hover</td>
+					<td>Varies with the button</td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<code>--elevation-shadow-danger</code>
+						/
+						<code>--elevation-shadow-danger-raised</code>
+					</th>
+					<td>Danger button colour; raised on hover</td>
+					<td>Varies with the button</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<p>
+			For example, use
+			<code>class="shadow-elevation hover:shadow-elevation-hover"</code>
+			on your own element. In your own CSS, use
+			<code>var(--elevation-shadow)</code>
+			instead of the class. Dark mode has no shadow because the border already marks the edge.
+		</p>
+
+		<p>
+			To turn off every shadow, set all seven shadow tokens to
+			<code>0 0 #0000</code>
+			in your own
+			<code>:root</code>
+			, after the library import:
+		</p>
+
+		<code-block :code="shadowOffExample" />
+
+		<p>
+			Use that value instead of
+			<code>none</code>
+			, because these tokens also sit inside longer shadow lists, such as the focus ring on muted
+			buttons, and
+			<code>none</code>
+			would remove the whole list.
+		</p>
+
+		<h2>Component classes</h2>
+
+		<p>
+			Some components have
+			<code>*Classes</code>
+			props. The classes you pass are merged with the component's base styles. Set global defaults
+			with
+			<code>extendComponent</code>
+			to change their styles across your app without editing CSS.
+		</p>
+
+		<h2>Fork a stylesheet</h2>
+
+		<p>
+			To change button shapes, form control sizes, border radii, or other structural styles, copy
+			<code>main.css</code>
+			and the stylesheet you want to change into your project. The CLI copies the version that
+			matches your installed library:
+		</p>
+
+		<code-block :code="copyCliExample" />
+
+		<p>
+			By default, these commands copy
+			<code>dist/css/&lt;name&gt;.css</code>
+			to
+			<code>src/assets/css/&lt;name&gt;.css</code>
+			. Use
+			<code>--dest</code>
+			or
+			<code>-d</code>
+			to choose another destination. The copy includes a header with the package version and a
+			stylesheet diff command. The CLI asks before overwriting a file;
+			<code>--force</code>
+			skips that prompt.
+		</p>
+
+		<p>
+			In the copied
+			<code>src/assets/css/main.css</code>
+			, replace its six local imports, from
+			<code>./theme.css</code>
+			to
+			<code>./components.css</code>
+			, with these. Keep the rest of the copied file, including its
+			<code>@layer base</code>
+			block. The library source import lets Tailwind find the component classes:
+		</p>
+
+		<code-block :code="forkImportExample" />
+
+		<p>
+			Then, in your app's Tailwind entry stylesheet, such as
+			<code>src/main.css</code>
+			, replace the library import and any
+			<code>@import "tailwindcss"</code>
+			line with this one. Your copied
+			<code>main.css</code>
+			already imports Tailwind:
+		</p>
+
+		<code-block :code="forkEntryExample" />
+
+		<p>You can import each library stylesheet on its own:</p>
+
+		<table>
+			<caption class="sr-only">Library stylesheets and their contents</caption>
+			<thead>
+				<tr>
+					<th scope="col">Import path</th>
+					<th scope="col">What it contains</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr v-for="stylesheet in stylesheets" :key="stylesheet.file">
+					<th scope="row">
+						<code>{{ stylesheet.importPath }}</code>
+					</th>
+					<td>{{ stylesheet.description }}</td>
+				</tr>
+			</tbody>
+		</table>
 	</div>
 </template>
 
@@ -527,8 +577,65 @@ const { setTitle } = useTitle();
 
 setTitle("Theming");
 
-// The library's shipped stylesheets, each independently importable for
-// fork-one customisation.
+// The example that imports the library styles and scans their source.
+const sourceExample = `@import "@lewishowles/components/styles";`;
+
+// The example that changes one colour scale value.
+const overrideExample = `:root {
+	--primary-500: oklch(0.6 0.2 250);
+}`;
+
+// The example that applies dark mode to the page.
+const darkModeExample = `<html class="dark">`;
+// The command that installs the fonts the library uses by default.
+const fontInstallExample = `bun install allo-font @fontsource-variable/geist-mono`;
+
+// The imports that load the default fonts, including Geist Mono's italic file.
+const fontImportExample = `@import "allo-font";
+@import "@fontsource-variable/geist-mono/wght.css";
+@import "@fontsource-variable/geist-mono/wght-italic.css";`;
+
+// The example that changes both default font stacks.
+const fontExample = `@theme {
+	--font-sans: "Allo", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}`;
+
+// The example that changes the quick duration and the ease-out curve.
+const motionExample = `@theme {
+	--duration-quick: 180ms;
+	--ease-out: cubic-bezier(0, 0.7, 0.2, 1);
+}`;
+
+// The example that switches off every elevation shadow.
+const shadowOffExample = `:root {
+	--elevation-shadow: 0 0 #0000;
+	--elevation-shadow-hover: 0 0 #0000;
+	--elevation-shadow-raised: 0 0 #0000;
+	--elevation-shadow-primary: 0 0 #0000;
+	--elevation-shadow-primary-raised: 0 0 #0000;
+	--elevation-shadow-danger: 0 0 #0000;
+	--elevation-shadow-danger-raised: 0 0 #0000;
+}`;
+
+// The commands that copy the main and button stylesheets for editing.
+const copyCliExample = `npx @lewishowles/components stylesheet copy main
+npx @lewishowles/components stylesheet copy buttons`;
+
+// The replacement imports for the copied main.css stylesheet.
+const forkImportExample = `@import "@lewishowles/components/source";
+@import "@lewishowles/components/styles/theme";
+@import "./buttons.css";
+@import "@lewishowles/components/styles/typography";
+@import "@lewishowles/components/styles/form";
+@import "@lewishowles/components/styles/animation";
+@import "@lewishowles/components/styles/components";`;
+
+// The import that loads the copied main stylesheet from the app's entry
+// stylesheet.
+const forkEntryExample = `@import "./assets/css/main.css";`;
+
+// The library's stylesheets, so you can fork one sheet and keep the rest.
 const stylesheets = [
 	{
 		file: "main.css",
@@ -566,33 +673,4 @@ const stylesheets = [
 		description: "Component-specific CSS that Tailwind utilities can't express.",
 	},
 ];
-
-// An example for overriding font stacks.
-const fontExample = `@theme {
-	--font-sans: "Allo", ui-sans-serif, system-ui, sans-serif;
-	--font-mono: "Geist Mono Variable", ui-monospace, monospace;
-}`;
-
-// An example for overriding a token.
-const overrideExample = `:root {
-	--primary-500: oklch(0.6 0.2 250);
-}`;
-
-// An example for switching off every elevation shadow.
-const shadowOffExample = `:root {
-	--elevation-shadow: 0 0 #0000;
-	--elevation-shadow-hover: 0 0 #0000;
-	--elevation-shadow-raised: 0 0 #0000;
-	--elevation-shadow-primary: 0 0 #0000;
-	--elevation-shadow-primary-raised: 0 0 #0000;
-	--elevation-shadow-danger: 0 0 #0000;
-	--elevation-shadow-danger-raised: 0 0 #0000;
-}`;
-
-// The example code to add Components styles and source scanning.
-const sourceExample = `@import "@lewishowles/components/styles";`;
-// The CLI command that copies a stylesheet into your project for editing.
-const copyCliExample = `npx @lewishowles/components stylesheet copy buttons`;
-// An example of how to trigger dark mode.
-const darkModeExample = `<html class="dark">`;
 </script>

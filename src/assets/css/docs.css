@@ -55,6 +55,7 @@
 
 :where(code:not(pre code)) {
 	font-weight: 600;
+	white-space: nowrap;
 
 	&::before,
 	&::after {
