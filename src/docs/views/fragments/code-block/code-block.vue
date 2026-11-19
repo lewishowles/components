@@ -1,10 +1,15 @@
 <template>
 	<div class="relative max-w-none">
-		<div ref="codeContainer" class="peer" v-html="codeHtml" />
+		<div
+			ref="codeContainer"
+			class="peer"
+			:data-has-file-name="haveFileName || undefined"
+			v-html="codeHtml"
+		/>
 
 		<div
 			v-if="haveFileName"
-			class="border-border text-muted rounded-b-md border border-t-0 px-4 py-2 font-mono text-xs"
+			class="border-border text-content-muted bg-surface-subtle rounded-b-md border border-t-0 px-4 py-2 font-mono text-xs"
 		>
 			{{ file }}
 		</div>
@@ -105,6 +110,12 @@ watch(
 	padding: 1rem;
 	font-size: var(--text-sm);
 	line-height: 1.625;
+}
+
+[data-has-file-name] :deep(pre) {
+	margin-block-end: 0;
+	border-end-end-radius: 0;
+	border-end-start-radius: 0;
 }
 
 /* Fixed Catppuccin Macchiato colours keep code samples independent of the docs theme. */
