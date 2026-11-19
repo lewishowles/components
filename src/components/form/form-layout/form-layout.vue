@@ -18,8 +18,16 @@ const attrs = useAttrs();
 // Whether the parent form requests compact spacing.
 const { isCompact } = inject("form", {});
 
-// The classes applied to the layout root.
+// The classes applied to the layout root. A fieldset gets double the normal
+// gap from the items either side of it, so its group stands apart from the
+// fields around it.
 const rootClass = computed(() =>
-	cn("flex flex-col", isCompact?.value ? "gap-y-4" : "gap-y-8", attrs.class),
+	cn(
+		"flex flex-col",
+		isCompact?.value
+			? "gap-y-4 [&>*+[data-component=form-fieldset]]:mt-4 [&>[data-component=form-fieldset]+*]:mt-4"
+			: "gap-y-8 [&>*+[data-component=form-fieldset]]:mt-8 [&>[data-component=form-fieldset]+*]:mt-8",
+		attrs.class,
+	),
 );
 </script>

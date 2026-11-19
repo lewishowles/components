@@ -7,6 +7,13 @@
 				<code>form-layout</code>
 				is a functional component that adds consistent spacing between elements in a form.
 			</p>
+			<p>
+				A
+				<code>form-fieldset</code>
+				placed directly inside the layout gets twice the usual space from the items before and after
+				it, so its fields read as one group. That extra space keeps its default size if you override
+				the layout's gap with your own class.
+			</p>
 		</template>
 
 		<component-slots>

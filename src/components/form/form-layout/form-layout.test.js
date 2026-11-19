@@ -20,6 +20,8 @@ describe("form-layout", () => {
 				const wrapper = mount();
 
 				expect(wrapper.vm.rootClass).toContain("flex flex-col gap-y-8");
+				expect(wrapper.vm.rootClass).toContain("[&>*+[data-component=form-fieldset]]:mt-8");
+				expect(wrapper.vm.rootClass).toContain("[&>[data-component=form-fieldset]+*]:mt-8");
 			});
 
 			test("merges override classes, resolving Tailwind conflicts", () => {
@@ -27,6 +29,8 @@ describe("form-layout", () => {
 
 				expect(wrapper.vm.rootClass).toContain("gap-y-4");
 				expect(wrapper.vm.rootClass).not.toContain("gap-y-8");
+				expect(wrapper.vm.rootClass).toContain("[&>*+[data-component=form-fieldset]]:mt-8");
+				expect(wrapper.vm.rootClass).toContain("[&>[data-component=form-fieldset]+*]:mt-8");
 			});
 
 			test("uses compact gap when form-wrapper provides compact", () => {
@@ -36,6 +40,8 @@ describe("form-layout", () => {
 
 				expect(wrapper.vm.rootClass).toContain("gap-y-4");
 				expect(wrapper.vm.rootClass).not.toContain("gap-y-8");
+				expect(wrapper.vm.rootClass).toContain("[&>*+[data-component=form-fieldset]]:mt-4");
+				expect(wrapper.vm.rootClass).toContain("[&>[data-component=form-fieldset]+*]:mt-4");
 			});
 
 			test("override class wins over compact gap", () => {
@@ -45,7 +51,9 @@ describe("form-layout", () => {
 				});
 
 				expect(wrapper.vm.rootClass).toContain("gap-y-2");
-				expect(wrapper.vm.rootClass).not.toContain("gap-y-5");
+				expect(wrapper.vm.rootClass).not.toContain("gap-y-4");
+				expect(wrapper.vm.rootClass).toContain("[&>*+[data-component=form-fieldset]]:mt-4");
+				expect(wrapper.vm.rootClass).toContain("[&>[data-component=form-fieldset]+*]:mt-4");
 			});
 		});
 	});
