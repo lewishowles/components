@@ -538,6 +538,17 @@
 			(hover or focus) styles after you fork a stylesheet.
 		</p>
 
+		<p>
+			If you copy
+			<code>base.css</code>
+			into your app (or
+			<code>main.css</code>
+			, which imports it), install
+			<code>tailwindcss-hocus</code>
+			in the app too. The library installs it for its own published stylesheets, but a copy in your
+			app looks for the plugin among your app's packages.
+		</p>
+
 		<p>You can import each library stylesheet on its own:</p>
 
 		<table>

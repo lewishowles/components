@@ -87,6 +87,7 @@
 		"microlighter": "^2.2.0",
 		"nanoid": "^6.0.2",
 		"tailwind-merge": "^3.7.0",
+		"tailwindcss-hocus": "^1.0.0",
 		"temporal-polyfill": "^1.0.8"
 	},
 	"devDependencies": {
@@ -112,7 +113,6 @@
 		"happy-dom": "^21.0.4",
 		"publint": "^0.3.25",
 		"tailwindcss": "^4.3.5",
-		"tailwindcss-hocus": "^1.0.0",
 		"typescript": "6.0.3",
 		"unplugin-vue-components": "^32.1.0",
 		"vite": "npm:@voidzero-dev/vite-plus-core@8.3.8000",
