@@ -48,6 +48,7 @@
 		"./source": "./dist/source.css",
 		"./styles": "./dist/styles.css",
 		"./styles/animation": "./dist/css/animation.css",
+		"./styles/base": "./dist/css/base.css",
 		"./styles/buttons": "./dist/css/buttons.css",
 		"./styles/components": "./dist/css/components.css",
 		"./styles/form": "./dist/css/form.css",
@@ -73,7 +74,7 @@
 		"lint:fix": "vp check --fix",
 		"check:declarations": "node scripts/check-declarations.js",
 		"check:exports": "pkg-checks exports . --config quality.config.json",
-		"attw": "attw --pack --profile esm-only --exclude-entrypoints '.' './source' './styles' './styles/animation' './styles/buttons' './styles/components' './styles/form' './styles/main' './styles/theme' './styles/typography'",
+		"attw": "attw --pack --profile esm-only --exclude-entrypoints '.' './source' './styles' './styles/animation' './styles/base' './styles/buttons' './styles/components' './styles/form' './styles/main' './styles/theme' './styles/typography'",
 		"prepare": "vp config --no-agent"
 	},
 	"dependencies": {
