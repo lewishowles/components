@@ -2,18 +2,24 @@
 	<div class="prose *:animate-fade-in *:stagger">
 		<h1>Getting started</h1>
 
+		<h2>Install</h2>
+
+		<p>Install the components library:</p>
+
+		<code-block :code="installExample" />
+
 		<h2>Importing components</h2>
 
 		<h3>Automatic imports (recommended)</h3>
 
 		<p>
-			Using
+			Add
 			<link-tag
 				v-bind="{ href: 'https://github.com/unplugin/unplugin-vue-components', external: true }"
 			>
 				unplugin-vue-components
 			</link-tag>
-			and the library's resolver, components are automatically imported only when used.
+			with the library's resolver, and each component is imported only when you use it.
 		</p>
 
 		<code-block v-bind="{ code: resolverConfigExample, file: 'vite.config.js' }" />
@@ -21,9 +27,9 @@
 		<h3>Named imports (optional)</h3>
 
 		<p>
-			If you'd rather import components explicitly, or you aren't using
+			You can import a component by name if you prefer explicit imports or don't use
 			<code>unplugin-vue-components</code>
-			, you can import components individually.
+			.
 		</p>
 
 		<code-block :code="namedImportExample" />
@@ -31,9 +37,9 @@
 		<h3>Global plugin (fallback)</h3>
 
 		<p>
-			The simplest option is with the Vue plugin, which will register every component globally in
-			your main file. There's nothing to import in your templates, but the whole library is bundled
-			whether you use it or not. Best for prototyping, or apps that use most of the components.
+			The Vue plugin registers every component globally in your main file, so you can use their tags
+			without importing them. It bundles the whole library, even if you use only a few components,
+			so is best used with prototypes and apps that use most of the library.
 		</p>
 
 		<code-block :code="pluginSetupCode" />
@@ -41,9 +47,8 @@
 		<h3>Overriding a component</h3>
 
 		<p>
-			The simplest way to use an override component that shares the name of the component it
-			overrides is to register it globally. When doing so, make sure to exclude the original
-			component from automatic imports.
+			To replace a component with one that has the same name, register your version globally.
+			Exclude the original component from automatic imports so it doesn't take your version's place.
 		</p>
 
 		<code-block v-bind="{ code: overridesExample, file: 'overrides.js' }" />
@@ -55,25 +60,23 @@
 		<h2>Stylesheets and Tailwind</h2>
 
 		<p>
-			Each component is styled with Tailwind, so each project needs Tailwind (version 4) as well.
-			You also need to import the library styles so component CSS and generated utility classes are
-			available. Import this into your Tailwind entry stylesheet (e.g. `main.css`):
+			The library styles use Tailwind, so your project needs Tailwind version 4. Import the library
+			styles in your Tailwind entry stylesheet, such as
+			<code>main.css</code>
+			, to get the component CSS and generated utility classes:
 		</p>
 
 		<code-block :code="sourceExample" />
 
 		<p>
-			The
+			See the
 			<router-link :to="{ name: 'theming' }">theming guide</router-link>
-			covers the stylesheets to include and how to re-colour the library with your own brand.
+			for the stylesheets you can include and how to use your own brand colours.
 		</p>
 
 		<h2>Using a component</h2>
 
-		<p>
-			Once the library is set up, you can use any component by tag anywhere in your app. For
-			example:
-		</p>
+		<p>After setup, you can use any component by its tag anywhere in your app. Here's a button:</p>
 
 		<pre>
 &lt;ui-button @click="doMagic"&gt;
@@ -83,11 +86,11 @@
 		<h2>Available components</h2>
 
 		<p>
-			You can find more information about each component on its relevant documentation page. For
-			example,
+			Each component has its own documentation page. For example, see
 			<router-link :to="{ name: 'form-field' }">
 				<code>form-field</code>
 			</router-link>
+			.
 		</p>
 	</div>
 </template>
@@ -102,6 +105,9 @@ import useTitle from "@/docs/composables/use-title/use-title";
 const { setTitle } = useTitle();
 
 setTitle("Getting started");
+
+// The command that installs the components library.
+const installExample = `bun install @lewishowles/components`;
 
 // The example installing the component library as a Vue plugin.
 const pluginSetupCode = `import { createApp } from "vue";

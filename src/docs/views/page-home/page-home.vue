@@ -3,30 +3,26 @@
 		<h1>@lewishowles/components</h1>
 
 		<p>
-			A library of beautiful components with a focus on accessibility, as well as ease of use for
-			developers and for users.
+			Beautiful, accessible components that are easy for you to use and easy for people to use in
+			your app.
 		</p>
 
 		<p>
-			The components in this library have mostly been created as needed, to remove repetition from
-			the process of creating interfaces, letting the developer focus on creating the best user
-			experience they can.
+			Most components were created as they were needed. They save you from repeating the same work
+			across interfaces, so you can focus on the experience you're building.
 		</p>
 
-		<h2>Why accessibility?</h2>
+		<h2>Accessibility first</h2>
 
 		<p>
-			Accessibility is one of the most important things we can spend time improving. The web is for
-			everyone, and making steps to ensure content is as accessible as possible helps everyone, not
-			just those who need it most.
+			The web is for everyone. Making your interfaces accessible helps everyone, including people
+			who rely on it most.
 		</p>
 
 		<p>
-			This library helps improve accessibility in two primary ways; the first by implementing the
-			components with accessibility in mind, so a developer can be confident out of the box; and the
-			second by using the documentation to help promote the mindset of accessibility. In addition,
-			some components show visible errors if standards are not met, such as form fields requiring
-			labels.
+			The components have accessibility built in, and the docs explain how to use them with
+			accessibility in mind. Some components also show a visible error when an accessibility
+			standard isn't met, such as when a form field has no label.
 		</p>
 
 		<p>
