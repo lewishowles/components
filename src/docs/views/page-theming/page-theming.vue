@@ -591,8 +591,8 @@ const shadowOffExample = `:root {
 
 // The example code to add Components styles and source scanning.
 const sourceExample = `@import "@lewishowles/components/styles";`;
-// The CLI command to copy a stylesheet for fork-one editing (coming soon).
-const copyCliExample = `npx @lewishowles/components copy buttons`;
+// The CLI command that copies a stylesheet into your project for editing.
+const copyCliExample = `npx @lewishowles/components stylesheet copy buttons`;
 // An example of how to trigger dark mode.
 const darkModeExample = `<html class="dark">`;
 </script>
