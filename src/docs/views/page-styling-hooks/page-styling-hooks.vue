@@ -3,39 +3,22 @@
 		<h1>Styling hooks</h1>
 
 		<p>
-			Components expose styling hooks as HTML data attributes so you can target internal elements
-			from your own CSS without relying on internal class names or deep selectors.
-		</p>
-
-		<p>
-			Three attributes work together.
-			<code>data-component</code>
-			identifies the component on its root element.
-			<code>data-part</code>
-			identifies named internal elements like a trigger, panel, or track.
-			<code>data-state</code>
-			and boolean presence attributes like
-			<code>data-checked</code>
-			and
-			<code>data-invalid</code>
-			reflect reactive state directly on the element, so your CSS can respond without needing to
-			know the underlying class logic.
-		</p>
-
-		<p>
-			These attributes are additive. The
+			Use styling hooks when you need to target part of a component from your own CSS. They are
+			stable data attributes, so you don't need internal class names or deep selectors. The
 			<code>*Classes</code>
-			props still work and are the right choice for most customisation. Styling hooks are for
-			situations where you want a stable CSS target that won't break if a component's internal class
-			names change.
+			props still work alongside them, and those props suit most customisation. See
+			<router-link :to="{ name: 'theming', hash: '#component-classes' }">
+				Component classes
+			</router-link>
+			in the theming guide.
 		</p>
 
 		<h2><code>data-component</code></h2>
 
 		<p>
-			Every component places
+			Each component puts
 			<code>data-component</code>
-			on its root element, set to the component's kebab-case name.
+			on its root element. Its value is the component's kebab-case name.
 		</p>
 
 		<code-block :code="dataComponentExample" />
@@ -43,20 +26,26 @@
 		<h2><code>data-part</code></h2>
 
 		<p>
-			Visually distinct internal elements carry
+			A component marks its named internal elements with
 			<code>data-part</code>
-			, named in kebab-case. Each component documents the parts it exposes. Common examples:
+			. Part names use kebab-case. Each component documents the parts it exposes. Examples include
 			<code>trigger</code>
+			,
+			<code>content</code>
 			,
 			<code>panel</code>
 			,
 			<code>track</code>
 			,
-			<code>thumb</code>
-			,
 			<code>header</code>
 			,
 			<code>icon</code>
+			,
+			<code>controls</code>
+			,
+			<code>indicator</code>
+			and
+			<code>label</code>
 			.
 		</p>
 
@@ -68,22 +57,28 @@
 		</h2>
 
 		<p>
-			Reactive state is reflected as data attributes rather than toggled classes. This keeps your
-			CSS selectors stable and the component template readable.
+			Components put their current state in data attributes, so you can style it without relying on
+			classes that change.
 		</p>
 
 		<p>
 			<code>data-state</code>
-			is used when both states are valid CSS targets, for example when a panel transitions
-			differently on close than on open, or when expanded and collapsed appearances both need
-			explicit styling:
+			gives you a value for each state. An accordion panel, for example, has
+			<code>open</code>
+			and
+			<code>closed</code>
+			values. You can style its opening and closing transitions differently:
 		</p>
 
 		<code-block :code="dataStateExample" />
 
 		<p>
-			Boolean presence attributes are used for unidirectional states, where only the "on" case needs
-			dedicated CSS. The attribute is present when the state is active and absent otherwise:
+			Boolean attributes such as
+			<code>data-checked</code>
+			and
+			<code>data-invalid</code>
+			are present when the state is active and absent otherwise. Use them when only that state needs
+			its own CSS:
 		</p>
 
 		<code-block :code="dataScopedExample" />
@@ -92,7 +87,7 @@
 
 		<h2>Targeting from CSS</h2>
 
-		<p>Combine the three attributes to target exactly what you need:</p>
+		<p>Combine these attributes to target the element and state you need:</p>
 
 		<code-block :code="cssExample" />
 
@@ -100,8 +95,7 @@
 
 		<p>
 			<code>data-test</code>
-			attributes remain the dedicated hook for test selectors. Styling hooks and test selectors are
-			intentionally separate.
+			is only for tests. Keep your CSS on the styling hooks so test selectors stay separate.
 		</p>
 	</div>
 </template>
@@ -125,35 +119,40 @@ const dataComponentExample = `<!-- rendered HTML -->
 
 // The example showing an internal part styling attribute.
 const dataPartExample = `<!-- rendered HTML -->
-<details data-component="accordion-group">
-	<div data-part="panel" data-state="open">
-		<button data-part="trigger">Section title</button>
+<div data-component="accordion-group">
+	<div data-part="controls">...</div>
+	<div data-component="accordion-panel" data-state="open">
+		<h3>
+			<button data-part="trigger">Section title</button>
+		</h3>
 		<div data-part="content">...</div>
 	</div>
-</details>`;
+</div>`;
 
 // The example showing an open or closed state attribute.
 const dataStateExample = `<!-- open -->
-<div data-part="panel" data-state="open">...</div>
+<div data-component="accordion-panel" data-state="open">...</div>
 
 <!-- closed -->
-<div data-part="panel" data-state="closed">...</div>`;
+<div data-component="accordion-panel" data-state="closed">...</div>`;
 
-// The example showing a scoped styling attribute.
+// The example showing boolean state attributes on a checkbox and an input.
 const dataScopedExample = `<!-- checked checkbox -->
-<span data-part="indicator" data-checked>...</span>
+<div data-component="form-checkbox" data-checked>
+	<input type="checkbox" data-part="indicator" checked />
+</div>
 
 <!-- invalid input -->
 <div data-component="form-input" data-invalid>...</div>`;
 
 // The example styling an open accordion panel.
-const cssExample = `/* Style the panel when the accordion is open */
-[data-component="accordion-group"] [data-part="panel"][data-state="open"] {
-	border-color: var(--colour-brand);
+const cssExample = `/* Colour the trigger when the accordion panel is open. */
+[data-component="accordion-panel"][data-state="open"] [data-part="trigger"] {
+	color: var(--primary-text);
 }
 
-/* Style the thumb when the toggle is active */
-[data-component="form-toggle"] [data-part="thumb"][data-checked] {
-	transform: translateX(1.5rem);
+/* Give the open panel content a subtle background. */
+[data-component="accordion-panel"][data-state="open"] [data-part="content"] {
+	background-color: var(--surface-subtle);
 }`;
 </script>

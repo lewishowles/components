@@ -481,7 +481,7 @@
 			would remove the whole list.
 		</p>
 
-		<h2>Component classes</h2>
+		<h2 id="component-classes">Component classes</h2>
 
 		<p>
 			Some components have

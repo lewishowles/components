@@ -3,25 +3,22 @@
 		<h1>Stylesheet utilities</h1>
 
 		<p>
-			These classes style headings and buttons, or add motion to content. Add them to elements in
-			your templates after importing the library styles.
+			Use these classes to style headings and buttons or add motion to your content. Add them to
+			elements in your templates after importing the library styles.
 		</p>
 
 		<h2>Importing</h2>
 
 		<p>
-			Import all library styles in your Tailwind entry stylesheet, the same import shown in the
+			Add one of these imports to your Tailwind entry stylesheet. The first loads all library
+			styles, as shown in
 			<router-link v-bind="{ to: { name: 'getting-started' } }">Getting started</router-link>
-			guide:
+			. If your project already loads Tailwind and the library theme, you can import a single
+			partial instead. The second import loads only the heading utilities from
+			<code>typography.css</code>
+			.
 		</p>
 		<code-block :code="allStylesExample" />
-
-		<p>
-			If your project already loads Tailwind and the library's theme, you can import one partial.
-			For example, the heading utilities live in
-			<code>typography.css</code>
-			:
-		</p>
 		<code-block :code="typographyExample" />
 
 		<h2>Headings</h2>
@@ -31,9 +28,9 @@
 			<code>heading-1</code>
 			through
 			<code>heading-5</code>
-			on the heading level that fits your content. The class controls appearance; choose the HTML
-			heading level from the page structure. All five use the strong text colour, which follows the
-			active theme, and balanced line wrapping. The larger sizes use tighter letter spacing.
+			on the heading level your content needs. The class sets the appearance; choose the HTML
+			heading level from your page structure. All five use the strong text colour, which follows the
+			active theme, and wrap long headings evenly. The larger sizes use tighter letter spacing.
 		</p>
 
 		<div class="not-prose border-border space-y-6 rounded-lg border p-6">
@@ -92,21 +89,17 @@
 		<p>
 			Add
 			<code>button--disabled</code>
-			to a disabled button for its muted appearance. Keep the native
+			to give a disabled button a muted appearance. Keep the native
 			<code>disabled</code>
 			attribute so the control cannot be activated. The class also keeps an icon-only button at its
-			full size when its label is visually hidden with
-			<code>data-part="label"</code>
-			and
-			<code>sr-only</code>
-			.
+			full size when its label is visually hidden. .
 		</p>
 
 		<h2>Animation</h2>
 
 		<p>
-			The animation classes run when the user has not requested reduced motion. When reduced motion
-			is requested, content appears straight away, without animation or delay.
+			These classes run when the user has not requested reduced motion. If they have, your content
+			appears straight away, without animation or delay.
 		</p>
 
 		<h3>Fade in once</h3>
