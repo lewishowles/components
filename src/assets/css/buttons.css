@@ -246,23 +246,16 @@
 	}
 
 	&[aria-pressed="true"] {
-		--background-colour: var(--primary-50);
-		--colour: var(--primary-600);
-		--border-colour: var(--primary-400);
+		--background-colour: var(--control-selected-surface);
+		--colour: var(--control-selected-foreground);
+		--border-colour: var(--control-selected-border);
 
 		background-color: var(--background-colour);
 		color: var(--colour);
 
-		&:is(:hover, :focus) {
-			--background-colour: var(--primary-100);
-			--colour: var(--primary-700);
-			--border-colour: var(--primary-500);
-		}
-
-		&:active {
-			--background-colour: var(--primary-200);
-			--colour: var(--primary-800);
-			--border-colour: var(--primary-600);
+		&:is(:hover, :focus, :active) {
+			--background-colour: var(--control-selected-surface-focus);
+			--border-colour: var(--control-selected-border-focus);
 		}
 	}
 
@@ -285,25 +278,6 @@
 				--background-colour: rgb(255 255 255 / 40%);
 				--colour: var(--color-grey-50);
 				--border-colour: var(--control-border-active);
-			}
-		}
-
-		&[aria-pressed="true"] {
-			--background-colour: var(--primary-200);
-			--colour: var(--color-grey-950);
-			--border-colour: var(--primary-200);
-
-			background-color: var(--background-colour);
-			color: var(--colour);
-
-			&:is(:hover, :focus) {
-				--background-colour: var(--primary-100);
-				--border-colour: var(--primary-100);
-			}
-
-			&:active {
-				--background-colour: var(--primary-50);
-				--border-colour: var(--primary-50);
 			}
 		}
 	}

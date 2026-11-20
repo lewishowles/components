@@ -277,6 +277,15 @@
 			what you need.
 		</p>
 
+		<p>
+			Fills that show a state, such as checked controls, pressed toggles, progress bars, completed
+			steps, and the current page in pagination, use the shared
+			<code>--control-selected-surface</code>
+			and related selected variables. Main-action fills, such as a primary button, use
+			<code>--primary-fill</code>
+			instead.
+		</p>
+
 		<h2>Dark mode</h2>
 
 		<p>

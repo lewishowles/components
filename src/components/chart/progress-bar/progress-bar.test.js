@@ -20,7 +20,7 @@ describe("progress-bar", () => {
 				const wrapper = mount({ barClasses: "bg-red-500" });
 
 				expect(wrapper.vm.resolvedBarClasses).toContain("bg-red-500");
-				expect(wrapper.vm.resolvedBarClasses).not.toContain("bg-(--progress-bar-fill)");
+				expect(wrapper.vm.resolvedBarClasses).not.toContain("bg-(--control-selected-surface)");
 			});
 		});
 

@@ -109,7 +109,10 @@ const trackMergedClasses = computed(() =>
 
 // Classes for the bar showing the current value.
 const barMergedClasses = computed(() =>
-	cn("h-full rounded-full bg-primary transition-[width] ease-out", props.barClasses),
+	cn(
+		"h-full rounded-full bg-(--control-selected-surface) transition-[width] ease-out",
+		props.barClasses,
+	),
 );
 
 // Classes for the visible value.

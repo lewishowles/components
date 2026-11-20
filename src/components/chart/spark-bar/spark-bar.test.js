@@ -15,6 +15,15 @@ describe("spark-bar", () => {
 	});
 
 	describe("Computed", () => {
+		describe("barMergedClasses", () => {
+			test("should let a custom background replace the default fill", () => {
+				const wrapper = mount({ barClasses: "bg-red-500" });
+
+				expect(wrapper.vm.barMergedClasses).toContain("bg-red-500");
+				expect(wrapper.vm.barMergedClasses).not.toContain("bg-(--control-selected-surface)");
+			});
+		});
+
 		describe("internalValue", () => {
 			test("should reflect a valid value", () => {
 				const wrapper = mount({ current: 10 });

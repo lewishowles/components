@@ -60,7 +60,7 @@
 
 				<template #type>Vue class binding</template>
 
-				<template #default-value>h-full rounded-full bg-primary</template>
+				<template #default-value>h-full rounded-full bg-(--control-selected-surface)</template>
 
 				<p>
 					Additional classes to apply to the bar, merged on top of the base styles.

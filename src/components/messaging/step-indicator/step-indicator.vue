@@ -34,7 +34,7 @@
 					v-for="segment in segments"
 					:key="segment.step"
 					:class="{
-						'bg-primary': segment.complete,
+						'bg-(--control-selected-surface)': segment.complete,
 						'bg-border': !segment.complete,
 					}"
 					class="h-full flex-1 rounded-full transition-colors ease-out"

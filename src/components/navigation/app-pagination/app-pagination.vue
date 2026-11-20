@@ -45,7 +45,7 @@
 					<div
 						v-if="page === currentPage"
 						aria-current="page"
-						class="button bg-primary text-primary-foreground"
+						class="button bg-(--control-selected-surface) text-(--control-selected-foreground)"
 						data-test="app-pagination-page-button"
 					>
 						<span class="sr-only">

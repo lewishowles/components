@@ -65,7 +65,7 @@ Additional classes to apply to the track, merged on top of the base styles (`h-2
 - type: `Vue class binding`
 - default: `null`
 
-Additional classes to apply to the bar, merged on top of the base styles (`h-full rounded-full bg-(--progress-bar-fill)`). Applied to the indeterminate bar too. Any provided classes that conflict with base classes will override as necessary. The default fill is the primary colour, which turns pale in dark mode; a background class such as `bg-red-500` replaces it in both light and dark mode.
+Additional classes to apply to the bar, merged on top of the base styles (`h-full rounded-full bg-(--control-selected-surface)`). Applied to the indeterminate bar too. Any provided classes that conflict with base classes will override as necessary. The default fill uses the shared selected colour, which turns pale in dark mode; a background class such as `bg-red-500` replaces it in both light and dark mode.
 
 ## Slots
 
