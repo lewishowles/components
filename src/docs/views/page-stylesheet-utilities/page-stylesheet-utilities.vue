@@ -92,7 +92,7 @@
 			to give a disabled button a muted appearance. Keep the native
 			<code>disabled</code>
 			attribute so the control cannot be activated. The class also keeps an icon-only button at its
-			full size when its label is visually hidden. .
+			full size when its label is visually hidden.
 		</p>
 
 		<h2>Animation</h2>

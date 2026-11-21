@@ -45,7 +45,7 @@
 					<div
 						v-if="page === currentPage"
 						aria-current="page"
-						class="button bg-(--control-selected-surface) text-(--control-selected-foreground)"
+						class="button min-w-(--control-icon-size) bg-(--control-selected-surface) px-[calc(var(--control-padding-block)-var(--control-border-width))] text-center text-(--control-selected-foreground)"
 						data-test="app-pagination-page-button"
 					>
 						<span class="sr-only">
@@ -58,7 +58,7 @@
 					<button
 						v-else
 						type="button"
-						class="button--ghost"
+						class="button--ghost min-w-(--control-icon-size) px-[calc(var(--control-padding-block)-var(--control-border-width))]"
 						data-test="app-pagination-page-button"
 						@click="currentPage = page"
 					>

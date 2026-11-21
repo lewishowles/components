@@ -53,7 +53,7 @@
 
 	.button {
 		border: var(--control-border-width) solid transparent;
-		border-radius: var(--radius-md);
+		border-radius: 9999px;
 		padding-block: calc(var(--control-padding-block) - var(--control-border-width));
 		padding-inline: 1em;
 	}
@@ -74,7 +74,7 @@
 	--outline-colour: var(--primary-fill);
 
 	background-color: var(--background-colour);
-	border-radius: var(--radius-md);
+	border-radius: 9999px;
 	border: var(--control-border-width) solid
 		color-mix(in oklab, var(--background-colour), var(--primary-700) 40%);
 	box-shadow: var(--elevation-shadow-primary);
@@ -140,7 +140,7 @@
 	--border-colour: var(--border);
 
 	background-color: var(--background-colour);
-	border-radius: var(--radius-md);
+	border-radius: 9999px;
 	border: var(--control-border-width) solid var(--border-colour);
 	box-shadow: var(--elevation-shadow);
 	color: var(--colour);
@@ -190,7 +190,7 @@
 }
 
 @utility button--toggle {
-	border-radius: var(--radius-md);
+	border-radius: 9999px;
 	border: var(--control-border-width) solid var(--border-colour);
 	padding-block: calc(var(--control-padding-block) - var(--control-border-width));
 	padding-inline: 1em;
@@ -291,7 +291,7 @@
 
 	background-color: var(--background-colour);
 	border: var(--control-border-width) solid var(--border-colour);
-	border-radius: var(--radius-md);
+	border-radius: 9999px;
 	color: var(--colour);
 	padding-block: calc(var(--control-padding-block) - var(--control-border-width));
 	padding-inline: 1em;
@@ -329,7 +329,7 @@
 	--outline-colour: var(--danger-fill);
 
 	background-color: var(--background-colour);
-	border-radius: var(--radius-md);
+	border-radius: 9999px;
 	border: var(--control-border-width) solid
 		color-mix(in oklab, var(--background-colour), var(--danger-700) 40%);
 	box-shadow: var(--elevation-shadow-danger);
