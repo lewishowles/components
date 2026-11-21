@@ -34,13 +34,15 @@
 	--color-neon-blue: #19cbe6;
 
 	/**
-	 * The timings for movement. Use quick for hover and focus, standard for things
-	 * appearing, and exit for things leaving. Tailwind's transition classes use quick
-	 * and the ease-out curve by default, so they follow the theme.
+	 * The timings for movement. Use quick for hover and focus, standard for
+	 * things appearing, and exit for things leaving. Tailwind's transition
+	 * classes use quick and the ease-out curve by default, so they follow the
+	 * theme.
 	 */
 	--duration-quick: 150ms;
 	--duration-standard: 250ms;
 	--duration-exit: 150ms;
+
 	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 	--default-transition-duration: var(--duration-quick);
@@ -61,6 +63,26 @@
 
 :root {
 	color-scheme: light dark;
+
+	/**
+	 * The space above and below the text in buttons and form fields. Together
+	 * with the line height it sets the height of every control, so buttons and
+	 * fields line up side by side.
+	 */
+	--control-padding-block: 0.5em;
+
+	/**
+	 * The border width of bordered controls such as buttons. Bordered controls
+	 * take it off their padding, so they match the borderless fields.
+	 */
+	--control-border-width: 1px;
+
+	/**
+	 * The width and height of an icon-only button, which matches the height of
+	 * the other controls. It reads --control-padding-block on :root, so if you
+	 * change the padding on part of the page, set --control-icon-size there too.
+	 */
+	--control-icon-size: calc(1lh + 2 * var(--control-padding-block));
 
 	--primary-50: var(--color-purple-50);
 	--primary-100: var(--color-purple-100);

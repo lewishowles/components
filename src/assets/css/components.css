@@ -99,8 +99,8 @@
 	}
 
 	:where([data-component="link-tag"]:has([data-part="label"].sr-only)) {
-		min-block-size: calc(1lh + 0.75em);
-		min-inline-size: calc(1lh + 0.75em);
+		min-block-size: var(--control-icon-size);
+		min-inline-size: var(--control-icon-size);
 
 		& > svg {
 			min-block-size: 1lh;

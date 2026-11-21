@@ -1,6 +1,7 @@
 @layer components {
 	.form-input,
 	.form-select {
+		border-width: 0;
 		border-radius: var(--radius-md);
 		box-shadow: var(--elevation-shadow);
 		color: var(--control-content);
@@ -15,7 +16,7 @@
 
 	.form-input {
 		caret-color: var(--control-focus);
-		padding-block: 0.375em;
+		padding-block: var(--control-padding-block);
 		padding-inline: 0.75em;
 
 		/**
@@ -44,7 +45,7 @@
 
 	.form-select {
 		appearance: none;
-		padding-block: 0.375em;
+		padding-block: var(--control-padding-block);
 		padding-inline-end: 2.5em;
 		padding-inline-start: 0.75em;
 	}
@@ -86,12 +87,12 @@
 
 		&::file-selector-button {
 			background-color: var(--control-muted-surface);
-			border: 1px solid var(--border);
+			border: var(--control-border-width) solid var(--border);
 			border-radius: inherit;
 			color: currentColor;
 			cursor: pointer;
 			margin-inline-end: 0.75em;
-			padding-block: calc(0.375em - 1px);
+			padding-block: calc(var(--control-padding-block) - var(--control-border-width));
 			padding-inline: 1em;
 			transition-duration: var(--duration-quick);
 			transition-property: background-color, border-color, color;

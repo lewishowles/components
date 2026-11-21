@@ -48,13 +48,13 @@
 	}
 
 	.button-padding-y {
-		padding-block: calc(0.375em - 1px);
+		padding-block: calc(var(--control-padding-block) - var(--control-border-width));
 	}
 
 	.button {
-		border: 1px solid transparent;
+		border: var(--control-border-width) solid transparent;
 		border-radius: var(--radius-md);
-		padding-block: calc(0.375em - 1px);
+		padding-block: calc(var(--control-padding-block) - var(--control-border-width));
 		padding-inline: 1em;
 	}
 
@@ -63,9 +63,9 @@
 	 * disabled icon-only button.
 	 */
 	.button--disabled:has(:where([data-part="label"].sr-only)) {
-		min-block-size: calc(1lh + 0.75em);
-		min-inline-size: calc(1lh + 0.75em);
-		padding-inline: calc(0.375em - 1px);
+		min-block-size: var(--control-icon-size);
+		min-inline-size: var(--control-icon-size);
+		padding-inline: calc(var(--control-padding-block) - var(--control-border-width));
 	}
 }
 
@@ -75,22 +75,23 @@
 
 	background-color: var(--background-colour);
 	border-radius: var(--radius-md);
-	border: 1px solid color-mix(in oklab, var(--background-colour), var(--primary-700) 40%);
+	border: var(--control-border-width) solid
+		color-mix(in oklab, var(--background-colour), var(--primary-700) 40%);
 	box-shadow: var(--elevation-shadow-primary);
 	color: var(--primary-foreground);
 	font-weight: 500;
 	outline: 0;
-	padding-block: calc(0.375em - 1px);
+	padding-block: calc(var(--control-padding-block) - var(--control-border-width));
 	padding-inline: 1em;
 	white-space: nowrap;
 
 	:where(&:has([data-part="label"].sr-only)) {
-		min-block-size: calc(1lh + 0.75em);
-		min-inline-size: calc(1lh + 0.75em);
+		min-block-size: var(--control-icon-size);
+		min-inline-size: var(--control-icon-size);
 	}
 
 	&:has(:where([data-part="label"].sr-only)) {
-		padding-inline: calc(0.375em - 1px);
+		padding-inline: calc(var(--control-padding-block) - var(--control-border-width));
 
 		svg {
 			min-block-size: 1lh;
@@ -140,21 +141,21 @@
 
 	background-color: var(--background-colour);
 	border-radius: var(--radius-md);
-	border: 1px solid var(--border-colour);
+	border: var(--control-border-width) solid var(--border-colour);
 	box-shadow: var(--elevation-shadow);
 	color: var(--colour);
-	padding-block: calc(0.375em - 1px);
+	padding-block: calc(var(--control-padding-block) - var(--control-border-width));
 	padding-inline: 1em;
 	text-decoration: none;
 	white-space: nowrap;
 
 	:where(&:has([data-part="label"].sr-only)) {
-		min-block-size: calc(1lh + 0.75em);
-		min-inline-size: calc(1lh + 0.75em);
+		min-block-size: var(--control-icon-size);
+		min-inline-size: var(--control-icon-size);
 	}
 
 	&:has(:where([data-part="label"].sr-only)) {
-		padding-inline: calc(0.375em - 1px);
+		padding-inline: calc(var(--control-padding-block) - var(--control-border-width));
 
 		svg {
 			min-block-size: 1lh;
@@ -190,19 +191,19 @@
 
 @utility button--toggle {
 	border-radius: var(--radius-md);
-	border: 1px solid var(--border-colour);
-	padding-block: calc(0.375em - 1px);
+	border: var(--control-border-width) solid var(--border-colour);
+	padding-block: calc(var(--control-padding-block) - var(--control-border-width));
 	padding-inline: 1em;
 	text-decoration: none;
 	white-space: nowrap;
 
 	:where(&:has([data-part="label"].sr-only)) {
-		min-block-size: calc(1lh + 0.75em);
-		min-inline-size: calc(1lh + 0.75em);
+		min-block-size: var(--control-icon-size);
+		min-inline-size: var(--control-icon-size);
 	}
 
 	&:has(:where([data-part="label"].sr-only)) {
-		padding-inline: calc(0.375em - 1px);
+		padding-inline: calc(var(--control-padding-block) - var(--control-border-width));
 
 		svg {
 			min-block-size: 1lh;
@@ -289,21 +290,21 @@
 	--colour: currentColor;
 
 	background-color: var(--background-colour);
-	border: 1px solid var(--border-colour);
+	border: var(--control-border-width) solid var(--border-colour);
 	border-radius: var(--radius-md);
 	color: var(--colour);
-	padding-block: calc(0.375em - 1px);
+	padding-block: calc(var(--control-padding-block) - var(--control-border-width));
 	padding-inline: 1em;
 	text-decoration: none;
 	white-space: nowrap;
 
 	:where(&:has([data-part="label"].sr-only)) {
-		min-block-size: calc(1lh + 0.75em);
-		min-inline-size: calc(1lh + 0.75em);
+		min-block-size: var(--control-icon-size);
+		min-inline-size: var(--control-icon-size);
 	}
 
 	&:has(:where([data-part="label"].sr-only)) {
-		padding-inline: calc(0.375em - 1px);
+		padding-inline: calc(var(--control-padding-block) - var(--control-border-width));
 
 		svg {
 			min-block-size: 1lh;
@@ -329,22 +330,23 @@
 
 	background-color: var(--background-colour);
 	border-radius: var(--radius-md);
-	border: 1px solid color-mix(in oklab, var(--background-colour), var(--danger-700) 40%);
+	border: var(--control-border-width) solid
+		color-mix(in oklab, var(--background-colour), var(--danger-700) 40%);
 	box-shadow: var(--elevation-shadow-danger);
 	color: var(--danger-foreground);
 	font-weight: 500;
 	outline: 0;
-	padding-block: calc(0.375em - 1px);
+	padding-block: calc(var(--control-padding-block) - var(--control-border-width));
 	padding-inline: 1em;
 	white-space: nowrap;
 
 	:where(&:has([data-part="label"].sr-only)) {
-		min-block-size: calc(1lh + 0.75em);
-		min-inline-size: calc(1lh + 0.75em);
+		min-block-size: var(--control-icon-size);
+		min-inline-size: var(--control-icon-size);
 	}
 
 	&:has(:where([data-part="label"].sr-only)) {
-		padding-inline: calc(0.375em - 1px);
+		padding-inline: calc(var(--control-padding-block) - var(--control-border-width));
 
 		svg {
 			min-block-size: 1lh;

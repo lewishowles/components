@@ -242,6 +242,18 @@
 					<td>A stronger border and divider colour</td>
 				</tr>
 				<tr>
+					<th scope="row"><code>--control-padding-block</code></th>
+					<td>Space above and below text in buttons and form fields</td>
+				</tr>
+				<tr>
+					<th scope="row"><code>--control-border-width</code></th>
+					<td>Border width of bordered controls</td>
+				</tr>
+				<tr>
+					<th scope="row"><code>--control-icon-size</code></th>
+					<td>Width and height of icon-only controls</td>
+				</tr>
+				<tr>
 					<th scope="row"><code>--control-content-muted</code></th>
 					<td>Muted text for component states</td>
 				</tr>
