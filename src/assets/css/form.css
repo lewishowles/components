@@ -137,7 +137,7 @@
 		transition-duration: var(--duration-quick);
 		/**
 		 * Tailwind's default transition list, which leaves out layout properties
-		 * such as width and height. The same list is in main.css.
+		 * such as width and height. The same list is in base.css.
 		 */
 		transition-property:
 			color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
@@ -443,7 +443,7 @@
 			}
 
 			&:where(:is([data-position="middle"], [data-position="last"])) {
-				margin-block-start: -1px;
+				margin-block-start: calc(-1 * var(--control-border-width));
 			}
 
 			&:where(:is([data-position="last"], [data-position="only"])) :where([data-part="label"]) {
@@ -502,12 +502,12 @@
 			:where([data-part="label"]) {
 				align-items: center;
 				background-color: var(--control-surface);
-				border: 1px solid var(--control-border);
+				border: var(--control-border-width) solid var(--control-border);
 				color: var(--control-content);
 				cursor: pointer;
 				display: inline-flex;
 				gap: 0.5em;
-				padding-block: calc(0.375em - 1px);
+				padding-block: calc(var(--control-padding-block) - var(--control-border-width));
 				padding-inline: 1em;
 				position: relative;
 				transition-duration: var(--duration-quick);
@@ -540,28 +540,30 @@
 		/**
 		 * Comes after the stacked rules so that, at the same zero weight, the
 		 * side-by-side corners and seams win once the group is wide enough.
+		 * Only this layout gets pill ends to match buttons: on stacked options,
+		 * a pill radius would round each end option into a dome.
 		 */
 		:where([data-part="options"]) {
 			@container (min-width: theme(--container-sm)) {
 				:where([data-part="option"][data-position="only"] [data-part="label"]) {
-					border-radius: var(--radius-lg);
+					border-radius: 9999px;
 				}
 
 				:where([data-part="option"][data-position="first"] [data-part="label"]) {
-					border-end-start-radius: var(--radius-lg);
+					border-end-start-radius: 9999px;
 					border-start-end-radius: 0;
-					border-start-start-radius: var(--radius-lg);
+					border-start-start-radius: 9999px;
 				}
 
 				:where([data-part="option"]:is([data-position="middle"], [data-position="last"])) {
 					margin-block-start: 0;
-					margin-inline-start: -1px;
+					margin-inline-start: calc(-1 * var(--control-border-width));
 				}
 
 				:where([data-part="option"][data-position="last"] [data-part="label"]) {
-					border-end-end-radius: var(--radius-lg);
+					border-end-end-radius: 9999px;
 					border-end-start-radius: 0;
-					border-start-end-radius: var(--radius-lg);
+					border-start-end-radius: 9999px;
 				}
 			}
 		}
