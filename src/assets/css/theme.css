@@ -260,6 +260,20 @@
 	--primary-border-subtle: color-mix(in oklab, var(--primary-subtle), var(--primary-500) 35%);
 	--primary-foreground: var(--color-white);
 
+	/**
+	 * The primary button's gradients and glow use the primary scale in both themes.
+	 * The glow stays on in dark mode while the other elevation shadows are cleared.
+	 */
+	--primary-gradient: linear-gradient(180deg, var(--primary-600), var(--primary-800));
+	--primary-gradient-hover: linear-gradient(180deg, var(--primary-700), var(--primary-900));
+	--primary-gradient-active: linear-gradient(180deg, var(--primary-800), var(--primary-950));
+	--primary-glow:
+		0 4px 6px -1px --alpha(var(--primary-700) / 30%),
+		0 2px 4px -2px --alpha(var(--primary-700) / 30%);
+	--primary-glow-hover:
+		0 10px 15px -3px --alpha(var(--primary-700) / 40%),
+		0 4px 6px -4px --alpha(var(--primary-700) / 40%);
+
 	--danger-fill: var(--danger-700);
 	--danger-text: var(--danger-800);
 	--danger-subtle: var(--danger-50);
@@ -304,6 +318,11 @@
 	--border-strong: var(--color-grey-300);
 
 	/**
+	 * A neutral white top edge adds depth to filled buttons.
+	 */
+	--button-highlight: inset 0 1px 0 --alpha(var(--color-white) / 25%);
+
+	/**
 	 * The default elevation shadow colour matches Tailwind's shadow colour.
 	 */
 	--elevation-shadow-colour: rgb(0 0 0 / 0.1);
@@ -319,16 +338,9 @@
 		0 10px 15px -3px var(--elevation-shadow-colour), 0 4px 6px -4px var(--elevation-shadow-colour);
 
 	/**
-	 * Primary and danger buttons tint their shadows with their own fill colour, starting one size
+	 * Danger buttons tint their shadows with their fill colour, starting one size
 	 * above the default resting shadow.
 	 */
-	--elevation-shadow-primary:
-		0 4px 6px -1px --alpha(var(--primary-fill) / 30%),
-		0 2px 4px -2px --alpha(var(--primary-fill) / 30%);
-	--elevation-shadow-primary-raised:
-		0 10px 15px -3px --alpha(var(--primary-fill) / 30%),
-		0 4px 6px -4px --alpha(var(--primary-fill) / 30%);
-
 	--elevation-shadow-danger:
 		0 4px 6px -1px --alpha(var(--danger-fill) / 30%),
 		0 2px 4px -2px --alpha(var(--danger-fill) / 30%);
@@ -346,9 +358,6 @@
 	--elevation-shadow: 0 0 #0000;
 	--elevation-shadow-hover: 0 0 #0000;
 	--elevation-shadow-raised: 0 0 #0000;
-
-	--elevation-shadow-primary: 0 0 #0000;
-	--elevation-shadow-primary-raised: 0 0 #0000;
 
 	--elevation-shadow-danger: 0 0 #0000;
 	--elevation-shadow-danger-raised: 0 0 #0000;

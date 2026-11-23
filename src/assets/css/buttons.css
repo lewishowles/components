@@ -74,10 +74,11 @@
 	--outline-colour: var(--primary-fill);
 
 	background-color: var(--background-colour);
+	background-image: var(--primary-gradient);
 	border-radius: 9999px;
 	border: var(--control-border-width) solid
 		color-mix(in oklab, var(--background-colour), var(--primary-700) 40%);
-	box-shadow: var(--elevation-shadow-primary);
+	box-shadow: var(--button-highlight), var(--primary-glow);
 	color: var(--primary-foreground);
 	font-weight: 500;
 	outline: 0;
@@ -101,35 +102,25 @@
 	&:is(:hover, :focus) {
 		--background-colour: var(--primary-900);
 		--outline-colour: var(--primary-900);
-	}
-
-	/**
-	 * Primary and danger buttons sit one shadow step higher than the muted and toggle buttons.
-	 */
-	&:hover {
-		box-shadow: var(--elevation-shadow-primary-raised);
+		background-image: var(--primary-gradient-hover);
+		box-shadow: var(--button-highlight), var(--primary-glow-hover);
 	}
 
 	&:focus-visible {
-		box-shadow: none;
 		outline: 2px solid var(--outline-colour);
 		outline-offset: 2px;
 	}
 
 	&:active {
 		--background-colour: var(--primary-950);
+		background-image: var(--primary-gradient-active);
 	}
 
 	&:where(.dark, .dark *) {
 		border-color: color-mix(in oklab, var(--background-colour), var(--primary-300) 40%);
 
 		&:is(:hover, :focus) {
-			--background-colour: var(--primary-600);
 			--outline-colour: var(--primary-600);
-		}
-
-		&:active {
-			--background-colour: var(--primary-700);
 		}
 	}
 }
@@ -397,6 +388,14 @@
 
 	&.link {
 		background-color: transparent;
+	}
+
+	/**
+	 * A disabled primary button drops its gradient and glow.
+	 */
+	&.button--primary {
+		background-image: none;
+		box-shadow: none;
 	}
 
 	/**

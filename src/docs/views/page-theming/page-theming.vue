@@ -293,10 +293,34 @@
 			Fills that show a state, such as checked controls, pressed toggles, progress bars, completed
 			steps, and the current page in pagination, use the shared
 			<code>--control-selected-surface</code>
-			and related selected variables. Main-action fills, such as a primary button, use
+			and related selected variables. The primary button's visible fill uses
+			<code>--primary-gradient</code>
+			,
+			<code>--primary-gradient-hover</code>
+			, and
+			<code>--primary-gradient-active</code>
+			. The solid colour underneath uses
 			<code>--primary-fill</code>
-			instead.
+			. Text on the primary button and selected controls in light mode uses
+			<code>--primary-foreground</code>
+			. Text on selected controls in dark mode uses
+			<code>--control-selected-foreground</code>
+			.
 		</p>
+
+		<p>
+			To turn off the primary button gradient and show its solid
+			<code>--primary-fill</code>
+			, set all three gradients to
+			<code>none</code>
+			in your own
+			<code>:root</code>
+			, after the library import:
+		</p>
+
+		<code-block :code="gradientOffExample" />
+
+		<p>After changing the primary palette, check text contrast against every gradient colour.</p>
 
 		<h2>Dark mode</h2>
 
@@ -414,7 +438,9 @@
 
 		<p>
 			Soft shadows add depth alongside borders. Buttons and form fields already have a resting
-			shadow, and buttons switch to a stronger one on hover. Use these classes on your own elements:
+			shadow, and buttons switch to a stronger one on hover. The primary button keeps its coloured
+			glow in dark mode, where the other elevation shadows are off. Use these classes on your own
+			elements:
 		</p>
 
 		<table>
@@ -423,7 +449,7 @@
 				<tr>
 					<th scope="col">Class or token</th>
 					<th scope="col">Use</th>
-					<th scope="col">Light-mode size</th>
+					<th scope="col">Default</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -456,12 +482,35 @@
 				</tr>
 				<tr>
 					<th scope="row">
-						<code>--elevation-shadow-primary</code>
-						/
-						<code>--elevation-shadow-primary-raised</code>
+						<code>--primary-gradient</code>
 					</th>
-					<td>Primary button colour; raised on hover</td>
-					<td>Varies with the button</td>
+					<td>Primary button fill</td>
+					<td>Primary 600 to 800</td>
+				</tr>
+				<tr>
+					<th scope="row"><code>--primary-gradient-hover</code></th>
+					<td>Primary button fill on hover or focus</td>
+					<td>Primary 700 to 900</td>
+				</tr>
+				<tr>
+					<th scope="row"><code>--primary-gradient-active</code></th>
+					<td>Primary button fill when pressed</td>
+					<td>Primary 800 to 950</td>
+				</tr>
+				<tr>
+					<th scope="row"><code>--button-highlight</code></th>
+					<td>White top edge on filled buttons</td>
+					<td>Inset shadow</td>
+				</tr>
+				<tr>
+					<th scope="row"><code>--primary-glow</code></th>
+					<td>Primary button glow</td>
+					<td>Primary-coloured shadow</td>
+				</tr>
+				<tr>
+					<th scope="row"><code>--primary-glow-hover</code></th>
+					<td>Stronger primary glow on hover or focus</td>
+					<td>Primary-coloured shadow</td>
 				</tr>
 				<tr>
 					<th scope="row">
@@ -484,7 +533,7 @@
 		</p>
 
 		<p>
-			To turn off every shadow, set all seven shadow tokens to
+			To turn off every shadow, set all eight shadow tokens to
 			<code>0 0 #0000</code>
 			in your own
 			<code>:root</code>
@@ -611,6 +660,13 @@ const overrideExample = `:root {
 	--primary-500: oklch(0.6 0.2 250);
 }`;
 
+// The example that shows the primary button's solid fill instead of a gradient.
+const gradientOffExample = `:root {
+	--primary-gradient: none;
+	--primary-gradient-hover: none;
+	--primary-gradient-active: none;
+}`;
+
 // The example that applies dark mode to the page.
 const darkModeExample = `<html class="dark">`;
 // The command that installs the fonts the library uses by default.
@@ -633,13 +689,14 @@ const motionExample = `@theme {
 	--ease-out: cubic-bezier(0, 0.7, 0.2, 1);
 }`;
 
-// The example that switches off every elevation shadow.
+// The example that switches off every button and elevation shadow.
 const shadowOffExample = `:root {
 	--elevation-shadow: 0 0 #0000;
 	--elevation-shadow-hover: 0 0 #0000;
 	--elevation-shadow-raised: 0 0 #0000;
-	--elevation-shadow-primary: 0 0 #0000;
-	--elevation-shadow-primary-raised: 0 0 #0000;
+	--button-highlight: 0 0 #0000;
+	--primary-glow: 0 0 #0000;
+	--primary-glow-hover: 0 0 #0000;
 	--elevation-shadow-danger: 0 0 #0000;
 	--elevation-shadow-danger-raised: 0 0 #0000;
 }`;
