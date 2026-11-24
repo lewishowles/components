@@ -280,6 +280,16 @@
 	--danger-border-subtle: color-mix(in oklab, var(--danger-subtle), var(--danger-500) 35%);
 	--danger-foreground: var(--color-white);
 
+	/**
+	 * The danger button's glow uses the danger scale in both themes.
+	 * It stays on in dark mode while the other elevation shadows are cleared.
+	 */
+	--danger-glow:
+		0 4px 6px -1px --alpha(var(--danger-700) / 30%), 0 2px 4px -2px --alpha(var(--danger-700) / 30%);
+	--danger-glow-hover:
+		0 10px 15px -3px --alpha(var(--danger-700) / 40%),
+		0 4px 6px -4px --alpha(var(--danger-700) / 40%);
+
 	--warning-fill: var(--warning-300);
 	--warning-text: var(--warning-800);
 	--warning-subtle: var(--warning-50);
@@ -318,7 +328,7 @@
 	--border-strong: var(--color-grey-300);
 
 	/**
-	 * A neutral white top edge adds depth to filled buttons.
+	 * A white top edge adds depth to the primary, danger and pressed toggle buttons.
 	 */
 	--button-highlight: inset 0 1px 0 --alpha(var(--color-white) / 25%);
 
@@ -336,17 +346,6 @@
 		0 4px 6px -1px var(--elevation-shadow-colour), 0 2px 4px -2px var(--elevation-shadow-colour);
 	--elevation-shadow-raised:
 		0 10px 15px -3px var(--elevation-shadow-colour), 0 4px 6px -4px var(--elevation-shadow-colour);
-
-	/**
-	 * Danger buttons tint their shadows with their fill colour, starting one size
-	 * above the default resting shadow.
-	 */
-	--elevation-shadow-danger:
-		0 4px 6px -1px --alpha(var(--danger-fill) / 30%),
-		0 2px 4px -2px --alpha(var(--danger-fill) / 30%);
-	--elevation-shadow-danger-raised:
-		0 10px 15px -3px --alpha(var(--danger-fill) / 30%),
-		0 4px 6px -4px --alpha(var(--danger-fill) / 30%);
 }
 
 /**
@@ -358,9 +357,6 @@
 	--elevation-shadow: 0 0 #0000;
 	--elevation-shadow-hover: 0 0 #0000;
 	--elevation-shadow-raised: 0 0 #0000;
-
-	--elevation-shadow-danger: 0 0 #0000;
-	--elevation-shadow-danger-raised: 0 0 #0000;
 
 	--primary-fill: color-mix(in oklab, var(--primary-500) 80%, var(--surface-subtle));
 	--primary-text: var(--primary-200);

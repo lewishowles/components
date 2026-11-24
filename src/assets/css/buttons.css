@@ -164,9 +164,6 @@
 	}
 
 	&:focus-visible {
-		/**
-		 * The same focus ring as the base button in main.css, with the elevation shadow kept underneath it.
-		 */
 		box-shadow:
 			0 0 0 2px var(--primary-fill),
 			0 0 0 4px --alpha(var(--primary-fill) / 10%),
@@ -202,7 +199,7 @@
 	}
 
 	&:not([aria-pressed="true"]) {
-		--background-colour: var(--surface);
+		--background-colour: var(--control-muted-surface);
 		--colour: currentColor;
 		--border-colour: var(--border);
 
@@ -221,9 +218,6 @@
 		}
 
 		&:focus-visible {
-			/**
-			 * The same focus ring as the base button in main.css, with the elevation shadow kept underneath it.
-			 */
 			box-shadow:
 				0 0 0 2px var(--primary-fill),
 				0 0 0 4px --alpha(var(--primary-fill) / 10%),
@@ -243,34 +237,27 @@
 		--border-colour: var(--control-selected-border);
 
 		background-color: var(--background-colour);
+		box-shadow: var(--button-highlight), var(--elevation-shadow);
 		color: var(--colour);
+
+		&:hover {
+			box-shadow: var(--button-highlight), var(--elevation-shadow-hover);
+		}
+
+		&:focus-visible {
+			/**
+			 * The same focus ring as the unpressed toggle, with the top edge and resting shadow kept underneath it.
+			 */
+			box-shadow:
+				0 0 0 2px var(--primary-fill),
+				0 0 0 4px --alpha(var(--primary-fill) / 10%),
+				var(--button-highlight),
+				var(--elevation-shadow);
+		}
 
 		&:is(:hover, :focus, :active) {
 			--background-colour: var(--control-selected-surface-focus);
 			--border-colour: var(--control-selected-border-focus);
-		}
-	}
-
-	&:where(.dark, .dark *) {
-		&:not([aria-pressed="true"]) {
-			--background-colour: rgb(255 255 255 / 20%);
-			--colour: currentColor;
-			--border-colour: var(--border);
-
-			background-color: var(--background-colour);
-			color: var(--colour);
-
-			&:is(:hover, :focus) {
-				--background-colour: rgb(255 255 255 / 30%);
-				--colour: var(--color-grey-100);
-				--border-colour: var(--control-border-hover);
-			}
-
-			&:active {
-				--background-colour: rgb(255 255 255 / 40%);
-				--colour: var(--color-grey-50);
-				--border-colour: var(--control-border-active);
-			}
 		}
 	}
 }
@@ -323,7 +310,7 @@
 	border-radius: 9999px;
 	border: var(--control-border-width) solid
 		color-mix(in oklab, var(--background-colour), var(--danger-700) 40%);
-	box-shadow: var(--elevation-shadow-danger);
+	box-shadow: var(--button-highlight), var(--danger-glow);
 	color: var(--danger-foreground);
 	font-weight: 500;
 	outline: 0;
@@ -347,14 +334,11 @@
 	&:is(:hover, :focus) {
 		--background-colour: var(--danger-800);
 		--outline-colour: var(--danger-800);
-	}
 
-	&:hover {
-		box-shadow: var(--elevation-shadow-danger-raised);
+		box-shadow: var(--button-highlight), var(--danger-glow-hover);
 	}
 
 	&:focus-visible {
-		box-shadow: none;
 		outline: 2px solid var(--outline-colour);
 		outline-offset: 2px;
 	}
@@ -380,7 +364,7 @@
 	font-weight: normal;
 
 	/**
-	 * Disabled buttons stay flat, but a focused one keeps its focus ring.
+	 * Disabled buttons stay flat, but a focused one keeps its focus styles.
 	 */
 	&:not(:focus-visible) {
 		box-shadow: none;
@@ -391,9 +375,10 @@
 	}
 
 	/**
-	 * A disabled primary button drops its gradient and glow.
+	 * Disabled primary and danger buttons drop their top edge and glow, and the
+	 * primary button also drops its gradient.
 	 */
-	&.button--primary {
+	&:is(.button--primary, .button--danger) {
 		background-image: none;
 		box-shadow: none;
 	}

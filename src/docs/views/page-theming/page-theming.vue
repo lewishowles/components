@@ -438,9 +438,9 @@
 
 		<p>
 			Soft shadows add depth alongside borders. Buttons and form fields already have a resting
-			shadow, and buttons switch to a stronger one on hover. The primary button keeps its coloured
-			glow in dark mode, where the other elevation shadows are off. Use these classes on your own
-			elements:
+			shadow, and buttons switch to a stronger one on hover. Primary and danger buttons keep their
+			coloured glows in dark mode, where the other elevation shadows are off. Use these classes on
+			your own elements:
 		</p>
 
 		<table>
@@ -499,27 +499,28 @@
 				</tr>
 				<tr>
 					<th scope="row"><code>--button-highlight</code></th>
-					<td>White top edge on filled buttons</td>
+					<td>White top edge on primary, danger and pressed toggle buttons</td>
 					<td>Inset shadow</td>
 				</tr>
 				<tr>
 					<th scope="row"><code>--primary-glow</code></th>
-					<td>Primary button glow</td>
+					<td>Primary button glow, including dark mode</td>
 					<td>Primary-coloured shadow</td>
 				</tr>
 				<tr>
 					<th scope="row"><code>--primary-glow-hover</code></th>
-					<td>Stronger primary glow on hover or focus</td>
+					<td>Stronger primary button glow on hover or focus, including dark mode</td>
 					<td>Primary-coloured shadow</td>
 				</tr>
 				<tr>
-					<th scope="row">
-						<code>--elevation-shadow-danger</code>
-						/
-						<code>--elevation-shadow-danger-raised</code>
-					</th>
-					<td>Danger button colour; raised on hover</td>
-					<td>Varies with the button</td>
+					<th scope="row"><code>--danger-glow</code></th>
+					<td>Danger button glow, including dark mode</td>
+					<td>Danger-coloured shadow</td>
+				</tr>
+				<tr>
+					<th scope="row"><code>--danger-glow-hover</code></th>
+					<td>Stronger danger button glow on hover or focus, including dark mode</td>
+					<td>Danger-coloured shadow</td>
 				</tr>
 			</tbody>
 		</table>
@@ -697,8 +698,8 @@ const shadowOffExample = `:root {
 	--button-highlight: 0 0 #0000;
 	--primary-glow: 0 0 #0000;
 	--primary-glow-hover: 0 0 #0000;
-	--elevation-shadow-danger: 0 0 #0000;
-	--elevation-shadow-danger-raised: 0 0 #0000;
+	--danger-glow: 0 0 #0000;
+	--danger-glow-hover: 0 0 #0000;
 }`;
 
 // The command that copies the button stylesheet for editing.
