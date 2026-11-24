@@ -59,6 +59,49 @@
 	}
 
 	/**
+	 * Buttons shrink slightly while pressed, and an end icon moves 2px towards
+	 * the end of the line on hover and keyboard focus. Both stay off when the
+	 * user asks for reduced motion, and disabled buttons do not move. A new
+	 * button variant needs adding to the list below to get this motion.
+	 */
+	@media (prefers-reduced-motion: no-preference) {
+		:is(.button--primary, .button--muted, .button--toggle, .button--ghost, .button--danger):not(
+			.button--disabled
+		) {
+			&:active {
+				transform: scale(0.98);
+			}
+
+			/**
+			 * The distance the end icon moves, flipped so it still points onward
+			 * in right-to-left text.
+			 */
+			&:dir(rtl) {
+				--button-icon-nudge: -2px;
+			}
+
+			[data-part="icon-end"] {
+				transition: transform var(--duration-quick) var(--ease-out);
+			}
+
+			&:focus-visible [data-part="icon-end"] {
+				transform: translateX(var(--button-icon-nudge, 2px));
+			}
+
+			/**
+			 * Touch screens keep hover after a tap, which would leave the icon
+			 * pushed forward, so only devices whose main pointer can hover get
+			 * the hover nudge.
+			 */
+			@media (hover: hover) {
+				&:hover [data-part="icon-end"] {
+					transform: translateX(var(--button-icon-nudge, 2px));
+				}
+			}
+		}
+	}
+
+	/**
 	 * Kept in the components layer so utility classes can still resize a
 	 * disabled icon-only button.
 	 */
