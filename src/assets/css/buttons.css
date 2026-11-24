@@ -438,3 +438,51 @@
 		}
 	}
 }
+
+/**
+ * Gives each button variant system colours in forced-colours mode, where the
+ * browser removes shadows and replaces author colours. The main actions and the
+ * pressed toggle become solid highlight blocks, and every button gets a focus
+ * outline because the muted and toggle focus rings are shadows.
+ *
+ * The variant selectors sit in :where() so that the disabled rule below wins
+ * over them without needing a longer selector. A new button variant needs
+ * adding to these lists too.
+ */
+@media (forced-colors: active) {
+	:where(.button--primary, .button--danger, .button--toggle[aria-pressed="true"]) {
+		/**
+		 * Stops Chrome drawing a page-coloured box behind the label, which hides the
+		 * text on the highlight fill. Every colour here is already a system colour.
+		 * This also stops the browser removing the glow, so it is turned off here.
+		 */
+		forced-color-adjust: none;
+		background-color: Highlight;
+		box-shadow: none;
+		border-color: Highlight;
+		color: HighlightText;
+	}
+
+	:where(.button--primary, .button--danger) {
+		background-image: none;
+	}
+
+	:where(.button--muted, .button--toggle:not([aria-pressed="true"]), .button--ghost) {
+		background-color: ButtonFace;
+		border-color: ButtonBorder;
+		color: ButtonText;
+	}
+
+	:where(.button--primary, .button--muted, .button--toggle, .button--ghost, .button--danger) {
+		&:focus-visible {
+			outline: 2px solid Highlight;
+			outline-offset: 2px;
+		}
+	}
+
+	.button--disabled {
+		background-color: ButtonFace;
+		border-color: GrayText;
+		color: GrayText;
+	}
+}
