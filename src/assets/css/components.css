@@ -122,6 +122,11 @@
 	}
 }
 
+/**
+ * Stop the page behind a modal sheet from scrolling. Both html and body are
+ * locked because either one can be the page's scrolling element, depending
+ * on the app's own styles.
+ */
 html:has(dialog[data-part="sheet"]:modal),
 body:has(dialog[data-part="sheet"]:modal) {
 	overflow: hidden;

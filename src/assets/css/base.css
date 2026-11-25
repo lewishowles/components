@@ -57,6 +57,11 @@
 			content-visibility, overlay, pointer-events;
 		transition-timing-function: var(--ease-out);
 
+		/**
+		 * Keep a solid focus ring as a fallback. Tailwind turns --alpha() into
+		 * color-mix(), so a browser without color-mix() drops the second
+		 * box-shadow and keeps the first.
+		 */
 		&:focus-visible {
 			outline: 0;
 			box-shadow: 0 0 0 2px var(--primary-fill);

@@ -1,7 +1,18 @@
 @utility animate-fast {
 	@media (prefers-reduced-motion: no-preference) {
+		/**
+		 * The duration of the animate-fade-in utilities when animate-fast is used.
+		 */
 		--animation-duration: var(--duration-quick);
+		/**
+		 * The entrance duration of reveal-fade and the sheet backdrop when
+		 * animate-fast is used.
+		 */
 		--reveal-duration: var(--duration-quick);
+		/**
+		 * The exit duration of reveal-fade and the sheet backdrop when
+		 * animate-fast is used.
+		 */
 		--reveal-exit-duration: 90ms;
 	}
 }
@@ -37,11 +48,13 @@
 			transition-duration: var(--reveal-exit-duration, var(--duration-exit));
 		}
 
-		/* A closed details keeps its content in the page, so @starting-style
+		/**
+		 * A closed details keeps its content in the page, so @starting-style
 		 * only applies the first time it opens. This state gives every later
 		 * open the same starting point. It applies at once because the browser
 		 * stops running transitions inside a closed details, so a fade-out would
-		 * stall at full opacity and leave nothing to fade in. */
+		 * stall at full opacity and leave nothing to fade in.
+		 */
 		details:not([open]) > &:not(summary) {
 			opacity: 0;
 			transition-duration: 0s;
@@ -176,12 +189,16 @@
 	}
 }
 
-/* Deprecated: use stagger-micro instead. */
+/**
+ * Deprecated: use stagger-micro instead.
+ */
 @utility delay-micro {
 	@apply stagger-micro;
 }
 
-/* Deprecated: use stagger instead. */
+/**
+ * Deprecated: use stagger instead.
+ */
 @utility delay {
 	@apply stagger;
 }
@@ -192,6 +209,11 @@
 @media (prefers-reduced-motion: no-preference) {
 	@supports not (animation-delay: calc(sibling-index() * 1ms)) {
 		:where(.stagger-micro, .delay-micro) {
+			/**
+			 * The position of an item among its siblings, used for its stagger
+			 * delay when sibling-index() is unavailable. Only the first six items
+			 * get their real position; later items use 1.
+			 */
 			--stagger-fallback-index: 1;
 		}
 
@@ -249,12 +271,23 @@
 	}
 }
 
+/**
+ * Slow Tailwind's spin and pulse animations when reduced motion is requested,
+ * instead of stopping them, so a loading indicator still shows that work is
+ * under way.
+ */
 @media (prefers-reduced-motion: reduce) {
 	.animate-spin {
+		/**
+		 * The reduced-motion spin animation used by Tailwind's animate-spin class.
+		 */
 		--animate-spin: spin 4s linear infinite;
 	}
 
 	.animate-pulse {
+		/**
+		 * The reduced-motion pulse animation used by Tailwind's animate-pulse class.
+		 */
 		--animate-pulse: pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 	}
 }
