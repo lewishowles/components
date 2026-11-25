@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./font.css";
 
 /**
  * Tailwind declares this same order when it is imported above. Repeating it

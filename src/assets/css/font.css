@@ -1,12 +1,15 @@
 /**
- * Loads Allo and Geist Mono for the docs site only. The package does not
- * publish this file, so users load the fonts themselves. The font tokens in
- * theme.css apply them.
+ * Loads Allo and Geist Mono for everyone who imports the library styles.
+ * The font tokens in theme.css apply them. Browsers download a font only
+ * when the page uses it, so overriding those tokens normally means these
+ * files are never fetched.
  */
 @import "allo-font";
 @import "@fontsource-variable/geist-mono/wght.css";
 @import "@fontsource-variable/geist-mono/wght-italic.css";
 
-:root {
-	font-optical-sizing: auto;
+@layer base {
+	:root {
+		font-optical-sizing: auto;
+	}
 }

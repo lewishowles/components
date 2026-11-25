@@ -1,5 +1,4 @@
 @import "./main.css";
-@import "./font.css";
 
 @plugin "@tailwindcss/typography";
 
