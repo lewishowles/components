@@ -1,7 +1,7 @@
 @theme {
 	/**
-	 * The grey scale, spelt the UK way. Zinc is a cool grey with a faint
-	 * purple lean.
+	 * The cool grey scale behind surfaces, text and borders.
+	 * The names use the UK spelling; Zinc supplies the faint purple lean.
 	 */
 	--color-grey-50: var(--color-zinc-50);
 	--color-grey-100: var(--color-zinc-100);
@@ -16,7 +16,7 @@
 	--color-grey-950: var(--color-zinc-950);
 
 	/**
-	 * Choose our preferred blue
+	 * The cool blue scale behind informational styles.
 	 */
 	--color-blue-50: var(--color-sky-50);
 	--color-blue-100: var(--color-sky-100);
@@ -30,11 +30,17 @@
 	--color-blue-900: var(--color-sky-900);
 	--color-blue-950: var(--color-sky-950);
 
+	/**
+	 * A pink accent for themes. No component uses it yet.
+	 */
 	--color-neon-pink: #e61980;
+	/**
+	 * A blue accent for themes. No component uses it yet.
+	 */
 	--color-neon-blue: #19cbe6;
 
 	/**
-	 * The timings for movement. Use quick for hover and focus, standard for
+	 * The durations for movement. Use quick for hover and focus, standard for
 	 * things appearing, and exit for things leaving. Tailwind's transition
 	 * classes use quick and the ease-out curve by default, so they follow the
 	 * theme.
@@ -43,47 +49,68 @@
 	--duration-standard: 250ms;
 	--duration-exit: 150ms;
 
+	/**
+	 * The easing curve for movement that slows into place.
+	 */
 	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	/**
+	 * The easing curve for movement that starts and ends gently.
+	 */
 	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	/**
+	 * The default duration of Tailwind transitions, set to the quick duration.
+	 */
 	--default-transition-duration: var(--duration-quick);
+	/**
+	 * The default easing of Tailwind transitions, set to the curve that slows into place.
+	 */
 	--default-transition-timing-function: var(--ease-out);
 
+	/**
+	 * The default typeface for library text, with system fallbacks.
+	 */
 	--font-sans:
 		"Allo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans",
 		Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	/**
+	 * The default typeface for code and other fixed-width text, with system
+	 * fallbacks.
+	 */
 	--font-mono:
 		"Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
 		"Courier New", monospace;
 }
 
 /**
- * Raw named scales. Override these at :root to re-theme the whole library
- * without a rebuild. e.g. :root { --primary-500: oklch(0.6 0.2 250); }
+ * Override control sizes and named colour scales at :root to re-theme the
+ * library without a rebuild.
  */
 
 :root {
 	color-scheme: light dark;
 
 	/**
-	 * The space above and below the text in buttons and form fields. Together
-	 * with the line height it sets the height of every control, so buttons and
-	 * fields line up side by side.
+	 * The space above and below the text in buttons and form fields. With the
+	 * line height, it sets the height of every control, so buttons and fields
+	 * line up side by side.
 	 */
 	--control-padding-block: 0.5em;
 
 	/**
-	 * The border width of bordered controls such as buttons. Bordered controls
-	 * take it off their padding, so they match the borderless fields.
+	 * The border width of bordered controls, such as buttons.
 	 */
 	--control-border-width: 1px;
 
 	/**
-	 * The width and height of an icon-only button, which matches the height of
-	 * the other controls. It reads --control-padding-block on :root, so if you
+	 * The width and height of an icon-only button, matching the height of the
+	 * other controls. It reads --control-padding-block on :root, so if you
 	 * change the padding on part of the page, set --control-icon-size there too.
 	 */
 	--control-icon-size: calc(1lh + 2 * var(--control-padding-block));
 
+	/**
+	 * The purple scale behind primary buttons and accents.
+	 */
 	--primary-50: var(--color-purple-50);
 	--primary-100: var(--color-purple-100);
 	--primary-200: var(--color-purple-200);
@@ -96,6 +123,9 @@
 	--primary-900: var(--color-purple-900);
 	--primary-950: var(--color-purple-950);
 
+	/**
+	 * The red scale behind errors and destructive actions.
+	 */
 	--danger-50: var(--color-red-50);
 	--danger-100: var(--color-red-100);
 	--danger-200: var(--color-red-200);
@@ -108,6 +138,9 @@
 	--danger-900: var(--color-red-900);
 	--danger-950: var(--color-red-950);
 
+	/**
+	 * The yellow scale behind caution messages.
+	 */
 	--warning-50: var(--color-yellow-50);
 	--warning-100: var(--color-yellow-100);
 	--warning-200: var(--color-yellow-200);
@@ -120,6 +153,9 @@
 	--warning-900: var(--color-yellow-900);
 	--warning-950: var(--color-yellow-950);
 
+	/**
+	 * The green scale behind successful states.
+	 */
 	--success-50: var(--color-green-50);
 	--success-100: var(--color-green-100);
 	--success-200: var(--color-green-200);
@@ -132,6 +168,9 @@
 	--success-900: var(--color-green-900);
 	--success-950: var(--color-green-950);
 
+	/**
+	 * The blue scale behind informational messages.
+	 */
 	--info-50: var(--color-blue-50);
 	--info-100: var(--color-blue-100);
 	--info-200: var(--color-blue-200);
@@ -146,7 +185,8 @@
 }
 
 /**
- * Chart palette
+ * The eight colours that tell chart data series apart. Dark mode supplies brighter
+ * versions of the same eight slots.
  */
 :root {
 	--color-chart-1: #e69f00;
@@ -160,8 +200,10 @@
 }
 
 /**
- * Tailwind scale utilities — bg-primary-500, text-danger-700,
- * border-success-200, etc.
+ * These aliases expose all five intent scales as Tailwind colour utilities,
+ * such as bg-primary-500 and text-danger-700. The semantic aliases below
+ * expose surfaces, content, borders and shadows. Inline aliases resolve the
+ * underlying theme token where each utility is used, so dark values stay live.
  */
 @theme inline {
 	--color-primary-50: var(--primary-50);
@@ -242,27 +284,36 @@
 }
 
 /**
- * Semantic roles
- * Each intent has:
- * - a fill (bg),
- * - a text colour,
- * - a subtle wash (bg), and
- * - a subtle border, and
- * - a foreground (text on fill)
-
- * Fill and text use different shades where the accessible text shade differs
- * from the fill shade.
+ * Each intent has a solid fill, text colour, subtle background, subtle border
+ * and foreground colour for text on its fill. Text and fill use different
+ * shades where one shade cannot keep both uses readable.
  */
 :where(:root) {
+	/**
+	 * The solid primary fill, used on primary surfaces and selected controls.
+	 */
 	--primary-fill: var(--primary-800);
+	/**
+	 * The primary text colour on neutral backgrounds, also used for solid primary borders.
+	 */
 	--primary-text: var(--primary-800);
+	/**
+	 * The subtle primary fill for low-emphasis backgrounds.
+	 */
 	--primary-subtle: var(--primary-50);
+	/**
+	 * The subtle primary border for tinted backgrounds, softer than the solid
+	 * border, which follows the text colour.
+	 */
 	--primary-border-subtle: color-mix(in oklab, var(--primary-subtle), var(--primary-500) 35%);
+	/**
+	 * The colour of text on a solid primary fill.
+	 */
 	--primary-foreground: var(--color-white);
 
 	/**
-	 * The primary button's gradients and glow use the primary scale in both themes.
-	 * The glow stays on in dark mode while the other elevation shadows are cleared.
+	 * The primary button's fill and glow at rest, on hover and while pressed. The
+	 * glow stays on in dark mode while the other elevation shadows are cleared.
 	 */
 	--primary-gradient: linear-gradient(180deg, var(--primary-600), var(--primary-800));
 	--primary-gradient-hover: linear-gradient(180deg, var(--primary-700), var(--primary-900));
@@ -274,14 +325,29 @@
 		0 10px 15px -3px --alpha(var(--primary-700) / 40%),
 		0 4px 6px -4px --alpha(var(--primary-700) / 40%);
 
+	/**
+	 * The solid danger fill, used on danger surfaces and destructive actions.
+	 */
 	--danger-fill: var(--danger-700);
+	/**
+	 * The danger text colour on neutral backgrounds, also used for solid danger borders.
+	 */
 	--danger-text: var(--danger-800);
+	/**
+	 * The subtle danger fill for low-emphasis error backgrounds.
+	 */
 	--danger-subtle: var(--danger-50);
+	/**
+	 * The subtle danger border for tinted error backgrounds.
+	 */
 	--danger-border-subtle: color-mix(in oklab, var(--danger-subtle), var(--danger-500) 35%);
+	/**
+	 * The colour of text on a solid danger fill.
+	 */
 	--danger-foreground: var(--color-white);
 
 	/**
-	 * The danger button's glow uses the danger scale in both themes.
+	 * The danger button's glow, from the danger scale in both themes.
 	 * It stays on in dark mode while the other elevation shadows are cleared.
 	 */
 	--danger-glow:
@@ -290,55 +356,135 @@
 		0 10px 15px -3px --alpha(var(--danger-700) / 40%),
 		0 4px 6px -4px --alpha(var(--danger-700) / 40%);
 
+	/**
+	 * The solid warning fill for caution surfaces.
+	 */
 	--warning-fill: var(--warning-300);
+	/**
+	 * The warning text colour on neutral backgrounds, also used for solid warning borders.
+	 */
 	--warning-text: var(--warning-800);
+	/**
+	 * The subtle warning fill for low-emphasis caution backgrounds.
+	 */
 	--warning-subtle: var(--warning-50);
+	/**
+	 * The subtle warning border for tinted caution backgrounds.
+	 */
 	--warning-border-subtle: color-mix(in oklab, var(--warning-subtle), var(--warning-500) 35%);
+	/**
+	 * The colour of text on a solid warning fill.
+	 */
 	--warning-foreground: var(--color-grey-950);
 
+	/**
+	 * The solid success fill for success surfaces.
+	 */
 	--success-fill: var(--success-700);
+	/**
+	 * The success text colour on neutral backgrounds, also used for solid success borders.
+	 */
 	--success-text: var(--success-800);
+	/**
+	 * The subtle success fill for low-emphasis success backgrounds.
+	 */
 	--success-subtle: var(--success-50);
+	/**
+	 * The subtle success border for tinted success backgrounds.
+	 */
 	--success-border-subtle: color-mix(in oklab, var(--success-subtle), var(--success-500) 35%);
+	/**
+	 * The colour of text on a solid success fill.
+	 */
 	--success-foreground: var(--color-white);
 
+	/**
+	 * The solid info fill for informational surfaces.
+	 */
 	--info-fill: var(--info-700);
+	/**
+	 * The info text colour on neutral backgrounds, also used for solid info borders.
+	 */
 	--info-text: var(--info-800);
+	/**
+	 * The subtle info fill for low-emphasis informational backgrounds.
+	 */
 	--info-subtle: var(--info-50);
+	/**
+	 * The subtle info border for tinted informational backgrounds.
+	 */
 	--info-border-subtle: color-mix(in oklab, var(--info-subtle), var(--info-500) 35%);
+	/**
+	 * The colour of text on a solid info fill.
+	 */
 	--info-foreground: var(--color-white);
 
+	/**
+	 * The page surface behind the main content.
+	 */
 	--surface: var(--color-white);
+	/**
+	 * The elevated surface for raised form controls and component panels.
+	 */
 	--surface-elevated: var(--color-white);
+	/**
+	 * The subtle surface behind dropdown menu buttons and links.
+	 */
 	--surface-subtle: var(--color-grey-50);
+	/**
+	 * The sunken surface behind notifications and image tags.
+	 */
 	--surface-sunken: var(--color-grey-100);
+	/**
+	 * The fill of muted buttons and form controls at rest.
+	 */
 	--control-muted-surface: var(--surface);
+	/**
+	 * The fill of a hovered muted button or form control.
+	 */
 	--control-muted-surface-hover: var(--color-grey-50);
+	/**
+	 * The fill of a pressed muted button or form control.
+	 */
 	--control-muted-surface-active: var(--color-grey-100);
 
+	/**
+	 * The main text colour, used for component text and form labels.
+	 */
 	--content: var(--color-grey-600);
+	/**
+	 * The stronger text colour, used on buttons and prominent content.
+	 */
 	--content-strong: var(--color-grey-950);
 	/**
-	 * Muted text sits between grey 500 and 600 so it keeps 4.5:1 contrast on
-	 * the sunken surface, where plain grey 500 falls just short.
+	 * The muted text colour, between grey 500 and 600 so it keeps 4.5:1 contrast
+	 * on the sunken surface, where plain grey 500 falls just short.
 	 */
 	--content-muted: color-mix(in oklab, var(--color-grey-500), var(--color-grey-600) 30%);
 
+	/**
+	 * The softer border for form sections and labelled, unpressed buttons.
+	 */
 	--border: var(--color-grey-200);
+	/**
+	 * The stronger border for form sections and data table or tab edges.
+	 */
 	--border-strong: var(--color-grey-300);
 
 	/**
-	 * A white top edge adds depth to the primary, danger and pressed toggle buttons.
+	 * The white top edge that adds depth to primary, danger and pressed toggle buttons.
 	 */
 	--button-highlight: inset 0 1px 0 --alpha(var(--color-white) / 25%);
 
 	/**
-	 * The default elevation shadow colour matches Tailwind's shadow colour.
+	 * The elevation shadow colour, matching Tailwind's shadow colour.
 	 */
 	--elevation-shadow-colour: rgb(0 0 0 / 0.1);
 
 	/**
-	 * The default shadows use Tailwind's shadow-sm, shadow-md and shadow-lg sizes.
+	 * The elevation shadows, sized like Tailwind's shadow-sm, shadow-md and
+	 * shadow-lg. The base shadow is used on bordered buttons and form controls,
+	 * and the hover shadow on hovered buttons. Nothing uses the raised shadow yet.
 	 */
 	--elevation-shadow:
 		0 1px 3px 0 var(--elevation-shadow-colour), 0 1px 2px -1px var(--elevation-shadow-colour);
@@ -349,20 +495,32 @@
 }
 
 /**
- * Semantic roles (dark mode)
+ * Dark mode reuses the roles explained above with values suited to dark
+ * surfaces. The tinted subtle intent fills use the page surface as their base;
+ * the stronger solid borders continue to use each intent's text colour.
  */
 :where(.dark, .dark *) {
 	color-scheme: dark;
 
+	/**
+	 * Elevation shadows are cleared in dark mode because the layered surfaces
+	 * provide the separation described by the surface tokens above.
+	 */
 	--elevation-shadow: 0 0 #0000;
 	--elevation-shadow-hover: 0 0 #0000;
 	--elevation-shadow-raised: 0 0 #0000;
 
+	/**
+	 * The dark versions of the primary roles above.
+	 */
 	--primary-fill: color-mix(in oklab, var(--primary-500) 80%, var(--surface-subtle));
 	--primary-text: var(--primary-200);
 	--primary-subtle: color-mix(in oklab, var(--surface), var(--primary-500) 10%);
 	--primary-border-subtle: color-mix(in oklab, var(--primary-subtle), var(--primary-500) 35%);
 
+	/**
+	 * The dark versions of the danger roles above.
+	 */
 	--danger-fill: color-mix(in oklab, var(--danger-500) 80%, var(--surface-subtle));
 	--danger-text: var(--danger-200);
 	--danger-subtle: color-mix(in oklab, var(--surface), var(--danger-500) 10%);
@@ -379,38 +537,63 @@
 		color-mix(in oklab, var(--warning-500) 59%, var(--warning-800) 41%) 80%,
 		var(--surface-subtle)
 	);
+	/**
+	 * The dark versions of the remaining warning roles above.
+	 */
 	--warning-text: var(--warning-200);
 	--warning-subtle: color-mix(in oklab, var(--surface), var(--warning-500) 10%);
 	--warning-border-subtle: color-mix(in oklab, var(--warning-subtle), var(--warning-500) 35%);
 	--warning-foreground: var(--color-white);
 
+	/**
+	 * The dark versions of the success roles above.
+	 */
 	--success-fill: color-mix(in oklab, var(--success-600) 80%, var(--surface-subtle));
 	--success-text: var(--success-200);
 	--success-subtle: color-mix(in oklab, var(--surface), var(--success-500) 10%);
 	--success-border-subtle: color-mix(in oklab, var(--success-subtle), var(--success-500) 35%);
 
+	/**
+	 * The dark versions of the info roles above.
+	 */
 	--info-fill: color-mix(in oklab, var(--info-600) 80%, var(--surface-subtle));
 	--info-text: var(--info-200);
 	--info-subtle: color-mix(in oklab, var(--surface), var(--info-500) 10%);
 	--info-border-subtle: color-mix(in oklab, var(--info-subtle), var(--info-500) 35%);
 
+	/**
+	 * The dark versions of the surface roles above. Their purple
+	 * tint keeps raised, page and recessed areas distinct without shadows.
+	 */
 	--surface-subtle: color-mix(in oklab, var(--color-grey-950), var(--primary-500) 10%);
 
 	--surface-sunken: color-mix(in oklab, var(--surface-subtle), var(--color-grey-950) 24%);
 	--surface: color-mix(in oklab, var(--surface-subtle), var(--color-white) 4%);
 	--surface-elevated: color-mix(in oklab, var(--surface-subtle), var(--color-white) 12%);
 
+	/**
+	 * The dark muted control fills, reusing the control surfaces explained below.
+	 */
 	--control-muted-surface: var(--control-surface);
 	--control-muted-surface-hover: var(--control-surface-hover);
 	--control-muted-surface-active: var(--control-surface-active);
 
+	/**
+	 * The dark versions of the content roles above.
+	 */
 	--content: var(--color-grey-300);
 	--content-strong: var(--color-white);
 	--content-muted: var(--color-grey-400);
 
+	/**
+	 * The dark versions of the border roles above.
+	 */
 	--border: color-mix(in oklab, var(--surface-subtle), var(--color-white) 20%);
 	--border-strong: color-mix(in oklab, var(--surface-subtle), var(--color-white) 24.65%);
 
+	/**
+	 * The dark versions of the eight chart colours above.
+	 */
 	--color-chart-1: #ffb733;
 	--color-chart-2: #7dcbf5;
 	--color-chart-3: #00c98f;
@@ -422,52 +605,134 @@
 }
 
 /**
- * Form controls
+ * Form controls use these tokens for fields, choices and buttons in both
+ * themes. Dark mode overrides the same roles in the block below.
  */
 :where(:root, .dark, .dark *) {
+	/**
+	 * The fill of a field or button at rest.
+	 */
 	--control-surface: var(--surface);
+	/**
+	 * The fill of raised form controls.
+	 */
 	--control-surface-elevated: var(--surface-elevated);
+	/**
+	 * A subtle fill for form controls. No control uses it yet.
+	 */
 	--control-surface-subtle: var(--surface-subtle);
+	/**
+	 * A sunken fill for form controls. No control uses it yet.
+	 */
 	--control-surface-sunken: var(--surface-sunken);
 
+	/**
+	 * The fill of a hovered field or button.
+	 */
 	--control-surface-hover: color-mix(in oklab, var(--surface), var(--content-strong) 2%);
 
+	/**
+	 * The fill of a pressed field or button.
+	 */
 	--control-surface-active: color-mix(in oklab, var(--surface), var(--content-strong) 4%);
 
 	/**
-	 * The edge colour for form controls: a light grey that still reaches 3:1 against the page,
-	 * subtle, raised and pressed control surfaces, so people can find fields, checkboxes and radios.
+	 * The edge colour of form controls. The light grey still reaches 3:1 against
+	 * the page and the subtle, raised and pressed control surfaces, so people can
+	 * find fields, checkboxes and radios.
 	 */
 	--control-border: color-mix(in oklab, var(--color-grey-400), var(--color-grey-500) 40%);
 
+	/**
+	 * The stronger form control border on hover.
+	 */
 	--control-border-hover: color-mix(in oklab, var(--control-border), var(--content-strong) 40%);
 
+	/**
+	 * The even stronger form control border while pressed.
+	 */
 	--control-border-active: color-mix(in oklab, var(--control-border), var(--content-strong) 55%);
 
+	/**
+	 * The ring that draws the resting edge of a form control in form.css.
+	 */
 	--control-ring: var(--control-border);
+	/**
+	 * The ring that draws a stronger edge around a hovered form control in form.css.
+	 */
 	--control-ring-hover: var(--control-border-active);
 
+	/**
+	 * The text colour of form controls styled in form.css.
+	 */
 	--control-content: var(--content);
+	/**
+	 * The colour of muted supporting text inside form controls styled in form.css.
+	 */
 	--control-content-muted: var(--content-muted);
 
+	/**
+	 * The stronger form control text colour on hover.
+	 */
 	--control-content-hover: color-mix(in oklab, var(--content), var(--content-strong) 24%);
 
+	/**
+	 * The even stronger form control text colour while pressed.
+	 */
 	--control-content-active: color-mix(in oklab, var(--content), var(--content-strong) 60%);
 
+	/**
+	 * The focus colour that marks the active field or choice.
+	 */
 	--control-focus: var(--primary-fill);
+	/**
+	 * An overlay colour reserved for controls. No control uses it yet.
+	 */
 	--control-overlay: rgb(from var(--content-strong) r g b / 20%);
+	/**
+	 * A hover overlay colour reserved for controls. No control uses it yet.
+	 */
 	--control-overlay-hover: rgb(from var(--content-strong) r g b / 30%);
+	/**
+	 * A pressed overlay colour reserved for controls. No control uses it yet.
+	 */
 	--control-overlay-active: rgb(from var(--content-strong) r g b / 40%);
 
+	/**
+	 * The fill of selected form button-group choices, other selected choices,
+	 * pressed toggle buttons, the current page in pagination, and the filled part
+	 * of progress bars and spark bars.
+	 */
 	--control-selected-surface: var(--primary-fill);
+	/**
+	 * The fill of focused selected form button-group choices and pressed toggle buttons.
+	 */
 	--control-selected-surface-focus: var(--primary-fill);
+	/**
+	 * The border of selected form button-group choices, other selected choices
+	 * and pressed toggle buttons.
+	 */
 	--control-selected-border: var(--primary-fill);
+	/**
+	 * The border of focused selected form button-group choices and pressed toggle buttons.
+	 */
 	--control-selected-border-focus: var(--primary-fill);
+	/**
+	 * The colour of text and icons on selected form button-group choices, pressed
+	 * toggle buttons and the current page in pagination.
+	 */
 	--control-selected-foreground: var(--primary-foreground);
 
+	/**
+	 * The colour that marks a form control that failed validation.
+	 */
 	--control-invalid: var(--danger-600);
 }
 
+/**
+ * The dark versions of the form control roles above. Their
+ * overlays use the dark surface instead of transparent text colour.
+ */
 :where(.dark, .dark *) {
 	--control-surface-hover: color-mix(in oklab, var(--surface-subtle), var(--color-white) 6%);
 	--control-surface-active: color-mix(in oklab, var(--surface-subtle), var(--color-white) 8%);
@@ -491,11 +756,13 @@
 }
 
 /**
- * Semantic utilities.
+ * Intent utilities use the semantic roles above, so changing an intent's
+ * tokens updates its solid, subtle and text styles together.
  */
 
 /**
- * Intent fills — bg-primary, bg-danger, …
+ * Solid intent backgrounds, such as bg-primary on a primary action, use each
+ * intent's fill rather than its lighter background.
  */
 @utility bg-primary {
 	background-color: var(--primary-fill);
@@ -518,7 +785,7 @@
 }
 
 /**
- * Intent text — text-primary, text-danger, …
+ * Intent text on a neutral background uses each intent's readable text shade.
  */
 @utility text-primary {
 	color: var(--primary-text);
@@ -541,7 +808,8 @@
 }
 
 /**
- * Intent borders — border-primary, border-danger, … (match text shade)
+ * Solid intent borders use the same strong shade as intent text. Use the
+ * subtle border utilities below on tinted backgrounds.
  */
 @utility border-primary {
 	border-color: var(--primary-text);
@@ -564,7 +832,7 @@
 }
 
 /**
- * Intent text backgrounds — bg-primary-text, bg-danger-text, …
+ * Intent text shades can also fill small solid areas, such as an indicator.
  */
 @utility bg-primary-text {
 	background-color: var(--primary-text);
@@ -587,7 +855,7 @@
 }
 
 /**
- * Intent subtle backgrounds — bg-primary-subtle, bg-danger-subtle, …
+ * Subtle intent backgrounds tint low-emphasis messages and surfaces.
  */
 @utility bg-primary-subtle {
 	background-color: var(--primary-subtle);
@@ -610,7 +878,8 @@
 }
 
 /**
- * Intent subtle borders — border-primary-subtle, border-danger-subtle, …
+ * Subtle intent borders separate tinted surfaces without the stronger edge
+ * used by solid intent borders.
  */
 @utility border-primary-subtle {
 	border-color: var(--primary-border-subtle);
@@ -633,7 +902,7 @@
 }
 
 /**
- * Intent foregrounds — text-primary-foreground, text-danger-foreground, … (text on fills)
+ * Intent foregrounds colour text and icons placed on solid intent fills.
  */
 @utility text-primary-foreground {
 	color: var(--primary-foreground);
