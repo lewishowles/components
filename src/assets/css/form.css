@@ -125,10 +125,18 @@
 
 	.form-checkbox,
 	.form-radio {
+		/**
+		 * The size and colour of the checkbox and radio outline. Interaction
+		 * and dark-mode states replace these values below.
+		 */
 		--ring-size: 1px;
 		--ring-colour: var(--control-ring);
 
 		appearance: none;
+		/**
+		 * The outline identifies these controls, so its resting colour needs
+		 * at least 3:1 contrast against the surrounding surface.
+		 */
 		box-shadow: 0 0 0 var(--ring-size) var(--ring-colour);
 		flex-shrink: 0;
 		height: 1em;
@@ -148,11 +156,17 @@
 		width: 1em;
 
 		&:hover {
+			/**
+			 * The checkbox and radio outline described above on hover.
+			 */
 			--ring-size: 2px;
 			--ring-colour: var(--control-ring-hover);
 		}
 
 		&:focus {
+			/**
+			 * The checkbox and radio outline colour described above on focus.
+			 */
 			--ring-colour: var(--control-focus);
 
 			outline: 2px solid var(--ring-colour);
@@ -160,6 +174,9 @@
 		}
 
 		&:checked {
+			/**
+			 * The checkbox and radio outline colour described above when selected.
+			 */
 			--ring-colour: currentColor;
 
 			background-color: currentColor;
@@ -167,9 +184,15 @@
 		}
 
 		&:where(.dark, .dark *) {
+			/**
+			 * The checkbox and radio outline described above in dark mode.
+			 */
 			--ring-colour: var(--control-border);
 
 			&:hover {
+				/**
+				 * The dark-mode checkbox and radio outline described above on hover.
+				 */
 				--ring-size: 1px;
 				--ring-colour: var(--control-ring-hover);
 			}
@@ -179,6 +202,9 @@
 			}
 
 			&:checked {
+				/**
+				 * The dark-mode checkbox and radio outline described above when selected.
+				 */
 				--ring-colour: var(--control-selected-border);
 				--ring-size: 1px;
 
@@ -204,7 +230,10 @@
 		background-repeat: no-repeat;
 		background-size: 100%;
 
-		/* Data URIs can't read theme variables, so the dark tick and radio dot are drawn in zinc-950 by hand to match --color-grey-950. */
+		/**
+		 * Data URIs cannot read theme variables, so the dark tick and radio dot
+		 * are hard-coded as zinc-950 (#09090b) to match --color-grey-950.
+		 */
 		&:where(.dark, .dark *) {
 			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2309090b' d='m12.796 6.086-5.533 5.706a.675.675 0 0 1-.975 0l-3.086-3.2a.727.727 0 0 1 0-1.005l.861-.889a.675.675 0 0 1 .974 0l1.756 1.757 4.17-4.248a.675.675 0 0 1 .973 0l.86.869c.13.133.204.315.204.505s-.073.371-.204.505'/%3E%3C/svg%3E");
 		}
@@ -222,6 +251,9 @@
 	}
 
 	.form-field--error {
+		/**
+		 * The outline colour for a field that has an error.
+		 */
 		--ring-colour: var(--control-invalid);
 
 		box-shadow: inset 0 0 0 1px var(--ring-colour);
@@ -230,6 +262,10 @@
 	:where([data-part="option"][data-variant="card"]) {
 		align-items: center;
 		background-color: var(--surface-elevated);
+		/**
+		 * The card edge identifies the selectable control and needs 3:1
+		 * contrast against the surrounding surface.
+		 */
 		border: 1px solid var(--control-border);
 		gap: 0.75em;
 		padding: 0.75em;
@@ -502,6 +538,10 @@
 			:where([data-part="label"]) {
 				align-items: center;
 				background-color: var(--control-surface);
+				/**
+				 * Each segment needs a 3:1 edge because its border identifies a
+				 * separate form control.
+				 */
 				border: var(--control-border-width) solid var(--control-border);
 				color: var(--control-content);
 				cursor: pointer;
@@ -569,7 +609,17 @@
 		}
 	}
 
+	/**
+	 * Form inputs can join a prefix or suffix inside this wrapper. The border
+	 * and focus ring go around the whole wrapper so they do not split at the
+	 * join.
+	 */
+
 	:where([data-part="field-wrapper"]) {
+		/**
+		 * The outline width around a joined input or select. Hover, focus,
+		 * error and disabled states replace this value below.
+		 */
 		--ring-size: 1px;
 
 		background-color: var(--control-surface);
@@ -577,34 +627,56 @@
 		box-shadow: inset 0 0 0 var(--ring-size) var(--ring-colour);
 
 		&:not(.form-field--error) {
+			/**
+			 * The outline colour around a joined input or select. The states
+			 * below replace this value.
+			 */
 			--ring-colour: var(--control-ring);
 		}
 
 		&:not(.form-field--error):not(:has(:focus)):not(:has(:disabled)):has(:hover) {
+			/**
+			 * The joined-control outline described above on hover.
+			 */
 			--ring-size: 1px;
 			--ring-colour: var(--control-border-hover);
 		}
 
 		&:not(.form-field--error):has(:focus) {
+			/**
+			 * The joined-control outline described above on focus.
+			 */
 			--ring-size: 2px;
 			--ring-colour: var(--control-focus);
 		}
 
 		&.form-field--error {
+			/**
+			 * The joined-control outline colour described above for an error.
+			 */
 			--ring-colour: var(--control-invalid);
 
 			&:is(:has(:hover), :has(:focus)) {
+				/**
+				 * The joined-control outline width described above during interaction.
+				 */
 				--ring-size: 2px;
 			}
 		}
 
 		&:where(.dark, .dark *) {
 			&:not(.form-field--error):not(:has(:focus)):not(:has(:disabled)):has(:hover) {
+				/**
+				 * The joined-control hover outline described above in dark mode.
+				 */
 				--ring-colour: var(--control-ring-hover);
 			}
 		}
 
 		&:not(.form-field--error):has(:disabled) {
+			/**
+			 * The joined-control outline described above when disabled.
+			 */
 			--ring-size: 1px;
 			--ring-colour: var(--border-strong);
 

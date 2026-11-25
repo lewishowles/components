@@ -73,8 +73,8 @@
 			}
 
 			/**
-			 * The distance the end icon moves, flipped so it still points onward
-			 * in right-to-left text.
+			 * The distance the end icon moves in right-to-left text, flipped so the
+			 * icon still moves towards the end of the line.
 			 */
 			&:dir(rtl) {
 				--button-icon-nudge: -2px;
@@ -113,6 +113,10 @@
 }
 
 @utility button--primary {
+	/**
+	 * The primary button's fill and focus outline colours. Hover and pressed
+	 * states replace these values below.
+	 */
 	--background-colour: var(--primary-fill);
 	--outline-colour: var(--primary-fill);
 
@@ -143,6 +147,9 @@
 	}
 
 	&:is(:hover, :focus) {
+		/**
+		 * The primary button colours described above for hover and focus.
+		 */
 		--background-colour: var(--primary-900);
 		--outline-colour: var(--primary-900);
 		background-image: var(--primary-gradient-hover);
@@ -155,6 +162,9 @@
 	}
 
 	&:active {
+		/**
+		 * The primary button fill described above while pressed.
+		 */
 		--background-colour: var(--primary-950);
 		background-image: var(--primary-gradient-active);
 	}
@@ -163,12 +173,25 @@
 		border-color: color-mix(in oklab, var(--background-colour), var(--primary-300) 40%);
 
 		&:is(:hover, :focus) {
+			/**
+			 * The primary focus outline described above in dark mode.
+			 */
 			--outline-colour: var(--primary-600);
 		}
 	}
 }
 
+/**
+ * Muted buttons and unpressed toggle buttons are identified by their text,
+ * so their resting borders can use the softer --border token instead of the
+ * 3:1 edge that form controls need.
+ */
+
 @utility button--muted {
+	/**
+	 * The muted button's fill, text and border colours. Hover and pressed
+	 * states replace these values below.
+	 */
 	--background-colour: var(--control-muted-surface);
 	--colour: currentColor;
 	--border-colour: var(--border);
@@ -197,6 +220,9 @@
 	}
 
 	&:is(:hover, :focus) {
+		/**
+		 * The muted button colours described above for hover and focus.
+		 */
 		--background-colour: var(--control-muted-surface-hover);
 		--colour: var(--control-content-hover);
 		--border-colour: var(--control-border-hover);
@@ -214,6 +240,9 @@
 	}
 
 	&:active {
+		/**
+		 * The muted button colours described above while pressed.
+		 */
 		--background-colour: var(--control-muted-surface-active);
 		--colour: var(--control-content-active);
 		--border-colour: var(--control-border-active);
@@ -242,6 +271,10 @@
 	}
 
 	&:not([aria-pressed="true"]) {
+		/**
+		 * The unpressed toggle's fill, text and border colours. Hover and
+		 * pressed states replace these values below.
+		 */
 		--background-colour: var(--control-muted-surface);
 		--colour: currentColor;
 		--border-colour: var(--border);
@@ -251,6 +284,9 @@
 		color: var(--colour);
 
 		&:is(:hover, :focus) {
+			/**
+			 * The unpressed toggle colours described above for hover and focus.
+			 */
 			--background-colour: var(--control-muted-surface-hover);
 			--colour: var(--control-content-hover);
 			--border-colour: var(--control-border-hover);
@@ -268,6 +304,9 @@
 		}
 
 		&:active {
+			/**
+			 * The unpressed toggle colours described above while pressed.
+			 */
 			--background-colour: var(--control-muted-surface-active);
 			--colour: var(--control-content-active);
 			--border-colour: var(--control-border-active);
@@ -275,6 +314,10 @@
 	}
 
 	&[aria-pressed="true"] {
+		/**
+		 * The pressed toggle's fill, text and border colours. Hover, focus
+		 * and active states replace the fill and border below.
+		 */
 		--background-colour: var(--control-selected-surface);
 		--colour: var(--control-selected-foreground);
 		--border-colour: var(--control-selected-border);
@@ -289,7 +332,9 @@
 
 		&:focus-visible {
 			/**
-			 * The same focus ring as the unpressed toggle, with the top edge and resting shadow kept underneath it.
+			 * Setting box-shadow replaces the resting layers, so this repeats the
+			 * unpressed toggle's focus ring and keeps the top highlight and resting
+			 * shadow beneath it.
 			 */
 			box-shadow:
 				0 0 0 2px var(--primary-fill),
@@ -299,6 +344,9 @@
 		}
 
 		&:is(:hover, :focus, :active) {
+			/**
+			 * The pressed toggle fill and border described above during interaction.
+			 */
 			--background-colour: var(--control-selected-surface-focus);
 			--border-colour: var(--control-selected-border-focus);
 		}
@@ -306,6 +354,10 @@
 }
 
 @utility button--ghost {
+	/**
+	 * The ghost button's fill, border and text colours. Hover and pressed
+	 * states replace these values below.
+	 */
 	--background-colour: transparent;
 	--border-colour: transparent;
 	--colour: currentColor;
@@ -333,12 +385,18 @@
 	}
 
 	&:is(:hover, :focus) {
+		/**
+		 * The ghost button colours described above for hover and focus.
+		 */
 		--background-colour: var(--control-muted-surface-hover);
 		--border-colour: var(--control-border-hover);
 		--colour: var(--control-content-hover);
 	}
 
 	&:active {
+		/**
+		 * The ghost button colours described above while pressed.
+		 */
 		--background-colour: var(--control-muted-surface-active);
 		--border-colour: var(--control-border-active);
 		--colour: var(--control-content-active);
@@ -346,6 +404,10 @@
 }
 
 @utility button--danger {
+	/**
+	 * The danger button's fill and focus outline colours. Hover and pressed
+	 * states replace these values below.
+	 */
 	--background-colour: var(--danger-fill);
 	--outline-colour: var(--danger-fill);
 
@@ -375,6 +437,9 @@
 	}
 
 	&:is(:hover, :focus) {
+		/**
+		 * The danger button colours described above for hover and focus.
+		 */
 		--background-colour: var(--danger-800);
 		--outline-colour: var(--danger-800);
 
@@ -387,6 +452,9 @@
 	}
 
 	&:active {
+		/**
+		 * The danger button fill described above while pressed.
+		 */
 		--background-colour: var(--danger-900);
 	}
 
