@@ -342,41 +342,52 @@
 		<h2>Typography</h2>
 
 		<p>
-			To use the library's default fonts in your app, install
+			Importing the library styles loads Allo for body text and UI elements, and Geist Mono for code
+			and other monospace text. Both font packages come with the library, so you don't need to
+			install them separately.
+		</p>
+
+		<p>
+			If you import separate library stylesheets instead of the main stylesheet, also import
+			<code>@lewishowles/components/styles/font</code>
+			to load both fonts from the library:
+		</p>
+
+		<code-block :code="fontStylesExample" />
+
+		<p>
+			If you copy
+			<code>font.css</code>
+			into your project (or
+			<code>main.css</code>
+			, which imports it), install
 			<code>allo-font</code>
 			and
 			<code>@fontsource-variable/geist-mono</code>
-			:
+			there. The copied stylesheets keep their font imports, so those packages must be resolvable
+			from your project.
 		</p>
 
-		<code-block :code="fontInstallExample" />
-
 		<p>
-			Import
-			<code>allo-font</code>
-			for Allo, and
-			<code>@fontsource-variable/geist-mono/wght.css</code>
-			and
-			<code>@fontsource-variable/geist-mono/wght-italic.css</code>
-			for Geist Mono:
-		</p>
-
-		<code-block :code="fontImportExample" />
-
-		<p>
-			Components use two font stacks, set as Tailwind theme variables in
-			<code>theme.css</code>
-			.
-			<code>--font-sans</code>
-			sets the font for body text and UI elements.
-			<code>--font-mono</code>
-			sets the font for code and other monospace text. Both stacks fall back to system fonts, so you
-			can usually change just the first font. To change either stack, add your own
+			To use different fonts, load them in your project, for example from their own font packages,
+			and override the Tailwind theme variables in your own
 			<code>@theme</code>
-			block after the library styles:
+			block after the library styles.
+			<code>theme.css</code>
+			sets the defaults:
+			<code>--font-sans</code>
+			for body text and UI elements, and
+			<code>--font-mono</code>
+			for code and other monospace text. Both stacks fall back to system fonts, so you can change
+			just the first font if you prefer.
 		</p>
 
 		<code-block :code="fontExample" />
+
+		<p>
+			The browser normally doesn't download a font you replace this way, unless your app preloads
+			it.
+		</p>
 
 		<p>
 			Headings use a sharper version of Allo than body text. Their
@@ -670,18 +681,13 @@ const gradientOffExample = `:root {
 
 // The example that applies dark mode to the page.
 const darkModeExample = `<html class="dark">`;
-// The command that installs the fonts the library uses by default.
-const fontInstallExample = `bun install allo-font @fontsource-variable/geist-mono`;
+// The import that loads the fonts alongside separate library stylesheets.
+const fontStylesExample = `@import "@lewishowles/components/styles/font";`;
 
-// The imports that load the default fonts, including Geist Mono's italic file.
-const fontImportExample = `@import "allo-font";
-@import "@fontsource-variable/geist-mono/wght.css";
-@import "@fontsource-variable/geist-mono/wght-italic.css";`;
-
-// The example that changes both default font stacks.
+// The example that changes both font stacks to fonts supplied by the app.
 const fontExample = `@theme {
-	--font-sans: "Allo", ui-sans-serif, system-ui, sans-serif;
-	--font-mono: "Geist Mono Variable", ui-monospace, monospace;
+	--font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "Fira Code", ui-monospace, monospace;
 }`;
 
 // The example that changes the quick duration and the ease-out curve.
@@ -710,6 +716,7 @@ const copyCliExample = `npx @lewishowles/components stylesheet copy buttons`;
 const forkEntryExample = `@import "tailwindcss";
 @import "@lewishowles/components/source";
 @import "@lewishowles/components/styles/theme";
+@import "@lewishowles/components/styles/font";
 @import "@lewishowles/components/styles/base";
 @import "./assets/css/buttons.css";
 @import "@lewishowles/components/styles/typography";
@@ -722,12 +729,18 @@ const stylesheets = [
 	{
 		file: "main.css",
 		importPath: "@lewishowles/components/styles/main",
-		description: "Baseline styles, pulling in Tailwind, all partials, and base styles.",
+		description:
+			"Baseline styles, pulling in Tailwind, the default fonts, all partials, and base styles.",
 	},
 	{
 		file: "theme.css",
 		importPath: "@lewishowles/components/styles/theme",
 		description: "Colour scales and semantic tokens.",
+	},
+	{
+		file: "font.css",
+		importPath: "@lewishowles/components/styles/font",
+		description: "Loads Allo and Geist Mono, the default fonts. Included in main.css.",
 	},
 	{
 		file: "base.css",
