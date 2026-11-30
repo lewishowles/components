@@ -84,14 +84,14 @@
 		"@lewishowles/cli-style": "^0.19.0",
 		"@lewishowles/helpers": "^3.1.0",
 		"@vueuse/core": "^15.0.0",
-		"allo-font": "^1.0.3",
+		"allo-font": "^1.1.1",
 		"cli-highlight": "^2.1.11",
 		"clsx": "^2.1.1",
 		"microlighter": "^2.2.0",
 		"nanoid": "^6.0.2",
-		"tailwind-merge": "^3.7.0",
+		"tailwind-merge": "^3.7.1",
 		"tailwindcss-hocus": "^1.0.0",
-		"temporal-polyfill": "^1.0.8"
+		"temporal-polyfill": "^1.0.9"
 	},
 	"devDependencies": {
 		"@arethetypeswrong/cli": "^0.18.5",
@@ -108,7 +108,7 @@
 		"@vitejs/plugin-vue": "^6.0.11",
 		"@vue/test-utils": "^2.6.0",
 		"axe-core": "^4.14.1",
-		"eslint-plugin-vue": "^10.12.1",
+		"eslint-plugin-vue": "^10.13.0",
 		"gh-pages": "^6.3.0",
 		"globals": "^17.14.0",
 		"happy-dom": "^21.0.4",
@@ -127,10 +127,10 @@
 		"vue": "^3.5.39"
 	},
 	"overrides": {
-		"temporal-polyfill": "^1.0.8"
+		"temporal-polyfill": "^1.0.9"
 	},
 	"engines": {
 		"node": ">=24"
 	},
-	"packageManager": "bun@1.4.4"
+	"packageManager": "bun@1.4.5"
 }
